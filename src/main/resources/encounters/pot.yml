@@ -1,0 +1,67 @@
+# 路邊湯鍋：拿食材右鍵放進去，三樣就好，再右鍵喝  Roadside soup: right-click with ingredients, three make a soup, then right-click to drink
+# 怎麼寫：複製這個檔案、改個檔名，再打 /encounter reload｜How to: copy this file, rename it, then type /encounter reload
+# 位置 layout：「積木/積木 @ x z 朝向 機率%」，多件用 / 隔開隨機挑一件，沒寫機率就一定要擺得下
+#   "part/part @ x z turn chance%". Parts between / are picked at random. Without a chance the part must fit
+# scatter：從 parts 挑幾件不重複的，放到 places 裡隨機的位置｜picks different parts and puts them at random places
+# see 是走近時看到的字，absurd: true 算離譜，danger: true 和平難度不會出現｜see is shown on approach, absurd uses the absurd chance, danger is skipped on Peaceful
+
+name: "路邊湯鍋 | Roadside soup"
+weight: 16
+radius: 4
+not-in: ["frozen_ocean", "deep_frozen_ocean", "frozen_river"]
+
+layout: ["pot_tripod/pot_big/pot_clay @ 0 0 0"]
+scatter:
+  - pick: 2-3
+    parts: spice_rack / veg_crate / stool_table / woodpile / lamp_post / rug
+    places: [-2.6 -0.6 50, 2.6 -0.6 -50, -2.2 1.9 120, 2.3 1.9 -120, 0.2 -2.3 0]
+
+stories:
+  alone:
+    name: "沒人看的鍋 | Unwatched pot"
+    weight: 12
+    see: ["一鍋水在滾，旁邊立著牌子：「請自備料」。 | A pot of water on the boil and a sign: bring your own ingredients.", "鍋子咕嚕咕嚕地響，好像在點菜。 | The pot burbles, as if taking orders."]
+  cook:
+    name: "流浪廚師 | Wandering cook"
+    weight: 12
+    layout: ["pot_big/pot_tripod @ 0 0 0", "veg_crate @ 2 -0.8 -30"]
+    npcs: [{mob: villager, job: butcher, at: -1.6 0.3 -20, name: "流浪廚師 | Wandering cook", gossip: true, hand: bowl, lines: ["三樣就好。貪心的湯不好喝。 | Three things. Greedy soup is bad soup.", "三樣都一樣，味道最濃。三樣都不同嘛……看命。 | All the same is strongest. All different... that is up to fate.", "有人放過火藥。他現在跳得很高。 | Someone once put in gunpowder. He jumps very high now."], trades: ["1 emerald > 3 carrot x3", "1 emerald > 2 cooked_beef x3", "3 brown_mushroom > 1 emerald x2"]}]
+    see: ["有人哼著歌，攪著一大鍋東西。 | Someone hums and stirs a big pot."]
+  stall:
+    name: "湯攤子 | Soup stall"
+    weight: 11
+    layout: ["pot_stall @ 0 -0.4 0", "stool_table @ -1.8 2.2 20", "lamp_post @ 2.4 1.4 -30 60%"]
+    scatter: []
+    npcs: [{mob: villager, job: butcher, at: 0.6 -0.6 0, name: "湯攤老闆 | Stall keeper", gossip: true, lines: ["今天的特餐是你帶來的東西。 | Today's special is whatever you brought.", "不好喝不用錢。好喝也不用錢，我根本不會收錢。 | Free if you hate it. Free if you love it. I never learned to charge."], trades: ["1 emerald > 1 mushroom_stew x2", "1 emerald > 1 rabbit_stew x1", "2 bowl > 1 bread x2"]}]
+    see: ["布棚底下掛著燈，聞起來很香。 | A lamp under a striped awning. It smells wonderful."]
+  witch:
+    name: "巫婆的鍋子 | The witch's kettle"
+    weight: 9
+    biomes: [".*swamp", ".*forest.*", ".*taiga", pale_garden, ".*jungle"]
+    layout: ["pot_witch @ 0 0 0", "spice_rack @ -2.4 -0.8 40"]
+    npcs: [{mob: witch, at: 1.6 -0.4 -20, name: "很和氣的巫婆 | A very kind witch", lines: ["嘻嘻，加點奇怪的東西嘛。 | Hee hee, go on, add something odd.", "不是毒藥。毒藥是另一鍋。 | Not poison. Poison is the other pot.", "蜘蛛眼要新鮮的，不然會苦。 | Fresh spider eyes only. The old ones are bitter."]}]
+    see: ["鍋子底下的火是藍的。 | The fire under the pot is blue."]
+  soldiers:
+    name: "骷髏炊事班 | The skeleton kitchen"
+    weight: 7
+    danger: true
+    layout: ["pot_big @ 0 0 0", "woodpile @ 2.4 -0.6 -40 80%"]
+    npcs:
+      - {mob: skeleton, at: -1.7 0.3 60, name: "骷髏班長 | Sergeant Bones", hat: "leather_helmet[dyed_color=15263976]", hand: bow, hostile: true, lines: ["牠指了指鍋子，又指了指自己的肚子。沒有肚子。 | It points at the pot, then at its belly. It has no belly."]}
+      - {mob: skeleton, at: 0.5 -1.9 0, hat: "leather_helmet[dyed_color=15263976]", hand: bow, hostile: true, lines: ["喀喀。 | Clack clack."]}
+    lines: {friend: ["牠吃了，全部從肋骨掉出來。牠很感動。 | It eats. Everything falls out through the ribs. It is deeply moved."], full: ["牠揮揮手，飽了。 | It waves you off, full."]}
+    gift: friend
+    see: ["兩隻骷髏戴著廚師帽在熬湯。用什麼熬的，別問。 | Two skeletons in cooks' hats, boiling soup. Do not ask from what."]
+  winter:
+    name: "雪地裡的熱湯 | Hot soup in the snow"
+    weight: 14
+    biomes: ["snowy_.*", grove, ice_spikes, taiga, "old_growth_.*taiga"]
+    layout: ["pot_tripod/pot_big @ 0 0 0", "fire_stones @ 2.6 0.2 0 50%", "snow_blob @ -2.4 -1.6 30 70%", "snowman @ -2.2 1 40 60%"]
+    see: ["雪地裡有一圈融化的地方，中間是一鍋湯。 | A ring of melted snow with a pot of soup in the middle."]
+  bath:
+    name: "有人在泡湯 | Someone is in the soup"
+    weight: 10
+    absurd: true
+    layout: ["pot_big @ 0 0 0", "sleep_mask_tent @ 1.9 0.6 -20", "laundry @ -2.4 -1.2 30 80%"]
+    npcs: [{mob: villager, job: nitwit, scale: 0.55, at: 0 0 0 0.75, name: "正在泡湯的人 | The one in the soup", lines: ["水溫剛好。可以幫我加點胡蘿蔔嗎？ | The water is perfect. Could you add some carrots?", "這是溫泉。……這不是溫泉嗎？ | This is a hot spring. ...Is this not a hot spring?"]}]
+    see: ["鍋子裡有個人，看起來非常放鬆。 | There is a person in the pot, looking very relaxed."]

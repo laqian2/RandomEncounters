@@ -1,0 +1,41 @@
+# 巨人的東西  Things that belong to a giant
+# 寫法和其他檔案一樣，說明在 camp.yml 的開頭｜Written like the others. The notes are at the top of camp.yml
+
+name: "巨人的東西 | A giant's things"
+weight: 10
+radius: 5
+not-in: ["frozen_ocean", "deep_frozen_ocean", "frozen_river"]
+
+layout: ["giant_mug @ -1.8 -1 0", "giant_bread @ 1.4 -1.2 -10", "giant_fork @ 0 1.6 80"]
+
+stories:
+  breakfast:
+    name: "巨人的早餐 | The giant's breakfast"
+    weight: 12
+    absurd: true
+    extra: ["giant_prints @ 3 1.8 -20 70%"]
+    see: ["一個比你高的杯子，還在冒煙。地面輕輕震了一下。 | A mug taller than you, still steaming. The ground gives a small shake."]
+  boot:
+    name: "住在靴子裡 | Living in a boot"
+    weight: 12
+    absurd: true
+    layout: ["giant_boot @ 0 -0.8 0", "laundry @ -2.6 1.2 20 80%", "fence_bit @ 2.4 1.4 -20 80%", "mailbox @ 1 1.4 0 70%"]
+    npcs: [{mob: villager, job: farmer, at: -1.4 0.8 0, name: "靴子的房客 | Boot tenant", gossip: true, lines: ["採光好，就是有味道。 | Lots of light. There is a smell, though.", "房東每隔幾年會來找他的另一隻鞋。我們就搬家。 | The landlord comes looking for his other boot every few years. Then we move."], trades: ["2 leather > 1 emerald x2", "1 emerald > 4 bread x2"]}]
+    lines: {tiny: ["有人從鞋帶孔探出頭：「我們不收訪客！」 | A head pops out of a lace hole: \"No visitors!\"", "靴子裡傳來：「門沒鎖，腳擦乾淨！」 | From inside the boot: \"It is open, wipe your feet!\""]}
+    see: ["一隻跟房子一樣大的靴子，有門，有窗，還有煙囪。 | A boot the size of a house, with a door, a window and a chimney."]
+  games:
+    name: "巨人沒玩完的遊戲 | The giant's game"
+    weight: 10
+    absurd: true
+    layout: ["giant_dice @ -1.6 -0.6 20", "giant_dice @ 1.2 0.6 -30", "giant_mug @ 2.4 -1.8 0 80%", "giant_prints @ -2.2 2.4 0 80%"]
+    npcs: [{mob: villager, job: nitwit, at: 0 -1.6 0, name: "躲著的賭徒 | A gambler in hiding", lines: ["噓。他輸了，去找他媽媽了。 | Shh. He lost, and went to get his mum.", "我賭贏了他的左腳襪子。我不知道要怎麼搬。 | I won his left sock. I have no idea how to move it."]}]
+    see: ["兩顆大骰子躺在草地上，草都被壓平了。 | Two great dice on the grass, pressed deep into the ground."]
+  lunchbox:
+    name: "你就是餐點 | You are on the menu"
+    weight: 9
+    absurd: true
+    layout: ["giant_fork @ 2 0 0", "giant_bread @ -1.4 -0.8 10", "cage_tall @ 0 1.6 0"]
+    npcs: [{mob: pig, at: 0 1.6 0 0.1, name: "明天的早餐 | Tomorrow's breakfast", caged: true, lines: ["牠非常想跟你聊聊那個鎖。 | It would very much like to discuss the lock with you."]}]
+    lines: {freed: ["豬頭也不回地跑了。遠方傳來很大一聲：「咦？」 | The pig runs and does not look back. Far away, a very large voice says: \"Huh?\""]}
+    gift: giant
+    see: ["叉子、麵包，還有一個籠子。你發現自己站在盤子上。 | A fork, some bread, and a cage. You realise you are standing on the plate."]

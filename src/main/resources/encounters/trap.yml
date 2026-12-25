@@ -1,0 +1,84 @@
+# 陷阱：右鍵打開籠子  Traps: right-click to open the cage
+# 寫法和其他檔案一樣，說明在 camp.yml 的開頭｜Written like the others. The notes are at the top of camp.yml
+
+name: "陷阱 | Trap"
+weight: 12
+radius: 4
+not-in: ["frozen_ocean", "deep_frozen_ocean", "frozen_river"]
+
+layout: ["cage_small @ 0 0 0", "bait @ 0.2 1.3 0 70%"]
+scatter:
+  - pick: 1-2
+    parts: woodpile / backpack / footprints / fire_cold / lamp_post
+    places: [-2.2 0 30, 2.2 0 -30, 0.6 -2.2 0]
+
+stories:
+  fox:
+    name: "被關的狐狸 | Caged fox"
+    weight: 13
+    npcs: [{mob: fox, at: 0 0 0 0.1, name: "狐狸 | Fox", caged: true, lines: ["牠看著你，再看看鎖，再看看你。 | It looks at you, then the lock, then you."]}]
+    lines: {freed: ["狐狸跑了兩步，回頭丟下一樣東西才走。 | The fox runs a few steps, turns back and drops something for you."]}
+    gift: freed
+    see: ["籠子裡有一雙很亮的眼睛。 | A pair of very bright eyes in the cage."]
+  rabbit:
+    name: "被關的兔子 | Caged rabbits"
+    weight: 10
+    npcs: [{mob: rabbit, at: -0.2 0.1 0 0.1, name: "兔子 | Rabbit", caged: true, lines: ["鼻子動得很快。 | Its nose is twitching very fast."]}, {mob: rabbit, at: 0.25 -0.15 40 0.1, name: "另一隻兔子 | Another rabbit", caged: true, lines: ["牠假裝自己是第一隻。 | It pretends to be the first one."]}]
+    lines: {freed: ["咻。咻。籠底留下了一點東西。 | Zip. Zip. Something is left on the cage floor."]}
+    gift: freed
+    see: ["籠子在發抖。是裡面的東西在發抖。 | The cage is trembling. No, what is in it is."]
+  prisoner:
+    name: "被關的旅人 | Caged traveller"
+    weight: 12
+    layout: ["cage_tall @ 0 0 0", "fire_cold @ 2.2 0.6 0 80%"]
+    npcs: [{mob: villager, job: nitwit, at: 0 0 0 0.1, name: "關在裡面的人 | The one inside", caged: true, lines: ["我可以解釋。不，我不行。 | I can explain. No, I cannot.", "鑰匙就掛在外面。他們說這樣比較殘忍。 | The key is right there on the outside. They said that was crueller."]}]
+    lines: {freed: ["「自由了！我要去做一件很重要的事！……是什麼來著？」他塞給你一點謝禮。 | \"Free! I have something very important to do! ...What was it?\" He hands you a little something."]}
+    gift: wagon
+    see: ["籠子裡的人對你揮手，很有禮貌。 | The person in the cage waves politely."]
+  guarded:
+    name: "看守還在 | The guards are still here"
+    weight: 9
+    danger: true
+    layout: ["cage_tall @ 0 0 0", "tent_a/tent_torn @ 0 -3.2 0 70%"]
+    npcs:
+      - {mob: villager, job: cartographer, at: 0 0 0 0.1, name: "俘虜 | Captive", caged: true, lines: ["（用嘴型）後面。 | (mouthing) Behind you."]}
+      - {mob: pillager, at: -2.4 -1.2 20, hand: crossbow, hostile: true}
+      - {mob: vindicator, at: 2.4 -1.2 -20, hand: iron_axe, hostile: true}
+    lines: {ambush: ["看守醒了。 | The guards are awake."], freed: ["俘虜說：「快跑！……不對，你打，我跑！」 | The captive says: \"Run! ...No wait, you fight, I will run!\""]}
+    gift: bandit
+    see: ["有人被關著，旁邊的看守在打瞌睡。 | Someone is locked up, and the guards are dozing."]
+  cocoon:
+    name: "會動的繭 | The cocoon that moves"
+    weight: 10
+    layout: ["cocoon @ 0 0 0"]
+    lines: {freed: ["繭裂開了，掉出一個倒楣旅人的行李。旅人呢？ | It splits open and someone's luggage falls out. But where is the someone?"]}
+    gift: cocoon
+    see: ["白色的東西掛在絲上，裡面有什麼在輕輕敲。 | Something white hangs in silk. Whatever is inside is tapping."]
+  spiders:
+    name: "繭的主人 | The cocoon's owner"
+    weight: 8
+    danger: true
+    layout: ["cocoon @ 0 0 0", "cocoon @ -2.4 -1 0 70%"]
+    npcs: [{mob: spider, at: 1.9 -2.2 0, hostile: true}, {mob: cave_spider, at: -1.6 -2.6 0, hostile: true}]
+    lines: {freed: ["你剪斷了絲。整張網都知道了。 | You cut the thread. The whole web knows."]}
+    gift: cocoon
+    see: ["絲線一路連到後面的草叢。 | The threads lead back into the grass behind."]
+  cake:
+    name: "絕對不是陷阱 | Definitely not a trap"
+    weight: 10
+    absurd: true
+    layout: ["cheese_trap @ 0 0 0", "sign_old @ 2.2 0.6 0"]
+    npcs: [{mob: villager, job: nitwit, at: -2.4 -1.6 30, name: "躲起來的人 | Someone hiding", lines: ["噓！你沒有看到我。……你看到了？ | Shh! You did not see me. ...You did?", "三個月了，沒有人上當。我開始自己吃蛋糕了。 | Three months and nobody has fallen for it. I have started eating the cake myself."]}]
+    lines: {arms: ["免費蛋糕 | Free cake", "不是陷阱 | Not a trap"], freed: ["箱子扣了下來，蓋住了什麼都沒有。蛋糕是你的了。 | The box drops over nothing at all. The cake is yours."]}
+    gift: picnic
+    see: ["一塊蛋糕。一個斜斜撐著的大箱子。一條繩子。 | A cake. A big box propped at an angle. A piece of string."]
+  creeper:
+    name: "抓到一隻苦力怕 | Caught a creeper"
+    weight: 10
+    absurd: true
+    danger: true
+    layout: ["cage_tall @ 0 0 0", "notice_board @ 2.4 0.2 -20 70%"]
+    npcs: [{mob: creeper, at: 0 0 0 0.1, name: "不會爆炸的苦力怕（自稱） | A creeper who will not explode (it says)", hostile: true, caged: true, lines: ["牠搖搖頭，表示自己很安全。引信有點紅。 | It shakes its head to say it is perfectly safe. Its fuse glows a little."]}]
+    lines: {friend: ["牠把食物含在嘴裡，很感動，抖了一下。你退了一步。 | It is so moved that it trembles. You step back."], full: ["牠吃飽了，比較不想爆炸。 | It is full, and feels less like exploding."], freed: ["牠出來了。牠張開了不存在的手臂。 | It is free. It opens the arms it does not have."]}
+    gift: friend
+    see: ["籠子上寫著：「請勿餵食、拍打、或讓牠覺得孤單」。 | The cage reads: do not feed, tap, or make it feel lonely."]

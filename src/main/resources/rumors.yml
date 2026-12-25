@@ -1,0 +1,157 @@
+# 八卦和路標：附近真的有什麼、在哪個方向  Gossip and signposts: what is really nearby, and which way
+# {dir} 方向  {far} 大約幾格  {name} 名字 ｜ {dir} direction, {far} rough distance, {name} the name
+# 文字寫成「中文 | English」，每次隨機挑一句｜Texts are "Chinese | English", one picked at random
+#
+# places 的數字和原版資料包的 structure_set 一樣，插件用它算出位置，不會載入區塊
+# around 表示四周這麼多格內也要是同樣的生態域才算數，不寫是 20｜around: the biome must also match this many blocks around, 20 by default
+# 用資料包改過結構分布的話，這裡要跟著改，不然會報錯地方
+# The numbers under places match structure_set in the vanilla data pack. Positions are worked out from them without loading chunks
+# If a data pack changes where structures go, change these to match or the directions will be wrong
+
+# 沙漠神殿和叢林神廟沒放：太低的地方不會生成，算出來的常常是錯的
+# Desert and jungle temples are left out: they are skipped on low ground, so the worked-out spots are often wrong
+
+places:
+  village:
+    name: "村莊 | Village"
+    spacing: 34
+    separation: 8
+    salt: 10387312
+    spigot-seed: seed-village
+    biomes: [plains, meadow, desert, savanna, snowy_plains, taiga]
+    say: ["{dir}邊大約 {far} 格有個村莊，床借你睡，不要拿走就好。 | There is a village about {far} blocks {dir}. You may use the beds. Do not take them.", "往{dir}走 {far} 格左右會聽到「哼」。那就是村莊。 | Go {dir} for {far} blocks or so until you hear \"hmm\". That is the village.", "我表哥住{dir}邊的村莊，{far} 格。他欠我三顆綠寶石。 | My cousin lives in the village {dir} of here, {far} blocks. He owes me three emeralds."]
+  portal:
+    name: "廢棄傳送門 | Ruined portal"
+    spacing: 40
+    separation: 15
+    salt: 34222645
+    spigot-seed: seed-portal
+    biomes: [plains, meadow, forest, flower_forest, birch_forest, old_growth_birch_forest, dappled_forest, dark_forest, pale_garden, cherry_grove, savanna, taiga, snowy_taiga, old_growth_pine_taiga, old_growth_spruce_taiga, snowy_plains, sunflower_plains, desert, jungle, sparse_jungle, bamboo_jungle, swamp, mangrove_swamp, badlands, wooded_badlands, eroded_badlands, windswept_hills, windswept_forest, river, beach]
+    say: ["{dir}邊 {far} 格有扇壞掉的紫色大門，旁邊的箱子好像沒人要。 | A broken purple gate stands {far} blocks {dir}. Nobody seems to want the chest beside it.", "晚上往{dir}看會覺得有點熱。大概 {far} 格外，地上有岩漿，小心走。 | It feels warm to the {dir} at night. About {far} blocks off there is lava on the ground. Tread carefully."]
+  abandoned_camp:
+    name: "廢棄營地 | Abandoned camp"
+    spacing: 37
+    separation: 8
+    salt: 91231127
+    biomes: [bamboo_jungle, birch_forest, cherry_grove, dappled_forest, flower_forest, forest, meadow, old_growth_pine_taiga, old_growth_birch_forest, old_growth_spruce_taiga, pale_garden, savanna, snowy_taiga, sparse_jungle, swamp, taiga, windswept_forest, wooded_badlands]
+    say: ["{dir}邊 {far} 格有個沒人要的營地。不是我丟的，我發誓。 | There is an abandoned camp {far} blocks {dir}. It was not me, I swear."]
+  trial:
+    name: "試煉大廳（地底） | Trial chambers (deep)"
+    spacing: 34
+    separation: 12
+    salt: 94251327
+    y: -30
+    biomes: [plains, sunflower_plains, meadow, forest, flower_forest, birch_forest, old_growth_birch_forest, dappled_forest, dark_forest, pale_garden, cherry_grove, savanna, savanna_plateau, taiga, snowy_taiga, old_growth_pine_taiga, old_growth_spruce_taiga, snowy_plains, desert, jungle, sparse_jungle, bamboo_jungle, swamp, mangrove_swamp, badlands, wooded_badlands, eroded_badlands, windswept_hills, windswept_forest, windswept_gravelly_hills, stony_shore, beach, river, grove, snowy_slopes, dripstone_caves, lush_caves]
+    say: ["{dir}邊 {far} 格，往下挖很深，有銅做的房間。裡面的東西會一直重來。 | {far} blocks {dir}, deep underground, there are rooms made of copper. The things inside keep coming back.", "耳朵貼在地上聽，{dir}邊 {far} 格底下有人在打鼓。 | Put your ear to the ground. {far} blocks {dir}, something is drumming."]
+  ancient_city:
+    name: "很安靜的地底 | Somewhere very quiet (deep)"
+    spacing: 24
+    separation: 8
+    salt: 20083232
+    y: -27
+    biomes: [deep_dark]
+    say: ["（壓低聲音）{dir}邊 {far} 格的地底……不要跑，不要跳，不要打噴嚏。 | (whispering) Under the ground {far} blocks {dir}... do not run, do not jump, do not sneeze."]
+  igloo:
+    name: "冰屋 | Igloo"
+    spacing: 32
+    separation: 8
+    salt: 14357618
+    spigot-seed: seed-igloo
+    biomes: [snowy_taiga, snowy_plains, snowy_slopes]
+    say: ["{dir}邊 {far} 格有間冰屋。地毯下面……算了，當我沒說。 | An igloo, {far} blocks {dir}. Under the carpet... never mind, I said nothing."]
+  swamp_hut:
+    name: "女巫小屋 | Witch hut"
+    spacing: 32
+    separation: 8
+    salt: 14357620
+    spigot-seed: seed-swamp
+    biomes: [swamp]
+    say: ["{dir}邊 {far} 格的沼澤有間高腳屋。她的貓很可愛，她不可愛。 | A hut on stilts in the swamp, {far} blocks {dir}. Her cat is lovely. She is not."]
+  mansion:
+    name: "林中府邸 | Woodland mansion"
+    spacing: 80
+    separation: 20
+    salt: 10387319
+    spigot-seed: seed-mansion
+    triangular: true
+    biomes: [dark_forest, pale_garden]
+    say: ["{dir}邊 {far} 格的黑森林裡有棟超大的房子。他們不歡迎客人，而且有斧頭。 | A huge house in the dark forest, {far} blocks {dir}. They do not like guests, and they have axes."]
+  trail_ruins:
+    name: "埋在土裡的遺跡 | Trail ruins (buried)"
+    spacing: 34
+    separation: 8
+    salt: 83469867
+    biomes: [taiga, snowy_taiga, old_growth_pine_taiga, old_growth_spruce_taiga, old_growth_birch_forest, jungle]
+    say: ["{dir}邊 {far} 格的地下埋著老房子，記得帶刷子。 | Old houses lie buried {far} blocks {dir}. Bring a brush."]
+  monument:
+    name: "海底神殿 | Ocean monument"
+    spacing: 32
+    separation: 5
+    salt: 10387313
+    spigot-seed: seed-monument
+    around: 32
+    triangular: true
+    biomes: [deep_ocean, deep_cold_ocean, deep_frozen_ocean, deep_lukewarm_ocean]
+    say: ["{dir}邊 {far} 格的海底有座神殿，裡面的魚會瞪人，瞪了會痛。 | A temple under the sea, {far} blocks {dir}. The fish there stare, and the staring hurts."]
+  shipwreck:
+    name: "沉船 | Shipwreck"
+    spacing: 24
+    separation: 4
+    salt: 165745295
+    spigot-seed: seed-shipwreck
+    biomes: [ocean, cold_ocean, frozen_ocean, lukewarm_ocean, warm_ocean, deep_ocean, deep_cold_ocean, deep_frozen_ocean, deep_lukewarm_ocean, beach, snowy_beach]
+    say: ["{dir}邊 {far} 格有艘沉船。船長說他是故意停在那裡的。 | A ship went down {far} blocks {dir}. The captain says he meant to park there."]
+
+# 值得去看看的地方  Lands worth a visit
+lands:
+  cherry:
+    name: "櫻花林 | Cherry grove"
+    biomes: [cherry_grove]
+    say: ["{dir}邊 {far} 格的山上全是粉紅色的樹。我在那裡哭了，因為花粉。 | The hills {far} blocks {dir} are covered in pink trees. I cried there. Hay fever."]
+  desert:
+    name: "沙漠 | Desert"
+    biomes: [desert]
+    say: ["{dir}邊 {far} 格開始就是沙漠，鞋子要倒三次。 | The desert starts {far} blocks {dir}. You will empty your shoes three times."]
+  jungle:
+    name: "叢林 | Jungle"
+    biomes: [jungle, bamboo_jungle, sparse_jungle]
+    say: ["{dir}邊 {far} 格是叢林，鸚鵡會學你講話，小心講話。 | Jungle, {far} blocks {dir}. The parrots repeat things, so mind what you say."]
+  snow:
+    name: "雪地 | Snow"
+    biomes: [snowy_plains, ice_spikes, snowy_taiga]
+    say: ["往{dir}{far} 格就下雪了，穿暖一點。 | It snows {far} blocks {dir}. Dress warmly."]
+  mushroom:
+    name: "蘑菇島 | Mushroom island"
+    biomes: [mushroom_fields]
+    say: ["{dir}邊 {far} 格有座島，牛是紅的，怪物不敢去。 | There is an island {far} blocks {dir} where the cows are red and monsters will not go."]
+  badlands:
+    name: "惡地 | Badlands"
+    biomes: [badlands, eroded_badlands, wooded_badlands]
+    say: ["{dir}邊 {far} 格的土是彩色的，聽說底下有金子。 | The earth {far} blocks {dir} is striped, and they say there is gold in it."]
+  swamp:
+    name: "沼澤 | Swamp"
+    biomes: [swamp, mangrove_swamp]
+    say: ["{dir}邊 {far} 格是沼澤。月圓的晚上會有東西在跳。 | Swamp, {far} blocks {dir}. When the moon is full, things hop."]
+  pale:
+    name: "蒼白之園 | Pale garden"
+    biomes: [pale_garden]
+    say: ["{dir}邊 {far} 格的樹是白的。晚上不要眨眼。 | The trees {far} blocks {dir} are white. Do not blink at night."]
+  flowers:
+    name: "花海 | Flower fields"
+    biomes: [flower_forest, sunflower_plains]
+    say: ["{dir}邊 {far} 格開滿了花，蜜蜂很兇但很公平。 | Flowers as far as you can see, {far} blocks {dir}. The bees are fierce but fair."]
+
+# 只跟聽的人有關的  Only about the person listening
+grave: ["你是不是在{dir}邊 {far} 格的地方跌倒過？……很大力地跌倒。 | Did you take a fall {far} blocks {dir} of here? ...A very hard fall.", "有人說{dir}邊 {far} 格的地上掉了一堆東西，跟你的尺寸一樣。 | They say a pile of things was dropped {far} blocks {dir}. Just your size."]
+bed: ["你看起來很想家。你的床在{dir}邊，大約 {far} 格。 | You look homesick. Your bed is {dir}, about {far} blocks.", "{dir}邊 {far} 格，有一張床在想你。 | {far} blocks {dir}, a bed is missing you."]
+spawn: ["世界開始的地方在{dir}邊，大約 {far} 格。 | The place where the world began is {dir}, about {far} blocks."]
+other: ["剛剛在{dir}邊 {far} 格看到「{name}」，不去看看嗎？ | I just passed \"{name}\" {far} blocks {dir}. Not going to look?"]
+
+# 沒有消息可講的時候  When there is nothing left to tell
+nonsense:
+  - "聽說有人把整個世界的樹都砍了，然後覺得少了點什麼。 | I hear someone cut down every tree in the world, then felt something was missing."
+  - "不要跟羊駝吵架，你吵不贏。 | Never argue with a llama. You will not win."
+  - "苦力怕其實只是想要一個擁抱。 | Creepers just want a hug."
+  - "我認識一個人，他往下挖了一直線。以前認識。 | I know a man who dug straight down. Knew."
+  - "雞從蛋來，蛋從雞來，錢從村民來。 | Chickens come from eggs, eggs from chickens, and money from villagers."
+  - "有一扇門站在草原上，敲了會有人回。大家都說我喝多了。 | There is a door in a field, and if you knock, someone answers. Everyone says I drank too much."

@@ -1,0 +1,62 @@
+# 迷你村莊  Tiny village
+# 怎麼寫：複製這個檔案、改個檔名，再打 /encounter reload｜How to: copy this file, rename it, then type /encounter reload
+# 位置 layout：「積木/積木 @ x z 朝向 機率%」，多件用 / 隔開隨機挑一件，沒寫機率就一定要擺得下
+#   "part/part @ x z turn chance%". Parts between / are picked at random. Without a chance the part must fit
+# scatter：從 parts 挑幾件不重複的，放到 places 裡隨機的位置｜picks different parts and puts them at random places
+# see 是走近時看到的字，absurd: true 算離譜，danger: true 和平難度不會出現｜see is shown on approach, absurd uses the absurd chance, danger is skipped on Peaceful
+
+name: "迷你村莊 | Tiny village"
+weight: 10
+radius: 4
+not-in: ["frozen_ocean", "deep_frozen_ocean", "frozen_river"]
+
+layout:
+  - "tiny_path @ 0 0.3 0 80%"
+  - "tiny_house_a @ -1.3 -0.8 15"
+  - "tiny_house_b @ 0.1 -1.3 -5"
+  - "tiny_house_c @ 1.5 -0.9 -20"
+  - "tiny_tower @ -2.4 -1.6 20 60%"
+  - "tiny_farm @ 2.2 1.4 -10 70%"
+  - "tiny_well @ -0.2 1.5 0 80%"
+  - "tiny_lamp @ -1.5 1.0 0 80%"
+  - "tiny_lamp @ 0.9 1.2 0 80%"
+
+stories:
+  daily:
+    name: "平凡的一天 | An ordinary day"
+    weight: 14
+    absurd: true
+    npcs:
+      - {mob: villager, job: farmer, scale: 0.25, at: -0.8 1.1 0, name: "迷你村民 | Tiny villager", lines: ["喂！看路！ | Hey! Watch where you step!", "你擋到太陽了。 | You are blocking the sun."], trades: ["1 bread > 1 emerald x1", "1 emerald > 6 cookie x2"]}
+      - {mob: villager, job: librarian, scale: 0.25, at: 0.5 0.9 30, name: "迷你村長 | Tiny mayor", lines: ["巨人，請繳過路費。一片餅乾。 | Giant, pay the toll. One cookie."], trades: ["1 cookie > 3 iron_nugget x2"]}
+    lines: {tiny: ["「有巨人在敲我家屋頂！」 | \"A giant is knocking on my roof!\"", "「不買東西！」 | \"We do not want any!\"", "「媽，牠又來了。」 | \"Mum, it is back.\"", "裡面傳來小小的關燈聲。 | You hear a tiny light being switched off."]}
+    see: ["有個只到你膝蓋的村莊。有人在罵你。 | A village no higher than your knee. Someone is shouting at you."]
+  castle:
+    name: "迷你王國 | Tiny kingdom"
+    weight: 11
+    absurd: true
+    layout: ["tiny_castle @ 0 -1.1 0", "tiny_house_a @ -2.1 0.5 40", "tiny_house_b @ 2.1 0.5 -40 80%", "tiny_lamp @ -0.6 0.9 0 80%", "tiny_lamp @ 0.6 0.9 0 80%", "tiny_farm @ 0 2.3 0 60%"]
+    npcs:
+      - {mob: villager, job: armorer, scale: 0.25, at: -0.5 0.4 0, name: "迷你衛兵 | Tiny guard", hand: iron_sword, lines: ["站住！……拜託。 | Halt! ...Please.", "我負責擋住你。目前很順利。 | My job is to stop you. It is going well."]}
+      - {mob: villager, job: cleric, scale: 0.28, at: 0.4 0.4 0, name: "迷你國王 | Tiny king", hat: golden_helmet, lines: ["朕封你為……大。 | I hereby name you... Big.", "朕的國土從這裡，到那裡。對，就那裡。 | My realm stretches from here to there. Yes, right there."], trades: ["1 gold_nugget > 1 painting x1", "1 emerald > 9 gold_nugget x1"]}
+    lines: {tiny: ["「去跟國王說！我們只是住這裡！」 | \"Talk to the king! We just live here!\""]}
+    see: ["城牆很高。大概到你的腰。 | The walls are high. Nearly up to your waist."]
+  siege:
+    name: "怪獸來襲 | The monster attacks"
+    weight: 11
+    absurd: true
+    npcs:
+      - {mob: chicken, at: 0.6 0.9 160, name: "巨獸 | The Beast", lines: ["咕。（牠踩到了郵局） | Cluck. (It stepped on the post office)"]}
+      - {mob: villager, job: nitwit, scale: 0.25, at: -1.0 1.3 0, name: "迷你市民 | Tiny citizen", lines: ["牠每天中午都來！ | It comes every day at noon!", "軍隊呢？軍隊在哪裡！ | The army! Where is the army!"]}
+    lines: {tiny: ["「快躲起來！」 | \"Hide!\"", "「我們向牠獻上了麥子，牠還要更多！」 | \"We offered it wheat. It wants more!\""]}
+    see: ["小小的警報聲響了。一隻普通大小的雞正在踐踏村莊。 | A tiny alarm rings. A normal-sized chicken is trampling the village."]
+  building:
+    name: "還在蓋 | Under construction"
+    weight: 10
+    absurd: true
+    layout: ["tiny_scaffold @ -1.0 -0.9 10", "tiny_scaffold @ 0.8 -1.0 -15", "tiny_house_c @ 2.4 0 -40", "tiny_house_a @ -2.4 0.4 40 80%", "tiny_well @ 0 1.0 0 80%", "tiny_lamp @ 1.0 1.0 0 70%"]
+    npcs:
+      - {mob: villager, job: mason, scale: 0.25, at: -0.4 0.3 0, name: "迷你工頭 | Tiny foreman", hand: iron_shovel, lines: ["明天就好。我每天都這樣說。 | Done tomorrow. I say that every day.", "你可以幫忙搬一塊磚嗎？……不要用手指捏我。 | Could you move a brick? ...Not me. Put me down."], trades: ["1 brick > 1 emerald x2", "4 stick > 2 iron_nugget x2"]}
+      - {mob: villager, job: toolsmith, scale: 0.25, at: 1.7 0.8 -20, name: "迷你工人 | Tiny worker", lines: ["午休。 | Lunch break."]}
+    lines: {tiny: ["「噪音太大了！我要投訴！」 | \"Too much noise! I am filing a complaint!\""]}
+    see: ["叮叮噹噹，很小聲，但很吵。 | Clink, clank. Very quiet, and very annoying."]

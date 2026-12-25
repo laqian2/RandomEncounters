@@ -1,0 +1,46 @@
+# 熱氣球：給燃料就有謝禮  Hot air balloons: bring fuel for a reward
+# 寫法和其他檔案一樣，說明在 camp.yml 的開頭｜Written like the others. The notes are at the top of camp.yml
+
+name: "熱氣球 | Hot air balloon"
+weight: 8
+radius: 5
+not-in: ["frozen_ocean", "deep_frozen_ocean", "frozen_river"]
+
+layout: ["balloon_down @ 0 -0.6 0"]
+scatter:
+  - pick: 1-3
+    parts: sandbags / map_table / backpack / lamp_post / fire_stones
+    places: [-2.4 2.4 20, 2.6 2.2 -30, 0.4 2.8 0, -3.8 0.8 60]
+
+stories:
+  pilot:
+    name: "迫降的飛行員 | Grounded pilot"
+    weight: 13
+    npcs: [{mob: villager, job: cartographer, at: 1.4 1.7 -10, name: "飛行員 | Pilot", hat: leather_helmet, gossip: true, lines: ["我沒有墜落，我是很快地降落。 | I did not crash. I landed quickly.", "從上面看，每個人的房子都像餅乾。有些真的是。 | From above, every house looks like a biscuit. Some of them are."], trades: ["1 emerald > 3 firework_rocket x2", "6 string > 1 emerald x2"]}]
+    lines: {thanks: ["飛行員說：「夠我飛到……至少那棵樹！這些你拿去。」 | The pilot says: \"Enough to reach... at least that tree! Take these.\""]}
+    gift: pilot
+    see: ["一大片彩色的布癱在地上，有人在跟它講道理。 | A great spread of coloured cloth, and someone trying to reason with it."]
+  ready:
+    name: "拴著的熱氣球 | Tethered balloon"
+    weight: 13
+    layout: ["balloon_up @ 0 -0.6 0"]
+    npcs: [{mob: villager, job: cartographer, at: 1.5 1.2 -20, name: "氣球主人 | Balloonist", gossip: true, lines: ["它很想走，我還沒準備好。我們常為這個吵架。 | It wants to go. I am not ready. We argue about it.", "上去一次五顆綠寶石，下來不用錢。 | Five emeralds to go up. Coming down is free."], trades: ["1 emerald > 3 firework_rocket x2", "4 emerald > 2 phantom_membrane x1"]}]
+    lines: {thanks: ["火焰衝了上去，氣球抖了一下，好像在笑。 | The flame leaps and the balloon gives a shiver, as if laughing."]}
+    gift: pilot
+    see: ["一顆大氣球在半空中輕輕扯著繩子。 | A great balloon tugs gently at its ropes."]
+  empty:
+    name: "沒人的氣球 | Nobody aboard"
+    weight: 9
+    layout: ["balloon_up/balloon_down @ 0 -0.6 0", "diary @ -2.4 1.8 20"]
+    lines: {thanks: ["你點了火，籃子底下掉出一個小包。 | You light the burner. A small bundle drops from the basket."]}
+    gift: pilot
+    see: ["籃子裡有半個三明治，還是溫的。 | There is half a sandwich in the basket. It is still warm."]
+  sheep:
+    name: "第一隻飛上天的羊 | First sheep in the sky"
+    weight: 10
+    absurd: true
+    layout: ["balloon_up @ 0 -0.6 0"]
+    npcs: [{mob: sheep, at: 0 -0.6 0 0.12, name: "太空羊 | Astrosheep", hat: leather_helmet, lines: ["咩。（這是我的一小步） | Baa. (One small step)", "牠指著天空。牠說牠要回去。 | It points at the sky. It wants to go back."]}, {mob: chicken, at: 1.5 1.1 -20, name: "地面控制 | Ground control", lines: ["咕。咕。咕。（倒數中） | Cluck. Cluck. Cluck. (Counting down)"]}]
+    lines: {thanks: ["咩——！（發射） | Baaa! (Lift-off)"]}
+    gift: animals
+    see: ["一隻羊站在熱氣球裡，表情非常堅定。 | A sheep stands in the balloon, looking very determined."]

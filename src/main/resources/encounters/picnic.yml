@@ -1,0 +1,104 @@
+# 怪物的野餐：不惹牠們就沒事。拿食物右鍵請牠們吃，或偷野餐布上的東西
+# Monster picnic: leave them be and they leave you be. Right-click with food to share, or steal from the blanket
+# 怎麼寫：複製這個檔案、改個檔名，再打 /encounter reload｜How to: copy this file, rename it, then type /encounter reload
+# 位置 layout：「積木/積木 @ x z 朝向 機率%」，多件用 / 隔開隨機挑一件，沒寫機率就一定要擺得下
+#   "part/part @ x z turn chance%". Parts between / are picked at random. Without a chance the part must fit
+# scatter：從 parts 挑幾件不重複的，放到 places 裡隨機的位置｜picks different parts and puts them at random places
+# see 是走近時看到的字，absurd: true 算離譜，danger: true 和平難度不會出現｜see is shown on approach, absurd uses the absurd chance, danger is skipped on Peaceful
+
+name: "怪物的野餐 | Monster picnic"
+weight: 12
+radius: 4
+not-in: ["frozen_ocean", "deep_frozen_ocean", "frozen_river"]
+
+layout: ["picnic_classic/picnic_tea/picnic_feast @ 0 0 0", "parasol @ -1.9 -1.9 0 70%"]
+scatter:
+  - pick: 1-2
+    parts: guitar / bones_game / lamp_post
+    places: [2.6 1.8 -30, -2.8 1.6 30, 2.6 -2 -60]
+
+stories:
+  classic:
+    name: "殭屍和骷髏 | Zombie and skeleton"
+    weight: 13
+    danger: true
+    npcs:
+      - {mob: zombie, at: -1.9 0 -90, name: "殭屍 | Zombie", hat: "leather_helmet[dyed_color=14329120]", hostile: true, lines: ["牠指了指野餐布，又指了指你，然後搖搖頭。 | It points at the blanket, then at you, then shakes its head.", "呃啊。（這位子有人了） | Uurgh. (This seat is taken)"]}
+      - {mob: skeleton, at: 1.9 0.2 90, name: "骷髏 | Skeleton", hat: "leather_helmet[dyed_color=14329120]", hand: bow, hostile: true, lines: ["喀。喀喀。（天氣真好） | Clack. (Lovely weather)"]}
+    lines: {friend: ["牠愣了一下，把你的食物擺到最中間。 | It pauses, then puts your food right in the middle.", "牠拍了拍旁邊的草地。你被邀請了。 | It pats the grass beside it. You are invited."], full: ["牠摸摸肚子，搖搖頭。 | It rubs its belly and shakes its head."], steal: ["全場安靜了。 | Everyone goes quiet.", "骨頭掉在地上的聲音特別清楚。 | You could hear a bone drop."]}
+    gift: friend
+    see: ["牠們在吃飯。最好不要打擾。 | They are eating. Best not to interrupt."]
+  bookclub:
+    name: "巫婆讀書會 | Witches' book club"
+    weight: 9
+    danger: true
+    layout: ["picnic_tea @ 0 0 0", "rug @ -2.6 1.6 30 70%"]
+    npcs:
+      - {mob: witch, at: -1.9 0 -90, name: "會長 | Chair", hostile: true, lines: ["我們在討論第三章。你讀了嗎？ | We are on chapter three. Have you read it?"]}
+      - {mob: witch, at: 1.9 0 90, name: "沒讀的那位 | The one who did not read it", hostile: true, lines: ["我……我也覺得第三章很好。 | I... I also thought chapter three was good."]}
+      - {mob: cat, at: 0.3 -1.8 0, name: "會員 | Member", lines: ["牠睡在書上。 | It is asleep on the book."]}
+    lines: {friend: ["「終於有人帶點心了！」 | \"At last, someone brought snacks!\""], full: ["「夠了夠了，會胖。」 | \"Enough, enough, I am watching my figure.\""], steal: ["「那是第四章的茶點！」 | \"Those were for chapter four!\""]}
+    gift: friend
+    see: ["幾個戴尖帽子的在吵一本書的結局。 | Pointed hats, arguing about how a book ends."]
+  desert:
+    name: "屍殼的沙灘日 | Husks at the beach"
+    weight: 22
+    danger: true
+    biomes: [desert, ".*badlands", beach]
+    layout: ["picnic_feast/picnic_classic @ 0 0 0", "parasol @ -1.9 -1.9 0"]
+    npcs:
+      - {mob: husk, at: -1.9 0 -90, name: "曬太陽的屍殼 | Sunbathing husk", hostile: true, lines: ["牠曬得很均勻。 | It has a very even tan."]}
+      - {mob: husk, at: 1.9 0.2 90, name: "沒擦防曬的屍殼 | Husk without sunscreen", hostile: true, lines: ["呃啊。（好燙） | Uurgh. (Hot)"]}
+    lines: {friend: ["牠分了一半的陽傘給你。 | It shares half of the parasol."], full: ["牠躺了回去。 | It lies back down."], steal: ["陽傘歪了。牠們站了起來。 | The parasol tilts. They get up."]}
+    gift: friend
+    see: ["牠們完全不怕曬，卻撐了傘。 | The sun cannot hurt them, yet they brought a parasol."]
+  snow:
+    name: "流浪者的冰品 | Strays on ice"
+    weight: 20
+    danger: true
+    biomes: ["snowy_.*", ice_spikes, grove]
+    layout: ["picnic_classic/picnic_tea @ 0 0 0", "snowman @ -2.1 -1.6 20 80%"]
+    npcs:
+      - {mob: stray, at: -1.9 0.3 -90, name: "流浪者 | Stray", hat: leather_helmet, hand: bow, hostile: true, lines: ["牠把冰塊排成一排，很滿意。 | It lines up ice cubes and looks pleased."]}
+      - {mob: stray, at: 1.9 0 90, name: "流浪者 | Stray", hat: leather_helmet, hand: bow, hostile: true, lines: ["喀喀喀。是冷還是在笑，分不出來。 | Clack clack. Cold or laughing, hard to say."]}
+    lines: {friend: ["食物馬上結冰了。牠更高興了。 | The food freezes at once. It is even happier."], full: ["牠指指雪人，叫你給它。 | It points at the snowman: give it to him."], steal: ["雪人好像也轉過來了。 | You think the snowman turned too."]}
+    gift: friend
+    see: ["零下十度，牠們在吃冰。 | Ten below, and they are having ice."]
+  slime:
+    name: "史萊姆幼兒園 | Slime nursery"
+    weight: 7
+    danger: true
+    biomes: [".*swamp", ".*jungle", plains, meadow, sunflower_plains]
+    npcs:
+      - {mob: slime, at: -2 0.4 -90, name: "小朋友 | Pupil", hostile: true, lines: ["啪答。 | Splat."]}
+      - {mob: slime, at: 2 0.4 90, name: "小朋友 | Pupil", hostile: true, lines: ["啪答啪答。 | Splat splat."]}
+      - {mob: villager, job: nitwit, at: 0 -2 0, name: "老師 | Teacher", lines: ["不可以黏在客人身上！ | No sticking to the visitors!", "他們很乖，只是分不清楚誰是誰。 | They are good kids. I just cannot tell them apart."]}
+    lines: {friend: ["牠把食物整個包進去，看得到它在裡面轉。 | It swallows the food whole. You can see it spinning inside."], full: ["牠已經是圓的了。 | It is already round."], steal: ["老師說：「同學，這樣不對喔。」 | The teacher says: that was not very nice."]}
+    gift: friend
+    see: ["點心時間。請排隊。 | Snack time. Please line up."]
+  date:
+    name: "第一次約會 | First date"
+    weight: 9
+    danger: true
+    when: night
+    layout: ["picnic_tea @ 0 0 0", "flower_ring @ 0 -1.9 0 90%", "lamp_post @ -2.4 1.4 0 80%"]
+    scatter: []
+    npcs:
+      - {mob: skeleton, at: -1.9 0 -90, name: "緊張的骷髏 | Nervous skeleton", hat: "leather_helmet[dyed_color=1908001]", hostile: true, lines: ["牠抖得整個草地都聽得到。 | The whole meadow can hear it rattle."]}
+      - {mob: spider, at: 2.1 0 90, name: "蜘蛛小姐 | Miss Spider", hostile: true, lines: ["牠織了一條圍巾，有八個洞。 | It knitted a scarf. It has eight holes."]}
+    lines: {friend: ["骷髏假裝這是牠準備的。牠對你點了點頭。 | The skeleton pretends it planned this, and gives you a nod."], full: ["牠示意你離開。拜託。 | It signals you to leave. Please."], steal: ["你毀了這一切。 | You have ruined everything."]}
+    gift: friend
+    see: ["有花、有燈。你是多餘的。 | Flowers and lamplight. You are the third wheel."]
+  creepers:
+    name: "苦力怕互助會 | Creepers Anonymous"
+    weight: 10
+    absurd: true
+    danger: true
+    layout: ["picnic_tea @ 0 0 0"]
+    npcs:
+      - {mob: creeper, at: -2 0.2 -90, name: "已經 30 天沒爆炸 | 30 days without exploding", hostile: true, lines: ["嘶……（牠深呼吸，忍住了） | Sss... (It takes a deep breath and holds it in)"]}
+      - {mob: creeper, at: 2 0.2 90, name: "今天是第一天 | First day here", hostile: true, lines: ["牠看起來很不穩定。請溫柔一點。 | It looks unstable. Please be gentle."]}
+      - {mob: cat, at: 0 -1.9 0, name: "主持人 | The host", lines: ["牠負責讓大家保持冷靜。 | It keeps everyone calm."]}
+    lines: {friend: ["大家為你鼓掌。牠們沒有手，但你感覺得到。 | Everyone claps for you. They have no hands, but you can feel it."], full: ["牠說牠在控制飲食。 | It is watching what it eats."], steal: ["「三十天……整整三十天……」 | \"Thirty days... thirty whole days...\""]}
+    gift: friend
+    see: ["牌子寫著：「說出來，不要爆出來」。 | A sign reads: let it out, do not set it off."]

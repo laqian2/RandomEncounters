@@ -1,0 +1,82 @@
+# 驛站：喝茶、修裝備、餵坐騎、聽八卦  Waystations: tea, repairs, feed for your mount, and gossip
+# 寫法和其他檔案一樣，說明在 camp.yml 的開頭｜Written like the others. The notes are at the top of camp.yml
+
+name: "驛站 | Waystation"
+weight: 20
+radius: 5
+not-in: ["frozen_ocean", "deep_frozen_ocean", "frozen_river"]
+
+layout: ["tea_stall @ 0 -1.2 0"]
+scatter:
+  - pick: 2-3
+    parts: cushions / bench / lamp_post / fire_stones / woodpile / laundry
+    places: [-2.6 1.8 30, 2.6 1.8 -30, 0 2.6 0, -3.4 -1 80, 3.4 -1 -80]
+
+stories:
+  tea:
+    name: "路邊茶棚 | Roadside tea"
+    weight: 14
+    npcs:
+      - {mob: villager, job: butcher, at: 0 -0.2 0, name: "茶棚老闆 | Tea keeper", gossip: true, lines: ["茶免費，八卦也免費，聽完請幫我洗杯子。 | Tea is free, gossip is free. Wash the cup when you are done.", "這壺茶從早上泡到現在，越來越有個性。 | This pot has been brewing since morning. It has developed a personality."], trades: ["1 emerald > 6 cookie x2", "1 emerald > 1 honey_bottle x3"]}
+      - {mob: villager, job: nitwit, at: -2.4 1.0 60, name: "常客 | A regular", gossip: true, lines: ["我只是來喝茶的。第十一杯。 | I only came for tea. This is my eleventh.", "不要相信老闆講的，要相信我講的。 | Do not believe the keeper. Believe me."]}
+    see: ["茶香飄了過來，有人在聊別人的事。 | The smell of tea, and the sound of people talking about other people."]
+  stable:
+    name: "換馬站 | Horse stop"
+    weight: 12
+    layout: ["hitching @ -1.4 -0.8 0", "supplies/woodpile @ 2.2 -1 -20", "lamp_post @ 1.2 1.6 0 70%"]
+    npcs:
+      - {mob: villager, job: leatherworker, at: 0.6 0.6 0, name: "馬夫 | Groom", gossip: true, lines: ["先餵馬，再餵人，這是規矩。馬定的。 | Feed the horse, then the rider. Those are the rules. The horses made them.", "騎過來就好，牠自己知道要幹嘛。 | Just ride up. It knows what to do."], trades: ["2 emerald > 1 lead x2", "1 emerald > 2 hay_block x3", "5 emerald > 1 saddle x1"]}
+      - {mob: horse, at: -1.4 -2.4 0, name: "站務員 | Station master", lines: ["牠用鼻子指了指飼料槽。 | It points at the trough with its nose."]}
+    see: ["飼料槽是滿的，歡迎任何有四隻腳的客人。 | The trough is full. All four-legged guests welcome."]
+  smith:
+    name: "走路鐵匠 | Travelling smith"
+    weight: 13
+    layout: ["anvil_bench @ 0.4 -0.6 0", "supplies @ -2.1 -0.8 20", "tent_a/tent_lean @ 0 -3.4 0"]
+    npcs: [{mob: villager, job: toolsmith, at: -0.9 0.6 -20, name: "走路鐵匠 | Travelling smith", hand: iron_axe, gossip: true, lines: ["拿著要修的東西，按那個砧。一人一次，我手會痠。 | Hold the thing, use the anvil. Once each, my arm gets tired.", "這把劍砍過什麼？……算了，我不想知道。 | What have you been hitting with this? ...Never mind."], trades: ["3 iron_ingot > 1 emerald x2", "2 emerald > 1 shears x1", "1 emerald > 1 flint_and_steel x1"]}]
+    see: ["叮、叮、叮。有人把整間鐵匠鋪背在身上。 | Clink, clink, clink. Someone carries a whole smithy on their back."]
+  miner:
+    name: "礦工休息站 | Miners' rest"
+    weight: 12
+    layout: ["mine_cart @ -1.8 -0.8 15", "fire_stones @ 0.6 0.9 0", "supplies/woodpile @ 2.4 -0.8 -20", "lamp_post @ -2.4 1.8 0 70%"]
+    npcs: [{mob: villager, job: mason, at: 0.6 -0.7 0, name: "礦工 | Miner", hat: iron_helmet, hand: iron_pickaxe, gossip: true, lines: ["頭上那個是苦力怕的聲音嗎？不是？好。 | Was that a creeper? No? Good.", "我找鑽石找了三十年，找到很多石頭。 | Thirty years looking for diamonds. I found a lot of stone."], trades: ["8 coal > 1 emerald x2", "1 emerald > 12 torch x2", "2 emerald > 1 bucket x1"]}]
+    see: ["礦車停在根本沒有礦坑的地方。 | A mine cart, parked nowhere near a mine."]
+  camel:
+    name: "駱駝驛站 | Camel post"
+    weight: 24
+    biomes: [desert, ".*badlands", ".*savanna.*"]
+    layout: ["hitching @ -1.6 -0.8 0", "cushions @ 1.6 0.2 0", "lamp_post @ 0.2 2.0 0 70%"]
+    npcs:
+      - {mob: villager, job: cartographer, at: 1.6 -1.0 0, name: "駝夫 | Camel driver", gossip: true, lines: ["沙漠裡最重要的是水。第二重要的是駱駝的心情。 | The most important thing in the desert is water. Next is the camel's mood.", "我們不趕路，路會等我們。 | We do not hurry. The road will wait."], trades: ["1 emerald > 1 water_bucket x1", "2 emerald > 4 cactus x2", "1 emerald > 3 bread x3"]}
+      - {mob: camel, at: -1.6 -2.8 0, name: "駱駝 | Camel", lines: ["牠嚼了很久，沒有打算停。 | It has been chewing for a while and does not plan to stop."]}
+    see: ["駱駝坐著，人也坐著，沒有人急。 | The camel sits, the people sit, and nobody is in a hurry."]
+  huskies:
+    name: "雪橇犬驛站 | Sled dog stop"
+    weight: 24
+    biomes: ["snowy_.*", grove, ice_spikes, "old_growth_.*taiga", taiga]
+    layout: ["sled @ -1.8 -0.8 20", "fire_stones/fire_logs @ 1.2 0.6 0", "supplies @ 2.4 -1.4 -20 70%"]
+    npcs:
+      - {mob: villager, job: leatherworker, at: 1.2 -1.2 0, name: "雪橇手 | Musher", gossip: true, lines: ["牠們很乖。只要我照牠們說的做。 | They are very good dogs, as long as I do what they say.", "最前面那隻是導航，最後面那隻是藉口。 | The one in front navigates. The one at the back is moral support."], trades: ["1 emerald > 2 cooked_salmon x3", "2 emerald > 1 leather_leggings x1"]}
+      - {mob: wolf, at: -1.4 1.0 -20, name: "領隊 | Lead dog", lines: ["牠看著你手上的東西，一直看著。 | It looks at what you are holding. It keeps looking."]}
+      - {mob: wolf, at: -2.6 0.9 20, name: "隊員 | Team dog", lines: ["牠把頭放在你腳上。你不能走了。 | It rests its head on your foot. You live here now."]}
+    see: ["雪地裡有狗叫聲，還有烤魚的味道。 | Barking in the snow, and the smell of grilled fish."]
+  cats:
+    name: "貓開的茶館 | The cats' tea house"
+    weight: 10
+    absurd: true
+    npcs:
+      - {mob: cat, at: 0 -0.2 0, name: "老闆 | The owner", lines: ["牠把一個杯子慢慢推到桌邊。推下去了。 | It slowly pushes a cup to the edge of the table. And off.", "牠收下了你的注意力，沒有找零。 | It accepts your attention. No change is given."]}
+      - {mob: cat, at: -1.8 1.2 40, name: "服務生 | Waiter", lines: ["牠睡著了。這是服務的一部分。 | It is asleep. This is part of the service."]}
+      - {mob: cat, at: 1.8 1.2 -40, name: "客人，也是貓 | A guest, also a cat", lines: ["牠給這裡五顆星。 | It gives this place five stars."]}
+    see: ["茶館裡只有貓。牠們看著你，等你點餐。 | Only cats in here. They look at you, waiting for your order."]
+  monsters:
+    name: "怪物也要喝茶 | Monsters drink tea too"
+    weight: 10
+    absurd: true
+    danger: true
+    npcs:
+      - {mob: witch, at: 0 -0.2 0, name: "老闆娘 | Hostess", gossip: true, lines: ["今天有蘑菇茶、蜘蛛茶，還有「不要問」茶。 | We have mushroom tea, spider tea, and do-not-ask tea."]}
+      - {mob: zombie, at: -2.2 1.2 60, name: "夜班員工 | Night shift worker", hat: leather_helmet, gossip: true, hostile: true, lines: ["呃啊。（剛下班） | Uurgh. (Just got off work)"]}
+      - {mob: skeleton, at: 2.2 1.2 -60, name: "減肥中的客人 | Guest on a diet", hat: leather_helmet, gossip: true, hostile: true, lines: ["喀喀。（茶直接漏到椅子上） | Clack. (The tea runs straight through onto the seat)"]}
+    lines: {friend: ["「今天我請客。」牠大概是這個意思。 | \"This one is on me.\" That is probably what it means."], full: ["牠喝茶喝飽了。 | It is full of tea."]}
+    gift: friend
+    see: ["招牌寫著：「太陽下山後才營業。現在破例。」 | The sign says: open after sunset. Exceptions made."]

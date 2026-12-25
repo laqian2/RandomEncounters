@@ -1,0 +1,65 @@
+# 路邊小神龕：空手右鍵看它想要什麼，拿對的東西右鍵就有祝福  Wayside shrine: right-click empty-handed to see what it wants, then offer it
+# 怎麼寫：複製這個檔案、改個檔名，再打 /encounter reload｜How to: copy this file, rename it, then type /encounter reload
+# 位置 layout：「積木/積木 @ x z 朝向 機率%」，多件用 / 隔開隨機挑一件，沒寫機率就一定要擺得下
+#   "part/part @ x z turn chance%". Parts between / are picked at random. Without a chance the part must fit
+# scatter：從 parts 挑幾件不重複的，放到 places 裡隨機的位置｜picks different parts and puts them at random places
+# see 是走近時看到的字，absurd: true 算離譜，danger: true 和平難度不會出現｜see is shown on approach, absurd uses the absurd chance, danger is skipped on Peaceful
+
+name: "路邊小神龕 | Wayside shrine"
+weight: 16
+radius: 4
+not-in: ["frozen_ocean", "deep_frozen_ocean", "frozen_river"]
+
+layout: ["shrine_wood/shrine_stone/shrine_cairn @ 0 -0.6 0", "stone_path @ 0 1.6 0 70%"]
+scatter:
+  - pick: 1-3
+    parts: flower_ring / incense / lamp_post / rug
+    places: [-1.9 0.4 25, 1.9 0.4 -25, -2.2 -1.4 60, 2.2 -1.4 -60]
+
+stories:
+  quiet:
+    name: "安靜的小祠 | A quiet shrine"
+    weight: 12
+    see: ["有人最近來掃過，石頭還是濕的。 | Someone swept here lately. The stone is still wet.", "風停了一下。 | The wind holds its breath."]
+  stump:
+    name: "老樹墩 | The old stump"
+    weight: 11
+    biomes: [".*forest.*", ".*taiga.*", ".*jungle", ".*swamp", cherry_grove, pale_garden, ".*grove", meadow]
+    layout: ["shrine_stump @ 0 0 0", "flower_ring @ 0 1.9 0 70%"]
+    see: ["樹墩上點著蠟燭，沒有一根是歪的。 | Candles on a stump, every one of them straight."]
+  well:
+    name: "許願井 | Wishing well"
+    weight: 11
+    layout: ["shrine_well @ 0 -0.3 0", "stone_path @ 0 1.8 0 70%"]
+    lines: {offer: ["很久以後，井底傳來「撲通」一聲。 | A long while later, a small splash.", "井底有人說：「謝了。」 | Someone at the bottom says: cheers."]}
+    see: ["井裡很黑，看不到底。 | The well is dark, with no bottom in sight."]
+  desert:
+    name: "沙中的神殿 | Shrine in the sand"
+    weight: 22
+    biomes: [desert, ".*badlands", ".*savanna.*", beach]
+    layout: ["shrine_sand @ 0 0 0", "incense @ 1.8 1.2 0 60%"]
+    see: ["沙子蓋住了一半的階梯。 | Sand covers half the steps."]
+  pilgrim:
+    name: "巡禮的人 | The pilgrim"
+    weight: 10
+    extra: ["backpack @ -1.7 1.6 20 70%"]
+    npcs: [{mob: villager, job: cleric, at: 1.5 1.2 150, name: "巡禮者 | Pilgrim", gossip: true, lines: ["這是第八百七十座。我只差一座了。 | This is number 870. Only one more to go.", "空著手先看看它要什麼，它們很挑的。 | Go empty-handed first and see what it wants. They are picky.", "我求的是一雙好鞋。 | I am praying for good shoes."], trades: ["1 emerald > 2 candle x3", "2 emerald > 1 amethyst_shard x3"]}]
+    see: ["有人低著頭站在前面，站得很直。 | Someone stands before it with a bowed head."]
+  cat:
+    name: "貓的地盤 | The cat's spot"
+    weight: 9
+    layout: ["shrine_wood/shrine_stone @ 0 -0.6 0", "rug @ 0 1.4 0 80%"]
+    npcs: [{mob: cat, at: 1.4 0.6 160, name: "守門的貓 | The guardian", lines: ["牠看了你一眼，決定放你過去。 | It looks you over and decides to let you pass.", "牠打了個呵欠。這裡牠說了算。 | It yawns. It is in charge here."]}]
+    see: ["一隻貓坐在神龕旁邊，好像在上班。 | A cat sits by the shrine as if on duty."]
+  chicken:
+    name: "雞神 | The Chicken God"
+    weight: 10
+    absurd: true
+    layout: ["shrine_chicken @ 0 -0.6 0"]
+    npcs:
+      - {mob: chicken, at: -1.6 1.0 150, name: "信徒 | Believer", lines: ["咕。 | Cluck."]}
+      - {mob: chicken, at: 0 1.7 180, name: "信徒 | Believer", lines: ["咕咕。（請安靜） | Cluck cluck. (Please be quiet)"]}
+      - {mob: chicken, at: 1.6 1.0 -150, name: "祭司 | High priest", hat: gold_ingot, lines: ["牠緩緩展開翅膀。你感覺到了某種東西。 | It slowly spreads its wings. You feel something."]}
+    lines: {wants: [seeds], offer: ["所有的雞同時低下頭。 | Every chicken bows at once."]}
+    gift: chicken
+    see: ["三隻雞圍著一座巨大的雞。氣氛很莊嚴。 | Three chickens around a very large chicken. The mood is solemn."]

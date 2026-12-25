@@ -1,0 +1,68 @@
+# 冰釣小屋：對著冰洞右鍵可以釣，一人三次  Ice fishing: right-click the hole, three tries each
+# 怎麼寫：複製這個檔案、改個檔名，再打 /encounter reload｜How to: copy this file, rename it, then type /encounter reload
+# 位置 layout：「積木/積木 @ x z 朝向 機率%」，多件用 / 隔開隨機挑一件，沒寫機率就一定要擺得下
+#   "part/part @ x z turn chance%". Parts between / are picked at random. Without a chance the part must fit
+# scatter：從 parts 挑幾件不重複的，放到 places 裡隨機的位置｜picks different parts and puts them at random places
+# see 是走近時看到的字，absurd: true 算離譜，danger: true 和平難度不會出現｜see is shown on approach, absurd uses the absurd chance, danger is skipped on Peaceful
+# ground: ice 表示擺在冰和雪上｜ground: ice places it on ice and snow
+
+name: "冰釣小屋 | Ice fishing"
+weight: 30
+ground: ice
+radius: 4
+biomes: ["snowy_.*", "frozen_.*", "deep_frozen_ocean", ice_spikes, grove]
+
+layout: ["ice_hut/ice_open/ice_igloo/ice_screen @ 0 -0.8 0"]
+scatter:
+  - pick: 1-3
+    parts: fish_rack / snowman / snow_blob / lamp_post / sled
+    places: [-3.1 0.4 40, 3.1 0.4 -40, -2.6 2.2 100, 2.6 2.2 -100]
+
+stories:
+  empty:
+    name: "沒人的冰洞 | An empty hole"
+    weight: 12
+    lines: {catch: ["線動了！ | A bite!", "拉上來了，比想像中輕。 | Up it comes, lighter than expected."]}
+    see: ["冰上開了一個洞，釣竿還架著。 | A hole in the ice, with the rod still set."]
+  fisher:
+    name: "老釣客 | The old fisher"
+    weight: 13
+    layout: ["ice_open/ice_screen @ 0 -0.8 0"]
+    npcs: [{mob: villager, job: fisherman, at: -1.4 1.2 -120, name: "老釣客 | Old fisher", gossip: true, hand: cod, lines: ["噓……牠們聽得到。 | Shh... they can hear you.", "坐了四十年，就為了那一條。上禮拜我釣到了，現在不知道要幹嘛。 | Forty years after that one fish. I caught it last week. Now I have no idea what to do.", "借你用，掉下去要自己爬起來。 | Go ahead, use it. If you fall in, climb out yourself."], trades: ["1 emerald > 3 cooked_salmon x3", "4 salmon > 1 emerald x2", "2 emerald > 1 leather_boots x1"]}]
+    lines: {catch: ["老釣客點點頭：「還行。」 | The old fisher nods: not bad.", "老釣客看都不看：「太小了。」 | Without looking, the old fisher says: too small."]}
+    see: ["有個人坐在冰上，鬍子結霜了。 | Someone sits on the ice with frost in their beard."]
+  foxes:
+    name: "等魚的狐狸 | Foxes in line"
+    weight: 11
+    layout: ["ice_open @ 0 -0.8 0", "fish_rack @ 2.7 0.4 -30 70%"]
+    npcs:
+      - {mob: fox, at: -1.4 1.3 -140, name: "排第一的 | First in line", lines: ["牠盯著洞，連尾巴都不動。 | It stares at the hole. Not even the tail moves."]}
+      - {mob: fox, at: 0.2 1.7 180, name: "插隊的 | The one who cut in", lines: ["牠假裝沒看到你。 | It pretends not to see you."]}
+    lines: {catch: ["兩隻狐狸同時轉頭看你。壓力很大。 | Both foxes turn to look at you. No pressure."]}
+    see: ["兩隻狐狸圍著冰洞，非常專心。 | Two foxes at the hole, deep in concentration."]
+  drowned:
+    name: "底下有人 | Someone down there"
+    weight: 8
+    danger: true
+    layout: ["ice_screen/ice_open @ 0 -0.8 0", "footprints @ 2.2 1.4 -30 70%"]
+    npcs: [{mob: drowned, at: -1.6 1.0 -120, hand: fishing_rod, hostile: true}, {mob: drowned, at: 1.8 1.2 130, hostile: true}]
+    lines: {ambush: ["釣客轉過頭來。他不是釣客。 | The fisher turns around. That is not a fisher."], catch: ["線的另一頭也在拉。 | Something on the other end is pulling too."]}
+    see: ["有人站在冰洞旁邊，全身濕透，動也不動。 | Someone stands by the hole, soaked, not moving."]
+  snowmen:
+    name: "雪人開會 | Snowmen in a meeting"
+    weight: 10
+    absurd: true
+    layout: ["ice_open @ 0 -1.6 0", "snowman @ -1.8 1.0 60", "snowman @ 0 1.9 180", "snowman @ 1.8 1.0 -60", "snowman @ -3 -1 80 60%"]
+    scatter: []
+    lines: {catch: ["雪人們好像在鼓掌。樹枝聲。 | You think the snowmen are clapping. It sounds like twigs."]}
+    see: ["雪人圍成一圈。你一來，討論就停了。 | A circle of snowmen. The talk stops when you arrive."]
+  bear:
+    name: "換熊來釣 | The bear's turn"
+    weight: 10
+    absurd: true
+    layout: ["ice_open/ice_screen @ 0 -0.8 0", "fish_rack @ 2.8 0.4 -30 80%"]
+    npcs:
+      - {mob: polar_bear, at: -1.9 1.4 -130, name: "很會釣的熊 | A gifted angler", lines: ["牠看了看你的手法，嘆了口氣。 | It watches your technique and sighs.", "牠把桶子往自己那邊挪了一點。 | It moves the bucket a little closer to itself."]}
+      - {mob: villager, job: fisherman, at: 1.6 1.7 150, name: "被搶位子的釣客 | The one who lost his seat", lines: ["牠來了，我就站起來了。很自然的。 | It came, so I got up. Only natural.", "牠今天釣了二十條。我釣到感冒。 | It caught twenty today. I caught a cold."]}
+    lines: {catch: ["熊給你打了個分數。不高。 | The bear gives you a score. It is not high."]}
+    see: ["一隻北極熊坐在冰洞前，釣客站在旁邊罰站。 | A polar bear sits at the hole. The fisher stands beside it like a schoolboy."]

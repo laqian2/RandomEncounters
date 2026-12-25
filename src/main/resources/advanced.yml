@@ -1,0 +1,210 @@
+# 進階設定。文字都寫成「中文 | English」，照 config.yml 的 language 顯示其中一邊
+# Advanced settings. Texts are written "Chinese | English" and the language in config.yml picks one side
+
+# 一個奇遇最多用幾塊來拼，超過就少放幾件擺設。越小越省  Most pieces in one encounter. Extra props are left out beyond this
+max-pieces: 100
+# 多遠看得到，1 大約 64 格  How far they can be seen, 1 is about 64 blocks
+view-range: 0.8
+
+place:
+  # 出現在前方幾格到幾格  How far ahead they appear
+  nearest: 40
+  farthest: 64
+  # 兩個之間至少隔幾格  Least distance between two
+  apart: 160
+  # 離人造方塊至少幾格  Least distance from player-made or village blocks
+  away-from-builds: 8
+  # 有人在那個區塊待超過這麼多分鐘，就當成有人住，不去。0 不檢查
+  # Areas where players have spent more than this many minutes count as lived in. 0 to skip this check
+  lived-in-minutes: 60
+
+leave:
+  # 所有人都離這麼遠  Everyone this far away
+  distance: 80
+  # 過這麼多秒就收掉  Gone after this many seconds
+  after-seconds: 120
+  # 沒人靠近的話，最久留幾分鐘  With nobody close by, stays at most this many minutes
+  longest-minutes: 20
+
+# 可以擺東西的地面，* 代表任何字  Ground things can stand on, * matches anything
+ground: [grass_block, dirt, coarse_dirt, podzol, rooted_dirt, mycelium, moss_block, pale_moss_block, sand, red_sand, gravel, sandstone, red_sandstone, stone, andesite, diorite, granite, tuff, calcite, deepslate, snow_block, mud, clay, terracotta, white_terracotta, orange_terracotta, yellow_terracotta, brown_terracotta, red_terracotta, light_gray_terracotta]
+# 冰釣可以擺的地面  Ground for ice fishing
+ice-ground: [ice, packed_ice, snow_block, grass_block]
+# 附近有這些不算有人蓋東西（上面兩種、木頭、樹葉、水已經算在內）  These nearby do not count as builds (ground, logs, leaves and water already do not)
+wild-blocks: [blue_ice, powder_snow, muddy_mangrove_roots, mangrove_roots, mossy_cobblestone, "*_mushroom_block", mushroom_stem, cactus, bamboo, "*_ore", magma_block, obsidian, pointed_dripstone, dripstone_block, sulfur, cinnabar, pumpkin, melon, "infested_*", bee_nest]
+
+# 布料和木頭跟著生態域變。每一種從清單隨機挑一個，整個場景用同一套，後面的會蓋過前面的
+# Cloth and wood change with the biome. One of each list is picked per encounter, and later entries win
+styles:
+  base:
+    biomes: []
+    cloth: [green_terracotta, brown_terracotta, cyan_terracotta, red_terracotta, light_blue_terracotta, gray_wool]
+    trim: [white_terracotta, light_gray_terracotta, bone_block]
+    post: [stripped_spruce_log, stripped_oak_log]
+    plank: [spruce_planks, oak_planks]
+    dark: [dark_oak_planks]
+    log: [spruce_log, oak_log]
+    leaf: [oak_leaves]
+    stone: [stone, andesite, stone_bricks]
+    stone2: [cobblestone, mossy_cobblestone, mossy_stone_bricks]
+    soil: [coarse_dirt]
+  birch:
+    biomes: [".*birch.*"]
+    cloth: [yellow_terracotta, light_gray_terracotta, green_terracotta]
+    plank: [birch_planks]
+    post: [stripped_birch_log]
+    dark: [spruce_planks]
+    log: [birch_log]
+    leaf: [birch_leaves]
+  hot:
+    biomes: [desert, ".*badlands"]
+    cloth: [orange_terracotta, red_terracotta, yellow_terracotta, brown_terracotta]
+    trim: [white_terracotta, smooth_sandstone]
+    post: [stripped_acacia_log, stripped_jungle_log]
+    plank: [jungle_planks, acacia_planks]
+    dark: [spruce_planks]
+    log: [acacia_log]
+    stone: [smooth_sandstone, cut_sandstone]
+    stone2: [chiseled_sandstone, sandstone]
+    soil: [sand]
+  badlands:
+    biomes: [".*badlands"]
+    stone: [smooth_red_sandstone, cut_red_sandstone]
+    stone2: [chiseled_red_sandstone, red_sandstone]
+    soil: [red_sand]
+  beach:
+    biomes: [".*beach", ".*ocean", ".*river"]
+    soil: [sand]
+  savanna:
+    biomes: [".*savanna.*"]
+    cloth: [orange_terracotta, brown_terracotta, green_terracotta]
+    post: [stripped_acacia_log]
+    plank: [acacia_planks]
+    log: [acacia_log]
+    leaf: [acacia_leaves]
+  jungle:
+    biomes: [".*jungle"]
+    cloth: [green_terracotta, lime_terracotta, cyan_terracotta]
+    post: [stripped_jungle_log]
+    plank: [jungle_planks]
+    dark: [mangrove_planks]
+    log: [jungle_log]
+    leaf: [jungle_leaves]
+  swamp:
+    biomes: [".*swamp"]
+    cloth: [purple_terracotta, green_terracotta, gray_terracotta]
+    post: [stripped_mangrove_log]
+    plank: [mangrove_planks, spruce_planks]
+    log: [mangrove_log]
+    leaf: [mangrove_leaves]
+  cherry:
+    biomes: [cherry_grove]
+    cloth: [pink_terracotta, magenta_terracotta, light_blue_terracotta]
+    trim: [white_terracotta, white_wool]
+    post: [stripped_cherry_log]
+    plank: [cherry_planks]
+    log: [cherry_log]
+    leaf: [cherry_leaves]
+  dark:
+    biomes: [dark_forest, pale_garden]
+    cloth: [purple_terracotta, gray_terracotta, red_terracotta]
+    post: [stripped_dark_oak_log]
+    plank: [dark_oak_planks]
+    dark: [spruce_planks]
+    log: [dark_oak_log]
+    leaf: [dark_oak_leaves]
+  pale:
+    biomes: [pale_garden]
+    cloth: [light_gray_terracotta, gray_terracotta, cyan_terracotta]
+    plank: [pale_oak_planks]
+    post: [stripped_pale_oak_log]
+    log: [pale_oak_log]
+    leaf: [pale_oak_leaves]
+  snow:
+    biomes: ["snowy_.*", "frozen_.*", ice_spikes, grove, jagged_peaks]
+    cloth: [red_terracotta, blue_terracotta, brown_terracotta, light_blue_terracotta]
+    trim: [white_wool, light_gray_wool]
+    post: [stripped_spruce_log]
+    plank: [spruce_planks]
+    log: [spruce_log]
+    leaf: [spruce_leaves]
+    soil: [snow_block]
+
+rumors:
+  # 八卦最遠講到幾格外  How far away rumours can reach, in blocks
+  farthest: 1400
+
+messages:
+  found: "新的奇遇！（%s/%s）打 /encounter list 看遇過哪些 | A new encounter! (%s/%s) Type /encounter list to see them all"
+  empty: "已經空了 | Nothing left here"
+  rest: "你坐下來歇了一會 | You sit down for a while"
+  rested: "你才剛休息過 | You just had a rest"
+  book: "你收起了那本書 | You take the book"
+  cargo: "還有 %s 樣掉在附近 | %s more lying around"
+  cargo-done: "全部撿齊了 | That is everything"
+  soup-more: "再放 %s 樣食材進去就好了 | The pot needs %s more ingredients"
+  soup-no: "這個煮不了，試試食物、蘑菇、魚或奇怪的東西 | That will not cook. Try food, mushrooms, fish or something odd"
+  soup-ready: "湯煮好了！右鍵喝一碗 | The soup is ready! Right-click for a bowl"
+  soup-drink: "你喝了一碗%s | You drink a bowl of %s"
+  soup-once: "一人一碗，留一點給別人 | One bowl each, leave some for others"
+  shrine-wants: "上面刻著：「%s」 | It is carved with: %s"
+  shrine-no: "沒有動靜，東西還在你手上。這裡想要的是：%s | Nothing happens and you keep the item. It wants: %s"
+  shrine-done: "你已經供過了 | You already made an offering"
+  door-quiet: "沒有人再回應了 | No one answers any more"
+  ice-wait: "你把線放進冰洞裡等著…… | You lower the line into the hole and wait..."
+  ice-done: "魚都被你嚇跑了 | You have scared off all the fish"
+  sign-spawn: "世界中心 | World spawn"
+  dig: "再挖一下，底下有東西 | Keep digging, there is something here"
+  mend: "修好了一些，一人只修一次 | Patched up a little. One repair each"
+  mend-once: "已經幫你修過了 | You already had something repaired"
+  mend-hold: "手上拿著要修的工具或裝備再按 | Hold the worn tool or armour you want repaired"
+  feed: "你的坐騎吃飽了，跑得更快了 | Your mount has eaten well and runs faster"
+  feed-none: "騎著坐騎來，或把自己的動物帶到旁邊 | Ride here, or bring an animal of yours close by"
+  need-wants: "這裡需要：%s | Needed here: %s"
+  need-done: "已經有人幫過忙了 | Someone has already helped"
+  sky-day: "天黑前大約還有 %s 分鐘 | About %s minutes until dark"
+  sky-night: "天亮前大約還有 %s 分鐘 | About %s minutes until dawn"
+  sky-clear: "天氣還會晴大約 %s 分鐘 | Clear for about %s more minutes"
+  sky-soon: "雲越來越厚，大約 %s 分鐘後變天 | Clouds are gathering. A change in about %s minutes"
+  sky-rain: "雨還要下大約 %s 分鐘 | About %s more minutes of rain"
+  sky-thunder: "雷雨還有大約 %s 分鐘，別站在樹下 | About %s more minutes of thunder. Stay away from trees"
+  sky-slime: "腳下的土黏黏的，挖下去可能有史萊姆 | The ground is sticky. There may be slimes below"
+  moon-0: "今晚是滿月 | Full moon tonight"
+  moon-1: "月亮剛開始缺 | The moon is just past full"
+  moon-2: "下弦月 | A half moon, waning"
+  moon-3: "殘月 | A thin waning moon"
+  moon-4: "新月，沼澤的史萊姆今晚不出門 | New moon. No swamp slimes tonight"
+  moon-5: "娥眉月 | A thin young moon"
+  moon-6: "上弦月 | A half moon, growing"
+  moon-7: "月亮快圓了 | The moon is almost full"
+  dir-0: "北 | north"
+  dir-1: "東北 | north-east"
+  dir-2: "東 | east"
+  dir-3: "東南 | south-east"
+  dir-4: "南 | south"
+  dir-5: "西南 | south-west"
+  dir-6: "西 | west"
+  dir-7: "西北 | north-west"
+  list: "遇過 %s/%s 種 | Found %s of %s"
+  come: "%s・%s 在 %s %s %s | %s: %s at %s %s %s"
+  no-place: "附近找不到擺得下的平地，換個空曠的地方試試 | No flat spot nearby. Try somewhere more open"
+  no-such: "沒有這個奇遇。有這些：%s | No such encounter. There are: %s"
+  cleared: "收掉了 %s 個 | Removed %s"
+  status: "場上有 %s 個 | %s active"
+  reloaded: "已重新讀取：%s 種奇遇、%s 個故事 | Reloaded: %s encounters, %s stories"
+  no-permission: "你沒有權限 | You do not have permission"
+  players-only: "要在遊戲裡用 | Use this in game"
+  help-help: "看說明 | This help"
+  help-list: "看自己遇過哪些 | See what you have found"
+  help-come: "在附近放一個，例如 come camp empty | Place one nearby, such as come camp empty"
+  help-clear: "收掉場上全部 | Remove all of them"
+  help-status: "看場上有哪些、在哪裡 | See what is active and where"
+  help-reload: "重新讀設定 | Reload the settings"
+  help-update: "檢查並下載新版 | Check for and download updates"
+  update-ready: "新版 %s 下載好了，重開伺服器就會換上 | Version %s is downloaded and starts after a restart"
+  update-found: "有新版 %s，打 /encounter update 下載 | Version %s is out. Type /encounter update to download it"
+  update-busy: "正在檢查 | Already checking"
+  update-checking: "檢查新版中 | Checking for updates"
+  update-latest: "已經是最新版 %s | Already the newest version, %s"
+  update-server-old: "新版需要 Minecraft %s | The new version needs Minecraft %s"
+  update-failed: "檢查新版失敗：%s | Could not check for updates: %s"

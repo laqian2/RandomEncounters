@@ -1,0 +1,67 @@
+# 路標：指標會指向真的村莊、遺跡和風景，右鍵還能問路  Signposts: the arms point to real villages, ruins and lands. Right-click to ask the way
+# 寫法和其他檔案一樣，說明在 camp.yml 的開頭｜Written like the others. The notes are at the top of camp.yml
+# lines 的 arms 可以自己寫字，方向就會亂指｜arms under lines sets your own words, and the arms then point anywhere
+
+name: "路標 | Signpost"
+weight: 24
+radius: 4
+not-in: ["frozen_ocean", "deep_frozen_ocean", "frozen_river"]
+
+layout: ["sign_post/sign_tall/sign_old @ 0 0 0"]
+scatter:
+  - pick: 1-3
+    parts: bench / lamp_post / stone_path / fence_bit / woodpile / backpack
+    places: [-2 -0.6 20, 2 -0.6 -20, 0.2 2.2 0, -2.2 1.6 60, 2.3 1.5 -60]
+
+stories:
+  crossroads:
+    name: "岔路口 | Crossroads"
+    weight: 14
+    see: ["一支路標站在這裡，指標看起來是認真的。 | A signpost. The arms look like they mean it.", "有人很用心地在木板上刻了字。 | Someone took care carving these letters."]
+  hiker:
+    name: "歇腳的健行客 | Resting hiker"
+    weight: 13
+    extra: ["bench @ -2 0 30", "backpack @ -2.3 1.6 40"]
+    npcs: [{mob: villager, job: cartographer, at: 1.4 0.9 -20, name: "健行客 | Hiker", gossip: true, lines: ["鞋子裡有石頭。每一步都有。我習慣了。 | There is a stone in my shoe. Every step. You get used to it.", "我走路不是為了到哪裡，是因為馬不見了。 | I do not walk to get somewhere. I walk because I lost my horse."], trades: ["1 emerald > 1 map x2", "2 emerald > 1 leather_boots x1", "6 paper > 1 emerald x2"]}]
+    see: ["有人坐著揉腳，看起來走了很遠。 | Someone sits rubbing their feet. They have come a long way."]
+  board:
+    name: "公布欄 | Notice board"
+    weight: 13
+    layout: ["notice_board @ 0 -0.4 0", "sign_post/sign_old @ 2.2 0.4 0"]
+    scatter: [{pick: 1-2, parts: bench / lamp_post / woodpile, places: [-2.4 0.6 30, 2.2 2.2 -60, -2 2.2 120]}]
+    see: ["紙條貼了一層又一層：尋貓、徵伴、還有路線。 | Layers of notes: lost cats, travel partners, and directions."]
+  lookout:
+    name: "瞭望台 | Lookout"
+    weight: 12
+    layout: ["watch_tower @ 0 -0.8 0"]
+    scatter: [{pick: 1-2, parts: bench / supplies / sky_flag / fire_stones, places: [-2.6 0.8 40, 2.6 0.8 -40, 2.2 -2 0]}]
+    npcs: [{mob: villager, job: cartographer, at: 0 -0.8 0 3.15, name: "哨兵 | Lookout", hand: spyglass, gossip: true, lines: ["上面看得到很遠。下面看得到我的午餐。 | From up here I see for miles. From down there you can see my lunch.", "我負責看。別人負責跑。 | I do the looking. Others do the running."]}]
+    see: ["高台上有人拿著望遠鏡，正在看你。 | Someone on the tower has a spyglass. It is pointed at you."]
+  forest:
+    name: "森林裡的老路標 | Old sign in the woods"
+    weight: 12
+    biomes: [".*forest.*", ".*taiga.*", ".*jungle", ".*swamp", pale_garden]
+    layout: ["sign_old @ 0 0 0", "stone_path @ 0.2 2.2 0 70%"]
+    see: ["路標長滿了青苔，但字還看得清楚。 | Moss covers the post, but you can still read it."]
+  bandits:
+    name: "太好心的路標 | A suspiciously helpful sign"
+    weight: 6
+    danger: true
+    layout: ["sign_post @ 0 0 0", "supplies @ -1.8 0.6 20"]
+    npcs: [{mob: pillager, at: -2.8 -2.8 20, hand: crossbow, hostile: true}, {mob: pillager, at: 2.8 -2.8 -20, hand: crossbow, hostile: true}]
+    lines: {ambush: ["「我就說放個補給箱會有人停下來。」 | \"I told you a supply crate would make them stop.\""]}
+    see: ["路標旁邊剛好有一箱補給。真剛好。 | A crate of supplies, right next to the signpost. How convenient."]
+  useless:
+    name: "沒有用的路標 | The useless sign"
+    weight: 10
+    absurd: true
+    layout: ["sign_tall @ 0 0 0"]
+    lines: {arms: ["這裡 | Here", "那裡 | There", "不是這裡 | Not here", "回頭 | Go back"]}
+    see: ["四個方向，四種意見。 | Four directions, four opinions."]
+  existential:
+    name: "想太多的路標 | A sign with questions"
+    weight: 10
+    absurd: true
+    layout: ["sign_tall @ 0 0 0", "bench @ -2 0.2 30"]
+    lines: {arms: ["你確定嗎 | Are you sure", "然後呢 | And then what", "先吃飯 | Eat first", "媽媽家 | Mum's house"]}
+    see: ["路標看起來沒睡好。 | This signpost has not been sleeping well."]

@@ -1,0 +1,871 @@
+package me.qian2.encounters;
+
+import org.bukkit.Bukkit;
+import org.bukkit.Difficulty;
+import org.bukkit.GameMode;
+import org.bukkit.Location;
+import org.bukkit.Particle;
+import org.bukkit.attribute.Attribute;
+import org.bukkit.block.data.BlockData;
+import org.bukkit.entity.AbstractVillager;
+import org.bukkit.entity.Ageable;
+import org.bukkit.entity.BlockDisplay;
+import org.bukkit.entity.Creeper;
+import org.bukkit.entity.Display;
+import org.bukkit.entity.Entity;
+import org.bukkit.entity.Interaction;
+import org.bukkit.entity.ItemDisplay;
+import org.bukkit.entity.LivingEntity;
+import org.bukkit.entity.Mob;
+import org.bukkit.entity.Player;
+import org.bukkit.entity.Slime;
+import org.bukkit.entity.Villager;
+import org.bukkit.entity.WanderingTrader;
+import org.bukkit.inventory.EntityEquipment;
+import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.MerchantRecipe;
+import org.bukkit.inventory.meta.ItemMeta;
+import org.bukkit.potion.PotionEffect;
+import org.bukkit.util.Transformation;
+import org.joml.Quaternionf;
+import org.joml.Vector3f;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.UUID;
+import java.util.function.Consumer;
+
+/** 一個正在場上的奇遇。所有實體都有標記、不存檔，都在 all 裡，收場時一次清掉。 */
+final class Scene {
+    static final String TAG = "random_encounter";
+
+    /** 一塊會動或會換的展示實體。 */
+    private static final class Moving {
+        final Display it;
+        final Vector3f center, size;
+        final Quaternionf turn;
+        /** 繞著哪裡轉；null 就是原地轉。 */
+        final Vector3f pivot;
+        Moving(Display it, Vector3f center, Vector3f size, Quaternionf turn, Vector3f pivot) {
+            this.pivot = pivot;
+            this.it = it;
+            this.center = center;
+            this.size = size;
+            this.turn = turn;
+        }
+    }
+
+    /** 一個可以右鍵的點，和它屬於哪一件。 */
+    private static final class Touch {
+        final Parts.Spot spot;
+        final int part;
+        boolean used;
+        Touch(Parts.Spot spot, int part) {
+            this.spot = spot;
+            this.part = part;
+        }
+    }
+
+    /** 一支路牌，等打聽到消息再把指標裝上去。 */
+    private static final class Sign {
+        final int part;
+        final Location at;
+        final double[] arms;
+        final Map<String, String> style;
+        int done;
+        Sign(int part, Location at, double[] arms, Map<String, String> style) {
+            this.part = part;
+            this.at = at;
+            this.arms = arms;
+            this.style = style;
+        }
+    }
+
+    private static final class Watcher {
+        final int part;
+        final Location home, now;
+        Watcher(int part, Location home) {
+            this.part = part;
+            this.home = home;
+            now = home.clone();
+        }
+    }
+
+    private record Air(Location at, boolean smoke, String sound) {}
+
+    final Library.Encounter kind;
+    final Library.Story story;
+    final Location center;
+    private final EncountersPlugin plugin;
+    private final List<Entity> all = new ArrayList<>();
+    private final Map<Integer, List<Entity>> byPart = new HashMap<>();
+    private final Map<UUID, Touch> touches = new HashMap<>();
+    private final Map<UUID, Library.Npc> npcs = new HashMap<>();
+    private final List<Moving> spins = new ArrayList<>();
+    private final List<BlockDisplay> doors = new ArrayList<>(), soups = new ArrayList<>();
+    private final List<Air> airs = new ArrayList<>();
+    private final Map<UUID, Long> rested = new HashMap<>();
+    private final Map<UUID, Integer> casts = new HashMap<>();
+    private final Set<UUID> found = new HashSet<>(), served = new HashSet<>(), fed = new HashSet<>();
+    private final List<Library.Taste> stew = new ArrayList<>();
+    private final Library.Taste wants;
+    private final List<Sign> signs = new ArrayList<>();
+    private final List<Watcher> watchers = new ArrayList<>();
+    private final List<Rumors.Hint> hints = new ArrayList<>();
+    private final Map<UUID, Set<Location>> heard = new HashMap<>();
+    private final Map<UUID, Integer> digs = new HashMap<>();
+    private List<Object> topics = List.of();
+    private int cargo, knocks, age, alone;
+    private float angle;
+    private boolean angry, gifted, ended;
+
+    Scene(EncountersPlugin plugin, Ground.Plan plan) {
+        this.plugin = plugin;
+        kind = plan.kind();
+        story = plan.story();
+        center = plan.center();
+        List<Library.Taste> o = new ArrayList<>(plugin.library.offerings.values());
+        List<String> only = story.lines().get("wants");
+        if (only != null) o.removeIf(t -> !only.contains(t.id()));
+        wants = o.isEmpty() ? null : Library.pick(o, plugin.rng);
+        Map<String, String> style = plugin.library.style(EncountersPlugin.biome(center), plugin.rng);
+        try {
+            for (int i = 0; i < plan.parts().size(); i++) build(i, plan.parts().get(i), style);
+            for (int i = 0; i < plan.people().size(); i++) npc(plan.people().get(i), plan.npcs().get(i));
+            List<String> own = story.lines().get("arms");
+            if (own != null) {
+                // 自己寫好字的路牌，方向亂指
+                for (Sign s : signs) for (; s.done < s.arms.length && s.done < own.size(); ) arm(s, Text.pick(own.get(s.done)), plugin.rng.nextInt(360));
+                signs.clear();
+            }
+            boolean curious = !signs.isEmpty() || plan.people().stream().anyMatch(Library.Npc::gossip) || plan.parts().stream().anyMatch(p -> p.part().spots().stream().anyMatch(q -> q.acts().stream().anyMatch(a -> a.startsWith("gossip"))));
+            if (curious) topics = plugin.library.rumors.topics(plugin.rng);
+        } catch (RuntimeException | LinkageError e) {
+            // 擺到一半壞掉也不能留東西
+            end();
+            throw e;
+        }
+    }
+
+    // ==================== 擺出來 ====================
+
+    private static void mark(Entity e) {
+        e.setPersistent(false);
+        e.addScoreboardTag(TAG);
+    }
+
+    private <T extends Entity> T spawn(Location at, Class<T> type, int part, Consumer<T> with) {
+        T e = at.getWorld().spawn(at, type, false, x -> {
+            mark(x);
+            with.accept(x);
+        });
+        all.add(e);
+        if (part >= 0) byPart.computeIfAbsent(part, k -> new ArrayList<>()).add(e);
+        return e;
+    }
+
+    private void build(int n, Ground.Placed p, Map<String, String> style) {
+        float view = (float) (Math.max(0.2, Math.min(2, plugin.advanced().getDouble("view-range", 0.8))) * p.part().view());
+        if (p.part().watch()) watchers.add(new Watcher(n, p.at().clone()));
+        if (p.part().arms() != null) signs.add(new Sign(n, p.at(), p.part().arms(), style));
+        for (Parts.Piece q : p.part().pieces()) {
+            String id = q.block();
+            if (id.startsWith("$")) {
+                int b = id.indexOf('[');
+                String v = style.get(b < 0 ? id.substring(1) : id.substring(1, b));
+                id = v == null ? "white_terracotta" : b < 0 ? v : v + id.substring(b);
+            }
+            Quaternionf turn = new Quaternionf(p.tilt()).mul(q.turn());
+            Vector3f mid = p.tilt().transform(new Vector3f(q.at())).add(p.shift());
+            Display d;
+            if (q.item()) {
+                ItemStack item = Library.stack(id, 1);
+                d = spawn(p.at(), ItemDisplay.class, n, e -> {
+                    e.setItemStack(item);
+                    dress(e, new Transformation(mid, turn, new Vector3f(q.size()), new Quaternionf()), view, q.flag());
+                });
+            } else {
+                BlockData data = data(id);
+                d = spawn(p.at(), BlockDisplay.class, n, e -> {
+                    e.setBlock(data);
+                    dress(e, new Transformation(corner(mid, turn, q.size()), turn, new Vector3f(q.size()), new Quaternionf()), view, q.flag());
+                });
+                if (q.flag().equals("door")) doors.add((BlockDisplay) d);
+                if (q.flag().equals("soup")) soups.add((BlockDisplay) d);
+            }
+            if (q.flag().equals("spin")) spins.add(new Moving(d, mid, q.size(), turn, null));
+            if (q.flag().equals("mill") && p.part().axle() != null) spins.add(new Moving(d, mid, q.size(), turn, new Vector3f((float) p.part().axle()[0], (float) p.part().axle()[1], (float) p.part().axle()[2])));
+        }
+        for (Parts.Spot s : p.part().spots()) {
+            Location at = Ground.local(p.at(), p.at().getYaw(), s.x(), s.z());
+            at.setY(p.at().getY() + s.y());
+            Interaction i = spawn(at, Interaction.class, n, e -> {
+                e.setInteractionWidth(s.w());
+                e.setInteractionHeight(s.h());
+                e.setResponsive(true);
+            });
+            touches.put(i.getUniqueId(), new Touch(s, n));
+            if (s.acts().contains("cargo")) cargo++;
+        }
+        if (p.part().smoke() != null || p.part().sound() != null) {
+            double[] s = p.part().smoke() == null ? new double[3] : p.part().smoke();
+            Location at = Ground.local(p.at(), p.at().getYaw(), s[0], s[2]);
+            at.setY(p.at().getY() + s[1]);
+            airs.add(new Air(at, p.part().smoke() != null, p.part().sound()));
+        }
+    }
+
+    /** 裝上一支指標，兩面都有字。 */
+    private void arm(Sign s, String words, float yaw) {
+        Parts.Part p = plugin.library.parts.all.get("sign_arm");
+        if (p == null) return;
+        Location at = s.at.clone().add(0, s.arms[s.done++], 0);
+        at.setYaw(yaw);
+        build(s.part, new Ground.Placed(p, at, new Quaternionf(), new Vector3f()), s.style);
+        for (int side = -1; side <= 1; side += 2) {
+            Quaternionf t = new Quaternionf().rotationY((float) Math.toRadians(side * 90));
+            Vector3f mid = new Vector3f(side * 0.045f, -0.085f, 0.72f);
+            // 從左邊看箭頭在左，從右邊看箭頭在右
+            String text = side > 0 ? "◀ " + words : words + " ▶";
+            spawn(at, org.bukkit.entity.TextDisplay.class, s.part, e -> {
+                e.setText("§f" + text);
+                e.setBackgroundColor(org.bukkit.Color.fromARGB(0, 0, 0, 0));
+                e.setLineWidth(400);
+                e.setTransformation(new Transformation(mid, t, new Vector3f(0.62f), new Quaternionf()));
+                e.setViewRange(0.4f);
+                e.setBrightness(new Display.Brightness(12, 15));
+            });
+        }
+    }
+
+    /** 每半秒打聽一件事，直到夠了為止。 */
+    private void wonder() {
+        if (topics.isEmpty()) return;
+        Rumors.Hint h = plugin.library.rumors.ask(topics.remove(0), center);
+        if (h != null) {
+            hints.add(h);
+            for (Sign s : signs) if (s.done < s.arms.length) {
+                double dx = h.at().getX() - s.at.getX(), dz = h.at().getZ() - s.at.getZ();
+                arm(s, Text.pick(h.name()) + " " + Rumors.about(Rumors.flat(h.at(), center)), (float) Math.toDegrees(Math.atan2(-dx, dz)));
+                break;
+            }
+        }
+        if (hints.size() >= 6) topics = List.of();
+        // 附近什麼都沒有的話，至少指得到世界開始的地方
+        Location home = center.getWorld().getSpawnLocation();
+        if (topics.isEmpty() && Rumors.flat(home, center) > 60) for (Sign s : signs) {
+            if (s.done == 0) arm(s, Text.say("sign-spawn") + " " + Rumors.about(Rumors.flat(home, center)), (float) Math.toDegrees(Math.atan2(-(home.getX() - s.at.getX()), home.getZ() - s.at.getZ())));
+        }
+    }
+
+    /** 趁沒有人看著的時候轉過來。creep 還會靠近一點。 */
+    private void watch(List<Player> near) {
+        for (Watcher w : watchers) {
+            Player best = null;
+            boolean seen = false;
+            for (Player p : near) {
+                double d = p.getLocation().distanceSquared(w.now);
+                if (d > 24 * 24) continue;
+                if (best == null || d < best.getLocation().distanceSquared(w.now)) best = p;
+                seen |= p.getEyeLocation().getDirection().dot(w.now.toVector().add(new org.bukkit.util.Vector(0, 1, 0)).subtract(p.getEyeLocation().toVector()).normalize()) > 0.35;
+            }
+            if (best == null || seen) continue;
+            double dx = best.getLocation().getX() - w.now.getX(), dz = best.getLocation().getZ() - w.now.getZ(), far = Math.hypot(dx, dz);
+            w.now.setYaw((float) Math.toDegrees(Math.atan2(-dx, dz)));
+            if (story.lines().containsKey("creep") && far > 2.6) {
+                Location to = w.now.clone().add(dx / far * 0.8, 0, dz / far * 0.8);
+                // 只在平地上走，不離家太遠
+                if (to.distanceSquared(w.home) < 81 && to.getBlock().isPassable() && to.clone().add(0, 1, 0).getBlock().isPassable() && !to.clone().add(0, -0.6, 0).getBlock().isPassable()) w.now.add(dx / far * 0.8, 0, dz / far * 0.8);
+            }
+            for (Entity e : byPart.getOrDefault(w.part, List.of())) e.teleport(w.now);
+        }
+    }
+
+    /** 材料換掉後，原本寫的狀態（例如 axis）不一定合用，不合就只用方塊本身。 */
+    private static BlockData data(String id) {
+        try {
+            return Bukkit.createBlockData("minecraft:" + id);
+        } catch (IllegalArgumentException e) {
+            int b = id.indexOf('[');
+            if (b < 0) throw e;
+            return Bukkit.createBlockData("minecraft:" + id.substring(0, b));
+        }
+    }
+
+    private static Vector3f corner(Vector3f mid, Quaternionf turn, Vector3f size) { return new Vector3f(mid).sub(turn.transform(new Vector3f(size).mul(0.5f))); }
+
+    private static void dress(Display e, Transformation t, float view, String flag) {
+        e.setTransformation(t);
+        e.setViewRange(view);
+        if (flag.equals("glow")) e.setBrightness(new Display.Brightness(15, 15));
+    }
+
+    private void npc(Library.Npc n, Location at) {
+        Class<? extends Entity> type = n.type().getEntityClass();
+        if (type == null) return;
+        Entity made = spawn(at, type, -1, e -> {
+            if (!(e instanceof LivingEntity l)) return;
+            if (e instanceof Mob m) {
+                m.setAware(false);
+                m.setAI(false);
+            }
+            l.setCanPickupItems(false);
+            l.setSilent(true);
+            if (n.name() != null) l.setCustomName("§f" + Text.pick(n.name()));
+            if (n.scale() != 1 && l.getAttribute(Attribute.SCALE) != null) l.getAttribute(Attribute.SCALE).setBaseValue(n.scale());
+            if (e instanceof Ageable a) {
+                if (n.baby()) a.setBaby();
+                else a.setAdult();
+            }
+            if (e instanceof Slime s) s.setSize(2);
+            if (e instanceof WanderingTrader t) t.setDespawnDelay(0);
+            if (e instanceof Villager v && n.job() != null) {
+                Villager.Profession job = org.bukkit.Registry.VILLAGER_PROFESSION.get(org.bukkit.NamespacedKey.minecraft(n.job()));
+                if (job != null) v.setProfession(job);
+            }
+            if (e instanceof AbstractVillager v) {
+                List<MerchantRecipe> r = new ArrayList<>();
+                for (String s : n.trades()) r.add(Doings.trade(s));
+                v.setRecipes(r);
+            }
+            EntityEquipment q = l.getEquipment();
+            if (q != null) {
+                q.clear();
+                if (n.hat() != null) q.setHelmet(tough(n.hat()));
+                if (n.hand() != null) q.setItemInMainHand(tough(n.hand()));
+                if (e instanceof Mob) {
+                    q.setHelmetDropChance(0);
+                    q.setItemInMainHandDropChance(0);
+                }
+            }
+            if (!n.hostile()) l.setInvulnerable(true);
+        });
+        if (!made.isValid()) return;
+        npcs.put(made.getUniqueId(), n);
+    }
+
+    /** 帽子不會被太陽曬壞，怪物白天才不會燒起來。 */
+    private static ItemStack tough(String id) {
+        ItemStack i = Library.stack(id, 1);
+        ItemMeta m = i.getItemMeta();
+        if (m != null) {
+            m.setUnbreakable(true);
+            i.setItemMeta(m);
+        }
+        return i;
+    }
+
+    // ==================== 每半秒 ====================
+
+    /** 回傳 false 就是該收了。 */
+    boolean tick() {
+        if (ended || !center.getWorld().isChunkLoaded(center.getBlockX() >> 4, center.getBlockZ() >> 4)) return false;
+        age++;
+        wonder();
+        List<Player> near = new ArrayList<>();
+        boolean around = false;
+        double keep = Math.max(32, plugin.advanced().getDouble("leave.distance", 80));
+        for (Player p : center.getWorld().getPlayers()) {
+            if (p.getGameMode() == GameMode.SPECTATOR) continue;
+            double d = p.getLocation().distanceSquared(center);
+            if (d < keep * keep) around = true;
+            if (d < 32 * 32) near.add(p);
+        }
+        alone = around ? 0 : alone + 1;
+        if (alone > plugin.advanced().getInt("leave.after-seconds", 120) * 2) return false;
+        // 一直沒人發現，或待太久沒人理，也收掉
+        if (near.isEmpty() && age > plugin.advanced().getInt("leave.longest-minutes", 20) * 120) return false;
+        if (near.isEmpty()) return true;
+        if (!spins.isEmpty()) {
+            // 風雨越大轉得越快
+            angle += (float) Math.toRadians(center.getWorld().isThundering() ? 55 : center.getWorld().hasStorm() ? 32 : 14);
+            for (Moving m : spins) {
+                Quaternionf t = m.pivot == null ? new Quaternionf(m.turn).rotateZ(angle) : new Quaternionf().rotateZ(angle).mul(m.turn);
+                Vector3f mid = m.pivot == null ? m.center : new Quaternionf().rotateZ(angle).transform(new Vector3f(m.center).sub(m.pivot)).add(m.pivot);
+                m.it.setInterpolationDelay(0);
+                m.it.setInterpolationDuration(10);
+                m.it.setTransformation(new Transformation(corner(mid, t, m.size), t, new Vector3f(m.size), new Quaternionf()));
+            }
+        }
+        if (age % 2 != 0) return true;
+        if (!watchers.isEmpty()) watch(near);
+        for (Air a : airs) {
+            if (a.smoke) a.at.getWorld().spawnParticle(Particle.CAMPFIRE_COSY_SMOKE, a.at, 0, 0, 0.05, 0, 1);
+            if (a.sound != null && age % 6 == 0) Doings.sound(a.at, a.sound, 0.7f, 1);
+        }
+        for (Player p : near) {
+            double d = p.getLocation().distanceSquared(center);
+            if (d < 15 * 15 && found.add(p.getUniqueId())) discover(p);
+            if (d < 8 * 8 && !angry && story.lines().containsKey("ambush") && fair(p)) {
+                say(p, null, story.lines().get("ambush"));
+                anger(p);
+            }
+        }
+        if (!angry) for (Map.Entry<UUID, Library.Npc> n : npcs.entrySet()) {
+            // 睡著的不會轉頭
+            if (story.lines().containsKey("asleep") || !(Bukkit.getEntity(n.getKey()) instanceof LivingEntity l)) continue;
+            Player best = null;
+            for (Player p : near) if (p.getLocation().distanceSquared(l.getLocation()) < 100 && (best == null || p.getLocation().distanceSquared(l.getLocation()) < best.getLocation().distanceSquared(l.getLocation()))) best = p;
+            if (best == null) continue;
+            Location look = l.getLocation().setDirection(best.getEyeLocation().toVector().subtract(l.getEyeLocation().toVector()));
+            l.setRotation(look.getYaw(), look.getPitch());
+        }
+        return true;
+    }
+
+    private void discover(Player p) {
+        boolean first = plugin.finds.add(p.getUniqueId(), kind.id() + "." + story.id());
+        Doings.bar(p, "§e" + Text.pick(kind.name()) + " §7· §f" + Text.pick(story.name()));
+        if (!story.see().isEmpty()) p.sendMessage("§7§o" + Doings.line(plugin, Library.pick(story.see(), plugin.rng)));
+        p.playSound(p.getLocation(), first ? "block.amethyst_block.chime" : "block.bamboo_wood.hit", 0.7f, first ? 1.2f : 0.8f);
+        if (first) Text.send(p, "found", plugin.finds.count(p.getUniqueId()), plugin.total());
+    }
+
+    /** 可以被打的玩家。 */
+    private static boolean fair(Player p) { return p.getGameMode() == GameMode.SURVIVAL || p.getGameMode() == GameMode.ADVENTURE; }
+
+    // ==================== 互動 ====================
+
+    boolean owns(Entity e) { return all.contains(e); }
+
+    boolean has(Entity e) { return touches.containsKey(e.getUniqueId()) || npcs.containsKey(e.getUniqueId()); }
+
+    /** 回傳 true 表示已經處理，不要再跑原版的反應。 */
+    boolean click(Player p, Entity e) {
+        Library.Npc n = npcs.get(e.getUniqueId());
+        if (n != null) return talk(p, e, n);
+        Touch t = touches.get(e.getUniqueId());
+        if (t == null) return false;
+        if (t.used) {
+            Text.send(p, "empty");
+            return true;
+        }
+        if (!t.spot.acts().isEmpty() && t.spot.acts().get(0).startsWith("dig ")) return dig(p, t);
+        if (t.spot.once()) t.used = true;
+        for (String a : t.spot.acts()) act(p, t.part, a);
+        return true;
+    }
+
+    private void say(Player p, String who, List<String> lines) {
+        if (lines == null || lines.isEmpty()) return;
+        String s = Doings.line(plugin, Library.pick(lines, plugin.rng));
+        p.sendMessage(who == null ? "§7" + s : "§f" + who + "§7" + Text.colon() + s);
+    }
+
+    private boolean talk(Player p, Entity e, Library.Npc n) {
+        if (angry && n.hostile()) return false;
+        String name = n.name() == null ? null : Text.pick(n.name());
+        ItemStack hand = p.getInventory().getItemInMainHand();
+        if (n.hostile() && hand.getType().isEdible()) {
+            if (!fed.add(e.getUniqueId())) say(p, name, story.lines().get("full"));
+            else {
+                take(p, hand);
+                e.getWorld().spawnParticle(Particle.HEART, e.getLocation().add(0, 1.6, 0), 4, 0.3, 0.2, 0.3);
+                Doings.sound(e.getLocation(), "entity.generic.eat", 1, 0.9f);
+                say(p, name, story.lines().get("friend"));
+                gift(p);
+            }
+            return true;
+        }
+        if (n.caged()) say(p, name, n.lines());
+        else if (!n.gossip() || !gossip(p, name)) say(p, name, n.lines());
+        if (e instanceof AbstractVillager v && v.getRecipeCount() > 0) return false;
+        return true;
+    }
+
+    private static void take(Player p, ItemStack hand) {
+        if (p.getGameMode() != GameMode.CREATIVE) hand.setAmount(hand.getAmount() - 1);
+    }
+
+    private void gift(Player p) {
+        if (gifted || story.gift() == null) return;
+        gifted = true;
+        say(p, null, story.lines().get("thanks"));
+        Doings.loot(plugin, p, story.gift());
+    }
+
+    private void act(Player p, int part, String line) {
+        int gap = line.indexOf(' ');
+        String verb = gap < 0 ? line : line.substring(0, gap), rest = gap < 0 ? "" : line.substring(gap + 1);
+        switch (verb) {
+            case "say" -> p.sendMessage("§7" + Doings.line(plugin, rest));
+            case "loot" -> Doings.loot(plugin, p, rest);
+            case "sound" -> Doings.sound(p.getLocation(), rest, 1, 1);
+            case "effect" -> {
+                PotionEffect f = Doings.effect(rest);
+                if (f != null) p.addPotionEffect(f);
+            }
+            case "book" -> {
+                ItemStack b = Doings.book(plugin, rest);
+                if (b == null) return;
+                Doings.give(p, b);
+                Text.send(p, "book");
+            }
+            case "remove" -> drop(part);
+            case "anger" -> anger(p);
+            case "rest" -> rest(p);
+            case "cook" -> cook(p);
+            case "offer" -> offer(p);
+            case "steal" -> steal(p);
+            case "cargo" -> cargo(p, part);
+            case "knock" -> knock(p, part);
+            case "fish" -> fish(p);
+            case "gossip" -> {
+                if (!gossip(p, null)) {
+                    String j = plugin.library.rumors.joke();
+                    if (j != null) p.sendMessage("§7" + j);
+                }
+            }
+            case "mend" -> mend(p);
+            case "feed" -> feed(p);
+            case "sky" -> sky(p);
+            case "need" -> need(p, rest);
+            case "free" -> free(p, part);
+            case "tiny" -> {
+                say(p, null, story.lines().get("tiny"));
+                Doings.sound(p.getLocation(), "entity.villager.no", 0.6f, 1.9f);
+            }
+            default -> { }
+        }
+    }
+
+    /** 拿走一整件。 */
+    private void drop(int part) {
+        List<Entity> l = byPart.remove(part);
+        if (l == null) return;
+        for (Entity e : l) {
+            touches.remove(e.getUniqueId());
+            e.remove();
+        }
+        all.removeAll(l);
+    }
+
+    private void rest(Player p) {
+        long now = System.currentTimeMillis(), last = rested.getOrDefault(p.getUniqueId(), 0L);
+        if (now - last < 60_000) {
+            Text.send(p, "rested");
+            return;
+        }
+        rested.put(p.getUniqueId(), now);
+        p.addPotionEffect(Doings.effect("regeneration 10"));
+        Text.send(p, "rest");
+        if (!angry && story.lines().containsKey("rest")) say(p, null, story.lines().get("rest"));
+    }
+
+    private void cook(Player p) {
+        ItemStack hand = p.getInventory().getItemInMainHand();
+        Location at = p.getLocation();
+        if (stew.size() >= 3) {
+            if (!served.add(p.getUniqueId())) {
+                Text.send(p, "soup-once");
+                return;
+            }
+            Library.Taste main = null;
+            int most = 0;
+            for (Library.Taste t : stew) {
+                int n = (int) stew.stream().filter(x -> x == t).count();
+                if (n > most) {
+                    most = n;
+                    main = t;
+                }
+            }
+            // 三樣都不一樣就看運氣
+            if (most == 1) main = Library.pick(new ArrayList<>(plugin.library.soups.values()), plugin.rng);
+            p.setFoodLevel(Math.min(20, p.getFoodLevel() + 6));
+            for (String e : main.effects()) {
+                PotionEffect f = Doings.effect(e);
+                p.addPotionEffect(most == 3 ? new PotionEffect(f.getType(), f.getDuration() * 2, f.getAmplifier(), true, true, true) : f);
+            }
+            Doings.sound(at, "entity.generic.drink", 1, 1);
+            Text.send(p, "soup-drink", Text.pick(main.name()));
+            if (!main.say().isEmpty()) p.sendMessage("§7" + Doings.line(plugin, main.say()));
+            return;
+        }
+        Library.Taste t = null;
+        for (Library.Taste x : plugin.library.soups.values()) if (x.items().contains(hand.getType())) {
+            t = x;
+            break;
+        }
+        if (t == null || hand.getType().isAir()) {
+            Text.send(p, hand.getType().isAir() ? "soup-more" : "soup-no", 3 - stew.size());
+            return;
+        }
+        take(p, hand);
+        stew.add(t);
+        for (BlockDisplay s : soups) {
+            try {
+                s.setBlock(data(t.color()));
+            } catch (IllegalArgumentException e) {
+                // 顏色寫錯就不換色
+            }
+            s.getWorld().spawnParticle(Particle.SPLASH, s.getLocation().add(0, 1.3, 0), 12, 0.2, 0.1, 0.2);
+        }
+        Doings.sound(at, "entity.generic.splash", 0.5f, 1.4f);
+        if (stew.size() >= 3) Text.send(p, "soup-ready");
+        else Text.send(p, "soup-more", 3 - stew.size());
+    }
+
+    private void offer(Player p) {
+        if (wants == null) return;
+        if (served.contains(p.getUniqueId())) {
+            Text.send(p, "shrine-done");
+            return;
+        }
+        ItemStack hand = p.getInventory().getItemInMainHand();
+        if (hand.getType().isAir()) {
+            Text.send(p, "shrine-wants", Text.pick(wants.name()));
+            return;
+        }
+        if (!wants.items().contains(hand.getType())) {
+            Text.send(p, "shrine-no", Text.pick(wants.name()));
+            return;
+        }
+        served.add(p.getUniqueId());
+        take(p, hand);
+        for (String e : wants.effects()) p.addPotionEffect(Doings.effect(e));
+        p.getWorld().spawnParticle(Particle.HAPPY_VILLAGER, center.clone().add(0, 1, 0), 18, 0.6, 0.6, 0.6);
+        Doings.sound(center, "block.beacon.activate", 0.6f, 1.5f);
+        p.sendMessage("§7" + Doings.line(plugin, wants.say()));
+        say(p, null, story.lines().get("offer"));
+        gift(p);
+    }
+
+    private void steal(Player p) {
+        if (gifted) {
+            Text.send(p, "empty");
+            return;
+        }
+        gifted = true;
+        Doings.loot(plugin, p, story.gift() == null ? "picnic" : story.gift());
+        say(p, null, story.lines().get("steal"));
+        anger(p);
+    }
+
+    private void cargo(Player p, int part) {
+        drop(part);
+        cargo--;
+        Doings.sound(p.getLocation(), "entity.item_frame.remove_item", 1, 0.8f);
+        if (cargo > 0) Text.send(p, "cargo", cargo);
+        else {
+            Text.send(p, "cargo-done");
+            gift(p);
+        }
+    }
+
+    private void knock(Player p, int part) {
+        List<String> says = story.lines().getOrDefault("knock", List.of());
+        Doings.sound(p.getLocation(), "block.wood.hit", 1, 0.7f);
+        if (knocks < says.size()) p.sendMessage("§7" + Doings.line(plugin, says.get(knocks)));
+        knocks++;
+        if (knocks != says.size() || doors.isEmpty()) {
+            if (knocks > says.size()) Text.send(p, "door-quiet");
+            return;
+        }
+        swing(true);
+        for (String a : story.lines().getOrDefault("open", List.of())) act(p, part, a);
+        gift(p);
+        Bukkit.getScheduler().runTaskLater(plugin, () -> {
+            if (!ended) swing(false);
+        }, 60);
+    }
+
+    private void swing(boolean open) {
+        for (BlockDisplay d : doors) if (d.getBlock() instanceof org.bukkit.block.data.type.Door s) {
+            s.setOpen(open);
+            d.setBlock(s);
+        }
+        Doings.sound(center, open ? "block.wooden_door.open" : "block.wooden_door.close", 1, 0.9f);
+    }
+
+    private void fish(Player p) {
+        int n = casts.getOrDefault(p.getUniqueId(), 0);
+        if (n < 0) return;
+        if (n >= 3) {
+            Text.send(p, "ice-done");
+            return;
+        }
+        // 等的時候先記成負的，不能連點
+        casts.put(p.getUniqueId(), -1);
+        Text.send(p, "ice-wait");
+        Doings.sound(p.getLocation(), "entity.fishing_bobber.throw", 0.6f, 0.8f);
+        UUID id = p.getUniqueId();
+        Bukkit.getScheduler().runTaskLater(plugin, () -> {
+            if (ended) return;
+            casts.put(id, n + 1);
+            Player now = Bukkit.getPlayer(id);
+            if (now == null || now.isDead() || !now.getWorld().equals(center.getWorld()) || now.getLocation().distanceSquared(center) > 100) return;
+            Doings.sound(now.getLocation(), "entity.fishing_bobber.splash", 0.7f, 1);
+            say(now, null, story.lines().get("catch"));
+            Doings.loot(plugin, now, story.gift() == null ? "ice" : story.gift());
+        }, 50 + plugin.rng.nextInt(40));
+    }
+
+    // ==================== 旅途上的幫忙 ====================
+
+    /** 講一則這位玩家還沒聽過的，並用幾點光指個方向。每人最多三則，沒得講就是 false。 */
+    private boolean gossip(Player p, String who) {
+        Set<Location> told = heard.computeIfAbsent(p.getUniqueId(), k -> new HashSet<>());
+        if (told.size() >= 3) return false;
+        List<Rumors.Hint> l = new ArrayList<>(hints), mine = plugin.library.rumors.personal(p, this);
+        // 跟自己有關的多半先講
+        if (!mine.isEmpty() && plugin.rng.nextInt(3) > 0) l = mine;
+        else l.addAll(mine);
+        l.removeIf(h -> told.contains(h.at()));
+        if (l.isEmpty()) {
+            l = new ArrayList<>(hints);
+            l.addAll(mine);
+            l.removeIf(h -> told.contains(h.at()));
+        }
+        if (l.isEmpty()) return false;
+        Rumors.Hint h = Library.pick(l, plugin.rng);
+        told.add(h.at());
+        String s = Rumors.tell(h, p.getLocation());
+        p.sendMessage(who == null ? "§7" + s : "§f" + who + "§7" + Text.colon() + s);
+        Location eye = p.getEyeLocation().add(0, -0.3, 0);
+        org.bukkit.util.Vector way = h.at().toVector().subtract(eye.toVector()).setY(0).normalize();
+        for (int i = 3; i <= 14; i++) p.spawnParticle(Particle.WAX_ON, eye.clone().add(way.clone().multiply(i * 0.5)), 1, 0, 0, 0, 0);
+        return true;
+    }
+
+    /** 修一點手上的東西，一人一次。 */
+    private void mend(Player p) {
+        if (served.contains(p.getUniqueId())) {
+            Text.send(p, "mend-once");
+            return;
+        }
+        ItemStack hand = p.getInventory().getItemInMainHand();
+        ItemMeta m = hand.getItemMeta();
+        if (!(m instanceof org.bukkit.inventory.meta.Damageable d) || !d.hasDamage() || hand.getType().getMaxDurability() <= 0) {
+            Text.send(p, "mend-hold");
+            return;
+        }
+        served.add(p.getUniqueId());
+        d.setDamage(Math.max(0, d.getDamage() - Math.max(20, hand.getType().getMaxDurability() / 5)));
+        hand.setItemMeta(m);
+        Doings.sound(p.getLocation(), "block.anvil.use", 0.5f, 1.2f);
+        Text.send(p, "mend");
+    }
+
+    /** 餵飽坐騎：騎著的，或旁邊自己馴服的。 */
+    private void feed(Player p) {
+        LivingEntity mount = p.getVehicle() instanceof LivingEntity l ? l : null;
+        if (mount == null) for (Entity e : p.getNearbyEntities(8, 4, 8)) if (e instanceof org.bukkit.entity.Tameable t && p.equals(t.getOwner())) {
+            mount = (LivingEntity) t;
+            break;
+        }
+        if (mount == null) {
+            Text.send(p, "feed-none");
+            return;
+        }
+        mount.addPotionEffect(Doings.effect("regeneration 20 2"));
+        mount.addPotionEffect(Doings.effect("speed 180"));
+        mount.getWorld().spawnParticle(Particle.HEART, mount.getLocation().add(0, 1.4, 0), 6, 0.4, 0.3, 0.4);
+        Doings.sound(mount.getLocation(), "entity.horse.eat", 1, 1);
+        Text.send(p, "feed");
+    }
+
+    /** 看天：還有多久天黑、天氣、月亮、腳下是不是史萊姆區塊。 */
+    private void sky(Player p) {
+        org.bukkit.World w = center.getWorld();
+        long t = w.getTime();
+        boolean day = t < 12542 || t >= 23460;
+        long left = day ? Math.floorMod(12542 - t, 24000L) : 23460 - t;
+        Text.send(p, day ? "sky-day" : "sky-night", Math.max(1, Math.round(left / 1200.0)));
+        long rain = Math.max(1, Math.round(w.getWeatherDuration() / 1200.0));
+        if (w.hasStorm()) Text.send(p, w.isThundering() ? "sky-thunder" : "sky-rain", rain);
+        else Text.send(p, w.getWeatherDuration() < 6000 && w.getWeatherDuration() > 0 ? "sky-soon" : "sky-clear", rain);
+        Text.send(p, "moon-" + Math.floorMod(w.getFullTime() / 24000, 8L));
+        if (center.getChunk().isSlimeChunk()) Text.send(p, "sky-slime");
+    }
+
+    /** 有人缺一樣東西，拿給他就有謝禮，整個場景一次。 */
+    private void need(Player p, String id) {
+        Library.Taste t = plugin.library.needs.get(id);
+        if (t == null) return;
+        if (gifted) {
+            Text.send(p, "need-done");
+            return;
+        }
+        ItemStack hand = p.getInventory().getItemInMainHand();
+        if (!t.items().contains(hand.getType())) {
+            Text.send(p, "need-wants", Text.pick(t.name()));
+            return;
+        }
+        take(p, hand);
+        for (String e : t.effects()) p.addPotionEffect(Doings.effect(e));
+        if (!t.say().isEmpty()) p.sendMessage("§7" + Doings.line(plugin, t.say()));
+        Doings.sound(p.getLocation(), "entity.experience_orb.pickup", 0.6f, 1.2f);
+        gift(p);
+    }
+
+    /** 打開籠子：拿掉那一件，關著的都放出來。裡面是怪物就會撲上來。 */
+    private void free(Player p, int part) {
+        drop(part);
+        Doings.sound(p.getLocation(), "block.iron_door.open", 0.8f, 1.1f);
+        boolean trap = false;
+        for (Map.Entry<UUID, Library.Npc> n : npcs.entrySet()) {
+            trap |= n.getValue().hostile();
+            if (!n.getValue().caged() || n.getValue().hostile() || !(Bukkit.getEntity(n.getKey()) instanceof Mob m)) continue;
+            m.setAI(true);
+            m.setAware(true);
+            m.setSilent(false);
+            m.getWorld().spawnParticle(Particle.HEART, m.getLocation().add(0, 1, 0), 5, 0.3, 0.3, 0.3);
+        }
+        say(p, null, story.lines().get("freed"));
+        gift(p);
+        if (trap) anger(p);
+    }
+
+    /** 要挖三下。拿刷子一下抵兩下。 */
+    private boolean dig(Player p, Touch t) {
+        boolean brush = p.getInventory().getItemInMainHand().getType() == org.bukkit.Material.BRUSH;
+        int n = digs.merge(p.getUniqueId(), brush ? 2 : 1, Integer::sum);
+        Doings.sound(p.getLocation(), "item.brush.brushing.generic", 1, 0.9f + n * 0.1f);
+        p.getWorld().spawnParticle(Particle.CLOUD, p.getLocation().add(p.getLocation().getDirection().multiply(1.2)).add(0, 0.6, 0), 6, 0.2, 0.1, 0.2, 0.01);
+        if (n < 3) {
+            Text.send(p, "dig");
+            return true;
+        }
+        digs.remove(p.getUniqueId());
+        t.used = true;
+        for (String a : t.spot.acts()) act(p, t.part, a.startsWith("dig ") ? "loot " + a.substring(4) : a);
+        say(p, null, story.lines().get("dug"));
+        return true;
+    }
+
+    /** 惹怒所有怪物。和平難度沒有怪物。 */
+    void anger(Player p) {
+        if (angry || center.getWorld().getDifficulty() == Difficulty.PEACEFUL) return;
+        boolean any = false;
+        for (Map.Entry<UUID, Library.Npc> n : npcs.entrySet()) {
+            if (!n.getValue().hostile() || !(Bukkit.getEntity(n.getKey()) instanceof Mob m)) continue;
+            any = true;
+            m.setAI(true);
+            m.setAware(true);
+            m.setSilent(false);
+            if (p != null && fair(p)) m.setTarget(p);
+            if (m instanceof Creeper c) c.setMaxFuseTicks(45);
+        }
+        angry = any;
+    }
+
+    boolean calm(Entity e) { return !angry && npcs.containsKey(e.getUniqueId()); }
+
+    void end() {
+        ended = true;
+        for (Entity e : all) {
+            if (e instanceof AbstractVillager v && v.getTrader() != null) v.getTrader().closeInventory();
+            e.remove();
+        }
+        all.clear();
+        byPart.clear();
+        touches.clear();
+        npcs.clear();
+    }
+
+    int size() { return all.size(); }
+}

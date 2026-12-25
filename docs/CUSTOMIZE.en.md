@@ -1,0 +1,99 @@
+# Customizing
+
+[繁體中文](CUSTOMIZE.md) | **English**
+
+Save the file and type `/encounter reload`. Anything written wrong is skipped, and the console says where.
+
+## The quickest way: add a person
+
+Open `people.yml`, copy a line under `people` and change it:
+
+```yaml
+people:
+  - {mob: villager, job: farmer, name: "賣蘿蔔的 | Carrot seller", gossip: true, lines: ["今天的蘿蔔很會跑。 | The carrots are fast today."], trades: ["1 emerald > 6 carrot x3"]}
+```
+
+| Key | Meaning |
+| --- | --- |
+| `mob`, `job` | The mob, and a villager's job |
+| `lines` | One is said at random on right-click |
+| `gossip: true` | Tells what is really nearby |
+| `trades` | `cost > result xTimes`. Join two costs with `+` |
+| `hat`, `hand`, `baby`, `scale` | Hat, held item, baby, size |
+| `biomes` | Only in these biomes. `.*` matches anything |
+
+Texts are "Chinese | English". With no `|`, both languages use the same text.
+
+## Add a prop
+
+Add a part to `parts.yml` and give it a kind. The free mix picks it up by itself:
+
+```yaml
+my_chair:
+  foot: 0.5 0.5
+  kinds: seat
+  pieces:
+    - "$plank 0 0.45 0 | 0.6 0.08 0.6"
+    - "$plank 0 0.8 -0.26 | 0.6 0.7 0.08 | -8 0 0"
+```
+
+- One line per piece: `block x y z | width height depth | turn X Y Z | extras`. Positions are the centre, y 0 is the ground, +z is the front
+- `$cloth`, `$trim`, `$post`, `$plank`, `$dark` and `$log` change with the biome
+- `item:apple` shows an item
+- Kinds: `shelter` `fire` `pot` `seat` `work` `stash` `small` `landmark` `cart` `field`
+
+Avoid chests, beds, signs, banners and heads. How they show up has not been tested.
+
+## Make your own encounter
+
+Copy `encounters/camp.yml` and rename it. The file name is its id. To set how common it is, add a line under `chance` in `config.yml`.
+
+```yaml
+name: "我的茶會 | My tea party"
+weight: 10
+radius: 4
+layout:
+  - "picnic_tea @ 0 0 0"            # part @ x z turn
+  - "#seat @ -2 1 30 60%"           # any seat, 60% of the time
+stories:
+  first:
+    name: "有人先到了 | Someone is early"
+    npcs: [{pool: people, at: 1.8 0 90}]
+    see: ["茶還是熱的。 | The tea is still hot."]
+```
+
+Stories also take `absurd: true`, `danger: true`, `when: night`, `biomes`, `gift` (a reward) and `extra` (more parts).
+
+Special names under `lines`:
+
+| Name | When it is used |
+| --- | --- |
+| `ambush` | Said as you come close, then the monsters attack |
+| `friend`, `full` | A monster you feed, and one that has eaten |
+| `steal`, `thanks`, `freed`, `dug`, `catch` | Stealing, a reward, an opened cage, a find, a catch |
+| `knock`, `open` | One line per knock, and what happens when the door opens |
+| `arms` | Your own words on a signpost, pointing anywhere |
+| `creep` | Scarecrows come closer while unseen |
+
+## Places to right-click
+
+Under `spots` in `parts.yml`, `do` can be:
+
+`say text`, `loot table`, `rest`, `cook`, `offer`, `need id`, `gossip`, `sky`, `mend`, `feed`, `fish`, `dig table`, `cargo`, `free`, `knock`, `steal`, `book id`, `effect name seconds level`, `sound name`, `remove`, `anger`
+
+## Gossip and data packs
+
+The numbers in `rumors.yml` match `structure_set` in the vanilla data pack. If a data pack adds structures, copy their `spacing`, `separation`, `salt` and biomes here and signposts will point to them.
+
+## Other plugins
+
+`me.qian2.encounters.api.EncounterStartEvent` is called before one appears:
+
+```java
+@EventHandler
+public void on(EncounterStartEvent e) {
+    if (myArea.contains(e.getLocation())) e.setCancelled(true);
+}
+```
+
+`getEncounter()` is the file name and `getStory()` the story id. Every entity in an encounter has the `random_encounter` tag.

@@ -1,0 +1,7 @@
+# 插件靠這個檔案知道有沒有新版｜The plugin reads this to find new versions
+version: '1.0.0'
+needs: '26.3'
+sha256: aed2ab9993fa4cb279d45b26cade9a1811c26c9f2dde0434f6dedc8eef3adcf0
+notes:
+  zh: [第一版：20 種奇遇、128 個故事, 路標和八卦指向真的地方]
+  en: ["The first version: 20 kinds of encounter, 128 stories", Signposts and gossip point to real places]

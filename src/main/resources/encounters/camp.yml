@@ -1,0 +1,114 @@
+# 野外營地  Wild camp
+# 怎麼寫：複製這個檔案、改個檔名，再打 /encounter reload｜How to: copy this file, rename it, then type /encounter reload
+# 位置 layout：「積木/積木 @ x z 朝向 機率%」，多件用 / 隔開隨機挑一件，沒寫機率就一定要擺得下
+#   "part/part @ x z turn chance%". Parts between / are picked at random. Without a chance the part must fit
+# scatter：從 parts 挑幾件不重複的，放到 places 裡隨機的位置｜picks different parts and puts them at random places
+# npcs 的 gossip: true 會講附近真的有什麼（見 rumors.yml）｜gossip: true makes them tell what is really nearby
+# npcs 的 at：x z 朝向 高度（可不寫）｜at for npcs: x z turn height (optional)
+# caged: true 關在籠子裡，do 寫 free 的地方打開後放出來｜caged ones are let out by a spot with free
+# see 是走近時看到的字，absurd: true 算離譜，danger: true 和平難度不會出現｜see is shown on approach, absurd uses the absurd chance, danger is skipped on Peaceful
+
+name: "野外營地 | Wild camp"
+weight: 30
+radius: 5
+not-in: ["frozen_ocean", "deep_frozen_ocean", "frozen_river"]
+
+layout:
+  - "tent_a/tent_lean/tent_cone/hammock/tent_dome @ 0 -2.7 0"
+  - "fire_logs/fire_spit/fire_stones @ 0 1.2 0"
+scatter:
+  - pick: 2-4
+    parts: laundry / fish_rack / map_table / woodpile / lamp_post / stool_table / rug
+    places: [-3.4 0.2 35, 3.4 0.2 -35, -3.6 -2.6 80, 3.6 -2.6 -80, -2.8 3.2 140, 2.8 3.2 -140]
+
+stories:
+  empty:
+    name: "火還溫著 | Still warm"
+    weight: 14
+    extra: ["supplies/backpack @ 1.9 -0.9 -20", "diary @ -1.9 -0.9 20 60%"]
+    see: ["火還燒著，人卻不在。 | The fire is burning, but no one is here.", "有人剛走，水壺還是熱的。 | Someone just left. The kettle is still hot.", "營地收拾得很整齊，像在等誰回來。 | A tidy camp, as if waiting for someone."]
+  snowed:
+    name: "雪中的帳篷 | Tent in the snow"
+    weight: 22
+    biomes: ["snowy_.*", grove, ice_spikes, frozen_peaks, jagged_peaks, "old_growth_.*taiga", taiga]
+    layout: ["tent_snow @ 0 -2.7 0", "fire_logs/fire_stones @ 0 1.2 0"]
+    extra: ["supplies/backpack @ 1.9 -0.8 -20", "sled @ -3.2 0.8 70 50%", "snow_blob @ 3 2.8 30 60%"]
+    see: ["煙囪冒著煙，裡面看起來很暖。 | Smoke from the chimney. It looks warm inside."]
+  traveller:
+    name: "迷路的旅人 | Lost traveller"
+    weight: 11
+    extra: ["map_table @ 2.6 -0.6 -40"]
+    npcs:
+      - {mob: wandering_trader, at: -1.7 0.4 60, name: "迷路的旅人 | Lost traveller", gossip: true, lines: ["你也迷路了嗎？太好了……我是說，太糟了。 | Are you lost too? Great... I mean, how awful.", "我已經路過這棵樹三次了。它開始跟我打招呼。 | I have passed this tree three times. It has started to greet me.", "地圖沒錯，是世界錯了。 | The map is right. The world is wrong."], trades: ["3 bread > 1 compass x1", "1 map > 2 emerald x1", "1 emerald > 3 torch x4", "2 emerald > 1 spyglass x1"]}
+    see: ["有個人把地圖轉了一圈又一圈。 | Someone keeps turning a map around and around."]
+  hunter:
+    name: "獵人的營地 | Hunter's camp"
+    weight: 11
+    extra: ["woodpile @ 2.8 -0.4 -30 80%"]
+    npcs:
+      - {mob: villager, job: fletcher, at: 1.7 0.6 -60, name: "獵人 | Hunter", gossip: true, hand: bow, lines: ["噓。牠就在附近。……好吧，被你嚇跑了。 | Shh. It is close. ...Well, you scared it off.", "箭射出去要撿回來，不然很貴。 | Pick up your arrows. They are not cheap.", "我追那隻兔子三天了，昨天牠還回頭等我。 | Three days after that rabbit. Yesterday it waited for me."], trades: ["1 emerald > 8 arrow x3", "3 leather > 1 emerald x2", "2 emerald > 1 bow x1", "4 rabbit_hide > 1 emerald x2"]}
+    see: ["箭筒靠在帳篷邊，有人在削木頭。 | A quiver leans on the tent. Someone is whittling."]
+  angler:
+    name: "釣客歇腳 | Resting angler"
+    weight: 9
+    extra: ["fish_rack @ -2.8 -0.4 30"]
+    npcs:
+      - {mob: villager, job: fisherman, at: -1.6 0.7 60, name: "釣客 | Angler", gossip: true, hand: fishing_rod, lines: ["昨天跑掉的那條，有這麼大。不，再大一點。 | The one that got away was this big. No, bigger.", "釣魚的祕訣是帶便當。 | The secret of fishing is packing lunch.", "魚不咬的時候，我就咬魚。 | When the fish are not biting, I bite the fish."], trades: ["3 cod > 1 emerald x2", "1 emerald > 3 cooked_cod x3", "3 string > 1 fishing_rod x1", "1 emerald > 2 cooked_salmon x3"]}
+    see: ["烤魚的味道飄得很遠。 | You could smell the fish from a long way off."]
+  family:
+    name: "一家人出遊 | Family trip"
+    weight: 7
+    extra: ["stool_table @ 2.7 -0.4 -20", "laundry @ -3 -0.3 30 70%"]
+    npcs:
+      - {mob: villager, job: farmer, at: -1.7 0.4 60, name: "爸爸 | Dad", lines: ["帳篷是我搭的！……不要碰它。 | I put up that tent! ...Do not touch it.", "再五分鐘就到了。我們昨天也是這樣說的。 | Five more minutes. That is what we said yesterday."]}
+      - {mob: villager, job: none, baby: true, at: 1.7 1.0 -60, name: "小孩 | Kid", lines: ["到了嗎？到了嗎？到了嗎？ | Are we there yet? Are we there yet?", "我看到一扇門站在草原上，都沒有人信我。 | I saw a door standing in a field. No one believes me."], trades: ["1 cookie > 1 slime_ball x1", "1 feather > 1 blue_orchid x1"]}
+    see: ["有小孩繞著營火跑，大人看起來累了。 | A kid runs laps around the fire. The grown-up looks tired."]
+  clawed:
+    name: "被抓破的帳篷 | Clawed-up tent"
+    weight: 9
+    danger: true
+    layout: ["tent_torn @ 0 -2.4 0", "fire_cold @ -0.6 1.2 0"]
+    extra: ["claw_marks @ 2.2 1.6 20 80%", "supplies/backpack @ -2.2 -0.2 30", "diary @ 2.2 -0.4 0 50%"]
+    npcs:
+      - {mob: spider, at: -3.2 -3.4 20, hostile: true}
+      - {mob: spider, at: 3.2 -3.6 -20, hostile: true}
+    lines: {ambush: ["帳篷後面有東西動了！ | Something moves behind the tent!", "八隻眼睛同時張開。 | Eight eyes open at once."]}
+    see: ["布被撕開了，火也熄了。 | The cloth is ripped and the fire is out."]
+  gravebed:
+    name: "住太久的客人 | Overstayed guests"
+    weight: 7
+    danger: true
+    when: night
+    layout: ["tent_torn/tent_a @ 0 -2.4 0", "fire_cold @ 0 1.2 0"]
+    extra: ["footprints @ 2.2 1 -30 80%", "supplies @ -2.1 -0.2 30"]
+    npcs:
+      - {mob: zombie, at: 1.9 -0.3 -30, hat: leather_helmet, hostile: true}
+      - {mob: skeleton, at: -1.6 1.9 40, hat: leather_helmet, hand: bow, hostile: true}
+    lines: {ambush: ["原來營地的主人一直都在。 | The owners never left."]}
+    see: ["有人坐在熄掉的火旁邊，坐了很久。 | Someone sits by the dead fire. They have sat there a long time."]
+  creeper:
+    name: "苦力怕在睡覺 | Sleeping creeper"
+    weight: 10
+    absurd: true
+    danger: true
+    layout: ["tent_lean/tent_a @ 0 -2.7 0", "fire_cold @ 0 1.2 0"]
+    extra: ["sleep_mask_tent @ 1.8 -0.8 -10", "backpack @ -1.9 -0.8 20 80%"]
+    npcs: [{mob: creeper, at: 0.3 -2.4 0, name: "睡著的苦力怕 | Sleeping creeper", hat: leather_helmet, hostile: true, lines: ["Zzz……嘶…… | Zzz... sss...", "牠翻了個身，抱緊枕頭。 | It rolls over and hugs the pillow."]}]
+    lines: {asleep: [zzz], friend: ["牠閉著眼睛吃完了，露出笑容。大概吧，牠本來就那個表情。 | It eats with its eyes shut and smiles. Probably. It always looks like that."], full: ["Zzz…… | Zzz..."]}
+    gift: friend
+    see: ["一隻苦力怕戴著睡帽，睡得很熟。小聲一點。 | A creeper in a nightcap, fast asleep. Keep it down."]
+  llama:
+    name: "羊駝自己露營 | Llama on holiday"
+    weight: 10
+    absurd: true
+    extra: ["stool_table @ 2.6 -0.6 -20", "laundry @ -2.9 -0.4 30 80%"]
+    npcs: [{mob: llama, at: -1.8 0.8 60, name: "請假的羊駝 | Llama on leave", lines: ["牠看著你，慢慢地嚼。 | It looks at you and chews slowly.", "牠用眼神表示：今天不上班。 | Its eyes say: not working today.", "帳篷上掛著牌子：「請勿餵食我的老闆」。 | A sign on the tent: do not feed my boss."]}, {mob: llama, at: 1.8 1.2 -60, baby: true, name: "實習生 | The intern", lines: ["牠也看著你嚼。 | It also looks at you and chews."]}]
+    see: ["兩隻羊駝圍著營火。沒有人。只有羊駝。 | Two llamas around a fire. No people. Just llamas."]
+  snoring:
+    name: "打呼的帳篷 | The snoring tent"
+    weight: 10
+    absurd: true
+    layout: ["tent_cone/tent_snow/tent_a @ 0 -2.7 0", "fire_stones @ 0 1.2 0"]
+    extra: ["sleep_mask_tent @ 1.9 -0.6 -10", "supplies @ -2 -0.6 20"]
+    lines: {rest: ["你一躺下，打呼聲就停了。帳篷裡只有你。 | You lie down and the snoring stops. There is no one here but you.", "有個聲音說：「往旁邊一點。」 | A voice says: move over."]}
+    see: ["帳篷裡傳來很大的打呼聲，可是裡面沒有人。 | Loud snoring from the tent. There is no one inside."]

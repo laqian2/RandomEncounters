@@ -1,0 +1,95 @@
+# ==========================================
+#   路上奇遇  Random encounters
+# ==========================================
+# 改完存檔，在遊戲裡打 /encounter reload 就好
+# Save the file, then type /encounter reload in game
+#
+# 改壞了？刪掉這個檔案再 reload，就會變回預設
+# Broke something? Delete this file and reload
+#
+# 在野外走動時，前方會冒出營地、路標、驛站、翻倒的貨車……離開後自己消失，不會動到任何方塊
+# Walk around the wild and you come across camps, signposts, waystations, tipped wagons... They vanish after you leave and never change a block
+
+
+# 語言  Language
+# zh_tw 中文   en_us English
+language: zh_tw
+
+# 平均走多少格沒去過的路，會遇到一個。數字越大越少見
+# How many blocks of new ground, on average, between encounters. Bigger is rarer
+# 掛機、原地繞圈、飛行、傳送都不算  Standing still, running in circles, flying and teleporting do not count
+distance: 900
+
+# 遇到一個之後，至少隔幾分鐘才有下一個  At least this many minutes until the next one
+rest-minutes: 4
+
+# 離譜的有多常出現（%）。4 就是 100 個裡大約 4 個，0 就是完全不要
+# How often (%) an encounter is absurd. 4 means about 4 in 100, 0 means never
+absurd: 4
+
+# 其他的誰比較常見，數字越大越常見，0 就是不要
+# How common each kind is. Bigger is more common, 0 turns it off
+chance:
+  # 自由組合：住的、火堆、擺設、人物現場隨機抽，每次都不一樣
+  # Free mix: shelters, fires, props and people drawn at random, different every time
+  mix: 60
+  # 野外營地  Wild camps
+  camp: 30
+  # 翻倒的貨車  Tipped wagons
+  wagon: 18
+  # 路邊湯鍋  Roadside soup
+  pot: 16
+  # 路邊小神龕  Wayside shrines
+  shrine: 16
+  # 怪物的野餐  Monster picnics
+  picnic: 12
+  # 冰釣小屋，只有雪地和冰上才有  Ice fishing, only on snow and ice
+  ice: 30
+  # 路標，指向真的村莊和遺跡  Signposts that point to real villages and ruins
+  sign: 24
+  # 驛站，有茶、修裝備、餵坐騎、聽八卦  Waystations with tea, repairs, feed and gossip
+  inn: 20
+  # 占卜攤  Fortune tellers
+  fortune: 10
+  # 看天氣和時間的地方  Weather posts
+  weather: 12
+  # 熱氣球  Hot air balloons
+  balloon: 8
+  # 稻草人  Scarecrows
+  field: 10
+  # 陷阱  Traps
+  trap: 12
+  # 擱淺的小船，只有水邊才有  Stranded boats, only by the water
+  boat: 26
+  # 半埋的遺跡  Half-buried things
+  buried: 12
+  # 以下都是離譜的，還要先抽中上面的 absurd
+  # These are all absurd, so the absurd chance above comes first
+  tiny: 10
+  door: 10
+  giant: 10
+  animals: 10
+
+# 整個伺服器同時最多幾個  The most at once on the whole server
+most-at-once: 3
+
+# 只在這些世界有，留空就是所有主世界  Only in these worlds, empty for every overworld
+worlds: []
+
+# 這些地方不要出現：「世界 x1 z1 x2 z2」。離建築太近的地方本來就會避開
+# Never here: "world x1 z1 x2 z2". Spots close to builds are already avoided
+# 例 Example:  - "world -200 -200 300 150"
+keep-out: []
+
+# 有新版時怎麼辦  When a new version comes out
+# notify 通知管理員，打 /encounter update 才下載   auto 自動下載   off 不檢查
+# notify: tell admins, who can type /encounter update   auto: download by itself   off: never check
+# 下載後重開伺服器才會換上  A downloaded update starts working after a restart
+updates: notify
+
+
+# 想加自己的奇遇？複製 encounters 資料夾裡的檔案來改     Your own encounters? Copy a file in the encounters folder
+# 想改獎品、湯、供品、日記？看 loot.yml               Rewards, soups, offerings, diaries? See loot.yml
+# 想改八卦講什麼？看 rumors.yml                     What people gossip about? See rumors.yml
+# 想改擺設的樣子？看 parts.yml                      How props look? See parts.yml
+# 想調更細？看 advanced.yml（不看也沒關係）             Finer control? See advanced.yml (optional)

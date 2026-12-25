@@ -1,0 +1,54 @@
+# 看天的地方：告訴你還有多久天黑、天氣、月亮  Weather posts: how long until dark, the weather and the moon
+# 寫法和其他檔案一樣，說明在 camp.yml 的開頭｜Written like the others. The notes are at the top of camp.yml
+
+name: "看天的地方 | Weather post"
+weight: 12
+radius: 4
+not-in: ["frozen_ocean", "deep_frozen_ocean", "frozen_river"]
+
+layout: ["sundial @ 0 0 0"]
+scatter:
+  - pick: 1-2
+    parts: bench / wind_chimes / flower_ring / stone_path / sky_flag
+    places: [-2.2 0 30, 2.2 0 -30, 0 2.4 0, 0 -2.2 0]
+
+stories:
+  sundial:
+    name: "古老的日晷 | The old sundial"
+    weight: 12
+    see: ["日晷上的影子走得很慢，但從來沒有遲到。 | The shadow moves slowly, but it has never been late."]
+  mill:
+    name: "小風車 | Little windmill"
+    weight: 13
+    layout: ["windmill @ 0 -0.8 0"]
+    scatter: [{pick: 1-3, parts: crops_wheat / hay_stack / fence_bit / bench / sky_flag, places: [-2.8 0.8 20, 2.8 0.8 -20, 0 2.4 0]}]
+    npcs: [{mob: villager, job: farmer, at: 1.4 0.9 -20, name: "磨坊主人 | Miller", gossip: true, lines: ["風大的日子我就躺著賺。 | On windy days I earn money lying down.", "下雨轉得快，打雷轉得更快。不要靠太近。 | It turns faster in rain, and faster still in a storm. Do not stand too close."], trades: ["6 wheat > 3 bread x3", "1 emerald > 4 bread x3"]}]
+    see: ["風車慢慢轉著，發出很舒服的吱嘎聲。 | The sails turn with a pleasant creak."]
+  chimes:
+    name: "風鈴小徑 | Wind chimes"
+    weight: 11
+    layout: ["wind_chimes @ 0 0 0", "wind_chimes @ -2.4 -0.6 30 70%", "wind_chimes @ 2.4 -0.6 -30 70%", "stone_path @ 0 2.2 0"]
+    scatter: [{pick: 0-1, parts: bench / incense, places: [0 -2 180, 1.8 2 -40]}]
+    see: ["沒有風，但風鈴響了。 | There is no wind, but the chimes ring."]
+  station:
+    name: "氣象站 | Weather station"
+    weight: 12
+    layout: ["rain_gauge @ -0.9 0 10", "weather_vane @ 1.2 -0.4 0", "tent_a/tent_lean @ 0 -3 0 70%"]
+    npcs: [{mob: villager, job: librarian, at: 0.2 0.9 0, name: "氣象員 | Meteorologist", gossip: true, lines: ["降雨機率百分之五十。會下，或不會下。 | Fifty percent chance of rain. It will, or it will not.", "我的膝蓋比儀器準。 | My knee is more accurate than the instruments."], trades: ["2 emerald > 1 clock x1", "3 copper_ingot > 1 emerald x2"]}]
+    see: ["有人舔了一下手指，舉高，然後認真寫下數字。 | Someone licks a finger, holds it up, and carefully writes down a number."]
+  sheep:
+    name: "羊毛氣象台 | The wool forecast"
+    weight: 10
+    absurd: true
+    layout: ["rain_gauge @ 0 -0.4 0", "sky_flag @ 2 -1 0 70%"]
+    npcs:
+      - {mob: sheep, at: -1.6 0.8 20, name: "主播 | Anchor", lines: ["咩。（局部多雲） | Baa. (Partly cloudy)", "咩咩。（請攜帶雨具） | Baa baa. (Bring an umbrella)"]}
+      - {mob: sheep, at: 1.6 0.8 -20, baby: true, name: "實習主播 | Junior anchor", lines: ["咩？（可以下班了嗎） | Baa? (Can I go home?)"]}
+    see: ["兩隻羊站得很端正，好像正在直播。 | Two sheep stand very straight, as if on air."]
+  blame:
+    name: "天氣是他害的 | It is his fault"
+    weight: 10
+    absurd: true
+    layout: ["weather_vane @ 0 -0.4 0", "notice_board @ 2.4 0 -20"]
+    npcs: [{mob: villager, job: nitwit, at: -1.3 0.7 30, name: "負責下雨的人 | The man in charge of rain", lines: ["昨天忘記關了。抱歉。 | I left it on yesterday. Sorry.", "不要按那個。……你按了？那明天會下魚。 | Do not press that. ...You pressed it? Fish tomorrow, then."]}]
+    see: ["有人一臉愧疚地看著天空。 | Someone looks up at the sky, very guiltily."]

@@ -1,0 +1,54 @@
+# 半埋的東西：右鍵挖三下，拿刷子挖得更快  Half-buried things: right-click three times to dig, faster with a brush
+# 寫法和其他檔案一樣，說明在 camp.yml 的開頭｜Written like the others. The notes are at the top of camp.yml
+
+name: "半埋的東西 | Half-buried"
+weight: 12
+radius: 4
+not-in: ["frozen_ocean", "deep_frozen_ocean", "frozen_river"]
+
+layout: ["stone_head/stone_hand/columns @ 0 -0.6 0"]
+scatter:
+  - pick: 1-2
+    parts: stone_path / flower_ring / footprints / claw_marks / incense
+    places: [-2.4 1.2 30, 2.4 1.2 -30, 0 2.4 0]
+
+stories:
+  statue:
+    name: "被忘記的石像 | Forgotten statue"
+    weight: 13
+    lines: {dug: ["石頭下面藏著有人留下的東西。 | Someone left something under the stone.", "你拍掉土。石像好像舒服多了。 | You brush off the soil. The statue looks more comfortable."]}
+    see: ["石頭做的臉從土裡看著你，已經看了幾百年。 | A stone face looks up from the earth, as it has for centuries."]
+  digger:
+    name: "考古學家 | The archaeologist"
+    weight: 12
+    layout: ["dig_site @ 0 0 0", "columns/stone_head @ 0 -2.6 0 80%", "map_table @ 2.6 0.4 -30 70%"]
+    npcs: [{mob: villager, job: librarian, at: -1.7 0.5 40, name: "考古學家 | Archaeologist", hand: brush, gossip: true, lines: ["小心腳下！……那是十分鐘前的麵包，但還是小心。 | Mind your feet! ...That is bread from ten minutes ago, but still.", "這個文明很先進，他們發明了椅子。 | A very advanced civilisation. They invented the chair."], trades: ["2 emerald > 1 brush x1", "4 brick > 1 emerald x2", "3 clay_ball > 1 emerald x2"]}]
+    lines: {dug: ["考古學家記下：「某種東西，很舊。」 | The archaeologist writes: \"A thing. Old.\""]}
+    see: ["四根木樁、一條線，和一個趴在地上的人。 | Four stakes, some string, and a person lying flat on the ground."]
+  golem:
+    name: "睡著的老魔像 | The sleeping golem"
+    weight: 11
+    layout: ["old_robot @ 0 -0.4 0"]
+    lines: {thanks: ["它的胸口打開，裡面是它收著的寶貝。 | A door opens in its chest. Inside are the things it has been keeping."]}
+    gift: robot
+    see: ["一個生鏽的巨人坐在花叢裡，眼睛還剩一點紅光。 | A rusted giant sits among the flowers, a faint red still in its eyes."]
+  bridge:
+    name: "不知道通往哪裡的橋 | A bridge to nowhere"
+    weight: 9
+    layout: ["rope_bridge @ 0 0 0"]
+    see: ["半座繩橋掛在平地上。另一半呢？ | Half a rope bridge on flat ground. Where is the rest?"]
+  fake:
+    name: "昨天才埋的古蹟 | Ancient, since yesterday"
+    weight: 10
+    absurd: true
+    layout: ["stone_head @ 0 -0.8 0", "dig_site @ 0 2 0"]
+    npcs: [{mob: villager, job: mason, at: -1.9 1 40, name: "很專業的導遊 | A very professional guide", hand: iron_shovel, lines: ["這座石像有三千年歷史。油漆未乾，請勿觸摸。 | This statue is three thousand years old. Wet paint, do not touch.", "門票一顆綠寶石，紀念品兩顆，不買會被詛咒。 | Entry one emerald, souvenirs two. There is a curse if you do not buy."], trades: ["1 emerald > 1 flower_pot x3", "2 emerald > 1 painting x1"]}]
+    lines: {dug: ["底下有張收據，是上禮拜的。 | Underneath is a receipt from last week."]}
+    see: ["石像下面還插著價格標籤。 | The statue still has its price tag on."]
+  arm:
+    name: "求救的石手 | The hand that waves"
+    weight: 10
+    absurd: true
+    layout: ["stone_hand @ 0 -0.4 0", "stone_hand @ 2.4 0.6 -30 80%"]
+    lines: {dug: ["你挖開土。下面還有一隻手，握著東西，遞給你。 | You dig. Below is another hand, holding something out to you."]}
+    see: ["石頭手舉得很高，像在搶答。 | The stone hand is raised high, as if it knows the answer."]

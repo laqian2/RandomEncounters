@@ -1,0 +1,47 @@
+# 擱淺的小船  Stranded boats
+# 寫法和其他檔案一樣，說明在 camp.yml 的開頭｜Written like the others. The notes are at the top of camp.yml
+
+name: "擱淺的小船 | Stranded boat"
+weight: 26
+radius: 4
+biomes: [".*beach", stony_shore, ".*river", ".*ocean", ".*swamp"]
+not-in: ["frozen_ocean", "deep_frozen_ocean", "frozen_river"]
+
+layout: ["rowboat/sailboat @ 0 -0.4 0"]
+scatter:
+  - pick: 1-3
+    parts: crab_pots / anchor / fish_rack / footprints / fire_cold / backpack
+    places: [-2.6 0.8 30, 2.6 0.8 -30, 0 2 0, -1.6 -2.2 0]
+
+stories:
+  empty:
+    name: "沖上岸的船 | Washed ashore"
+    weight: 13
+    see: ["一艘小船卡在岸上，船底還是濕的。 | A small boat on the shore, its hull still wet."]
+  castaway:
+    name: "漂流的人 | The castaway"
+    weight: 12
+    layout: ["rowboat/sailboat @ 0 -0.6 0", "fire_spit/fire_stones @ 1.6 1.6 0"]
+    npcs: [{mob: villager, job: fisherman, at: -1.2 1.2 0, name: "漂流的人 | Castaway", gossip: true, lines: ["我漂了七天！……你說對岸有村子？什麼時候的事？ | Seven days adrift! ...There is a village over there? Since when?", "船上本來有兩個人。另一個是椰子。 | There were two of us aboard. The other was a coconut."], trades: ["2 bread > 1 nautilus_shell x1", "1 emerald > 3 cooked_cod x3", "1 compass > 3 emerald x1"]}]
+    see: ["有人在沙上寫了大大的「救命」，旁邊畫了一朵花。 | HELP is written in the sand in big letters, with a little flower drawn beside it."]
+  drowned:
+    name: "還沒下班的水手 | Sailors still on duty"
+    weight: 9
+    danger: true
+    layout: ["sailboat @ 0 -0.4 0", "anchor @ 2.4 1 0"]
+    npcs: [{mob: drowned, at: -2.2 -1.4 20, hostile: true}, {mob: drowned, at: 1.6 -2 -10, hand: fishing_rod, hostile: true}]
+    lines: {ambush: ["甲板上的人慢慢轉過頭來。海草從帽子裡掉出來。 | The crew slowly turn their heads. Seaweed falls from a hat."]}
+    see: ["船上的人站著不動，衣服一直在滴水。 | The crew stand still. Their clothes will not stop dripping."]
+  turtle:
+    name: "海龜的船 | The turtles' boat"
+    weight: 11
+    layout: ["rowboat @ 0 -0.4 0"]
+    npcs: [{mob: turtle, at: -1.4 1.5 160, name: "船長 | Captain", lines: ["牠走了很久，才走到你面前。沒有什麼事。 | It takes a long time to reach you. It had nothing to say."]}, {mob: turtle, at: 1.2 1.7 -160, baby: true, name: "水手 | Deckhand", lines: ["牠朝著錯的方向努力前進。 | It marches with great effort in the wrong direction."]}]
+    see: ["兩隻海龜看著船，好像在討論要不要換一艘。 | Two turtles study the boat, as if thinking of trading up."]
+  inland:
+    name: "以為還在海上的船長 | A captain at sea, he thinks"
+    weight: 10
+    absurd: true
+    layout: ["sailboat @ 0 -0.4 0", "crab_pots @ 2.6 0.8 -20 70%"]
+    npcs: [{mob: villager, job: fisherman, at: -0.3 -0.4 -90 0.42, name: "船長 | Captain", hat: leather_helmet, lines: ["浪這麼大，你怎麼站得住？ | In waves like these, how are you standing?", "陸地？我找了四十年，沒看過陸地。 | Land? Forty years and I have never seen any land."], trades: ["1 emerald > 1 tropical_fish x2"]}]
+    see: ["船長站在沙灘的船上，對著草地大喊：「左滿舵！」 | From a boat on dry sand, a captain shouts at the grass: hard to port!"]

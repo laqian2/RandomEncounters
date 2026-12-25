@@ -1,0 +1,46 @@
+# 人物池：自由組合的奇遇會從這裡抽人。複製一行改一改，就多一個會出現的人
+# The people pool: free-mix encounters draw from here. Copy a line and change it to add someone new
+# 沒寫 gossip: false 的都會講附近真的有什麼。biomes 是只在這些地方出現
+# gossip: true makes them tell what is really nearby. biomes limits where they appear
+
+people:
+  - {mob: villager, job: cartographer, name: "畫地圖的人 | Map maker", gossip: true, lines: ["這條河昨天不在這裡。……我可能畫反了。 | This river was not here yesterday. ...I may have drawn it backwards.", "空白的地方我都畫貓。 | I draw cats in the blank parts."], trades: ["1 emerald > 2 map x2", "2 emerald > 1 compass x1"]}
+  - {mob: villager, job: farmer, name: "搬家的農夫 | Farmer on the move", gossip: true, lines: ["家當都在這了：一把鋤頭，一個夢想，三顆馬鈴薯。 | All I own: one hoe, one dream, three potatoes.", "我在找一塊不會被雞踩的地。 | I am looking for land no chicken has walked on."], trades: ["1 emerald > 5 carrot x3", "10 potato > 1 emerald x2"]}
+  - {mob: villager, job: butcher, name: "試菜的廚師 | Cook trying recipes", gossip: true, hand: bowl, lines: ["你嘗嘗看。……不要吞，講感想就好。 | Try this. ...Do not swallow, just tell me what you think.", "鹽放太多了。我說的是人生。 | Too much salt. I mean life."], trades: ["1 emerald > 3 cooked_beef x3", "1 emerald > 1 rabbit_stew x1"]}
+  - {mob: villager, job: librarian, name: "寫遊記的作家 | Travel writer", gossip: true, hand: writable_book, lines: ["第一章：我出發了。第二章：我餓了。 | Chapter one: I set out. Chapter two: I am hungry.", "我可以把你寫進去嗎？你會在第七章被吃掉。 | May I put you in the book? You get eaten in chapter seven."], trades: ["1 emerald > 1 writable_book x1", "6 paper > 1 emerald x2"]}
+  - {mob: villager, job: mason, name: "撿石頭的人 | Stone collector", gossip: true, lines: ["這顆跟昨天那顆是兄弟。 | This one is the brother of yesterday's.", "我的背包有四十公斤。都是朋友。 | My pack weighs forty kilos. They are all friends."], trades: ["4 cobblestone > 1 clay_ball x4", "1 emerald > 4 bricks x3"]}
+  - {mob: villager, job: shepherd, name: "織圍巾的人 | Scarf knitter", gossip: true, hand: white_wool, lines: ["織太長了，現在它在織我。 | It got too long. Now it is knitting me.", "這條是給長頸鹿的。我還沒見過長頸鹿。 | This one is for a giraffe. I have not met a giraffe yet."], trades: ["3 string > 1 white_wool x4", "1 emerald > 3 white_wool x3"]}
+  - {mob: villager, job: fletcher, name: "練箭的新手 | Archery beginner", gossip: true, hand: bow, lines: ["我瞄準樹，射中了我的午餐。 | I aimed at the tree and hit my lunch.", "你站在那邊很安全。大概。 | You are safe over there. Probably."], trades: ["8 stick > 1 emerald x2", "1 emerald > 10 arrow x2"]}
+  - {mob: villager, job: cleric, name: "睡不著的僧人 | Sleepless monk", gossip: true, lines: ["我在尋找內心的平靜。你有看到嗎？ | I am looking for inner peace. Have you seen it?", "我發誓三年不說話。今天是第一天。 | I vowed three years of silence. Today is day one."], trades: ["2 emerald > 1 glowstone x2", "1 emerald > 2 candle x3"]}
+  - {mob: villager, job: toolsmith, name: "發明家 | Inventor", gossip: true, lines: ["這台機器可以自動做出一台一樣的機器。問題是第一台。 | This machine builds copies of itself. The trouble is the first one.", "不要碰那個拉桿！……那是拐杖，但還是不要碰。 | Do not touch that lever! ...It is a walking stick, but still."], trades: ["2 iron_ingot > 6 redstone x2", "2 emerald > 1 spyglass x1"]}
+  - {mob: villager, job: fisherman, name: "找海的漁夫 | Fisherman looking for the sea", gossip: true, hand: fishing_rod, lines: ["有人說海往前走就到了。那是六年前。 | They said the sea was straight ahead. That was six years ago."], trades: ["1 emerald > 3 cooked_cod x3"]}
+  - {mob: villager, job: leatherworker, name: "修鞋的人 | Cobbler", gossip: true, lines: ["走路的人都會來找我，跑的人比較晚來，跌倒的人馬上來。 | Walkers come to me. Runners come later. Fallers come at once."], trades: ["3 leather > 1 leather_boots x1", "2 leather > 1 emerald x2"]}
+  - {mob: villager, job: nitwit, name: "什麼都不做的人 | Someone doing nothing", gossip: true, lines: ["我很忙，我在等。等什麼？這就是我在忙的。 | I am busy waiting. For what? That is what I am working out.", "我本來要說一件很重要的事。 | I was about to say something very important."]}
+  - {mob: wandering_trader, name: "賣不掉東西的商人 | Unsuccessful trader", gossip: true, lines: ["這把鏟子只用過一次。挖太深了。 | This shovel was used only once. The hole was too deep.", "打折！……還是打折。……拜託。 | Sale! ...Still on sale. ...Please."], trades: ["1 emerald > 1 flower_pot x2", "1 emerald > 1 blue_orchid x2", "2 emerald > 1 name_tag x1"]}
+  - {mob: wandering_trader, name: "弄丟羊駝的人 | Someone who lost a llama", gossip: true, lines: ["你有看到一隻羊駝嗎？牠帶走了我的全部家當，還有尊嚴。 | Have you seen a llama? It has all my belongings, and my dignity."], trades: ["1 wheat > 1 lead x1", "1 emerald > 1 pumpkin_pie x2"]}
+  - {mob: witch, name: "採藥的女巫 | Witch gathering herbs", gossip: true, biomes: [".*swamp", ".*forest.*", ".*taiga.*", pale_garden], lines: ["下班時間，不施法。 | I am off the clock. No spells.", "這朵蘑菇吃了會看見顏色。不吃也看得到。 | Eat this mushroom and you will see colours. You will without it, too."]}
+  - {mob: villager, job: mason, name: "找水的人 | Someone looking for water", gossip: true, biomes: [desert, ".*badlands", ".*savanna.*"], lines: ["那邊有湖！……沒有。那邊有湖！……也沒有。 | A lake! ...No. A lake! ...Also no."], trades: ["1 water_bucket > 3 emerald x1", "1 emerald > 1 cactus x4"]}
+  - {mob: villager, job: leatherworker, name: "冷到不想講話的人 | Too cold to talk", gossip: true, biomes: ["snowy_.*", "frozen_.*", grove, ice_spikes], lines: ["喀喀喀喀。 | Brrrrr.", "我、我、我很好。 | I, I, I am fine."], trades: ["1 coal > 1 emerald x2", "2 emerald > 1 leather_chestplate x1"]}
+  - {mob: villager, job: shepherd, name: "賞花的人 | Flower watcher", gossip: true, biomes: [cherry_grove, flower_forest, sunflower_plains, meadow], lines: ["不要踩！……不是你，是蜜蜂。 | Do not step there! ...Not you. The bee."], trades: ["1 emerald > 2 pink_petals x4", "1 honey_bottle > 1 emerald x2"]}
+  - {mob: villager, job: cartographer, name: "被鸚鵡吵醒的人 | Woken by parrots", gossip: true, biomes: [".*jungle"], lines: ["牠學我打呼。牠打得比我好。 | It copies my snoring. It is better at it than I am."], trades: ["1 emerald > 3 melon_slice x3", "1 emerald > 2 cocoa_beans x3"]}
+
+# 跟著人一起來的動物  Animals that come along
+pets:
+  - {mob: cat, name: "同行的貓 | Travelling cat", lines: ["牠讓那個人跟著牠。 | It lets that person follow it."]}
+  - {mob: wolf, name: "同行的狗 | Travelling dog", lines: ["尾巴搖得很用力，整隻都在搖。 | The tail wags so hard that the whole dog wags."]}
+  - {mob: donkey, name: "背行李的驢 | Pack donkey", lines: ["牠嘆了口氣。 | It sighs."]}
+  - {mob: goat, name: "不請自來的山羊 | Uninvited goat", lines: ["牠在吃帳篷。 | It is eating the tent."]}
+  - {mob: chicken, name: "會走路的早餐 | Breakfast on legs", lines: ["牠不知道自己叫這個名字。 | It does not know that is its name."]}
+  - {mob: fox, name: "半馴服的狐狸 | Half-tame fox", biomes: [".*taiga.*", grove, "snowy_.*"], lines: ["牠咬著一隻鞋，不還。 | It has a shoe in its mouth and will not give it back."]}
+  - {mob: camel, name: "很高的駱駝 | A very tall camel", biomes: [desert, ".*badlands"], lines: ["牠從很高的地方看著你。 | It looks down at you from a great height."]}
+  - {mob: parrot, name: "愛講話的鸚鵡 | Talkative parrot", biomes: [".*jungle", ".*savanna.*"], gossip: true, lines: ["「你好！再見！你好！」 | \"Hello! Goodbye! Hello!\""]}
+
+# 營地的主人如果是動物（離譜）  When the owners are animals (absurd)
+beasts:
+  - {mob: sheep, name: "一家之主 | Head of the house", lines: ["咩。（請坐） | Baa. (Have a seat)"]}
+  - {mob: pig, name: "掌廚的 | The cook", lines: ["牠看了一眼鍋子，再看一眼自己，決定吃素。 | It looks at the pot, then at itself, and goes vegetarian."]}
+  - {mob: cow, name: "看風景的 | Enjoying the view", lines: ["哞。（這裡的草有層次） | Moo. (This grass has layers)"]}
+  - {mob: goat, name: "爸爸 | Dad", lines: ["牠說帳篷是牠搭的，也是牠吃掉的。 | It says it put up the tent. It also ate it."]}
+  - {mob: chicken, name: "管家 | Housekeeper", lines: ["咕。（請脫鞋） | Cluck. (Shoes off, please)"]}
+  - {mob: rabbit, name: "很緊張的室友 | Nervous roommate", lines: ["牠一直看時鐘。 | It keeps checking the time."]}
+  - {mob: llama, name: "房東 | Landlord", lines: ["牠來收房租。你最好有。 | It is here for the rent. You had better have it."]}

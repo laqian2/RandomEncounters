@@ -1,0 +1,793 @@
+#!/usr/bin/env python3
+"""產生 src/main/resources/parts.yml。改造型請改這裡，再跑 python3 dev/parts.py"""
+import math, os
+OUT = []
+def n(v):
+    s = f"{v:.3f}".rstrip('0').rstrip('.')
+    return '0' if s in ('-0', '') else s
+class Part:
+    def __init__(s, id, foot, note, **k): s.id, s.foot, s.note, s.k, s.p, s.spots = id, foot, note, k, [], []; OUT.append(s)
+    def box(s, b, x, y, z, sx, sy, sz, rx=0, ry=0, rz=0, f=''):
+        l = f"{b} {n(x)} {n(y)} {n(z)} | {n(sx)} {n(sy)} {n(sz)}"
+        if rx or ry or rz: l += f" | {n(rx)} {n(ry)} {n(rz)}"
+        if f: l += ('' if rx or ry or rz else ' | 0 0 0') + ' | ' + f
+        s.p.append(l); return s
+    def item(s, i, x, y, z, size, rx=0, ry=0, rz=0, f=''): return s.box('item:'+i, x, y, z, size, size, size, rx, ry, rz, f)
+    def strip(s, b, a, c, w, t, f='', roll=0):
+        """從 a 到 c 的長條，寬 w、厚 t"""
+        d = [c[i]-a[i] for i in range(3)]; L = math.sqrt(sum(q*q for q in d))
+        ry = math.degrees(math.atan2(d[0], d[2])); rx = -math.degrees(math.asin(max(-1, min(1, d[1]/L))))
+        return s.box(b, *[(a[i]+c[i])/2 for i in range(3)], w, t, L, rx, ry, roll, f)
+    def pole(s, a, c, t=0.09, b='$post[axis=z]', f=''): return s.strip(b, a, c, t, t, f)
+    def spot(s, x, y, z, w, h, *do, once=False): s.spots.append((x, y, z, w, h, do, once)); return s
+
+def disc(p, b, y, w, h, f=''):
+    """正八角形：四塊長方形疊起來"""
+    for i in range(4): p.box(b, 0, y, 0, w, h-0.002*i, w*0.4142, 0, i*45, 0, f)
+
+def bedroll(p, x, z, yaw=0, b='$cloth'):
+    p.box(b, x, 0.08, z, 0.75, 0.14, 1.75, 0, yaw)
+    r = math.radians(yaw); p.box('white_wool', x-math.sin(r)*0.68, 0.19, z-math.cos(r)*0.68, 0.6, 0.12, 0.34, 0, yaw)
+
+# ───────────── 住的地方 ─────────────
+def a_tent(id, note, torn=False):
+    p = Part(id, (1.5, 1.6), note); hw, hi = 1.3, 2.1
+    for sd in (-1, 1):
+        for k in range(2):
+            for z in (-1, 0, 1):
+                if torn and (sd, k, z) in ((1, 1, 1), (1, 1, 0), (-1, 1, -1)): continue
+                t0, t1 = k/2, (k+1)/2
+                a = (sd*hw*t0, hi*(1-t0), z*0.95); c = (sd*hw*t1, hi*(1-t1), z*0.95)
+                if torn and (sd, k, z) == (1, 0, 1): c = (sd*0.42, 1.2, z*0.95+0.1)
+                p.strip('$trim' if z == 0 else '$cloth', a, c, 0.95, 0.06)
+        for e in (-1, 1):
+            if torn and sd == 1 and e == 1: p.pole((1.9, 0.06, 1.7), (0.5, 0.12, 2.6)); continue
+            p.pole((sd*(hw+0.02), 0, e*1.46), (-sd*0.16, hi+0.26, e*1.46))
+    p.box('$post[axis=z]', 0, hi+0.02, 0, 0.09, 0.09, 3.2)
+    if torn:
+        p.box('$trim', 0.95, 0.05, 1.35, 1.0, 0.05, 0.8, 0, 24, 3); p.box('$cloth', -1.35, 0.04, -1.2, 0.7, 0.04, 0.9, 0, -30, -4)
+        p.box('$cloth', 0, 0.35, -1.37, 2.1, 0.7, 0.05)
+    else:
+        for k in range(5): p.box('$trim', 0, hi*(k+0.5)/6, -1.37, 2*hw*(1-(k+1)/6), hi/6, 0.05)
+        p.box('lantern[hanging=true]', 0, hi-0.36, 0.75, 0.5, 0.5, 0.5, f='glow')
+    bedroll(p, -0.42, -0.25); p.spot(-0.42, 0, -0.25, 1.0, 0.5, 'rest')
+    return p
+a_tent('tent_a', 'A 字帳  Ridge tent')
+a_tent('tent_torn', '被抓破的帳篷  Clawed-up tent', True)
+
+p = Part('tent_lean', (1.7, 1.4), '單斜面遮雨布  Lean-to')
+top, front, back = 2.05, 0.85, -1.25
+for i, x in enumerate((-1.2, -0.4, 0.4, 1.2)):
+    b = '$cloth' if i % 2 == 0 else '$trim'
+    p.strip(b, (x, top, front), (x, 1.1, -0.15), 0.8, 0.06); p.strip(b, (x, 1.1, -0.15), (x, 0.02, back), 0.8, 0.06)
+    p.strip(b, (x, top+0.02, front+0.02), (x, top-0.3, front+0.12), 0.8, 0.04)
+for x in (-1.5, 1.5):
+    p.pole((x, 0, front), (x, top+0.18, front), 0.1); p.pole((x, top, front), (x*1.08, 0, front+1.0), 0.03, 'oak_planks')
+p.box('$post[axis=x]', 0, top, front, 3.3, 0.1, 0.1)
+bedroll(p, 0.55, -0.15, 90); p.box('barrel[facing=up]', -1.0, 0.27, -0.1, 0.5, 0.54, 0.5)
+p.spot(0.55, 0, -0.15, 1.3, 0.5, 'rest')
+
+p = Part('tent_cone', (1.9, 1.9), '圓錐獸皮帳  Hide tipi')
+N, R, H, TR = 9, 1.75, 2.75, 0.2
+for i in range(N):
+    a0 = math.pi/2 + 2*math.pi*i/N
+    for k in range(3):
+        if i == 0 and k < 2: continue
+        t0, t1 = k/3, (k+1)/3; r0, r1 = R+(TR-R)*t0, R+(TR-R)*t1
+        w = 2*math.tan(math.pi/N)*(r0*0.72+r1*0.28)
+        p.strip('$trim' if k == 1 else '$cloth', (math.cos(a0)*r1, H*t1, math.sin(a0)*r1), (math.cos(a0)*r0, H*t0, math.sin(a0)*r0), w, 0.06)
+for i in range(5):
+    a = 2*math.pi*(i+0.25)/5; p.pole((math.cos(a)*1.55, 0.1, math.sin(a)*1.55), (-math.cos(a)*0.3, H+0.62, -math.sin(a)*0.3), 0.08)
+# 掀開的門簾
+p.strip('$cloth', (0.5, 1.6, 1.0), (0.95, 0.05, 1.75), 0.5, 0.05)
+bedroll(p, 0, -0.55, 90); p.spot(0, 0, -0.4, 1.4, 0.5, 'rest')
+
+p = Part('hammock', (2.1, 0.9), '吊床和遮陽布  Hammock under a tarp')
+for x in (-1.9, 1.9):
+    p.pole((x, 0, -0.5), (x, 2.3, 0.1), 0.11); p.pole((x, 0, 0.5), (x, 2.3, -0.1), 0.11)
+pts = [(-1.85, 1.45), (-1.25, 0.95), (-0.6, 0.68), (0, 0.6), (0.6, 0.68), (1.25, 0.95), (1.85, 1.45)]
+for i in range(6):
+    a, c = pts[i], pts[i+1]; e = i in (0, 5)
+    p.strip('oak_planks' if e else ('$trim' if i in (2, 3) else '$cloth'), (a[0], a[1], 0), (c[0], c[1], 0), 0.05 if e else 0.85, 0.05)
+p.box('white_wool', -0.98, 0.95, 0, 0.3, 0.14, 0.6, 0, 0, -22)
+p.box('$post[axis=x]', 0, 2.22, 0, 4.1, 0.08, 0.08)
+for sd in (-1, 1):
+    for x in (-0.95, 0.95): p.strip('$cloth' if x*sd > 0 else '$trim', (x, 2.27, 0), (x, 1.78, sd*0.95), 1.9, 0.05)
+p.box('lantern[hanging=true]', 1.45, 1.95, 0, 0.45, 0.45, 0.45, f='glow')
+p.spot(0, 0.4, 0, 1.6, 0.8, 'rest')
+
+p = Part('tent_snow', (1.6, 1.7), '積雪的厚帳  Winter wall tent')
+for sd in (-1, 1):
+    p.box('$cloth', sd*1.3, 0.42, 0, 0.09, 0.84, 2.9)
+    for z in (-0.97, 0, 0.97): p.strip('$trim' if z == 0 else '$cloth', (0, 1.85, z), (sd*1.42, 0.76, z), 0.97, 0.09)
+    p.strip('snow_block', (sd*0.02, 1.93, -0.12), (sd*1.1, 1.1, -0.12), 2.5, 0.1)
+    p.box('snow_block', sd*1.55, 0.1, -0.2, 0.45, 0.22, 2.3, 0, 0, -sd*14)
+    p.box('$cloth', sd*0.82, 0.6, 1.4, 0.95, 1.2, 0.06)
+    p.pole((sd*1.35, 0, 1.44), (-sd*0.14, 2.05, 1.44), 0.09)
+p.box('$cloth', 0, 0.45, -1.42, 2.6, 0.9, 0.06); p.box('$cloth', 0, 1.1, -1.42, 1.9, 0.42, 0.06); p.box('$cloth', 0, 1.5, -1.42, 0.9, 0.42, 0.06)
+p.box('$post[axis=z]', 0, 1.86, 0, 0.1, 0.1, 3.1)
+p.box('lantern[hanging=true]', 0, 1.52, 0.9, 0.5, 0.5, 0.5, f='glow')
+bedroll(p, -0.7, -0.35); bedroll(p, 0.6, -0.35, 0, '$trim'); p.box('polished_andesite', 0.7, 0.22, 0.85, 0.45, 0.44, 0.45); p.strip('polished_andesite', (0.75, 0.4, 0.85), (0.75, 2.2, 0.7), 0.13, 0.13)
+p.spot(-0.7, 0, -0.35, 1.0, 0.5, 'rest'); p.k['smoke'] = (0.75, 2.3, 0.7)
+
+p = Part('tent_dome', (1.6, 1.5), '樹枝和苔蘚的小窩  Branch and moss shelter')
+for z, s in ((-1.1, 0.8), (-0.45, 1.0), (0.2, 1.0), (0.85, 0.9)):
+    P = [(-1.25*s, 0), (-1.05*s, 0.95*s), (0, 1.6*s), (1.05*s, 0.95*s), (1.25*s, 0)]
+    for i in range(4):
+        p.strip('moss_block' if (i+int(z*10)) % 3 else '$leaf', (P[i][0], P[i][1], z), (P[i+1][0], P[i+1][1], z), 0.68, 0.1)
+for z, s in ((1.2, 0.92),):
+    P = [(-1.25*s, 0), (-1.05*s, 0.95*s), (0, 1.62*s), (1.05*s, 0.95*s), (1.25*s, 0)]
+    for i in range(4): p.pole((*P[i], z), (*P[i+1], z), 0.1)
+p.strip('moss_block', (0, 1.15, -1.35), (0, 0, -1.6), 1.7, 0.1)
+bedroll(p, 0, -0.2); p.spot(0, 0, -0.2, 1.0, 0.5, 'rest')
+
+# ───────────── 火 ─────────────
+def fire(p, lit=True, s=1.0):
+    p.box('campfire[lit=%s]' % str(lit).lower(), 0, 0.5*s, 0, s, s, s, f='glow' if lit else '')
+    if lit: p.k['smoke'] = (0, 0.8, 0); p.k['sound'] = 'block.campfire.crackle'
+p = Part('fire_logs', (1.7, 1.5), '營火和圓木  Fire with log seats'); fire(p)
+p.box('$log[axis=x]', 0.1, 0.2, 1.35, 1.4, 0.4, 0.42, 0, 6); p.box('$log[axis=z]', -1.45, 0.2, 0.05, 0.42, 0.4, 1.3, 0, 8); p.box('$log[axis=z]', 1.4, 0.18, -0.1, 0.4, 0.36, 1.1, 0, -12)
+p.spot(0, 0, 0, 1.2, 0.9, 'rest')
+p = Part('fire_spit', (1.2, 1.0), '烤魚的營火  Fish over the fire'); fire(p)
+for x in (-0.8, 0.8): p.pole((x, 0, -0.18), (x, 1.15, 0.05), 0.07); p.pole((x, 0, 0.22), (x, 1.15, -0.02), 0.07)
+p.pole((-1.0, 1.08, 0), (1.0, 1.08, 0), 0.05)
+for x, i in ((-0.42, 'cod'), (0.0, 'salmon'), (0.42, 'cod')): p.item(i, x, 0.86, 0, 0.45, 0, 90, 45)
+p.box('$log[axis=y]', 0.3, 0.22, 1.1, 0.45, 0.44, 0.45); p.spot(0, 0, 0, 1.6, 1.2, 'rest')
+p = Part('fire_stones', (1.2, 1.2), '石圈營火  Stone-ringed fire'); fire(p, s=0.85)
+for i in range(8):
+    a = i*math.pi/4+0.2; p.box(('cobblestone', 'andesite', 'mossy_cobblestone')[i % 3], math.cos(a)*0.72, 0.13, math.sin(a)*0.72, 0.36+0.06*(i % 2), 0.28, 0.32, 0, -math.degrees(a)+8*(i % 3), 6*(i % 2))
+p.spot(0, 0, 0, 1.2, 0.9, 'rest')
+p = Part('fire_cold', (1.2, 1.2), '熄掉的營火  Dead fire'); fire(p, False)
+p.box('black_concrete_powder', 0.1, 0.02, 0.1, 1.3, 0.04, 1.1, 0, 20); p.box('$log[axis=z]', -0.9, 0.12, 0.5, 0.2, 0.2, 0.8, 0, 50); p.box('$log[axis=x]', 0.8, 0.09, 0.8, 0.7, 0.18, 0.18, 0, 30)
+p.spot(0, 0, 0, 1.1, 0.6, 'say 灰燼還有一點溫度。 | The ashes are still a little warm. // 有人用樹枝在灰裡畫了一張笑臉。 | Someone drew a smiley in the ash with a stick.')
+
+# ───────────── 擺設 ─────────────
+p = Part('laundry', (1.4, 0.4), '晾衣繩  Clothesline')
+for x in (-1.3, 1.3): p.pole((x, 0, 0), (x*1.04, 1.75, 0), 0.08); p.strip('$post[axis=x]', (x*1.04-0.2, 1.68, 0), (x*1.04+0.2, 1.68, 0), 0.05, 0.05)
+p.pole((-1.33, 1.65, 0), (0, 1.52, 0), 0.025, 'white_wool'); p.pole((0, 1.52, 0), (1.33, 1.65, 0), 0.025, 'white_wool')
+p.box('$cloth', -0.75, 1.24, 0.02, 0.5, 0.68, 0.03, 6); p.box('$trim', -0.05, 1.18, 0, 0.62, 0.66, 0.03, -8); p.box('light_gray_wool', 0.62, 1.32, 0.02, 0.16, 0.5, 0.03, 5); p.box('light_gray_wool', 0.86, 1.3, 0, 0.16, 0.5, 0.03, -9)
+p.spot(0, 0.8, 0, 1.6, 0.9, 'say 兩隻襪子，花色不一樣。 | Two socks. They do not match. // 還濕濕的，主人應該沒走遠。 | Still damp. The owner cannot be far. // 標籤上寫著：不可漂白，不可丟進岩漿。 | The label says: do not bleach, do not throw in lava.')
+p = Part('fish_rack', (1.0, 0.6), '曬魚架  Drying rack')
+for x in (-0.85, 0.85): p.pole((x, 0, -0.35), (x, 1.5, 0.06), 0.07); p.pole((x, 0, 0.35), (x, 1.5, -0.06), 0.07)
+p.pole((-1.0, 1.4, 0), (1.0, 1.4, 0), 0.06)
+for i, x in enumerate((-0.6, -0.2, 0.2, 0.6)): p.item(('cod', 'salmon', 'tropical_fish', 'cod')[i], x, 1.12, 0, 0.5, 0, 90, 45)
+p.spot(0, 0.7, 0, 1.4, 0.9, 'loot fish', once=True)
+p = Part('map_table', (0.8, 0.6), '地圖桌  Map table')
+p.box('$plank', 0, 0.72, 0, 1.4, 0.08, 0.9)
+for x in (-0.58, 0.58):
+    for z in (-0.34, 0.34): p.pole((x*1.1, 0, z*1.1), (x, 0.7, z), 0.08)
+p.item('filled_map', -0.12, 0.77, 0.02, 0.8, 90, 0, 12); p.item('compass', 0.45, 0.78, 0.2, 0.34, 90, 0, -20); p.box('candle[candles=2,lit=true]', 0.45, 1.01, -0.22, 0.5, 0.5, 0.5, f='glow'); p.item('feather', -0.55, 0.78, -0.25, 0.35, 90, 0, 30)
+p.spot(0, 0, 0, 1.4, 1.1, 'say 地圖上圈了一個地方，旁邊寫「絕對不要再來」。 | A spot is circled: "never coming back here". // 整張地圖拿反了。 | The map is upside down. // 上面畫滿了貓。 | It is covered in drawings of cats.')
+p = Part('woodpile', (0.9, 0.5), '柴堆  Woodpile')
+for r, xs in enumerate(((-0.55, -0.18, 0.19, 0.56), (-0.37, 0.0, 0.37), (-0.18, 0.19))):
+    for i, x in enumerate(xs): p.box('$log[axis=z]', x, 0.17+r*0.32, 0.02*((i*7+r) % 3-1), 0.33, 0.33, 0.95-0.06*((i+r) % 3), 0, 0, 10*((i+r) % 3))
+p.item('iron_axe', 0.0, 1.12, 0.15, 0.65, 0, 0, 150)
+p.spot(0, 0, 0, 1.3, 1.1, 'loot wood', once=True)
+p = Part('supplies', (0.7, 0.6), '補給箱  Supplies')
+p.box('barrel[facing=up]', -0.25, 0.35, -0.1, 0.68, 0.7, 0.68, 0, 12); p.box('barrel[facing=south]', 0.42, 0.24, 0.18, 0.48, 0.48, 0.48, 0, -20); p.item('bread', -0.25, 0.73, -0.1, 0.42, 90, 0, 30); p.box('$cloth', 0.42, 0.51, 0.18, 0.5, 0.05, 0.3, 0, -20)
+p.spot(0, 0, 0, 1.3, 0.9, 'loot camp', 'say 你拿了一點，留了張紙條說謝謝。 | You take a little and leave a thank-you note.', once=True)
+p = Part('backpack', (0.4, 0.4), '背包  Backpack')
+p.box('$cloth', 0, 0.3, 0, 0.5, 0.6, 0.32, -10); p.box('$trim', 0, 0.24, 0.2, 0.34, 0.26, 0.12, -10); p.box('brown_terracotta', 0, 0.57, -0.02, 0.54, 0.14, 0.38, -10); p.box('white_wool', 0, 0.72, -0.05, 0.62, 0.18, 0.18, -10)
+p.spot(0, 0, 0, 0.7, 0.9, 'loot camp', once=True)
+p = Part('diary', (0.4, 0.4), '日記  Diary')
+p.box('$log[axis=y]', 0, 0.22, 0, 0.55, 0.44, 0.55, 0, 20); p.item('writable_book', 0, 0.47, 0, 0.42, 90, 0, 25); p.box('candle[candles=1,lit=true]', 0.17, 0.62, -0.15, 0.36, 0.36, 0.36, f='glow')
+p.spot(0, 0, 0, 0.8, 0.8, 'book diary', once=True)
+p = Part('lamp_post', (0.4, 0.4), '掛燈的樹枝  Lantern on a branch')
+p.pole((0, 0, 0), (0.05, 1.9, 0), 0.1); p.pole((0.05, 1.85, 0), (0.55, 2.0, 0), 0.07); p.box('lantern[hanging=true]', 0.48, 1.66, 0, 0.6, 0.6, 0.6, f='glow'); p.box('cobblestone', 0, 0.08, 0, 0.36, 0.18, 0.34, 0, 25)
+p = Part('stool_table', (0.8, 0.6), '樹墩餐桌  Stump table')
+p.box('$log[axis=y]', 0, 0.28, 0, 0.7, 0.56, 0.7, 0, 15); p.box('$log[axis=y]', -0.75, 0.17, 0.2, 0.36, 0.34, 0.36); p.box('$log[axis=y]', 0.72, 0.17, 0.25, 0.36, 0.34, 0.36, 0, 30)
+p.item('mushroom_stew', -0.12, 0.72, 0.1, 0.36, 0, 20); p.item('bread', 0.16, 0.58, -0.1, 0.34, 90, 0, 40)
+p = Part('rug', (1.0, 0.8), '地墊  Rug')
+p.box('$cloth', 0, 0.02, 0, 1.8, 0.04, 1.2); p.box('$trim', 0, 0.035, 0, 1.4, 0.03, 0.85); p.box('$cloth', 0, 0.045, 0, 0.9, 0.03, 0.4)
+p.item('book', 0.3, 0.075, 0.1, 0.35, 90, 0, 35)
+p = Part('claw_marks', (1.0, 0.8), '抓痕和碎布  Claw marks')
+for i in range(3): p.box('coarse_dirt', -0.3+i*0.28, 0.02, 0.0+i*0.05, 0.1, 0.04, 1.3, 0, 14)
+p.box('$cloth', 0.7, 0.04, -0.4, 0.4, 0.04, 0.3, 0, 40, 5); p.item('bone', 0.6, 0.05, 0.4, 0.45, 90, 0, 10)
+p.spot(0, 0, 0, 1.4, 0.3, 'say 抓痕很新。你最好小聲一點。 | The marks are fresh. Better keep quiet.')
+p = Part('footprints', (0.6, 1.6), '腳印  Footprints')
+for i in range(5): p.box('coarse_dirt', 0.2 if i % 2 else -0.2, 0.015, 1.4-i*0.7, 0.2, 0.03, 0.34, 0, 6 if i % 2 else -8)
+p = Part('sleep_mask_tent', (1.0, 0.5), '門口的拖鞋和鬧鐘  Slippers and a clock')
+p.box('pink_wool', -0.22, 0.07, 0, 0.18, 0.12, 0.36, 0, 8); p.box('pink_wool', 0.05, 0.07, 0.04, 0.18, 0.12, 0.36, 0, -10); p.box('$log[axis=y]', 0.62, 0.16, 0, 0.36, 0.32, 0.36); p.item('clock', 0.62, 0.48, 0.02, 0.34)
+p.spot(0, 0, 0, 1.2, 0.7, 'say 鬧鐘設在十年後。 | The alarm is set for ten years from now.')
+
+# ───────────── 貨車 ─────────────
+def wheel(p, x, y, z, r=0.36, spin=False, ry=0):
+    f = 'spin' if spin else ''
+    p.box('$dark', x, y, z, r*1.55, r*1.55, 0.09, 0, ry, 0, f); p.box('$dark', x, y, z+0.004, r*1.55, r*1.55, 0.09, 0, ry, 45, f); p.box('$post[axis=z]', x, y, z+0.01, 0.16, 0.16, 0.16, 0, ry, 0, f)
+def wagon(id, note, cover, spin=(), lost=(), foot=(2.1, 1.2)):
+    p = Part(id, foot, note)
+    for i in (-1, 0, 1): p.box('$plank', i*0.95, 0.74, 0, 0.95, 0.12, 1.5)
+    for sd in (-1, 1): p.box('$dark', 0, 0.98, sd*0.74, 2.85, 0.36, 0.07)
+    for sd in (-1, 1): p.box('$dark', sd*1.4, 0.94, 0, 0.07, 0.3, 1.45)
+    w = 0
+    for x in (-0.95, 0.95):
+        p.box('$post[axis=z]', x, 0.42, 0, 0.1, 0.1, 1.75)
+        for z in (-0.86, 0.86):
+            if w not in lost: wheel(p, x, 0.42, z, spin=w in spin)
+            w += 1
+    p.pole((1.4, 0.6, 0.3), (2.6, 0.5, 0.12), 0.09); p.pole((1.4, 0.6, -0.3), (2.6, 0.5, -0.12), 0.09)
+    cover(p); return p
+def canvas(p):
+    P = [(-0.74, 1.12), (-0.68, 1.72), (-0.34, 2.12), (0.34, 2.12), (0.68, 1.72), (0.74, 1.12)]
+    for j, x in enumerate((-0.95, 0, 0.95)):
+        for i in range(5): p.strip('$trim' if j == 1 else '$cloth', (x, P[i][1], P[i][0]), (x, P[i+1][1], P[i+1][0]), 0.95, 0.05)
+def hay(p):
+    for x, y, z, r in ((-0.8, 1.15, 0.2, 5), (0.1, 1.2, -0.2, -8), (0.85, 1.1, 0.15, 12), (-0.3, 1.7, 0, 20)): p.box('hay_block', x, y, z, 0.85, 0.65, 0.8, 0, r)
+def barrels(p):
+    for x in (-0.95, -0.15, 0.65): p.box('barrel[facing=south]', x, 1.14, 0, 0.7, 0.7, 1.1)
+    for x in (-0.55, 0.25): p.box('barrel[facing=south]', x, 1.76, 0, 0.7, 0.66, 1.05)
+    p.pole((-1.3, 1.5, 0.4), (1.0, 1.5, 0.4), 0.04, 'white_wool')
+def vardo(p):
+    p.box('$cloth', -0.05, 1.5, 0, 2.5, 0.95, 1.35); p.box('$trim', -0.05, 1.18, 0, 2.54, 0.12, 1.39); p.box('$trim', -0.05, 1.92, 0, 2.54, 0.1, 1.39)
+    for sd in (-1, 1): p.strip('$dark', (-0.05, 2.38, 0), (-0.05, 1.98, sd*0.92), 2.9, 0.07)
+    p.box('$plank', -0.05, 2.12, 0, 2.5, 0.3, 0.7)
+    for sd in (-1, 1): p.box('shroomlight', -0.3, 1.58, sd*0.68, 0.42, 0.36, 0.05, f='glow'); p.box('$dark', -0.3, 1.58, sd*0.7, 0.05, 0.38, 0.05)
+    p.box('$dark', 1.21, 1.5, 0, 0.05, 0.85, 0.55); p.box('lantern[hanging=true]', 1.4, 1.78, 0.45, 0.4, 0.4, 0.4, f='glow')
+wagon('wagon_cover', '有布篷的貨車  Covered wagon', canvas, spin=(1,)); wagon('wagon_hay', '乾草車  Hay cart', hay, spin=(3,)); wagon('wagon_barrel', '酒桶車  Barrel cart', barrels, spin=(1,), lost=(3,)); wagon('wagon_vardo', '彩繪篷車  Painted caravan', vardo, spin=(3,), lost=(1,))
+wagon('wagon_open', '空板車  Open cart', lambda p: p.box('$cloth', -0.9, 0.84, 0, 0.8, 0.08, 1.3))
+p = Part('sled', (1.9, 0.9), '雪橇  Sled')
+for z in (-0.5, 0.5):
+    p.box('$dark', -0.1, 0.09, z, 2.6, 0.09, 0.1); p.pole((1.2, 0.09, z), (1.6, 0.5, z), 0.09, '$dark')
+    for x in (-0.9, 0, 0.9): p.box('$post[axis=y]', x, 0.25, z, 0.07, 0.3, 0.07)
+for z in (-0.4, 0, 0.4): p.box('$plank', -0.05, 0.42, z, 2.4, 0.07, 0.34)
+p.box('barrel[facing=up]', -0.75, 0.76, 0, 0.62, 0.62, 0.62); p.box('$cloth', 0.15, 0.62, 0, 0.9, 0.34, 0.8, 0, 6); p.box('$trim', 0.15, 0.81, 0, 0.12, 0.05, 0.84, 0, 6); p.box('snow_block', -0.75, 1.1, 0, 0.66, 0.08, 0.66); p.box('$post[axis=y]', -1.3, 0.85, 0.42, 0.07, 0.9, 0.07); p.box('$post[axis=y]', -1.3, 0.85, -0.42, 0.07, 0.9, 0.07); p.box('$post[axis=z]', -1.3, 1.28, 0, 0.08, 0.08, 1.0)
+p = Part('loose_wheel', (0.5, 0.5), '滾掉的輪子  Lost wheel'); wheel(p, 0, 0.12, 0); p.p = []
+p.box('$dark', 0, 0.12, 0, 0.62, 0.62, 0.09, 82); p.box('$dark', 0, 0.12, 0, 0.62, 0.62, 0.092, 82, 0, 45); p.box('$post[axis=z]', 0, 0.14, 0, 0.16, 0.16, 0.18, 82)
+def cargo(id, note, *pieces):
+    p = Part(id, (0.4, 0.4), note)
+    for q in pieces: p.box(*q[:-1], f=q[-1]) if isinstance(q[-1], str) and len(q) > 8 else p.box(*q)
+    p.spot(0, 0, 0, 0.9, 0.8, 'cargo')
+cargo('cargo_barrel', '滾出來的木桶  Spilled barrel', ('barrel[facing=south]', 0, 0.28, 0, 0.56, 0.56, 0.56, 0, 25, 18))
+cargo('cargo_melon', '西瓜  Melon', ('melon', 0, 0.24, 0, 0.48, 0.48, 0.48, 8, 30, 12))
+cargo('cargo_pumpkin', '南瓜  Pumpkin', ('pumpkin', 0, 0.25, 0, 0.5, 0.5, 0.5, 0, 50, 9), ('pumpkin', 0.3, 0.14, 0.3, 0.28, 0.28, 0.28, 0, 10))
+cargo('cargo_sack', '麻布袋  Sack', ('$trim', 0, 0.22, 0, 0.5, 0.44, 0.4, 0, 15, 6), ('$trim', 0.03, 0.48, 0, 0.22, 0.14, 0.2, 0, 15, 14), ('brown_terracotta', 0.03, 0.43, 0, 0.24, 0.05, 0.22, 0, 15, 12))
+cargo('cargo_books', '一疊書  Books', ('bookshelf', 0, 0.2, 0, 0.5, 0.4, 0.4, 0, 35), ('red_terracotta', 0.05, 0.44, 0, 0.34, 0.08, 0.26, 0, 60), ('green_terracotta', 0.02, 0.52, 0, 0.3, 0.07, 0.24, 0, 20))
+cargo('cargo_pots', '花盆  Flower pots', ('potted_oxeye_daisy', -0.1, 0.45, 0, 0.9, 0.9, 0.9, 0, 10), ('potted_fern', 0.28, 0.12, 0.2, 0.7, 0.7, 0.7, 0, 0, 80))
+
+# ───────────── 湯鍋 ─────────────
+def ladle(p, x, y, z): p.pole((x, y, z), (x+0.28, y+0.62, z+0.1), 0.05)
+p = Part('pot_tripod', (1.0, 1.0), '三腳架吊鍋  Tripod pot'); fire(p, s=0.9)
+for i in range(3):
+    a = math.pi/2+i*2*math.pi/3+0.5; p.pole((math.cos(a)*0.95, 0, math.sin(a)*0.95), (-math.cos(a)*0.08, 2.05, -math.sin(a)*0.08), 0.07)
+p.pole((0, 1.95, 0), (0, 1.25, 0), 0.03, 'iron_block'); p.box('cauldron', 0, 0.98, 0, 0.72, 0.72, 0.72); p.box('$soup', 0, 1.22, 0, 0.6, 0.04, 0.6, f='soup'); ladle(p, 0.15, 1.15, 0)
+p.spot(0, 0, 0, 1.2, 1.5, 'cook')
+p = Part('pot_big', (1.2, 1.1), '石灶大鍋  Big pot on a stone hearth')
+for i, (x, z) in enumerate(((-0.55, 0.0), (0.55, 0.0), (0, -0.55), (-0.5, -0.45), (0.5, -0.45), (-0.5, 0.42), (0.5, 0.42))): p.box(('cobblestone', 'mossy_cobblestone', 'andesite')[i % 3], x, 0.24, z, 0.44, 0.48, 0.44, 0, i*23)
+p.box('campfire[lit=true]', 0, 0.35, 0.05, 0.7, 0.7, 0.7, f='glow'); p.box('cauldron', 0, 0.98, 0, 1.15, 1.0, 1.15); p.box('$soup', 0, 1.33, 0, 1.0, 0.04, 1.0, f='soup'); ladle(p, 0.25, 1.25, 0.1); p.box('$plank', 1.02, 0.32, 0.1, 0.4, 0.06, 0.9); p.box('$log[axis=y]', 1.02, 0.15, 0.1, 0.3, 0.3, 0.3)
+p.k['smoke'] = (0, 1.4, 0); p.k['sound'] = 'block.campfire.crackle'; p.spot(0, 0, 0, 1.4, 1.5, 'cook')
+p = Part('pot_witch', (1.0, 1.0), '巫婆鍋  Witch kettle')
+p.box('soul_campfire[lit=true]', 0, 0.42, 0, 0.85, 0.85, 0.85, f='glow'); p.box('cauldron', 0, 0.8, 0, 0.95, 0.85, 0.95); p.box('$soup', 0, 1.1, 0, 0.8, 0.04, 0.8, f='soup')
+for x, z, r in ((-0.85, 0.3, 0), (0.85, -0.2, 40)): p.box('purple_terracotta', x, 0.2, z, 0.3, 0.4, 0.3, 0, r); p.box('candle[candles=3,lit=true]', x, 0.65, z, 0.5, 0.5, 0.5, f='glow')
+p.item('spider_eye', 0.7, 0.03, 0.7, 0.35, 90); p.item('red_mushroom', -0.6, 0.2, 0.8, 0.4); ladle(p, 0.2, 1.05, 0)
+p.k['smoke'] = (0, 1.2, 0); p.spot(0, 0, 0, 1.2, 1.4, 'cook')
+p = Part('pot_stall', (1.6, 1.2), '湯攤子  Soup stall'); 
+for x in (-1.4, 1.4):
+    p.pole((x, 0, 0.85), (x, 2.0, 0.85), 0.1); p.pole((x, 0, -0.75), (x, 2.4, -0.75), 0.1)
+for i, x in enumerate((-1.2, -0.6, 0, 0.6, 1.2)):
+    b = '$trim' if i % 2 else '$cloth'; p.strip(b, (x, 2.42, -0.85), (x, 1.95, 1.05), 0.6, 0.06); p.box(b, x, 1.82, 1.06, 0.6, 0.26, 0.04)
+p.box('$plank', 0, 0.86, 0.75, 2.9, 0.1, 0.6); p.box('$dark', 0, 0.42, 0.8, 2.7, 0.8, 0.08)
+p.box('cauldron', -0.55, 0.95, -0.15, 0.8, 0.75, 0.8); p.box('campfire[lit=true]', -0.55, 0.4, -0.15, 0.7, 0.7, 0.7, f='glow'); p.box('$soup', -0.55, 1.21, -0.15, 0.68, 0.04, 0.68, f='soup')
+for x in (0.3, 0.65, 1.0): p.item('bowl', x, 1.02, 0.8, 0.34, 20)
+p.box('lantern[hanging=true]', 0.7, 1.72, 0.9, 0.45, 0.45, 0.45, f='glow'); p.k['smoke'] = (-0.55, 1.4, -0.15); p.spot(-0.4, 0, 0.1, 1.5, 1.6, 'cook')
+p = Part('pot_clay', (1.0, 1.0), '陶甕土灶  Clay oven pot')
+for i in range(8):
+    a = i*math.pi/4; p.box('terracotta' if i % 2 else 'brown_terracotta', math.cos(a)*0.5, 0.3, math.sin(a)*0.5, 0.44, 0.6, 0.3, 0, 90-math.degrees(a), 0) if i != 2 else None
+p.box('campfire[lit=true]', 0, 0.3, 0, 0.6, 0.6, 0.6, f='glow'); p.box('terracotta', 0, 0.9, 0, 0.7, 0.55, 0.7); p.box('terracotta', 0, 0.9, 0, 0.7, 0.5, 0.7, 0, 45); p.box('orange_terracotta', 0, 1.2, 0, 0.56, 0.1, 0.56, 0, 20); p.box('$soup', 0, 1.26, 0, 0.44, 0.03, 0.44, 0, 20, 0, 'soup')
+p.box('terracotta', 0.9, 0.2, 0.45, 0.3, 0.4, 0.3, 0, 20); p.box('terracotta', 0.9, 0.44, 0.45, 0.18, 0.1, 0.18, 0, 20); p.k['smoke'] = (0, 1.35, 0); p.spot(0, 0, 0, 1.2, 1.4, 'cook')
+p = Part('spice_rack', (0.7, 0.4), '香料架  Herb rack')
+for x in (-0.6, 0.6): p.pole((x, 0, 0), (x, 1.5, 0), 0.07)
+p.pole((-0.7, 1.42, 0), (0.7, 1.42, 0), 0.06)
+for i, x in enumerate((-0.42, -0.14, 0.14, 0.42)): p.item(('beetroot', 'dried_kelp', 'carrot', 'wheat')[i], x, 1.18, 0, 0.42, 0, 0, (180, 0, 135, 180)[i])
+p.spot(0, 0.7, 0, 1.0, 0.8, 'loot herbs', once=True)
+p = Part('veg_crate', (0.6, 0.5), '一箱菜  Vegetable crate')
+p.box('composter', 0, 0.3, 0, 0.8, 0.6, 0.7, 0, 10)
+for x, z, i, r in ((-0.18, 0.05, 'carrot', 30), (0.1, -0.1, 'potato', 0), (0.2, 0.12, 'beetroot', -40), (-0.05, -0.15, 'carrot', 80)): p.item(i, x, 0.6, z, 0.38, 60, r, 0)
+p.spot(0, 0, 0, 0.9, 0.8, 'loot herbs', once=True)
+
+# ───────────── 神龕 ─────────────
+p = Part('shrine_wood', (1.0, 1.0), '木造小祠  Wooden shrine')
+p.box('cobblestone', 0, 0.15, 0, 1.6, 0.3, 1.4); p.box('stone_bricks', 0, 0.36, 0, 1.2, 0.14, 1.1)
+for x in (-0.42, 0.42):
+    for z in (-0.34, 0.34): p.box('$post[axis=y]', x, 0.85, z, 0.1, 0.86, 0.1)
+p.box('$plank', 0, 0.85, -0.36, 0.8, 0.8, 0.06); p.box('$plank', 0, 0.47, 0, 0.95, 0.07, 0.8)
+for sd in (-1, 1): p.strip('$dark', (0, 1.72, 0), (sd*0.82, 1.2, 0), 1.3, 0.09); p.strip('$dark', (sd*0.7, 1.26, 0), (sd*0.98, 1.2, 0), 1.36, 0.08)
+p.box('$post[axis=z]', 0, 1.74, 0, 0.14, 0.12, 1.42); p.box('$dark', 0, 1.35, -0.2, 0.6, 0.3, 0.5)
+p.box('white_wool', 0, 1.14, 0.42, 0.8, 0.06, 0.05); p.box('white_wool', -0.2, 1.02, 0.42, 0.1, 0.2, 0.02, 0, 0, 8); p.box('white_wool', 0.2, 1.02, 0.42, 0.1, 0.2, 0.02, 0, 0, -8)
+p.box('candle[candles=1,lit=true]', -0.25, 0.75, 0.15, 0.5, 0.5, 0.5, f='glow'); p.box('potted_azalea_bush', 0.24, 0.72, 0.1, 0.45, 0.45, 0.45)
+p.spot(0, 0, 0, 1.6, 1.9, 'offer')
+p = Part('shrine_stone', (0.8, 0.8), '石燈龕  Stone lantern shrine')
+p.box('mossy_cobblestone', 0, 0.12, 0, 1.2, 0.24, 1.2, 0, 8); p.box('stone_bricks', 0, 0.32, 0, 0.8, 0.18, 0.8, 0, 8); p.box('andesite', 0, 0.78, 0, 0.36, 0.76, 0.36, 0, 8); p.box('stone_bricks', 0, 1.2, 0, 0.72, 0.12, 0.72, 0, 8)
+for x in (-0.24, 0.24):
+    for z in (-0.24, 0.24): p.box('andesite', x*0.99-z*0.14, 1.45, z*0.99+x*0.14, 0.13, 0.4, 0.13, 0, 8)
+p.box('lantern', 0, 1.6, 0, 0.7, 0.7, 0.7, f='glow'); p.box('mossy_stone_bricks', 0, 1.72, 0, 0.98, 0.14, 0.98, 0, 8); p.box('stone_bricks', 0, 1.86, 0, 0.66, 0.14, 0.66, 0, 8); p.box('andesite', 0, 2.0, 0, 0.3, 0.16, 0.3, 0, 8); p.box('moss_carpet', 0.2, 2.19, 0.4, 0.45, 0.8, 0.22, 0, 8)
+p.spot(0, 0, 0, 1.2, 2.0, 'offer')
+p = Part('shrine_stump', (1.0, 1.0), '老樹墩祭壇  Old stump altar')
+p.box('$log[axis=y]', 0, 0.42, 0, 1.0, 0.84, 1.0, 0, 12); p.box('$log[axis=y]', 0, 0.4, 0, 1.0, 0.8, 1.0, 0, 57)
+for i in range(5): a = i*2*math.pi/5+0.4; p.strip('$log[axis=z]', (math.cos(a)*0.5, 0.3, math.sin(a)*0.5), (math.cos(a)*1.05, 0.0, math.sin(a)*1.05), 0.26, 0.24)
+p.box('moss_block', 0.05, 0.86, -0.05, 0.75, 0.05, 0.65, 0, 30)
+for x, z, c in ((-0.32, -0.2, 3), (0.34, -0.25, 2), (0.3, 0.3, 1)): p.box(f'white_candle[candles={c},lit=true]', x, 1.17, z, 0.6, 0.6, 0.6, f='glow')
+p.box('red_mushroom', -0.62, 0.62, 0.35, 0.5, 0.5, 0.5); p.item('amethyst_shard', 0, 1.02, 0.02, 0.4, 0, 20, 0); p.spot(0, 0, 0, 1.4, 1.4, 'offer')
+p = Part('shrine_well', (1.0, 1.0), '許願井  Wishing well')
+for i in range(8): a = i*math.pi/4; p.box(('cobblestone', 'mossy_cobblestone', 'stone_bricks')[i % 3], math.cos(a)*0.72, 0.36, math.sin(a)*0.72, 0.62, 0.72, 0.3, 0, 90-math.degrees(a))
+p.box('cyan_concrete', 0, 0.42, 0, 1.1, 0.05, 1.1, 0, 22)
+for x in (-0.85, 0.85): p.box('$post[axis=y]', x, 1.05, 0, 0.12, 2.1, 0.12)
+p.box('$post[axis=x]', 0, 1.6, 0, 1.8, 0.12, 0.12)
+for sd in (-1, 1): p.strip('$dark', (0, 2.45, 0), (0, 2.0, sd*0.75), 2.2, 0.08)
+p.pole((0, 1.6, 0), (0, 1.15, 0), 0.03, 'white_wool'); p.box('barrel[facing=up]', 0, 1.0, 0, 0.3, 0.3, 0.3); p.spot(0, 0, 0, 1.8, 1.3, 'offer')
+p = Part('shrine_cairn', (0.8, 0.8), '疊石堆  Balanced stones')
+for i, (s, h, b) in enumerate(((1.1, 0.4, 'stone'), (0.86, 0.34, 'andesite'), (0.7, 0.3, 'mossy_cobblestone'), (0.5, 0.26, 'diorite'), (0.36, 0.22, 'stone'), (0.2, 0.16, 'andesite'))):
+    y = sum((0.4, 0.34, 0.3, 0.26, 0.22, 0.16)[:i])+h/2; p.box(b, 0.05*((i*2) % 3-1), y, 0.04*((i*5) % 3-1), s, h, s*0.86, 0, i*37, (3, -4, 2, -3, 4, 0)[i])
+p.pole((-0.7, 0, 0.1), (-0.55, 1.6, 0), 0.05)
+for i, b in enumerate(('$cloth', 'white_wool', '$trim')): p.box(b, -0.42+i*0.02, 1.45-i*0.26, 0.02, 0.3-0.03*i, 0.2, 0.02, 0, 10*i, -8)
+p.spot(0, 0, 0, 1.2, 1.8, 'offer')
+p = Part('shrine_sand', (0.9, 0.9), '砂岩小神殿  Sandstone shrine')
+p.box('smooth_sandstone', 0, 0.12, 0, 1.6, 0.24, 1.6); p.box('cut_sandstone', 0, 0.34, 0, 1.2, 0.2, 1.2)
+for x in (-0.45, 0.45):
+    for z in (-0.45, 0.45): p.box('smooth_sandstone', x, 0.9, z, 0.2, 0.92, 0.2)
+p.box('chiseled_sandstone', 0, 1.45, 0, 1.3, 0.2, 1.3); p.box('smooth_sandstone', 0, 1.6, 0, 0.9, 0.14, 0.9); p.box('orange_terracotta', 0, 1.73, 0, 0.5, 0.14, 0.5); p.box('chiseled_sandstone', 0, 0.64, -0.1, 0.45, 0.4, 0.45); p.box('candle[candles=4,lit=true]', 0, 1.12, -0.1, 0.55, 0.55, 0.55, f='glow'); p.box('red_sand', 0.7, 0.1, 0.75, 0.8, 0.2, 0.6, 0, 20, 8); p.spot(0, 0, 0, 1.4, 1.8, 'offer')
+p = Part('shrine_chicken', (0.9, 0.9), '雞神像  The Chicken Idol')
+p.box('stone_bricks', 0, 0.2, 0, 1.4, 0.4, 1.4); p.box('chiseled_stone_bricks', 0, 0.55, 0, 0.9, 0.35, 0.9)
+p.box('quartz_block', 0, 1.15, -0.02, 0.56, 0.5, 0.72); p.box('quartz_block', 0, 1.6, 0.36, 0.36, 0.56, 0.28); p.box('gold_block', 0, 1.62, 0.56, 0.36, 0.13, 0.18); p.box('red_terracotta', 0, 1.49, 0.53, 0.14, 0.16, 0.1); p.box('red_terracotta', 0, 1.93, 0.34, 0.08, 0.14, 0.26)
+for x in (-1, 1): p.box('quartz_block', x*0.32, 1.17, -0.02, 0.09, 0.38, 0.56); p.box('gold_block', x*0.14, 0.81, 0.02, 0.07, 0.2, 0.07); p.box('black_concrete', x*0.182, 1.72, 0.4, 0.02, 0.08, 0.08)
+for x, c in ((-0.55, 2), (0.55, 3)): p.box(f'candle[candles={c},lit=true]', x, 0.65, 0.5, 0.5, 0.5, 0.5, f='glow')
+p.spot(0, 0, 0, 1.4, 2.0, 'offer')
+p = Part('flower_ring', (1.1, 0.6), '供花  Flower offerings')
+for i, (x, z, b) in enumerate(((-0.8, 0, 'potted_poppy'), (-0.3, 0.25, 'potted_oxeye_daisy'), (0.3, 0.2, 'potted_blue_orchid'), (0.8, -0.05, 'potted_cornflower'))): p.box(b, x, 0.4, z, 0.8, 0.8, 0.8, 0, i*20)
+p = Part('stone_path', (0.5, 1.4), '踏石  Stepping stones')
+for i in range(4): p.box(('stone', 'andesite', 'mossy_cobblestone', 'stone')[i], 0.12*(-1)**i, 0.03, 1.1-i*0.72, 0.5, 0.06, 0.4, 0, (i*41) % 60-25)
+p = Part('incense', (0.4, 0.4), '香爐  Incense bowl')
+p.box('polished_andesite', 0, 0.14, 0, 0.4, 0.28, 0.4); p.box('sand', 0, 0.29, 0, 0.32, 0.03, 0.32)
+for x in (-0.07, 0, 0.07): p.box('red_terracotta', x, 0.44, 0.02*x, 0.02, 0.3, 0.02, x*60)
+p.k['smoke'] = (0, 0.6, 0)
+
+# ───────────── 野餐 ─────────────
+def picnic(id, note, *food):
+    p = Part(id, (1.4, 1.1), note)
+    for i in range(4):
+        for j in range(3):
+            if (i+j) % 2 == 0: p.box('$cloth', -0.975+i*0.65, 0.045, -0.65+j*0.65, 0.65, 0.03, 0.65)
+    p.box('$trim', 0, 0.025, 0, 2.6, 0.04, 1.95)
+    for f in food: p.item(*f)
+    p.box('composter', 0.95, 0.27, -0.6, 0.55, 0.46, 0.45, 0, 15); p.box('$plank', 0.95, 0.52, -0.6, 0.6, 0.05, 0.5, 0, 15, 12)
+    p.spot(0, 0, 0, 1.8, 0.5, 'steal'); return p
+picnic('picnic_classic', '野餐布  Picnic blanket', ('cake', 0, 0.3, 0, 0.55, 0, 15), ('bread', -0.7, 0.08, 0.3, 0.4, 90, 0, 30), ('apple', 0.45, 0.08, 0.35, 0.32, 90), ('rotten_flesh', -0.5, 0.08, -0.4, 0.42, 90, 0, 60), ('bone', 0.3, 0.08, -0.4, 0.42, 90))
+picnic('picnic_tea', '下午茶  Tea party', ('cookie', -0.3, 0.08, 0.2, 0.3, 90), ('cookie', -0.1, 0.09, 0.3, 0.3, 90, 0, 40), ('potion', 0.4, 0.25, 0, 0.4, 0, 30), ('sweet_berries', -0.6, 0.08, -0.3, 0.36, 90), ('honey_bottle', 0.05, 0.25, -0.3, 0.4))
+picnic('picnic_feast', '大餐  Big feast', ('cooked_chicken', 0, 0.1, 0.1, 0.55, 90), ('pumpkin_pie', -0.65, 0.09, 0.25, 0.45, 90, 0, 20), ('cooked_beef', 0.6, 0.09, 0.3, 0.45, 90, 0, -30), ('melon_slice', -0.4, 0.09, -0.4, 0.38, 90), ('golden_carrot', 0.3, 0.09, -0.35, 0.35, 90))
+p = Part('parasol', (0.9, 0.9), '洋傘  Parasol')
+p.pole((0, 0, 0), (0.12, 2.3, 0), 0.07)
+for i in range(8): a = i*math.pi/4; p.strip('$cloth' if i % 2 else '$trim', (0.12+math.cos(a)*0.1, 2.32, math.sin(a)*0.1), (0.12+math.cos(a)*0.98, 1.98, math.sin(a)*0.98), 0.58, 0.04)
+p.box('$plank', 0.12, 2.38, 0, 0.12, 0.12, 0.12)
+p = Part('guitar', (0.5, 0.4), '靠著圓木的吉他  Guitar on a log')
+p.box('$log[axis=x]', 0, 0.2, -0.15, 1.1, 0.4, 0.4); p.box('orange_terracotta', 0, 0.3, 0.17, 0.36, 0.32, 0.1, -18); p.box('orange_terracotta', 0, 0.55, 0.1, 0.28, 0.24, 0.1, -18); p.box('$dark', 0, 0.86, 0.0, 0.07, 0.5, 0.05, -18); p.box('black_concrete', 0, 0.4, 0.2, 0.11, 0.11, 0.03, -18)
+p.spot(0, 0, 0, 1.0, 1.0, 'sound block.note_block.guitar', 'say 走音了。大家都看著你。 | Out of tune. Everyone is looking at you. // 你彈了一小段，有根骨頭跟著打拍子。 | You strum a little. A bone taps along.')
+p = Part('bones_game', (0.6, 0.5), '骨頭保齡球  Bone bowling')
+for i, (x, z) in enumerate(((0, 0.25), (-0.18, 0), (0.18, 0), (-0.36, -0.25), (0, -0.25), (0.36, -0.25))): p.box('bone_block[axis=y]', x, 0.16, z, 0.1, 0.32, 0.1)
+p.box('polished_blackstone', 0.1, 0.13, 0.62, 0.25, 0.25, 0.25, 20, 45)
+
+# ───────────── 迷你村 ─────────────
+def tiny_house(id, note, wall, base, roof, w=0.9, d=0.75, h=0.5, chimney=True, tower=False):
+    p = Part(id, (w/2+0.15, d/2+0.15), note)
+    p.box(base, 0, 0.06, 0, w+0.06, 0.12, d+0.06); p.box(wall, 0, 0.12+h/2, 0, w, h, d)
+    for x in (-1, 1):
+        for z in (-1, 1): p.box('$post[axis=y]', x*w/2, 0.12+h/2, z*d/2, 0.09, h, 0.09)
+    y = 0.12+h; r = w*0.42
+    for sd in (-1, 1): p.strip(roof, (0, y+r, 0), (sd*(w/2+0.12), y-0.06, 0), d+0.22, 0.07)
+    p.box(wall, 0, y+r*0.2, 0, w*0.72, r*0.4, d-0.02); p.box(wall, 0, y+r*0.55, 0, w*0.34, r*0.35, d-0.02)
+    p.box('$dark', w*0.18, 0.12+0.15, d/2+0.01, 0.16, 0.3, 0.03); p.box('shroomlight', -w*0.2, 0.12+h*0.6, d/2+0.01, 0.16, 0.16, 0.03, f='glow')
+    if chimney: p.box('cobblestone', -w*0.28, y+r*0.75, -d*0.2, 0.13, 0.4, 0.13)
+    p.spot(0, 0, 0, w, h+r+0.1, 'tiny'); return p
+tiny_house('tiny_house_a', '迷你木屋  Tiny cottage', '$plank', 'cobblestone', '$dark')
+tiny_house('tiny_house_b', '迷你白牆屋  Tiny plaster house', '$trim', 'stone_bricks', '$cloth', 0.75, 0.9, 0.6)
+tiny_house('tiny_house_c', '迷你長屋  Tiny longhouse', '$trim', 'cobblestone', '$dark', 0.8, 1.25, 0.42)
+p = Part('tiny_tower', (0.45, 0.45), '迷你鐘樓  Tiny bell tower')
+p.box('cobblestone', 0, 0.45, 0, 0.6, 0.9, 0.6); p.box('$plank', 0, 0.94, 0, 0.7, 0.07, 0.7)
+for x in (-0.26, 0.26):
+    for z in (-0.26, 0.26): p.box('$post[axis=y]', x, 1.14, z, 0.07, 0.36, 0.07)
+p.box('gold_block', 0, 1.16, 0, 0.17, 0.17, 0.17); p.box('$dark', 0, 1.36, 0, 0.78, 0.1, 0.78); p.box('$dark', 0, 1.46, 0, 0.52, 0.12, 0.52); p.box('$dark', 0, 1.58, 0, 0.24, 0.16, 0.24); p.box('$dark', 0, 0.15, 0.3, 0.18, 0.3, 0.03); p.box('shroomlight', 0, 0.62, 0.3, 0.12, 0.18, 0.03, f='glow')
+p.spot(0, 0, 0, 0.7, 1.6, 'sound block.bell.use', 'say 噹。整個村子都瞪著你。 | Ding. The whole village glares at you.')
+p = Part('tiny_well', (0.3, 0.3), '迷你水井  Tiny well')
+p.box('cobblestone', 0, 0.1, 0, 0.42, 0.2, 0.42); p.box('cyan_concrete', 0, 0.2, 0, 0.28, 0.02, 0.28)
+for x in (-0.17, 0.17): p.box('$post[axis=y]', x, 0.32, 0, 0.04, 0.3, 0.04)
+p.box('$dark', 0, 0.49, 0, 0.5, 0.05, 0.42)
+p = Part('tiny_farm', (0.6, 0.5), '迷你農田  Tiny farm')
+p.box('$log[axis=x]', 0, 0.05, 0, 1.1, 0.1, 0.85); p.box('brown_terracotta', 0, 0.09, 0, 0.98, 0.06, 0.73); p.box('cyan_concrete', 0, 0.115, 0, 0.98, 0.02, 0.1)
+for z in (-0.24, 0.24):
+    for x in (-0.3, 0.05, 0.38): p.box('wheat[age=7]' if z < 0 else 'carrots[age=7]', x, 0.26, z, 0.3, 0.32, 0.3)
+p.spot(0, 0, 0, 1.0, 0.4, 'say 「那是我們一整年的糧食！」 | "That is our food for the whole year!"')
+p = Part('tiny_castle', (1.1, 1.0), '迷你城堡  Tiny castle')
+p.box('stone_bricks', 0, 0.3, 0, 1.4, 0.6, 1.1); p.box('stone_bricks', 0, 0.75, -0.2, 0.7, 0.5, 0.6)
+for x in (-0.75, 0.75):
+    for z in (-0.6, 0.6):
+        p.box('cobblestone', x, 0.5, z, 0.36, 1.0, 0.36); p.box('$cloth', x, 1.08, z, 0.42, 0.18, 0.42); p.box('$cloth', x, 1.24, z, 0.22, 0.18, 0.22)
+for x in (-0.45, -0.15, 0.15, 0.45): p.box('stone_bricks', x, 0.66, 0.5, 0.15, 0.13, 0.1)
+p.box('$dark', 0, 0.2, 0.56, 0.3, 0.4, 0.04); p.box('$dark', 0, 1.2, -0.2, 0.03, 0.5, 0.03); p.box('$cloth', 0.14, 1.36, -0.2, 0.26, 0.16, 0.02)
+for x in (-0.18, 0.18): p.box('shroomlight', x, 0.8, 0.11, 0.09, 0.15, 0.03, f='glow')
+p.spot(0, 0, 0, 1.7, 1.3, 'say 城門上掛著牌子：「巨人與推銷員勿入」。 | A sign on the gate: "No giants or salespeople". // 小小的國王從窗戶對你揮拳頭。 | A tiny king shakes his fist at you from a window.')
+p = Part('tiny_scaffold', (0.6, 0.5), '迷你工地  Tiny building site')
+p.box('cobblestone', 0, 0.05, 0, 0.9, 0.1, 0.7); p.box('$plank', -0.2, 0.28, -0.3, 0.45, 0.36, 0.06); p.box('$plank', -0.42, 0.22, 0, 0.06, 0.25, 0.6)
+for x in (-0.42, 0.42):
+    for z in (-0.32, 0.32): p.box('$post[axis=y]', x, 0.45, z, 0.06, 0.9, 0.06)
+p.box('$post[axis=x]', 0, 0.88, -0.32, 0.95, 0.05, 0.05); p.box('$post[axis=x]', 0, 0.88, 0.32, 0.95, 0.05, 0.05); p.box('$plank', 0.62, 0.05, 0.3, 0.12, 0.08, 0.5, 0, 15); p.box('$plank', 0.64, 0.12, 0.3, 0.12, 0.06, 0.45, 0, -8)
+p.spot(0, 0, 0, 1.0, 0.9, 'say 工頭說已經蓋了三年，還差屋頂。 | The foreman says three years in, just the roof left.')
+p = Part('tiny_lamp', (0.15, 0.15), '迷你路燈  Tiny street lamp')
+p.box('$post[axis=y]', 0, 0.25, 0, 0.05, 0.5, 0.05); p.box('lantern', 0, 0.63, 0, 0.32, 0.32, 0.32, f='glow')
+p = Part('tiny_path', (1.6, 0.3), '迷你小路  Tiny road')
+p.box('coarse_dirt', 0, 0.015, 0, 3.0, 0.04, 0.34); p.box('coarse_dirt', 0.5, 0.012, 0, 0.32, 0.04, 1.6)
+
+# ───────────── 一扇門 ─────────────
+def door(id, note, wood, frame, *extra):
+    p = Part(id, (0.8, 0.5), note)
+    p.box(f'{wood}[half=lower,facing=south,hinge=left]', 0, 0.55, 0.4, 1, 1, 1, f='door'); p.box(f'{wood}[half=upper,facing=south,hinge=left]', 0, 1.55, 0.4, 1, 1, 1, f='door')
+    for x in (-0.57, 0.57): p.box(frame+'[axis=y]' if 'log' in frame else frame, x, 1.05, 0, 0.16, 2.1, 0.26)
+    p.box(frame+'[axis=x]' if 'log' in frame else frame, 0, 2.13, 0, 1.4, 0.18, 0.3); p.box('stone_bricks', 0, 0.025, 0.05, 1.2, 0.05, 0.7)
+    for e in extra: p.box(*e[:-1], f=e[-1]) if e[-1] == 'glow' else (p.item(*e[1:]) if e[0] == 'item' else p.box(*e))
+    p.spot(0, 0, 0, 1.1, 2.1, 'knock'); return p
+mat = ('$cloth', 0, 0.03, 0.75, 0.8, 0.05, 0.45)
+lamp = ('lantern[hanging=true]', 0.78, 1.72, 0.25, 0.45, 0.45, 0.45, 0, 0, 0, 'glow'); arm = ('$dark', 0.72, 1.95, 0.12, 0.08, 0.06, 0.32)
+door('door_oak', '溫馨小門  Cosy door', 'oak_door', 'stripped_oak_log', mat, lamp, arm, ('potted_red_tulip', -0.85, 0.42, 0.25, 0.85, 0.85, 0.85))
+door('door_dark', '陰森的門  Gloomy door', 'dark_oak_door', 'polished_blackstone_bricks', ('soul_lantern[hanging=true]', 0.78, 1.72, 0.25, 0.45, 0.45, 0.45, 0, 0, 0, 'glow'), arm, ('cobweb', -0.45, 1.95, 0.2, 0.5, 0.5, 0.5), ('potted_dead_bush', -0.85, 0.42, 0.25, 0.85, 0.85, 0.85))
+door('door_cherry', '粉紅小門  Pink door', 'cherry_door', 'stripped_cherry_log', mat, lamp, arm, ('potted_cherry_sapling', -0.85, 0.42, 0.25, 0.85, 0.85, 0.85))
+door('door_copper', '高級大門  Fancy door', 'copper_door', 'polished_andesite', ('red_terracotta', 0, 0.03, 1.2, 0.8, 0.05, 1.6), lamp, arm, ('potted_bamboo', -0.85, 0.42, 0.25, 0.85, 0.85, 0.85), ('potted_bamboo', 0.95, 0.42, 0.35, 0.85, 0.85, 0.85))
+door('door_moss', '長滿青苔的門  Mossy door', 'mangrove_door', 'mossy_cobblestone', ('moss_block', 0.2, 2.25, 0, 0.8, 0.1, 0.34), ('moss_block', -0.6, 0.12, 0.2, 0.4, 0.24, 0.4, 0, 20), ('potted_fern', 0.85, 0.42, 0.2, 0.85, 0.85, 0.85), ('hanging_roots', -0.3, 1.8, 0.2, 0.6, 0.6, 0.6))
+p = Part('mailbox', (0.3, 0.3), '信箱  Mailbox')
+p.box('$post[axis=y]', 0, 0.45, 0, 0.1, 0.9, 0.1); p.box('$cloth', 0, 1.02, 0, 0.3, 0.26, 0.46); p.box('$cloth', 0, 1.14, 0, 0.22, 0.1, 0.46, 0, 0, 0); p.box('red_terracotta', 0.17, 1.16, -0.08, 0.03, 0.22, 0.06); p.item('paper', 0, 1.03, 0.24, 0.24, 20)
+p.spot(0, 0.6, 0, 0.6, 0.8, 'book letter', once=True)
+p = Part('fence_bit', (0.9, 0.2), '一小段柵欄  A bit of fence')
+for x in (-0.75, -0.25, 0.25, 0.75): p.box('$trim', x, 0.38, 0, 0.12, 0.76, 0.06)
+for y in (0.25, 0.55): p.box('$trim', 0, y, -0.03, 1.8, 0.08, 0.04)
+p = Part('garden_gnome', (0.3, 0.3), '花園地精  Garden gnome')
+p.box('blue_terracotta', 0, 0.16, 0, 0.26, 0.32, 0.22); p.box('white_terracotta', 0, 0.4, 0, 0.2, 0.18, 0.18); p.box('white_wool', 0, 0.32, 0.1, 0.18, 0.2, 0.06); p.box('red_terracotta', 0, 0.53, 0, 0.24, 0.1, 0.22); p.box('red_terracotta', 0, 0.63, -0.02, 0.15, 0.13, 0.14); p.box('red_terracotta', 0, 0.74, -0.04, 0.07, 0.12, 0.07)
+p.spot(0, 0, 0, 0.5, 0.9, 'say 你確定它剛剛面向另一邊。 | You are sure it was facing the other way. // 它眨眼了嗎？ | Did it just blink?')
+
+# ───────────── 冰釣 ─────────────
+def icehole(p, x, z):
+    p.box('blue_ice', x, 0.02, z, 1.0, 0.05, 1.0, 0, 20); p.box('black_concrete', x, 0.035, z, 0.66, 0.05, 0.66, 0, 20); p.box('cyan_concrete', x, 0.045, z, 0.6, 0.05, 0.6, 0, 65)
+    for i in range(6): a = i*math.pi/3; p.box('snow_block', x+math.cos(a)*0.62, 0.07, z+math.sin(a)*0.62, 0.36, 0.16+0.05*(i % 2), 0.28, 0, 90-math.degrees(a), 5)
+p = Part('ice_hut', (1.6, 1.6), '冰釣木屋  Fishing hut')
+for x in (-1.3, 1.3): p.box('$plank', x, 0.95, -0.15, 0.09, 1.75, 2.3)
+p.box('$plank', 0, 0.95, -1.28, 2.6, 1.75, 0.09); p.box('$plank', -0.95, 0.95, 1.0, 0.7, 1.75, 0.09); p.box('$plank', 0.95, 0.95, 1.0, 0.7, 1.75, 0.09); p.box('$plank', 0, 1.7, 1.0, 1.2, 0.28, 0.09)
+for x in (-1.3, 1.3):
+    for z in (-1.28, 1.0): p.box('$post[axis=y]', x, 0.95, z, 0.14, 1.9, 0.14)
+for sd in (-1, 1): p.strip('$dark', (0, 2.45, -0.14), (sd*1.62, 1.72, -0.14), 2.75, 0.09); p.strip('snow_block', (0, 2.54, -0.14), (sd*1.35, 1.93, -0.14), 2.6, 0.11)
+for z in (-1.28, 1.0): p.box('$plank', 0, 1.99, z, 1.9, 0.3, 0.08); p.box('$plank', 0, 2.24, z, 0.9, 0.22, 0.08)
+p.box('black_concrete', 0, 0.03, -0.2, 0.7, 0.05, 0.7, 0, 45); p.box('cyan_concrete', 0, 0.04, -0.2, 0.64, 0.05, 0.64); p.box('$log[axis=y]', -0.75, 0.2, -0.3, 0.4, 0.4, 0.4); p.item('fishing_rod', 0.45, 0.75, -0.3, 0.9, 0, 0, 0); p.box('lantern[hanging=true]', 0, 1.6, 0.3, 0.55, 0.55, 0.55, f='glow')
+p.box('polished_andesite', 0.95, 0.25, -0.9, 0.5, 0.5, 0.5); p.box('polished_andesite', 0.95, 1.6, -0.9, 0.15, 2.4, 0.15); p.k['smoke'] = (0.95, 2.9, -0.9); p.spot(0, 0, -0.2, 1.2, 0.6, 'fish')
+p = Part('ice_open', (1.3, 1.2), '露天冰洞  Open-air fishing hole'); icehole(p, 0, 0.3)
+p.box('$log[axis=y]', -0.95, 0.2, -0.45, 0.42, 0.4, 0.42); p.box('$cloth', -0.95, 0.42, -0.45, 0.46, 0.05, 0.46); p.pole((0.7, 0, -0.5), (0.35, 0.55, -0.1), 0.07); p.pole((0.2, 0, -0.55), (0.5, 0.55, -0.1), 0.07); p.item('fishing_rod', 0.4, 0.8, -0.1, 0.9, 0, 90, 0); p.box('barrel[facing=up]', 0.95, 0.25, -0.75, 0.46, 0.5, 0.46); p.spot(0, 0, 0.3, 1.4, 0.6, 'fish')
+p = Part('ice_igloo', (1.8, 1.8), '冰屋  Igloo')
+rs = [(1.55, 0), (1.45, 0.62), (1.1, 1.18), (0.55, 1.55)]
+for k in range(3):
+    m = (10, 9, 7)[k]
+    for i in range(m):
+        a = math.pi/2+2*math.pi*(i+(0 if k == 0 else 0.5*(k % 2)))/m
+        if k == 0 and i == 0: continue
+        r0, y0 = rs[k]; r1, y1 = rs[k+1]; p.strip('packed_ice' if (k, i) in ((1, 2), (1, 7)) else 'snow_block', (math.cos(a)*r1, y1, math.sin(a)*r1), (math.cos(a)*r0, y0, math.sin(a)*r0), 2*math.tan(math.pi/m)*(r0*0.6+r1*0.4), 0.16)
+p.box('snow_block', 0, 1.57, 0, 0.98, 0.16, 0.98, 0, 20)
+for sd in (-1, 1): p.box('snow_block', sd*0.55, 0.45, 1.65, 0.18, 0.9, 0.6)
+p.box('snow_block', 0, 0.95, 1.65, 1.25, 0.18, 0.62); p.box('black_concrete', 0, 0.03, -0.1, 0.7, 0.05, 0.7, 0, 45); p.box('cyan_concrete', 0, 0.04, -0.1, 0.62, 0.05, 0.62); p.box('soul_lantern[hanging=true]', 0, 1.3, 0.1, 0.5, 0.5, 0.5, f='glow'); bedroll(p, -0.75, -0.35, 20); p.spot(0, 0, 0, 1.2, 0.6, 'fish')
+p = Part('ice_screen', (1.5, 1.3), '擋風布和冰洞  Hole behind a windbreak'); icehole(p, 0, 0.45)
+for i, (a, c) in enumerate((((-1.4, 0.2), (-0.9, -0.75)), ((-0.9, -0.75), (0, -1.0)), ((0, -1.0), (0.9, -0.75)), ((0.9, -0.75), (1.4, 0.2)))):
+    ry = math.degrees(math.atan2(c[0]-a[0], c[1]-a[1])); L = math.hypot(c[0]-a[0], c[1]-a[1]); p.box('$cloth' if i % 2 else '$trim', (a[0]+c[0])/2, 0.75, (a[1]+c[1])/2, 0.05, 1.35, L, 0, ry)
+for x, z in ((-1.4, 0.2), (-0.9, -0.75), (0, -1.0), (0.9, -0.75), (1.4, 0.2)): p.box('$post[axis=y]', x, 0.8, z, 0.08, 1.6, 0.08)
+p.box('$log[axis=x]', 0, 0.18, -0.5, 0.9, 0.36, 0.36); p.item('fishing_rod', 0.55, 0.7, 0.0, 0.9, 0, 90, 0); p.spot(0, 0, 0.45, 1.4, 0.6, 'fish')
+p = Part('snowman', (0.5, 0.5), '雪人  Snowman')
+p.box('snow_block', 0, 0.32, 0, 0.7, 0.64, 0.7); p.box('snow_block', 0, 0.85, 0, 0.52, 0.5, 0.52); p.box('snow_block', 0, 1.25, 0, 0.4, 0.38, 0.4); p.box('$dark', 0, 1.46, 0, 0.54, 0.05, 0.54); p.box('$dark', 0, 1.6, 0, 0.32, 0.26, 0.32); p.box('orange_terracotta', 0, 1.23, 0.28, 0.07, 0.07, 0.22)
+for x in (-0.09, 0.09): p.box('black_concrete', x, 1.32, 0.2, 0.05, 0.05, 0.03)
+p.pole((-0.25, 0.9, 0), (-0.72, 1.2, 0.05), 0.05); p.pole((0.25, 0.9, 0), (0.72, 1.1, 0.12), 0.05); p.box('$cloth', 0, 1.06, 0, 0.5, 0.1, 0.5); p.box('$cloth', 0.13, 0.92, 0.27, 0.12, 0.3, 0.05)
+p.spot(0, 0, 0, 0.8, 1.7, 'say 雪人不說話，但看起來很冷。 | The snowman says nothing, but looks cold. // 你跟它握手，它的手掉了。你趕快插回去。 | You shake its hand. It comes off. You quickly put it back.')
+p = Part('snow_blob', (0.7, 0.6), '雪堆  Snow drift')
+p.box('snow_block', 0, 0.12, 0, 1.1, 0.26, 0.8, 0, 15, 4); p.box('snow_block', 0.2, 0.24, 0.05, 0.6, 0.24, 0.5, 0, 40, -6); p.pole((-0.2, 0.1, 0), (-0.25, 0.95, 0.05), 0.05); p.box('$cloth', -0.1, 0.84, 0.05, 0.3, 0.18, 0.02)
+
+# ───────────── 路標 ─────────────
+def signpost(id, note, h, arms, *extra):
+    p = Part(id, (0.5, 0.5), note, arms=arms); p.pole((0, 0, 0), (0.03, h, 0.02), 0.15); p.box('$dark', 0.03, h+0.04, 0.02, 0.24, 0.08, 0.24, 0, 20)
+    for i in range(3): p.box(('cobblestone', 'mossy_cobblestone', 'andesite')[i], math.cos(i*2.1)*0.2, 0.1, math.sin(i*2.1)*0.2, 0.28, 0.22, 0.26, 0, i*40)
+    for e in extra: e(p)
+    p.spot(0, 0, 0, 0.9, h, 'gossip'); return p
+signpost('sign_post', '路標  Signpost', 2.6, (2.3, 1.95, 1.6))
+signpost('sign_tall', '高路標和提燈  Tall signpost with a lantern', 3.0, (2.7, 2.35, 2.0, 1.65), lambda p: (p.pole((0, 1.3, 0), (-0.5, 1.42, 0), 0.06), p.box('lantern[hanging=true]', -0.46, 1.12, 0, 0.5, 0.5, 0.5, f='glow')))
+signpost('sign_old', '歪掉的老路標  Crooked old signpost', 2.3, (2.0, 1.6), lambda p: (p.box('moss_block', 0.02, 0.5, 0.06, 0.2, 0.4, 0.12), p.box('red_mushroom', 0.35, 0.22, 0.25, 0.45, 0.45, 0.45)))
+p = Part('sign_arm', (0.3, 0.3), '路標的指標，會自己指向真的方向  An arm that points the real way')
+p.box('$plank', 0, 0, 0.66, 0.07, 0.24, 1.25); p.box('$plank', 0, 0, 1.33, 0.068, 0.17, 0.17, 45)
+p = Part('notice_board', (1.1, 0.4), '公布欄  Notice board')
+for x in (-0.95, 0.95): p.box('$post[axis=y]', x, 1.0, 0, 0.12, 2.0, 0.12)
+p.box('$plank', 0, 1.25, 0, 1.85, 1.1, 0.07)
+for sd in (-1, 1): p.strip('$dark', (0, 2.28, 0), (0, 2.0, sd*0.34), 2.3, 0.06)
+for x, y, r, b in ((-0.6, 1.45, 4, 'white_wool'), (-0.1, 1.3, -6, 'bone_block'), (0.4, 1.5, 3, 'white_wool'), (0.62, 1.05, -4, 'bone_block'), (-0.5, 0.95, 7, 'bone_block')): p.box(b, x, y, 0.045, 0.34, 0.36, 0.015, 0, 0, r); p.box('red_terracotta', x, y+0.15, 0.058, 0.04, 0.04, 0.02)
+p.item('filled_map', 0.1, 0.98, 0.05, 0.42, 0, 0, 5); p.spot(0, 0.5, 0, 1.8, 1.4, 'gossip')
+p = Part('bench', (0.8, 0.4), '長椅  Bench')
+for x in (-0.6, 0.6): p.box('$log[axis=z]', x, 0.17, 0, 0.18, 0.34, 0.4)
+p.box('$plank', 0, 0.38, 0, 1.6, 0.08, 0.42); p.pole((-0.62, 0.38, -0.2), (-0.62, 0.95, -0.32), 0.08); p.pole((0.62, 0.38, -0.2), (0.62, 0.95, -0.32), 0.08); p.box('$plank', 0, 0.78, -0.29, 1.6, 0.24, 0.05, -12)
+p.spot(0, 0, 0, 1.5, 0.9, 'rest')
+p = Part('watch_tower', (1.0, 1.0), '瞭望台  Lookout', tall=6, view=1.5)
+for x in (-1, 1):
+    for z in (-1, 1): p.pole((x*0.85, 0, z*0.85), (x*0.62, 3.1, z*0.62), 0.13)
+for a, c in (((-0.8, 0.5, 0.8), (0.68, 2.2, 0.68)), ((0.8, 0.5, -0.8), (-0.68, 2.2, -0.68)), ((0.8, 0.5, 0.8), (0.68, 2.2, -0.68)), ((-0.8, 0.5, -0.8), (-0.68, 2.2, 0.68))): p.pole(a, c, 0.07)
+p.box('$plank', 0, 3.1, 0, 1.6, 0.1, 1.6)
+for x in (-1, 1): p.box('$post[axis=z]', x*0.75, 3.62, 0, 0.07, 0.07, 1.55); p.box('$post[axis=x]', 0, 3.62, x*0.75, 1.55, 0.07, 0.07)
+for x in (-1, 1):
+    for z in (-1, 1): p.box('$post[axis=y]', x*0.75, 4.05, z*0.75, 0.09, 1.9, 0.09)
+for r, y in ((2.0, 5.02), (1.4, 5.16), (0.7, 5.3)): p.box('$cloth' if r != 1.4 else '$trim', 0, y, 0, r, 0.15, r)
+for i in range(7): p.box('$plank', 0.0, 0.35+i*0.42, 1.0-i*0.045, 0.5, 0.06, 0.09)
+for x in (-0.27, 0.27): p.pole((x, 0, 1.06), (x, 3.15, 0.74), 0.07)
+p.box('lantern[hanging=true]', 0, 4.7, 0, 0.6, 0.6, 0.6, f='glow'); p.spot(0, 0, 0.6, 1.4, 2.4, 'gossip')
+p = Part('sky_flag', (0.4, 0.4), '小旗杆  Little flagpole')
+p.pole((0, 0, 0), (0, 2.6, 0), 0.07); p.box('$cloth', 0.36, 2.35, 0, 0.7, 0.4, 0.03, 0, 8); p.box('$trim', 0.36, 2.35, 0, 0.7, 0.13, 0.035, 0, 8); p.box('andesite', 0, 0.08, 0, 0.4, 0.18, 0.4, 0, 30)
+
+# ───────────── 驛站 ─────────────
+p = Part('tea_stall', (1.8, 1.4), '茶棚  Tea stall', tall=4)
+for x in (-1.6, 1.6): p.box('$post[axis=y]', x, 1.05, 1.1, 0.13, 2.1, 0.13); p.box('$post[axis=y]', x, 1.35, -1.0, 0.13, 2.7, 0.13)
+for i in range(5): p.strip('$cloth' if i % 2 == 0 else '$trim', (-1.44+i*0.72, 2.72, -1.2), (-1.44+i*0.72, 2.05, 1.35), 0.73, 0.06)
+p.box('$plank', 0, 0.05, 0, 3.4, 0.1, 2.4); p.box('$plank', 0, 1.3, -1.02, 3.1, 0.07, 0.3); p.box('$plank', 0, 1.8, -1.02, 3.1, 0.07, 0.3)
+for x, y, b in ((-1.1, 1.45, 'brown_terracotta'), (-0.75, 1.43, 'orange_terracotta'), (-0.3, 1.46, 'cyan_terracotta'), (0.5, 1.45, 'red_terracotta'), (1.0, 1.44, 'brown_terracotta'), (-0.6, 1.95, 'green_terracotta'), (0.2, 1.95, 'white_terracotta'), (0.8, 1.96, 'light_blue_terracotta')): p.box(b, x, y, -1.02, 0.22, 0.24, 0.2, 0, x*30)
+p.box('$dark', 0, 0.52, 0.2, 2.4, 0.84, 0.5); p.box('$plank', 0, 0.97, 0.2, 2.6, 0.08, 0.66); p.box('campfire[lit=true]', 0.75, 1.2, 0.2, 0.42, 0.42, 0.42, f='glow'); p.box('iron_block', 0.75, 1.45, 0.2, 0.26, 0.22, 0.26); p.box('iron_block', 0.93, 1.48, 0.2, 0.16, 0.06, 0.06, 0, 0, 30)
+for x in (-0.8, -0.45, -0.1): p.box('white_terracotta', x, 1.07, 0.32, 0.12, 0.12, 0.12)
+p.box('lantern[hanging=true]', -1.35, 1.82, 1.1, 0.5, 0.5, 0.5, f='glow'); p.box('lantern[hanging=true]', 1.35, 1.82, 1.1, 0.5, 0.5, 0.5, f='glow'); p.k['smoke'] = (0.75, 1.7, 0.2); p.spot(0, 0.9, 0.2, 1.6, 0.7, 'effect saturation 1', 'effect regeneration 6', 'say 你喝了一杯熱茶。 | You have a cup of hot tea.')
+p = Part('hitching', (1.4, 0.7), '拴馬樁和飼料槽  Hitching rail and trough')
+for x in (-1.2, 0, 1.2): p.box('$post[axis=y]', x, 0.55, -0.4, 0.13, 1.1, 0.13)
+p.box('$post[axis=x]', 0, 1.0, -0.4, 2.7, 0.1, 0.1); p.box('$dark', 0, 0.2, 0.25, 1.9, 0.1, 0.6)
+for z in (-0.04, 0.54): p.box('$plank', 0, 0.36, z, 1.9, 0.36, 0.07)
+for x in (-0.95, 0.95): p.box('$plank', x, 0.36, 0.25, 0.07, 0.36, 0.6)
+p.box('hay_block', -0.4, 0.38, 0.25, 0.95, 0.26, 0.48); p.box('cyan_concrete', 0.52, 0.4, 0.25, 0.8, 0.1, 0.5); p.box('$dark', 0.06, 0.36, 0.25, 0.06, 0.34, 0.55); p.item('lead', 0.7, 0.8, -0.32, 0.5); p.spot(0, 0, 0.2, 1.8, 1.0, 'feed')
+p = Part('anvil_bench', (0.8, 0.7), '鐵匠的砧  Travelling smithy')
+p.box('$log[axis=y]', -0.25, 0.24, 0, 0.6, 0.48, 0.6, 0, 15); p.box('anvil[facing=north]', -0.25, 0.74, 0, 0.55, 0.55, 0.55, 0, 15); p.box('stone_bricks', 0.55, 0.3, -0.15, 0.6, 0.6, 0.6); p.box('campfire[lit=true]', 0.55, 0.82, -0.15, 0.5, 0.45, 0.5, f='glow'); p.item('iron_pickaxe', 0.55, 0.32, 0.22, 0.5, -10, 0, 20); p.item('iron_ingot', -0.6, 0.04, 0.45, 0.35, 90); p.k['smoke'] = (0.55, 1.2, -0.15); p.spot(-0.1, 0, 0, 1.4, 1.2, 'mend')
+p = Part('mine_cart', (1.0, 0.8), '礦車和一小段軌道  Mine cart on a bit of rail')
+for x in (-0.8, -0.27, 0.27, 0.8): p.box('$dark', x, 0.05, 0, 0.16, 0.08, 1.0)
+for z in (-0.32, 0.32): p.box('iron_block', 0, 0.12, z, 2.0, 0.06, 0.06)
+p.box('polished_andesite', 0, 0.35, 0, 1.0, 0.1, 0.7)
+for z in (-0.35, 0.35): p.box('polished_andesite', 0, 0.58, z, 1.1, 0.5, 0.07); p.box('$dark', -0.35, 0.22, z, 0.2, 0.2, 0.06); p.box('$dark', 0.35, 0.22, z, 0.2, 0.2, 0.06)
+for x in (-0.52, 0.52): p.box('polished_andesite', x, 0.58, 0, 0.07, 0.5, 0.7)
+for x, z, b, r in ((-0.25, 0.1, 'coal_ore', 20), (0.2, -0.1, 'iron_ore', 50), (0.05, 0.15, 'coal_ore', 70), (0.3, 0.12, 'copper_ore', 10)): p.box(b, x, 0.72, z, 0.34, 0.32, 0.34, 10, r, 8)
+p.spot(0, 0, 0, 1.2, 1.0, 'loot miner', once=True)
+p = Part('cushions', (0.9, 0.7), '坐墊和矮桌  Cushions and a low table')
+p.box('$plank', 0, 0.26, 0, 0.8, 0.07, 0.55); 
+for x in (-0.32, 0.32): p.box('$dark', x, 0.12, 0, 0.08, 0.24, 0.45)
+for x, z, b in ((-0.68, 0.1, '$cloth'), (0.68, -0.05, '$trim'), (0.05, 0.55, '$cloth')): p.box(b, x, 0.07, z, 0.42, 0.13, 0.42, 0, x*25)
+p.box('white_terracotta', -0.15, 0.35, 0.05, 0.11, 0.11, 0.11); p.box('brown_terracotta', 0.12, 0.38, -0.05, 0.2, 0.17, 0.2, 0, 20)
+
+# ───────────── 占卜 ─────────────
+p = Part('fortune_tent', (1.5, 1.4), '占卜帳  Fortune tent', tall=4)
+for x in (-1.3, 1.3):
+    for z in (-1.15, 1.15): p.box('$post[axis=y]', x, 1.0, z, 0.1, 2.0, 0.1)
+for i in range(4): p.box('$cloth' if i % 2 == 0 else '$trim', -0.98+i*0.65, 1.0, -1.17, 0.65, 2.0, 0.05)
+for sd in (-1, 1):
+    for z in (-0.86, -0.29): p.box('$trim' if z < -0.5 else '$cloth', sd*1.32, 1.0, z, 0.05, 2.0, 0.57)
+    p.strip('$cloth', (sd*1.28, 2.0, 1.2), (sd*1.05, 0.1, 1.22), 0.42, 0.05, roll=90)
+for r, y, b in ((2.95, 2.05, '$cloth'), (2.2, 2.2, '$trim'), (1.45, 2.36, '$cloth'), (0.7, 2.54, '$trim')): p.box(b, 0, y, 0, r, 0.17, r*0.9)
+p.box('gold_block', 0, 2.74, 0, 0.16, 0.2, 0.16, 0, 45); p.box('$dark', 0, 0.35, 0.15, 0.9, 0.7, 0.6); p.box('$cloth', 0, 0.72, 0.15, 1.15, 0.05, 0.85); p.box('$cloth', 0, 0.52, 0.58, 1.15, 0.4, 0.04)
+p.box('polished_blackstone', 0, 0.78, 0.2, 0.22, 0.08, 0.22); p.box('amethyst_block', 0, 0.95, 0.2, 0.27, 0.27, 0.27, 45, 45, 0, 'glow'); p.box('purple_candle[candles=3,lit=true]', -0.38, 0.99, 0.1, 0.5, 0.5, 0.5, f='glow'); p.item('paper', 0.35, 0.76, 0.3, 0.26, 90, 0, 20); p.item('paper', 0.42, 0.77, 0.15, 0.26, 90, 0, -30)
+p.box('soul_lantern[hanging=true]', 0, 1.7, -0.5, 0.5, 0.5, 0.5, f='glow'); p.spot(0, 0, 0.35, 1.3, 1.2, 'effect luck 180', 'gossip')
+p = Part('star_table', (0.7, 0.7), '星盤桌  Star chart table')
+p.box('$log[axis=y]', 0, 0.35, 0, 0.3, 0.7, 0.3); disc(p, 'polished_andesite', 0.73, 1.1, 0.08); disc(p, 'blue_terracotta', 0.775, 0.9, 0.03); 
+for i in range(7): p.box('gold_block', math.cos(i*2.4)*0.09*(i % 4+0.6), 0.8, math.sin(i*2.4)*0.09*(i % 4+0.6), 0.05, 0.02, 0.05, 0, i*30)
+p.pole((-0.35, 0.8, -0.2), (0.25, 1.35, 0.2), 0.1, 'gold_block'); p.spot(0, 0, 0, 1.0, 1.3, 'gossip')
+p = Part('card_rug', (0.9, 0.7), '攤在地上的牌  Cards on a rug')
+p.box('$cloth', 0, 0.02, 0, 1.6, 0.04, 1.1)
+for i, x in enumerate((-0.5, -0.17, 0.17, 0.5)): p.box('white_wool', x, 0.05, 0.05*(-1)**i, 0.24, 0.02, 0.36, 0, 8*(i-1.5)); p.box(('red_terracotta', 'gold_block', 'blue_terracotta', 'green_terracotta')[i], x, 0.062, 0.05*(-1)**i, 0.12, 0.012, 0.16, 0, 8*(i-1.5)+45)
+p.box('candle[candles=2,lit=true]', 0.65, 0.29, -0.4, 0.5, 0.5, 0.5, f='glow'); p.spot(0, 0, 0, 1.4, 0.4, 'gossip')
+
+# ───────────── 看天 ─────────────
+p = Part('sundial', (0.8, 0.8), '日晷  Sundial')
+p.box('stone_bricks', 0, 0.12, 0, 1.4, 0.24, 1.4, 0, 0); p.box('andesite', 0, 0.45, 0, 0.6, 0.45, 0.6); disc(p, 'smooth_stone', 0.71, 1.15, 0.1); p.strip('gold_block', (0, 0.76, 0.3), (0, 1.12, -0.28), 0.05, 0.12)
+for i in range(8): a = i*math.pi/4; p.box('polished_blackstone', math.cos(a)*0.42, 0.77, math.sin(a)*0.42, 0.05, 0.02, 0.12, 0, 90-math.degrees(a))
+p.spot(0, 0, 0, 1.3, 1.2, 'sky')
+p = Part('windmill', (1.1, 1.1), '小風車  Little windmill', tall=5, view=1.4, axle=(0, 2.75, 0.82))
+for i, (y, w) in enumerate(((0.35, 1.8), (0.95, 1.6), (1.55, 1.42), (2.15, 1.26), (2.72, 1.12))): disc(p, 'stone_bricks' if i == 0 else ('white_terracotta' if i % 2 else 'light_gray_terracotta'), y, w, 0.62)
+for r, y in ((1.35, 3.1), (0.95, 3.3), (0.5, 3.5)): p.box('$dark', 0, y, 0, r, 0.22, r)
+p.box('$dark', 0, 0.55, 0.9, 0.45, 0.95, 0.06); p.box('shroomlight', 0, 1.6, 0.71, 0.24, 0.26, 0.05, f='glow'); p.box('$post[axis=z]', 0, 2.75, 0.65, 0.16, 0.16, 0.5); p.box('$dark', 0, 2.75, 0.84, 0.26, 0.26, 0.12, f='spin')
+for i in range(4):
+    a = i*math.pi/2+0.4; c, s_ = math.cos(a), math.sin(a); d = math.degrees(a)
+    p.box('$dark', c*0.85, 2.75+s_*0.85, 0.84, 1.7, 0.07, 0.05, 0, 0, d, 'mill'); p.box('$trim', c*1.0-s_*0.17, 2.75+s_*1.0+c*0.17, 0.83, 1.25, 0.32, 0.03, 0, 0, d, 'mill')
+p.spot(0, 0, 0, 1.7, 2.2, 'sky')
+p = Part('wind_chimes', (0.9, 0.4), '風鈴架  Wind chimes', sound='block.amethyst_block.chime')
+for x in (-0.8, 0.8): p.box('$post[axis=y]', x, 1.0, 0, 0.1, 2.0, 0.1)
+p.box('$post[axis=x]', 0, 2.02, 0, 1.9, 0.1, 0.14); p.box('$dark', 0, 2.1, 0, 2.1, 0.06, 0.3)
+for i, x in enumerate((-0.55, -0.28, 0, 0.28, 0.55)): L = (0.5, 0.7, 0.9, 0.65, 0.45)[i]; p.pole((x, 1.97, 0), (x, 1.75, 0), 0.02, 'white_wool'); p.box(('gold_block', 'amethyst_block', 'copper_block', 'amethyst_block', 'gold_block')[i], x, 1.75-L/2, 0, 0.08, L, 0.08); p.box('$cloth', x, 1.75-L-0.16, 0, 0.13, 0.2, 0.02, 6-3*i)
+p.spot(0, 0.8, 0, 1.5, 1.2, 'sound block.amethyst_block.chime', 'sky')
+p = Part('weather_vane', (0.6, 0.6), '風向雞  Weathercock', axle=(0, 1.9, 0))
+p.box('cobblestone', 0, 0.12, 0, 0.6, 0.24, 0.6, 0, 20); p.box('$post[axis=y]', 0, 1.0, 0, 0.09, 1.7, 0.09); p.box('iron_block', 0, 1.7, 0, 0.9, 0.04, 0.04); p.box('iron_block', 0, 1.7, 0, 0.04, 0.04, 0.9)
+p.box('gold_block', 0, 2.0, 0, 0.07, 0.24, 0.4); p.box('gold_block', 0, 2.2, 0.2, 0.065, 0.24, 0.13); p.box('red_terracotta', 0, 2.36, 0.2, 0.05, 0.1, 0.13); p.box('gold_block', 0, 2.17, 0.31, 0.05, 0.05, 0.1); p.box('gold_block', 0, 2.13, -0.24, 0.06, 0.3, 0.14, -25); p.box('gold_block', 0, 1.82, 0, 0.05, 0.16, 0.05)
+p.k['watch'] = True; p.spot(0, 0, 0, 0.8, 2.3, 'sky')
+p = Part('rain_gauge', (0.6, 0.5), '雨量筒和筆記  Rain gauge and notes')
+p.box('$plank', 0, 0.62, 0, 0.9, 0.07, 0.6)
+for x in (-0.36, 0.36): p.box('$post[axis=y]', x, 0.3, 0, 0.08, 0.6, 0.45)
+p.box('glass', -0.22, 0.88, 0, 0.18, 0.44, 0.18); p.box('cyan_concrete', -0.22, 0.75, 0, 0.13, 0.17, 0.13); p.item('writable_book', 0.2, 0.67, 0.05, 0.4, 90, 0, 15); p.item('clock', 0.32, 0.8, -0.18, 0.26); p.spot(0, 0, 0, 1.0, 1.1, 'sky')
+
+# ───────────── 熱氣球 ─────────────
+def basket(p, x, y, z, rx=0, ry=0, tilt=0):
+    p.box('$dark', x, y+0.06, z, 1.1, 0.1, 1.1)
+    for sd in (-1, 1): p.box('$plank', x+sd*0.55, y+0.42, z, 0.08, 0.72, 1.1); p.box('$plank', x, y+0.42, z+sd*0.55, 1.1, 0.72, 0.08); p.box('$cloth', x+sd*0.55, y+0.8, z, 0.12, 0.08, 1.2); p.box('$cloth', x, y+0.8, z+sd*0.55, 1.2, 0.08, 0.12)
+p = Part('balloon_up', (1.0, 1.0), '拴著的熱氣球  Tethered balloon', tall=9, view=2.2); basket(p, 0, 0, 0)
+prof = [(0.55, 2.3), (1.35, 3.1), (1.97, 4.2), (1.93, 5.3), (1.3, 6.3), (0.35, 6.85)]
+for k in range(5):
+    (r0, y0), (r1, y1) = prof[k], prof[k+1]
+    for i in range(10): a = 2*math.pi*(i+0.5)/10; p.strip('$cloth' if i % 2 else '$trim', (math.cos(a)*r1, y1, math.sin(a)*r1), (math.cos(a)*r0, y0, math.sin(a)*r0), 2*math.tan(math.pi/10)*(max(r0, r1)*0.75+min(r0, r1)*0.25)+0.02, 0.05)
+p.box('$cloth', 0, 6.88, 0, 0.75, 0.08, 0.75, 0, 18)
+for x in (-1, 1):
+    for z in (-1, 1): p.pole((x*0.5, 0.82, z*0.5), (x*0.38, 2.35, z*0.38), 0.04, 'white_wool')
+p.box('iron_block', 0, 1.75, 0, 0.35, 0.2, 0.35); p.box('campfire[lit=true]', 0, 2.05, 0, 0.5, 0.5, 0.5, f='glow'); p.pole((0.55, 0.5, 0.55), (0.95, 0, 0.95), 0.04, 'white_wool'); p.pole((-0.55, 0.5, 0.55), (-0.95, 0, 0.95), 0.04, 'white_wool')
+p.spot(0, 0, 0, 1.4, 1.2, 'need fuel')
+p = Part('balloon_down', (2.6, 1.7), '癱掉的熱氣球  Collapsed balloon'); 
+hgt = lambda x, z: max(0.06, 0.95*math.exp(-((x+0.4)**2/1.6+z*z/0.9))+0.18*math.sin(x*2.3+z*1.7))
+for i in range(7):
+    x0, x1 = -2.5+i*0.55, -2.5+(i+1)*0.55
+    for j, (z0, z1) in enumerate(((-1.4, -0.7), (-0.7, 0), (0, 0.7), (0.7, 1.4))):
+        w = 1 if 0 < i < 6 else 0.6; xm = (x0+x1)/2; p.strip('$cloth' if i % 2 else '$trim', (xm, hgt(xm, z0*w), z0*w), (xm, hgt(xm, z1*w), z1*w), 0.6, 0.06)
+q0 = len(p.p); basket(p, 1.95, 0.05, 0)
+for z in (-0.4, 0.4): p.pole((1.4, 0.8, z), (0.9, 0.3, z*1.4), 0.04, 'white_wool')
+p.spot(1.95, 0, 0, 1.4, 1.2, 'need fuel'); p.spot(-0.8, 0, 0, 2.0, 1.0, 'say 布還是溫的，像一隻很累的動物。 | The cloth is still warm, like some very tired animal.')
+p = Part('sandbags', (0.6, 0.5), '沙袋  Sandbags')
+for x, y, z, r in ((-0.3, 0.13, 0, 10), (0.15, 0.13, 0.12, -15), (0.42, 0.12, -0.2, 40), (-0.05, 0.36, 0.03, 25)): p.box('sandstone' if r != 40 else 'sand', x, y, z, 0.46, 0.25, 0.32, 0, r, 4)
+
+# ───────────── 稻草人 ─────────────
+def scarecrow(id, note, head, face, hat=True):
+    p = Part(id, (0.5, 0.5), note, watch=True); p.box('$post[axis=y]', 0, 0.75, 0, 0.12, 1.5, 0.12); p.box('$post[axis=x]', 0, 1.32, 0, 1.7, 0.1, 0.1)
+    p.box('$cloth', 0, 1.12, 0, 0.52, 0.72, 0.3); p.box('$trim', 0, 0.98, 0.155, 0.2, 0.18, 0.01, 0, 0, 12)
+    for sd in (-1, 1): p.box('$cloth', sd*0.5, 1.3, 0, 0.52, 0.22, 0.22, 0, 0, -sd*6); p.box('hay_block', sd*0.82, 1.27, 0, 0.18, 0.14, 0.14, 0, 0, sd*20)
+    p.box('hay_block', 0, 0.7, 0, 0.44, 0.2, 0.24); p.box(head, 0, 1.75, 0, 0.44, 0.42, 0.44)
+    if face:
+        for x in (-0.1, 0.1): p.box('black_concrete', x, 1.8, 0.225, 0.07, 0.08, 0.01, 0, 0, 45)
+        p.box('black_concrete', 0, 1.65, 0.225, 0.22, 0.04, 0.01)
+    if hat: p.box('hay_block', 0, 1.98, 0, 0.72, 0.05, 0.72); p.box('hay_block', 0, 2.1, 0, 0.38, 0.22, 0.38)
+    p.spot(0, 0, 0, 0.8, 2.1, 'say 稻草。只是稻草。……對吧？ | Straw. Just straw. ...Right? // 你伸手碰它，它的手是暖的。 | You touch it. Its hand is warm. // 它的笑容好像跟剛才不一樣。 | Its smile looks different from before.'); return p
+scarecrow('scarecrow', '稻草人  Scarecrow', 'hay_block', True); scarecrow('scarecrow_pumpkin', '南瓜頭稻草人  Pumpkin-headed scarecrow', 'carved_pumpkin[facing=south]', False, False)
+def crops(id, note, crop, n1=4):
+    p = Part(id, (1.2, 0.8), note)
+    for z in (-0.5, 0, 0.5): p.box('coarse_dirt', 0, 0.03, z, 2.3, 0.07, 0.34)
+    for z in (-0.5, 0, 0.5):
+        for i in range(n1): p.box(crop, -0.85+i*0.57, 0.36 if 'pumpkin' not in crop else 0.2, z, 0.6 if 'pumpkin' not in crop else 0.36, 0.62 if 'pumpkin' not in crop else 0.32, 0.6 if 'pumpkin' not in crop else 0.36, 0, (i*37+z*50) % 40) if (i+z*2) % 3 or 'pumpkin' not in crop else None
+    p.spot(0, 0, 0, 1.8, 0.6, 'loot field', once=True); return p
+crops('crops_wheat', '野麥田  Wild wheat', 'wheat[age=7]'); crops('crops_carrot', '胡蘿蔔田  Carrot patch', 'carrots[age=7]'); crops('crops_pumpkin', '南瓜田  Pumpkin patch', 'pumpkin')
+p = Part('hay_stack', (0.8, 0.8), '乾草堆  Haystack')
+for y, w, r in ((0.3, 1.4, 0), (0.75, 1.15, 25), (1.12, 0.8, 50), (1.4, 0.45, 10)): p.box('hay_block', 0, y, 0, w, 0.5, w, 0, r)
+p.item('iron_hoe', 0.65, 0.6, 0.45, 1.0, 0, 40, 10); p.spot(0, 0, 0, 1.4, 1.5, 'say 你在裡面找到一根針。你把它放了回去。 | You find a needle. You put it back.')
+
+# ───────────── 陷阱 ─────────────
+def cage(id, note, s, h, b='iron_block'):
+    p = Part(id, (s/2+0.1, s/2+0.1), note); p.box('$dark', 0, 0.04, 0, s+0.1, 0.08, s+0.1); p.box('$dark', 0, h, 0, s+0.1, 0.09, s+0.1); m = int(s/0.3)
+    for i in range(m+1):
+        t = -s/2+s*i/m
+        for sd in (-1, 1): p.box(b, t, h/2, sd*s/2, 0.045, h, 0.045)
+        if 0 < i < m:
+            for sd in (-1, 1): p.box(b, sd*s/2, h/2, t, 0.045, h, 0.045)
+    p.box('gold_block', 0.05, h*0.5, s/2+0.04, 0.16, 0.18, 0.06); p.spot(0, 0, 0, s+0.25, h+0.1, 'free'); return p
+cage('cage_small', '小籠子  Small cage', 1.2, 1.15); cage('cage_tall', '關人的籠子  Man-sized cage', 1.35, 2.15, '$post[axis=y]')
+p = Part('cocoon', (0.7, 0.7), '蜘蛛繭  Cocoon')
+for y, w, r in ((0.25, 0.55, 0), (0.65, 0.8, 30), (1.1, 0.85, 10), (1.52, 0.65, 40), (1.85, 0.35, 20)): p.box('white_wool', 0, y, 0, w, 0.48, w, 0, r)
+for i in range(5): a = i*1.26; p.pole((0, 1.5, 0), (math.cos(a)*1.2, 0.02, math.sin(a)*1.2), 0.03, 'white_wool')
+p.box('cobweb', 0.55, 0.45, 0.4, 0.8, 0.8, 0.8); p.box('cobweb', -0.5, 0.4, -0.3, 0.7, 0.7, 0.7); p.spot(0, 0, 0, 1.0, 2.0, 'free')
+p = Part('cheese_trap', (0.9, 0.9), '超級可疑的陷阱  An extremely obvious trap')
+p.box('composter', 0, 1.0, 0, 1.5, 1.3, 1.5, -24); p.pole((0.0, 0, 0.62), (0.0, 0.85, 0.55), 0.08); p.item('cake', 0, 0.25, 0.05, 0.6, 0, 10); p.pole((0, 0.05, 0.62), (0.75, 0.04, 0.85), 0.03, 'white_wool'); p.spot(0, 0, 0.2, 1.4, 1.0, 'free')
+p = Part('bait', (0.4, 0.4), '誘餌  Bait'); p.item('sweet_berries', 0, 0.05, 0, 0.4, 90, 0, 20); p.item('sweet_berries', 0.25, 0.05, 0.2, 0.35, 90, 0, 70); p.item('bone', -0.2, 0.05, 0.2, 0.4, 90, 0, 110)
+
+# ───────────── 小船 ─────────────
+def boat(p, b='$plank', y=0.0):
+    p.box('$dark', 0, y+0.12, 0, 1.9, 0.12, 0.72)
+    for sd in (-1, 1): p.box(b, 0, y+0.36, sd*0.5, 2.1, 0.42, 0.09, sd*14); p.strip(b, (1.0, y+0.36, sd*0.5), (1.65, y+0.48, 0), 0.09, 0.42)
+    p.box(b, -1.05, y+0.36, 0, 0.09, 0.44, 0.95)
+    for x in (-0.55, 0.35): p.box('$plank', x, y+0.4, 0, 0.26, 0.06, 0.92)
+p = Part('rowboat', (1.7, 0.9), '擱淺的小船  Stranded rowboat'); boat(p); p.pole((-0.2, 0.62, 0.55), (0.9, 0.06, 1.25), 0.06); p.box('$plank', 0.95, 0.06, 1.3, 0.42, 0.05, 0.18, 0, -32); p.box('sand', -0.5, 0.05, 0.75, 1.2, 0.16, 0.4, 0, 5, 3); p.item('potion', 0.35, 0.56, 0.1, 0.36, 0, 30); p.spot(0, 0, 0, 1.6, 0.8, 'book bottle', once=True)
+p = Part('sailboat', (1.7, 0.9), '破帆小船  Boat with a torn sail', tall=4); boat(p); p.box('$post[axis=y]', 0.1, 1.65, 0, 0.1, 2.9, 0.1); p.box('$post[axis=z]', 0.1, 2.85, 0, 0.07, 0.07, 1.6)
+for z, w, h in ((-0.52, 0.5, 1.5), (0, 0.5, 1.75), (0.52, 0.5, 1.1)): p.box('$trim' if z else '$cloth', 0.16, 2.8-h/2, z, 0.03, h, w, 0, 0, 4)
+p.box('$cloth', 0.1, 3.02, 0.2, 0.02, 0.18, 0.4); p.spot(0, 0, 0, 1.6, 0.9, 'loot boat', once=True)
+p = Part('crab_pots', (0.7, 0.6), '蟹籠和漁網  Crab pots and a net')
+for x, z, r in ((-0.3, 0, 10), (0.35, 0.1, -20)): p.box('$post[axis=x]', x, 0.05, z, 0.5, 0.06, 0.45, 0, r); p.box('$post[axis=x]', x, 0.42, z, 0.5, 0.06, 0.45, 0, r); [p.box('$post[axis=y]', x+a*0.2, 0.23, z+c*0.18, 0.05, 0.4, 0.05, 0, r) for a in (-1, 1) for c in (-1, 1)]
+p.box('cobweb', 0.0, 0.2, 0.5, 0.9, 0.3, 0.5); p.spot(0, 0, 0, 1.2, 0.7, 'loot fish', once=True)
+p = Part('anchor', (0.5, 0.5), '生鏽的錨  Rusty anchor')
+p.box('polished_blackstone', 0, 0.75, 0, 0.12, 1.3, 0.12, 0, 0, 14); p.box('polished_blackstone', -0.12, 1.2, 0, 0.6, 0.1, 0.1, 0, 0, 14); p.pole((0.14, 0.15, 0), (0.62, 0.45, 0), 0.12, 'polished_blackstone'); p.pole((0.14, 0.15, 0), (-0.32, 0.25, 0), 0.12, 'polished_blackstone'); p.box('sand', 0.1, 0.05, 0, 0.9, 0.16, 0.6, 0, 20)
+
+# ───────────── 半埋 ─────────────
+p = Part('stone_head', (1.3, 1.2), '半埋的石像頭  Half-buried stone head', tall=4, view=1.4)
+b1, b2 = '$stone', '$stone2'
+p.box(b1, 0, 0.75, -0.1, 1.7, 1.7, 1.5, 0, 0, 9); p.box(b2, -0.15, 1.72, -0.1, 1.8, 0.35, 1.6, 0, 0, 9); p.box(b1, -0.02, 0.85, 0.72, 0.32, 0.8, 0.35, 0, 0, 9); p.box(b2, -0.1, 1.3, 0.72, 1.35, 0.2, 0.2, 0, 0, 9)
+for x in (-0.42, 0.38): p.box('black_concrete', x, 1.03+x*0.12, 0.655, 0.32, 0.2, 0.02, 0, 0, 9)
+p.box(b2, 0.08, 0.3, 0.7, 0.75, 0.14, 0.12, 0, 0, 9)
+for sd in (-1, 1): p.box(b1, sd*0.92, 0.85+sd*0.14, -0.1, 0.18, 0.6, 0.4, 0, 0, 9)
+p.box('moss_block', -0.5, 1.93, 0, 0.7, 0.06, 0.9, 0, 0, 9); p.box('$soil', 0.75, 0.12, 0.7, 1.1, 0.35, 0.8, 0, 25, 6); p.box('$soil', -0.8, 0.1, 0.6, 1.0, 0.28, 0.9, 0, -20, -5); p.spot(0, 0, 0.1, 1.9, 1.9, 'dig relic', once=True)
+p = Part('stone_hand', (0.9, 0.9), '伸出地面的石手  Stone hand', tall=4, view=1.3)
+p.box('$stone', 0, 0.55, 0, 0.9, 1.1, 0.55); p.box('$stone2', 0, 0.12, 0, 1.05, 0.3, 0.7)
+for x, h, r in ((-0.34, 0.85, 8), (-0.11, 1.0, 2), (0.12, 0.95, -3), (0.35, 0.72, -9)): p.box('$stone', x*1.12, 1.05+h/2, 0, 0.19, h, 0.24, 0, 0, r)
+p.pole((0.42, 0.65, 0.05), (0.9, 1.25, 0.15), 0.24, '$stone'); p.box('$soil', 0.4, 0.08, 0.5, 1.0, 0.24, 0.6, 0, 20, 5); p.box('moss_block', -0.2, 1.05, 0.29, 0.4, 0.3, 0.04); p.spot(0, 0, 0, 1.2, 2.0, 'dig relic', once=True)
+p = Part('columns', (1.6, 1.0), '倒塌的石柱  Fallen columns')
+for y in (0.35, 1.0): p.box('$stone', -1.1, y, -0.3, 0.6, 0.66, 0.6, 0, 0); p.box('$stone', -1.1, y, -0.3, 0.6, 0.655, 0.6, 0, 45)
+p.box('$stone2', -1.1, 0.08, -0.3, 0.95, 0.16, 0.95); p.box('$stone', -1.05, 1.42, -0.27, 0.5, 0.3, 0.5, 8, 20, 10)
+for x, r in ((-0.1, 8), (0.6, 14), (1.25, 2)): p.box('$stone', x, 0.29, 0.35-x*0.15, 0.62, 0.58, 0.58, 0, r); p.box('$stone', x, 0.29, 0.35-x*0.15, 0.615, 0.58, 0.58, 45, r)
+p.box('moss_block', 0.6, 0.62, 0.25, 0.5, 0.05, 0.4, 0, 14); p.spot(0.5, 0, 0.3, 1.6, 0.8, 'dig relic', once=True)
+p = Part('old_robot', (1.0, 0.9), '生鏽的老魔像  Rusted golem')
+p.box('exposed_copper', 0, 0.75, 0, 1.0, 0.9, 0.6, -8); p.box('weathered_copper', 0, 1.42, 0.08, 0.5, 0.5, 0.5, 14); p.box('exposed_copper', 0, 1.32, 0.38, 0.12, 0.24, 0.12, 14)
+for x in (-0.12, 0.12): p.box('redstone_block', x, 1.46, 0.34, 0.08, 0.06, 0.02, 14, 0, 0, 'glow')
+for sd in (-1, 1): p.pole((sd*0.6, 1.05, 0), (sd*0.75, 0.15, 0.45), 0.24, 'weathered_copper'); p.box('oxidized_copper', sd*0.28, 0.17, 0.5, 0.32, 0.32, 0.95)
+p.box('moss_block', -0.2, 1.22, -0.1, 0.6, 0.06, 0.5, -8); p.box('poppy', 0.75, 0.55, 0.5, 0.8, 0.8, 0.8); p.spot(0, 0, 0.1, 1.3, 1.7, 'need spark')
+p = Part('rope_bridge', (0.9, 1.7), '繩橋殘骸  Remains of a rope bridge')
+for x in (-0.7, 0.7):
+    for z in (-1.5,): p.box('$log[axis=y]', x, 0.8, z, 0.2, 1.6, 0.2)
+    P = [(1.45, -1.5), (0.95, -0.8), (0.6, 0.0), (0.32, 0.8), (0.05, 1.5)]
+    for i in range(4): p.pole((x, P[i][0], P[i][1]), (x*(1-0.04*i), P[i+1][0], P[i+1][1]), 0.05, 'white_wool')
+for i in range(7):
+    if i == 4: continue
+    z = -1.3+i*0.42; y = max(0.05, 0.75-0.13*i); p.box('$plank', 0.05*(-1)**i, y, z, 1.25, 0.06, 0.26, 10, 5*(-1)**i, 4*(i % 3-1))
+p.spot(0, 0, 0, 1.4, 1.0, 'say 對岸呢？附近根本沒有河。 | Where is the other side? There is no river here.')
+p = Part('dig_site', (1.0, 0.8), '挖掘坑  Dig site')
+p.box('$soil', 0, 0.02, 0, 1.9, 0.05, 1.4)
+for x in (-0.95, 0.95):
+    for z in (-0.7, 0.7): p.box('$post[axis=y]', x, 0.2, z, 0.06, 0.4, 0.06)
+for z in (-0.7, 0.7): p.box('white_wool', 0, 0.32, z, 1.9, 0.02, 0.02)
+for x in (-0.95, 0.95): p.box('white_wool', x, 0.32, 0, 0.02, 0.02, 1.4)
+p.item('brush', 0.5, 0.07, 0.3, 0.45, 90, 0, 40); p.box('terracotta', -0.3, 0.1, 0.05, 0.4, 0.2, 0.35, 20, 30, 15); p.item('bone', -0.1, 0.06, -0.35, 0.5, 90, 0, 80); p.box('bone_block[axis=x]', 0.35, 0.08, -0.25, 0.5, 0.12, 0.12, 0, 20); p.spot(0, 0, 0, 1.6, 0.4, 'dig relic', once=True)
+
+# ───────────── 巨人 ─────────────
+p = Part('giant_mug', (0.9, 0.9), '巨人的杯子  Giant mug', view=1.3)
+for i in range(8): a = i*math.pi/4; p.box('white_terracotta' if i % 2 else 'light_gray_terracotta', math.cos(a)*0.7, 0.85, math.sin(a)*0.7, 0.6, 1.7, 0.12, 0, 90-math.degrees(a))
+p.box('white_terracotta', 0, 0.06, 0, 1.0, 0.12, 1.0, 0, 22); p.box('brown_terracotta', 0, 1.35, 0, 1.0, 0.05, 1.0, 0, 22); p.box('white_terracotta', 1.05, 1.3, 0, 0.55, 0.16, 0.2); p.box('white_terracotta', 1.25, 0.9, 0, 0.16, 0.85, 0.2); p.box('white_terracotta', 1.05, 0.5, 0, 0.55, 0.16, 0.2); p.k['smoke'] = (0, 1.6, 0); p.spot(0, 0, 0, 1.6, 1.7, 'say 還是熱的。不管是誰的，他很快就會回來。 | Still hot. Whoever owns it will be back soon.', 'effect speed 30')
+p = Part('giant_fork', (0.6, 2.0), '巨人的叉子  Giant fork')
+p.box('iron_block', 0, 0.1, -0.7, 0.22, 0.12, 2.4); p.box('iron_block', 0, 0.13, 0.65, 0.85, 0.12, 0.4, -6)
+for x in (-0.34, -0.11, 0.12, 0.35): p.box('iron_block', x, 0.2, 1.35, 0.11, 0.1, 1.1, -5)
+p.spot(0, 0, 0, 1.2, 0.5, 'say 你試著舉起來。沒有用。 | You try to lift it. No.')
+p = Part('giant_bread', (1.4, 0.9), '咬過的巨大麵包  Giant bitten loaf', view=1.2)
+for x, w, h in ((-0.95, 0.5, 0.85), (-0.45, 0.55, 1.05), (0.1, 0.6, 1.1), (0.6, 0.5, 0.95)): p.box('orange_terracotta', x, h/2, 0, w, h, 1.4-abs(x)*0.25); p.box('brown_terracotta', x, h+0.02, 0, w*0.5, 0.07, 1.0, 0, 18)
+for z, x in ((-0.4, 0.95), (0, 0.8), (0.4, 0.98)): p.box('smooth_sandstone', x, 0.4, z, 0.35, 0.75, 0.42, 0, z*30)
+p.box('orange_terracotta', 1.35, 0.1, 0.5, 0.25, 0.18, 0.22, 0, 30); p.box('orange_terracotta', 1.25, 0.07, -0.55, 0.16, 0.12, 0.16, 0, 60); p.spot(0, 0, 0, 1.8, 1.2, 'loot giant', once=True)
+p = Part('giant_boot', (1.4, 0.8), '巨人的靴子  Giant boot', tall=4, view=1.4)
+p.box('brown_terracotta', -0.55, 1.35, 0, 1.0, 1.9, 1.0); p.box('brown_terracotta', 0.35, 0.55, 0, 1.6, 0.7, 1.0); p.box('brown_terracotta', 1.0, 0.45, 0, 0.55, 0.52, 0.9); p.box('black_terracotta', 0.3, 0.12, 0, 2.1, 0.24, 1.12); p.box('$cloth', -0.55, 2.3, 0, 1.15, 0.28, 1.15); p.box('black_concrete', -0.55, 2.46, 0, 0.8, 0.02, 0.8)
+for y in (0.95, 1.3, 1.65): p.box('white_wool', -0.03, y, 0, 0.05, 0.06, 0.6, 12)
+p.box('$dark', -0.55, 0.62, 0.52, 0.42, 0.75, 0.05); p.box('shroomlight', -0.55, 1.5, 0.52, 0.3, 0.3, 0.04, f='glow'); p.box('cobblestone', -0.8, 2.75, -0.2, 0.2, 0.6, 0.2); p.k['smoke'] = (-0.8, 3.1, -0.2); p.spot(-0.3, 0, 0, 1.7, 2.3, 'tiny')
+p = Part('giant_prints', (0.9, 1.6), '巨大的腳印  Giant footprints')
+for x, z in ((-0.4, 0.75), (0.4, -0.75)):
+    p.box('coarse_dirt', x, 0.015, z, 0.75, 0.04, 1.1); p.box('coarse_dirt', x, 0.015, z-0.72, 0.6, 0.04, 0.3)
+    for i in range(4): p.box('coarse_dirt', x-0.3+i*0.2, 0.015, z+0.68, 0.14, 0.04, 0.16)
+p = Part('giant_dice', (0.7, 0.7), '巨人的骰子  Giant die')
+p.box('quartz_block', 0, 0.55, 0, 1.1, 1.1, 1.1, 0, 18); 
+for x, z in ((0, 0), (-0.28, -0.28), (0.28, 0.28)): q = rot = math.radians(18); p.box('red_terracotta', x*math.cos(q)+z*math.sin(q), 1.105, -x*math.sin(q)+z*math.cos(q), 0.2, 0.02, 0.2, 0, 18)
+for x, y in ((-0.25, 0.8), (0.25, 0.3), (0.25, 0.8), (-0.25, 0.3)): p.box('black_concrete', x*math.cos(q)+0.555*math.sin(q), y, -x*math.sin(q)+0.555*math.cos(q), 0.18, 0.18, 0.02, 0, 18)
+p.spot(0, 0, 0, 1.2, 1.2, 'say 你推了一下。沒動。你宣布自己擲出了三。 | You push it. Nothing. You declare that you rolled a three.')
+
+# ───────────── 動物的事 ─────────────
+p = Part('court_bench', (1.1, 0.6), '法官席  The bench')
+p.box('$dark', 0, 0.5, 0, 1.7, 1.0, 0.5); p.box('$plank', 0, 1.03, 0, 1.9, 0.08, 0.7); p.box('$plank', 0, 0.5, 0.27, 1.2, 0.6, 0.04); p.box('gold_block', 0, 0.52, 0.3, 0.22, 0.22, 0.02, 0, 0, 45); p.box('$dark', 0.6, 1.12, 0.1, 0.24, 0.1, 0.1, 0, 25); p.box('$post[axis=x]', 0.42, 1.12, 0.15, 0.3, 0.04, 0.04, 0, 25); p.item('writable_book', -0.5, 1.09, 0.05, 0.36, 90, 0, 10)
+p.spot(0, 0, 0, 1.6, 1.2, 'say 你翻了翻案卷。全部都是「咕」。 | You leaf through the case files. They all say "cluck".')
+p = Part('stage', (1.5, 1.0), '小舞台  Little stage', tall=4)
+p.box('$plank', 0, 0.16, 0, 2.8, 0.32, 1.7); p.box('$dark', 0, 0.16, 0.87, 2.85, 0.33, 0.05)
+for x in (-1.35, 1.35): p.box('$post[axis=y]', x, 1.35, -0.7, 0.1, 2.1, 0.1); p.box('$cloth', x*0.86, 1.3, -0.68, 0.42, 1.9, 0.1)
+p.box('$trim', 0, 1.3, -0.76, 2.3, 1.9, 0.04); p.box('$cloth', 0, 2.3, -0.66, 2.9, 0.3, 0.14); p.box('lantern', -1.2, 0.55, 0.65, 0.45, 0.45, 0.45, f='glow'); p.box('lantern', 1.2, 0.55, 0.65, 0.45, 0.45, 0.45, f='glow'); p.spot(0, 0.3, 0, 1.8, 0.4, 'sound block.note_block.bell', 'say 你鞠了個躬。有一隻羊鼓掌。 | You take a bow. One sheep claps.')
+p = Part('flower_arch', (1.1, 0.5), '花拱門  Flower arch')
+for x in (-0.95, 0.95): p.box('$post[axis=y]', x, 1.0, 0, 0.1, 2.0, 0.1); [p.box(('cherry_leaves', 'azalea_leaves', 'flowering_azalea_leaves')[(i+int(x > 0)) % 3], x+0.06*(-1)**i, 0.25+i*0.45, 0.04*(-1)**i, 0.32, 0.4, 0.32, 0, i*30) for i in range(5)]
+for i, (x, y) in enumerate(((-0.7, 2.15), (-0.3, 2.32), (0.1, 2.36), (0.45, 2.28), (0.8, 2.1))): p.box(('flowering_azalea_leaves', 'cherry_leaves', 'azalea_leaves')[i % 3], x, y, 0, 0.45, 0.32, 0.36, 0, i*25, (20, 10, 0, -10, -22)[i])
+p.box('$trim', 0, 0.02, 1.0, 0.7, 0.03, 1.8)
+p = Part('loot_nest', (0.8, 0.8), '藏寶的窩  Treasure nest')
+for i in range(9): a = i*0.7; p.box('$log[axis=x]' if i % 2 else '$post[axis=x]', math.cos(a)*0.55, 0.1+0.05*(i % 3), math.sin(a)*0.55, 0.75, 0.1, 0.1, 0, -math.degrees(a)+80+(i % 3)*12, 6*(i % 3-1))
+p.box('hay_block', 0, 0.06, 0, 0.9, 0.1, 0.9, 0, 20); p.box('gold_block', 0.1, 0.17, 0.05, 0.16, 0.14, 0.16, 0, 30); p.item('clock', -0.18, 0.17, 0.1, 0.3, 70); p.item('spyglass', 0.05, 0.18, -0.2, 0.4, 90, 0, 60); p.item('emerald', 0.25, 0.15, -0.1, 0.24, 80); p.item('golden_helmet', -0.12, 0.2, -0.12, 0.34, 60); p.spot(0, 0, 0, 1.2, 0.5, 'steal')
+
+KINDS = dict(shelter='tent_a tent_lean tent_cone hammock tent_dome', snow_shelter='tent_snow tent_a tent_cone', fire='fire_logs fire_spit fire_stones', pot='pot_tripod pot_big pot_clay pot_witch',
+ seat='bench cushions stool_table rug hay_stack', work='map_table woodpile fish_rack spice_rack anvil_bench star_table rain_gauge veg_crate card_rug mine_cart hitching', stash='supplies backpack crab_pots',
+ small='lamp_post laundry incense flower_ring wind_chimes weather_vane guitar sky_flag garden_gnome parasol sandbags bones_game mailbox diary cargo_books cargo_pots fence_bit',
+ landmark='sign_post sign_tall sign_old windmill sundial shrine_wood shrine_stone shrine_well shrine_cairn shrine_stump columns stone_head stone_hand balloon_up watch_tower tea_stall fortune_tent notice_board old_robot',
+ cart='wagon_cover wagon_hay wagon_barrel wagon_vardo sled mine_cart', field='crops_wheat crops_carrot crops_pumpkin', scare='scarecrow scarecrow_pumpkin')
+seen = set(); L = ['# 積木庫：每一件擺設長什麼樣子。encounters 資料夾裡的奇遇用這裡的名字來擺',
+ '# The parts box: what every prop looks like. Files in the encounters folder place these by name', '#',
+ '# 一行是一塊｜One line per piece:', '#   方塊 x y z | 寬 高 深 | 轉 X Y Z（度）| 特別的   ·   block x y z | width height depth | turn X Y Z (degrees) | extras',
+ '#   位置是這塊的中心，原點在地面，+z 是正面。item: 開頭是物品', '#   Positions are the centre of the piece, y 0 is the ground, +z is the front. item: shows an item',
+ '#   $cloth $trim $post $plank $dark $log $leaf $stone $stone2 $soil 會照生態域換材料，見 advanced.yml 的 styles', '#   Those change with the biome, see styles in advanced.yml',
+ '#   特別的 extras: glow 發亮 full light, spin 原地轉 turns, mill 繞著軸轉 turns around the axle, door 會開 opens, soup 會換顏色 changes colour', '# kinds 分類：奇遇裡寫 #shelter 就是「隨便一件住的」。自己加的積木貼上分類就會自動出現｜kinds: #shelter in an encounter means any shelter. Tag your own part and it joins in', '# foot 是佔地的一半：x z｜half the ground it needs',
+ '# arms 路標指標的高度 arm heights   axle 風車轉軸 what mill pieces turn around   tall 上面要多高露天 needs open sky   view 看得多遠 how far it shows   watch 趁你不注意轉過來 turns when unseen', '']
+for p in OUT:
+    assert p.id not in seen, p.id; seen.add(p.id)
+    L += [f'# {p.note}', f'{p.id}:', f'  foot: {n(p.foot[0])} {n(p.foot[1])}']
+    kk = [k for k, v in KINDS.items() if p.id in v.split()]
+    if kk: L.append('  kinds: ' + ' '.join(kk))
+    if 'smoke' in p.k: L.append('  smoke: ' + ' '.join(map(n, p.k['smoke'])))
+    if 'sound' in p.k: L.append('  sound: ' + p.k['sound'])
+    for k in ('arms', 'axle'):
+        if k in p.k: L.append(f'  {k}: ' + ' '.join(map(n, p.k[k])))
+    for k in ('tall', 'view'):
+        if k in p.k: L.append(f'  {k}: ' + n(p.k[k]))
+    if p.k.get('watch'): L.append('  watch: true')
+    L.append('  pieces:'); L += [f'    - "{q}"' for q in p.p]
+    if p.spots:
+        L.append('  # 可以右鍵的地方：x y z 寬 高  Places to right-click: x y z width height'); L.append('  spots:')
+        for x, y, z, w, h, do, once in p.spots:
+            L.append(f'    - at: {n(x)} {n(y)} {n(z)} {n(w)} {n(h)}')
+            if once: L.append('      once: true')
+            L.append('      do:'); L += ["        - '" + d.replace("'", "''") + "'" for d in do]
+    L.append('')
+open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../src/main/resources/parts.yml'), 'w').write('\n'.join(L))
+print(len(OUT), 'parts', sum(len(p.p) for p in OUT), 'pieces'); print({p.id: len(p.p) for p in OUT if len(p.p) > 20})

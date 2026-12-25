@@ -1,0 +1,317 @@
+package me.qian2.encounters;
+
+import me.qian2.encounters.api.EncounterStartEvent;
+import net.md_5.bungee.api.chat.ClickEvent;
+import net.md_5.bungee.api.chat.TextComponent;
+import org.bukkit.Bukkit;
+import org.bukkit.Location;
+import org.bukkit.World;
+import org.bukkit.command.Command;
+import org.bukkit.command.CommandSender;
+import org.bukkit.configuration.file.YamlConfiguration;
+import org.bukkit.entity.Entity;
+import org.bukkit.entity.Player;
+import org.bukkit.plugin.java.JavaPlugin;
+import org.bukkit.scheduler.BukkitTask;
+
+import java.io.File;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Locale;
+import java.util.Random;
+import java.util.Set;
+import java.util.logging.Level;
+
+/** 路上奇遇。沒有人在走動時幾乎不做事：每 10 秒看一次玩家位置，場上有奇遇時才有每半秒的工作。 */
+public final class EncountersPlugin extends JavaPlugin {
+    /** 裝好後自己會生出來的奇遇檔。使用者刪掉的不會再長回來。 */
+    private static final String[] BUILT_IN = {"mix", "camp", "wagon", "pot", "shrine", "picnic", "tiny", "door", "ice",
+            "sign", "inn", "fortune", "weather", "balloon", "field", "trap", "boat", "buried", "giant", "animals"};
+
+    final Random rng = new Random();
+    final List<Scene> scenes = new ArrayList<>();
+    Library library;
+    Finds finds;
+    Roam roam;
+    private YamlConfiguration advanced = new YamlConfiguration();
+    private Updates updates;
+    private AutoUpdate auto;
+    private BukkitTask ticking;
+    private final List<double[]> kept = new ArrayList<>();
+    private final List<String> keptIn = new ArrayList<>();
+    private int beat;
+
+    @Override
+    public void onEnable() {
+        updates = new Updates(this);
+        auto = new AutoUpdate(this);
+        read();
+        finds = new Finds(this);
+        roam = new Roam(this);
+        // 上次沒清乾淨的
+        for (World w : Bukkit.getWorlds()) for (Entity e : w.getEntities()) if (stray(e)) e.remove();
+        getServer().getPluginManager().registerEvents(new Touching(this), this);
+        Bukkit.getScheduler().runTaskTimer(this, this::often, 200, 200);
+        Bukkit.getScheduler().runTaskTimer(this, auto::check, 1200, 20L * 60 * 60 * 12);
+    }
+
+    @Override
+    public void onDisable() {
+        clear();
+        if (finds != null) finds.save(true);
+    }
+
+    private void read() {
+        for (String f : List.of("config.yml", "advanced.yml", "parts.yml", "loot.yml", "rumors.yml", "people.yml")) updates.sync(f);
+        for (String f : BUILT_IN) {
+            String name = "encounters/" + f + ".yml";
+            boolean deleted = !new File(getDataFolder(), name).exists() && new File(getDataFolder(), ".defaults/" + name).exists();
+            if (!deleted) updates.sync(name);
+        }
+        updates.report();
+        reloadConfig();
+        advanced = new YamlConfiguration();
+        try {
+            advanced.load(new File(getDataFolder(), "advanced.yml"));
+        } catch (Exception e) {
+            getLogger().warning("advanced.yml 看不懂，這次先用預設值｜not valid, using defaults: " + e.getMessage());
+            try (java.io.InputStreamReader in = new java.io.InputStreamReader(getResource("advanced.yml"), java.nio.charset.StandardCharsets.UTF_8)) {
+                advanced = YamlConfiguration.loadConfiguration(in);
+            } catch (java.io.IOException x) {
+                getLogger().log(Level.WARNING, "advanced.yml", x);
+            }
+        }
+        Text.load(getConfig().getString("language"), advanced.getConfigurationSection("messages"));
+        kept.clear();
+        keptIn.clear();
+        for (String s : getConfig().getStringList("keep-out")) {
+            try {
+                String[] p = s.trim().split("\\s+");
+                double[] n = Parts.numbers(p[1] + " " + p[2] + " " + p[3] + " " + p[4], 4);
+                keptIn.add(p[0]);
+                kept.add(new double[]{Math.min(n[0], n[2]), Math.min(n[1], n[3]), Math.max(n[0], n[2]), Math.max(n[1], n[3])});
+            } catch (RuntimeException e) {
+                getLogger().warning("config.yml keep-out 看不懂｜not valid: " + s);
+            }
+        }
+        library = new Library(this);
+        library.load(advanced);
+        int stories = total();
+        getLogger().info("奇遇 " + library.encounters.size() + " 種、" + stories + " 個故事、積木 " + library.parts.all.size() + " 件｜" + library.encounters.size() + " encounters, " + stories + " stories, " + library.parts.all.size() + " parts");
+    }
+
+    YamlConfiguration advanced() { return advanced; }
+
+    org.bukkit.configuration.file.FileConfiguration settings() { return getConfig(); }
+
+    File file() { return getFile(); }
+
+    int total() {
+        int n = 0;
+        for (Library.Encounter e : library.encounters.values()) n += e.stories().size();
+        return n;
+    }
+
+    /** 這種生物大約多寬（一半）。 */
+    double bulk(org.bukkit.entity.EntityType t) {
+        return switch (t) {
+            case HORSE, POLAR_BEAR, SPIDER, LLAMA, CAMEL, COW, MULE, DONKEY, SHEEP, PIG -> 1.0;
+            default -> 0.5;
+        };
+    }
+
+    static String biome(Location l) { return l.getBlock().getBiome().getKey().getKey(); }
+
+    // ==================== 什麼時候 ====================
+
+    private void often() {
+        if (Bukkit.getOnlinePlayers().isEmpty()) return;
+        try {
+            roam.check();
+        } catch (RuntimeException | LinkageError e) {
+            getLogger().log(Level.WARNING, "找地方時出錯，請把這段貼給作者｜Please report this", e);
+        }
+        if (++beat % 30 == 0) {
+            finds.save(false);
+            roam.clean();
+        }
+    }
+
+    boolean allowed(World w) {
+        List<String> l = getConfig().getStringList("worlds");
+        return l.isEmpty() ? w.getEnvironment() == World.Environment.NORMAL : l.contains(w.getName());
+    }
+
+    boolean keptOut(Location at) {
+        for (int i = 0; i < kept.size(); i++) {
+            double[] k = kept.get(i);
+            if (keptIn.get(i).equals(at.getWorld().getName()) && at.getX() >= k[0] - 8 && at.getX() <= k[2] + 8 && at.getZ() >= k[1] - 8 && at.getZ() <= k[3] + 8) return true;
+        }
+        return false;
+    }
+
+    /** 場上還有沒有位子，附近是不是已經有一個。 */
+    boolean room(Location at) {
+        if (scenes.size() >= Math.max(1, Math.min(12, getConfig().getInt("most-at-once", 3)))) return false;
+        double far = Math.max(48, advanced.getDouble("place.apart", 160));
+        for (Scene s : scenes) if (s.center.getWorld().equals(at.getWorld()) && s.center.distanceSquared(at) < far * far) return false;
+        return true;
+    }
+
+    Scene start(Ground.Plan plan) {
+        EncounterStartEvent e = new EncounterStartEvent(plan.center().clone(), plan.kind().id(), plan.story().id());
+        Bukkit.getPluginManager().callEvent(e);
+        if (e.isCancelled()) return null;
+        Scene s = new Scene(this, plan);
+        scenes.add(s);
+        if (ticking == null) ticking = Bukkit.getScheduler().runTaskTimer(this, this::tick, 10, 10);
+        return s;
+    }
+
+    private void tick() {
+        for (Scene s : new ArrayList<>(scenes)) {
+            boolean stay = false;
+            try {
+                stay = s.tick();
+            } catch (RuntimeException | LinkageError e) {
+                getLogger().log(Level.WARNING, "奇遇 " + s.kind.id() + "." + s.story.id() + " 出錯，先收掉｜removed after an error", e);
+            }
+            if (!stay) {
+                s.end();
+                scenes.remove(s);
+            }
+        }
+        if (scenes.isEmpty() && ticking != null) {
+            ticking.cancel();
+            ticking = null;
+        }
+    }
+
+    private void clear() {
+        for (Scene s : scenes) s.end();
+        scenes.clear();
+        if (ticking != null) ticking.cancel();
+        ticking = null;
+    }
+
+    Scene of(Entity e) {
+        if (!e.getScoreboardTags().contains(Scene.TAG)) return null;
+        for (Scene s : scenes) if (s.has(e)) return s;
+        return null;
+    }
+
+    /** 有我們的標記，卻不屬於任何一個正在場上的奇遇。 */
+    boolean stray(Entity e) {
+        if (!e.getScoreboardTags().contains(Scene.TAG)) return false;
+        for (Scene s : scenes) if (s.owns(e)) return false;
+        return true;
+    }
+
+    void greet(Player p) { if (p.hasPermission("encounter.admin")) Bukkit.getScheduler().runTaskLater(this, () -> { if (p.isOnline()) auto.greet(p); }, 60); }
+
+    void left(Player p) { roam.forget(p.getUniqueId()); }
+
+    // ==================== 指令 ====================
+
+    private static final List<String> EVERYONE = List.of("help", "list"), ADMIN = List.of("come", "clear", "status", "reload", "update");
+
+    @Override
+    public boolean onCommand(CommandSender s, Command c, String label, String[] a) {
+        String what = a.length == 0 ? "help" : a[0].toLowerCase(Locale.ROOT);
+        boolean admin = s.hasPermission("encounter.admin");
+        if (ADMIN.contains(what) && !admin) {
+            Text.send(s, "no-permission");
+            return true;
+        }
+        switch (what) {
+            case "list" -> list(s);
+            case "come" -> come(s, a);
+            case "clear" -> {
+                int n = scenes.size();
+                clear();
+                Text.send(s, "cleared", n);
+            }
+            case "status" -> {
+                Text.send(s, "status", scenes.size());
+                for (Scene x : scenes) s.sendMessage("§7- " + Text.pick(x.kind.name()) + " · " + Text.pick(x.story.name()) + " §8" + x.center.getWorld().getName() + " " + x.center.getBlockX() + " " + x.center.getBlockY() + " " + x.center.getBlockZ() + " (" + x.size() + ")");
+            }
+            case "reload" -> {
+                clear();
+                read();
+                Text.send(s, "reloaded", library.encounters.size(), total());
+            }
+            case "update" -> auto.now(s);
+            default -> {
+                for (String k : EVERYONE) help(s, k);
+                if (admin) for (String k : ADMIN) help(s, k);
+            }
+        }
+        return true;
+    }
+
+    private void help(CommandSender s, String k) {
+        TextComponent t = new TextComponent(TextComponent.fromLegacyText("§e/encounter " + k + " §7" + Text.say("help-" + k)));
+        t.setClickEvent(new ClickEvent(ClickEvent.Action.SUGGEST_COMMAND, "/encounter " + k));
+        if (s instanceof Player p) p.spigot().sendMessage(t);
+        else s.sendMessage(t.toLegacyText());
+    }
+
+    private void list(CommandSender s) {
+        if (!(s instanceof Player p)) {
+            Text.send(s, "players-only");
+            return;
+        }
+        Text.send(s, "list", finds.count(p.getUniqueId()), total());
+        for (Library.Encounter e : library.encounters.values()) {
+            List<String> l = new ArrayList<>();
+            for (Library.Story x : e.stories().values()) l.add(finds.has(p.getUniqueId(), e.id() + "." + x.id()) ? "§f" + Text.pick(x.name()) : "§8？？？");
+            s.sendMessage("§e" + Text.pick(e.name()) + "§7" + Text.colon() + String.join("§7" + Text.comma(), l));
+        }
+    }
+
+    private void come(CommandSender s, String[] a) {
+        if (!(s instanceof Player p)) {
+            Text.send(s, "players-only");
+            return;
+        }
+        String only = a.length > 1 ? a[1].toLowerCase(Locale.ROOT) : null, which = a.length > 2 ? a[2].toLowerCase(Locale.ROOT) : null;
+        if (only != null && (!library.encounters.containsKey(only) || which != null && !library.encounters.get(only).stories().containsKey(which))) {
+            Text.send(s, "no-such", String.join(" ", library.encounters.keySet()));
+            return;
+        }
+        if (only == null) {
+            Object[] c = roam.choose(p, biome(p.getLocation()), null, null);
+            if (c == null) {
+                Text.send(s, "no-place");
+                return;
+            }
+            only = ((Library.Encounter) c[0]).id();
+            which = ((Library.Story) c[1]).id();
+        }
+        Scene x = summon(p, only, which);
+        if (x == null) Text.send(s, "no-place");
+        else Text.send(s, "come", Text.pick(x.kind.name()), Text.pick(x.story.name()), x.center.getBlockX(), x.center.getBlockY(), x.center.getBlockZ());
+    }
+
+    /** 在玩家附近放一個。只放在擺得下的地方，找不到就是 null。 */
+    Scene summon(Player p, String only, String which) {
+        Ground.Plan plan = roam.find(p, 0, only, which, 9, 30);
+        return plan == null ? null : start(plan);
+    }
+
+    @Override
+    public List<String> onTabComplete(CommandSender s, Command c, String label, String[] a) {
+        Set<String> out = new HashSet<>();
+        boolean admin = s.hasPermission("encounter.admin");
+        if (a.length == 1) {
+            out.addAll(EVERYONE);
+            if (admin) out.addAll(ADMIN);
+        } else if (admin && a[0].equalsIgnoreCase("come")) {
+            if (a.length == 2) out.addAll(library.encounters.keySet());
+            else if (a.length == 3 && library.encounters.containsKey(a[1].toLowerCase(Locale.ROOT))) out.addAll(library.encounters.get(a[1].toLowerCase(Locale.ROOT)).stories().keySet());
+        }
+        String typed = a[a.length - 1].toLowerCase(Locale.ROOT);
+        return out.stream().filter(x -> x.startsWith(typed)).sorted().toList();
+    }
+}

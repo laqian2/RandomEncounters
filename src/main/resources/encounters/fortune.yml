@@ -1,0 +1,50 @@
+# 占卜攤：給你一點好運，也講得出真的方向  Fortune tellers: a little luck, and directions that are really true
+# 寫法和其他檔案一樣，說明在 camp.yml 的開頭｜Written like the others. The notes are at the top of camp.yml
+
+name: "占卜攤 | Fortune teller"
+weight: 10
+radius: 4
+not-in: ["frozen_ocean", "deep_frozen_ocean", "frozen_river"]
+
+layout: ["fortune_tent @ 0 -1 0"]
+scatter:
+  - pick: 1-3
+    parts: card_rug / star_table / lamp_post / rug / incense
+    places: [-2.4 1.2 30, 2.4 1.2 -30, 0 2.4 0]
+
+stories:
+  teller:
+    name: "流浪占卜師 | Wandering seer"
+    weight: 14
+    npcs: [{mob: villager, job: cleric, at: 0 -1.5 0, name: "占卜師 | Seer", gossip: true, lines: ["我看見……你正在跟一個占卜師說話。 | I see... you are talking to a fortune teller.", "你最近會遇到一個人。他會要你買東西。買這個。 | You will soon meet someone who wants to sell you something. Buy this."], trades: ["1 emerald > 2 purple_candle x2", "2 emerald > 1 amethyst_shard x3", "3 emerald > 1 spyglass x1"]}]
+    see: ["紫色的燭光後面有人說：「你終於來了。」 | From behind purple candles, a voice: \"You are finally here.\""]
+  stars:
+    name: "看星星的人 | The stargazer"
+    weight: 12
+    layout: ["star_table @ 0 0 0", "tent_a/tent_cone/tent_dome @ 0 -3 0"]
+    npcs: [{mob: villager, job: cartographer, at: -1.1 0.5 -40, name: "觀星人 | Stargazer", hand: spyglass, gossip: true, lines: ["星星不會騙人。它們只是離得很遠，講話聽不清楚。 | Stars do not lie. They are just far away and mumble.", "那顆是北極星。那顆也是。……我需要新眼鏡。 | That is the north star. So is that one. ...I need new glasses."], trades: ["2 emerald > 1 clock x1", "1 emerald > 1 map x2"]}]
+    see: ["桌上攤著一張星圖，釘在上面的金點會反光。 | A star chart on a table, its gold points catching the light."]
+  herbs:
+    name: "草藥婆婆 | The herb woman"
+    weight: 11
+    biomes: [".*swamp", ".*forest.*", ".*taiga.*", ".*jungle", meadow, cherry_grove, pale_garden]
+    layout: ["spice_rack @ -1.7 -0.6 20", "spice_rack @ 1.7 -0.6 -20", "pot_witch/pot_tripod @ 0 0.2 0"]
+    npcs: [{mob: witch, at: 0 -1.5 0, name: "草藥婆婆 | Herb woman", gossip: true, lines: ["這個治頭痛，這個治肚子痛，這個……這個是我的午餐。 | This one is for headaches, this for stomach aches, and this... this is my lunch.", "年輕人，你印堂發黑。喔，是煤灰。 | You have a darkness on your brow, dear. Oh, it is soot."]}]
+    see: ["空氣裡有藥草的味道，還有一點點貓的味道。 | The air smells of herbs, and slightly of cat."]
+  cards:
+    name: "自己翻的牌 | Cards that turn themselves"
+    weight: 9
+    layout: ["card_rug @ 0 0 0", "incense @ 1.6 0.6 0", "lamp_post @ -1.8 -0.6 0 70%"]
+    see: ["一塊布上攤著四張牌，沒有人。最右邊那張剛剛才翻開。 | Four cards on a cloth, and nobody here. The last one has only just been turned."]
+  chicken:
+    name: "神算雞 | The all-knowing hen"
+    weight: 10
+    absurd: true
+    npcs: [{mob: chicken, at: 0 -0.6 0 0.9, name: "神算雞 | All-knowing hen", gossip: true, lines: ["牠啄了三下。命運已定。 | It pecks three times. Your fate is sealed.", "牠下了一顆蛋。這是好兆頭，或者只是一顆蛋。 | It lays an egg. A good omen. Or just an egg."]}]
+    see: ["帳篷裡坐著一隻雞，面前擺著水晶。牠示意你坐下。 | A chicken sits behind the crystal and gestures for you to sit."]
+  mirror:
+    name: "昨天的你來過 | You were here yesterday"
+    weight: 10
+    absurd: true
+    npcs: [{mob: villager, job: cleric, at: 0 -1.5 0, name: "很困惑的占卜師 | A confused seer", gossip: true, lines: ["你昨天不是才來過嗎？……不是昨天？那是明天。 | Were you not here yesterday? ...No? Then it was tomorrow.", "不用自我介紹，你等一下會告訴我的。 | No need to introduce yourself. You will tell me later."]}]
+    see: ["她說：「又是你。」你從來沒見過她。 | She says: \"You again.\" You have never met."]

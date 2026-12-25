@@ -1,0 +1,73 @@
+# 自由組合：每樣東西都從分類裡隨機抽，人物從 people.yml 抽，所以每次都不一樣
+# Free mix: everything is drawn from kinds, and people come from people.yml, so no two are alike
+# #shelter 住的 shelters   #fire 火堆 fires   #pot 鍋子 pots   #seat 座位 seats   #work 工作檯 work spots
+# #stash 補給 supplies   #small 小擺設 small props   #landmark 地標 landmarks   #cart 車 carts   #field 田 fields
+# 分類寫在 parts.yml 的 kinds｜kinds are set in parts.yml
+# 其他寫法看 camp.yml 的開頭｜For the rest see the top of camp.yml
+
+name: "路上的人家 | People on the road"
+weight: 60
+radius: 5
+not-in: ["frozen_ocean", "deep_frozen_ocean", "frozen_river"]
+
+scatter:
+  - pick: 1-2
+    parts: "#seat / #work"
+    places: [-3.3 0.4 35, 3.3 0.4 -35, -2.8 3 140, 2.8 3 -140]
+  - pick: 1-3
+    parts: "#small / #stash"
+    places: [-3.8 -2.4 80, 3.8 -2.4 -80, -1.9 -0.7 20, 1.9 -0.7 -20, -4 2 60, 4 2 -60, 0 3.4 0]
+
+stories:
+  camp:
+    name: "過夜的地方 | A place for the night"
+    weight: 14
+    layout: ["#shelter @ 0 -2.7 0", "#fire @ 0 1.2 0"]
+    npcs: [{pool: people, at: -1.7 0.5 60, chance: 75}, {pool: pets, at: 1.8 0.9 -60, chance: 35}]
+    see: ["前面有煙，還有人說話的聲音。 | Smoke ahead, and voices.", "有人在這裡過夜。看起來住得很習慣。 | Someone is spending the night here, and seems used to it.", "一個小小的家，明天就會搬走。 | A small home that will be gone tomorrow."]
+  kitchen:
+    name: "正在煮東西 | Something is cooking"
+    weight: 11
+    layout: ["#pot @ 0 0.6 0", "#shelter @ 0 -2.8 0 70%"]
+    npcs: [{pool: people, at: -1.6 0.6 60, chance: 80}, {pool: people, at: 1.7 0.9 -60, chance: 30}, {pool: pets, at: 1.6 -0.6 -60, chance: 30}]
+    see: ["還沒看到人，先聞到味道。 | You smell it before you see anyone.", "鍋子在響，肚子也在響。 | The pot rumbles. So does your stomach."]
+  landmark:
+    name: "停下來看看的人 | Stopped to look"
+    weight: 13
+    layout: ["#landmark @ 0 -1.6 0", "#seat @ -2 1.6 30 80%"]
+    npcs: [{pool: people, at: 1.5 1.4 -20, chance: 80}, {pool: pets, at: 2.6 0.8 -40, chance: 30}]
+    see: ["路過的人都會在這裡停一下。 | Everyone who passes stops here for a bit.", "有人站在那裡看了很久。 | Someone has been standing there a long while."]
+  cart:
+    name: "車子休息中 | Cart at rest"
+    weight: 11
+    layout: ["#cart @ 0 -2 0", "#fire @ 0 1.4 0 80%"]
+    npcs: [{pool: people, at: -1.8 0.7 60, chance: 85}, {pool: pets, at: 1.9 0.8 -60, chance: 45}]
+    see: ["輪子停了，人也停了。 | The wheels have stopped, and so have the people.", "車上的東西堆得很高，用一條繩子和很多信心綁著。 | The load is stacked high, held by one rope and a lot of faith."]
+  workshop:
+    name: "路邊的工作 | Work by the road"
+    weight: 10
+    layout: ["#work @ -1.7 -0.4 20", "#work @ 1.7 -0.4 -20", "#shelter @ 0 -3.4 0 70%"]
+    npcs: [{pool: people, at: 0 0.9 0}, {pool: people, at: -2.6 1.6 60, chance: 30}]
+    see: ["有人在這裡忙著，看不太出來在忙什麼。 | Someone is hard at work. Hard to say on what."]
+  garden:
+    name: "路邊的菜園 | A roadside garden"
+    biomes: ["(?!snowy|frozen|ice_|grove|jagged|desert|.*badlands).*"]
+    weight: 8
+    layout: ["#field @ -1.5 0.4 0", "#field @ 1.5 0.4 0 70%", "#scare @ 0 -1.6 0 70%"]
+    npcs: [{pool: people, at: 0 2.2 180, chance: 75}, {pool: pets, at: 2.4 2 -120, chance: 30}]
+    see: ["荒野裡有一塊整整齊齊的田。 | A neat little field in the middle of nowhere."]
+  winter:
+    name: "雪地裡的暖光 | Warm light in the snow"
+    weight: 26
+    biomes: ["snowy_.*", grove, ice_spikes, frozen_peaks, jagged_peaks]
+    layout: ["#snow_shelter @ 0 -2.7 0", "#fire/#pot @ 0 1.2 0", "snowman @ 2.6 0.6 -30 50%", "sled @ -3.4 0.6 70 40%"]
+    npcs: [{pool: people, at: -1.8 0.6 60, chance: 75}, {pool: pets, at: 1.8 1 -60, chance: 40}]
+    see: ["雪地裡只有這裡是黃色的。 | In all the snow, this is the only patch of yellow light."]
+  beasts:
+    name: "主人不是人 | The owners are not people"
+    weight: 14
+    absurd: true
+    layout: ["#shelter @ 0 -2.7 0", "#fire/#pot @ 0 1.2 0"]
+    npcs: [{pool: beasts, at: -1.8 0.6 60}, {pool: beasts, at: 1.8 0.9 -60}, {pool: beasts, at: 0.2 3 180, chance: 50}]
+    gift: animals
+    see: ["營地整理得很好。住的是動物。沒有人覺得奇怪，除了你。 | A well-kept camp. Animals live here. Nobody finds it odd but you."]

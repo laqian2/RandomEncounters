@@ -1,0 +1,173 @@
+package me.qian2.encounters;
+
+import org.bukkit.Bukkit;
+import org.bukkit.Location;
+import org.bukkit.NamespacedKey;
+import org.bukkit.Registry;
+import org.bukkit.World;
+import org.bukkit.block.Biome;
+import org.bukkit.configuration.ConfigurationSection;
+import org.bukkit.configuration.file.YamlConfiguration;
+import org.bukkit.entity.Player;
+import org.bukkit.util.BiomeSearchResult;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.Locale;
+import java.util.Random;
+
+/**
+ * 八卦：附近真的有什麼、在哪個方向。結構位置照原版的算法用世界種子算出來，生態域只問地形雜訊，
+ * 兩種都不載入也不生成區塊。伺服器自己的「找結構」最慢會卡一秒多，所以不用。
+ */
+final class Rumors {
+    /** 一種結構的擺放規則，數字和原版資料包裡的一樣。 */
+    private record Place(String name, int spacing, int separation, int salt, String spigot, boolean triangular, int y, int around, Biome[] biomes, List<String> say) {}
+
+    /** 一種值得去的地方。 */
+    private record Land(String name, Biome[] biomes, List<String> say) {}
+
+    /** 一則打聽到的消息。 */
+    record Hint(String name, String say, Location at) {}
+
+    private final EncountersPlugin plugin;
+    private final List<Place> places = new ArrayList<>();
+    private final List<Land> lands = new ArrayList<>();
+    private List<String> nonsense = List.of(), bed = List.of(), grave = List.of(), spawn = List.of(), other = List.of();
+
+    Rumors(EncountersPlugin plugin, YamlConfiguration y) {
+        this.plugin = plugin;
+        each(y, "places", (id, c) -> {
+            int spacing = c.getInt("spacing"), separation = c.getInt("separation");
+            if (spacing < 1 || separation < 0 || separation >= spacing) throw new IllegalArgumentException("spacing");
+            places.add(new Place(c.getString("name", id), spacing, separation, c.getInt("salt"), c.getString("spigot-seed"), c.getBoolean("triangular"), c.getInt("y", 72), Math.max(0, Math.min(128, c.getInt("around", 20))), biomes(c), c.getStringList("say")));
+        });
+        each(y, "lands", (id, c) -> lands.add(new Land(c.getString("name", id), biomes(c), c.getStringList("say"))));
+        nonsense = y.getStringList("nonsense");
+        bed = y.getStringList("bed");
+        grave = y.getStringList("grave");
+        spawn = y.getStringList("spawn");
+        other = y.getStringList("other");
+    }
+
+    private interface Reader { void read(String id, ConfigurationSection c); }
+
+    private void each(YamlConfiguration y, String key, Reader r) {
+        ConfigurationSection s = y.getConfigurationSection(key);
+        if (s == null) return;
+        for (String id : s.getKeys(false)) {
+            try {
+                r.read(id, s.getConfigurationSection(id));
+            } catch (RuntimeException e) {
+                plugin.getLogger().warning("rumors.yml 的 " + id + " 看不懂，先略過｜skipped, not valid: " + e.getMessage());
+            }
+        }
+    }
+
+    private static Biome[] biomes(ConfigurationSection c) {
+        List<Biome> out = new ArrayList<>();
+        for (String s : c.getStringList("biomes")) {
+            NamespacedKey k = NamespacedKey.fromString(s.toLowerCase(Locale.ROOT));
+            Biome b = k == null ? null : Registry.BIOME.get(k);
+            if (b != null) out.add(b);
+        }
+        if (out.isEmpty()) throw new IllegalArgumentException("biomes");
+        return out.toArray(new Biome[0]);
+    }
+
+    /** 要去打聽的事，順序隨機。每一件都很快，但還是一次只做一件。 */
+    List<Object> topics(Random rng) {
+        List<Object> l = new ArrayList<>(places), m = new ArrayList<>(lands);
+        Collections.shuffle(l, rng);
+        Collections.shuffle(m, rng);
+        // 結構比較有用，先問
+        for (int i = 0; i < m.size(); i++) l.add(Math.min(l.size(), 3 + i * 3), m.get(i));
+        return l;
+    }
+
+    /** 沒有就是 null。 */
+    Hint ask(Object topic, Location from) {
+        double far = Math.max(200, plugin.advanced().getDouble("rumors.farthest", 1400));
+        Location at = null;
+        String name;
+        List<String> say;
+        if (topic instanceof Place p) {
+            at = nearest(p, from, far);
+            name = p.name;
+            say = p.say;
+        } else {
+            Land l = (Land) topic;
+            BiomeSearchResult r = from.getWorld().locateNearestBiome(from, (int) Math.min(far, 1024), 128, 512, l.biomes);
+            if (r != null) at = r.getLocation();
+            name = l.name;
+            say = l.say;
+        }
+        // 就在腳邊的不用人家講
+        if (at == null || flat(at, from) < 90 || say.isEmpty()) return null;
+        return new Hint(name, Library.pick(say, plugin.rng), at);
+    }
+
+    private Location nearest(Place p, Location from, double far) {
+        World w = from.getWorld();
+        int salt = p.salt;
+        if (p.spigot != null) {
+            YamlConfiguration s = Bukkit.spigot().getConfig();
+            salt = s.getInt("world-settings." + w.getName() + "." + p.spigot, s.getInt("world-settings.default." + p.spigot, salt));
+        }
+        int rx = Math.floorDiv(from.getBlockX() >> 4, p.spacing), rz = Math.floorDiv(from.getBlockZ() >> 4, p.spacing), reach = (int) Math.max(1, Math.min(4, Math.ceil(far / 16 / p.spacing)));
+        List<Location> found = new ArrayList<>();
+        for (int x = rx - reach; x <= rx + reach; x++) for (int z = rz - reach; z <= rz + reach; z++) {
+            // 和原版一樣：每一大格用種子決定結構落在哪個區塊
+            Random r = new Random(x * 341873128712L + z * 132897987541L + w.getSeed() + salt);
+            int k = p.spacing - p.separation;
+            int dx = p.triangular ? (r.nextInt(k) + r.nextInt(k)) / 2 : r.nextInt(k), dz = p.triangular ? (r.nextInt(k) + r.nextInt(k)) / 2 : r.nextInt(k);
+            Location l = new Location(w, (x * p.spacing + dx) * 16 + 8, p.y, (z * p.spacing + dz) * 16 + 8);
+            if (flat(l, from) <= far) found.add(l);
+        }
+        found.sort(java.util.Comparator.comparingDouble(l -> flat(l, from)));
+        for (Location l : found) if (fits(l, p)) return l;
+        return null;
+    }
+
+    /** 生態域對了才會有。有些結構地勢太低就不會生成，所以四周也要是同樣的生態域。 */
+    private static boolean fits(Location l, Place p) {
+        if (!in(l, p.biomes)) return false;
+        if (p.around > 0) for (int i = 0; i < 8; i++) {
+            double a = i * Math.PI / 4;
+            if (!in(l.clone().add(Math.cos(a) * p.around, 0, Math.sin(a) * p.around), p.biomes)) return false;
+        }
+        return true;
+    }
+
+    private static boolean in(Location l, Biome[] b) { return l.getWorld().locateNearestBiome(l, 1, 1, 1024, b) != null; }
+
+    static double flat(Location a, Location b) { return Math.hypot(a.getX() - b.getX(), a.getZ() - b.getZ()); }
+
+    /** 只有這位玩家才在意的：上次死在哪、床在哪、附近別的奇遇。 */
+    List<Hint> personal(Player p, Scene here) {
+        List<Hint> out = new ArrayList<>();
+        Location me = p.getLocation(), g = p.getLastDeathLocation(), b = p.getRespawnLocation();
+        if (g != null && near(g, me, 3000) && !grave.isEmpty()) out.add(new Hint("", Library.pick(grave, plugin.rng), g));
+        if (b != null && near(b, me, 20000) && !bed.isEmpty()) out.add(new Hint("", Library.pick(bed, plugin.rng), b));
+        else if (near(me.getWorld().getSpawnLocation(), me, 20000) && !spawn.isEmpty()) out.add(new Hint("", Library.pick(spawn, plugin.rng), me.getWorld().getSpawnLocation()));
+        for (Scene s : plugin.scenes) if (s != here && near(s.center, me, 700) && !other.isEmpty()) out.add(new Hint(s.kind.name(), Library.pick(other, plugin.rng), s.center));
+        return out;
+    }
+
+    private static boolean near(Location a, Location b, double far) { return a.getWorld() != null && a.getWorld().equals(b.getWorld()) && flat(a, b) > 60 && flat(a, b) < far; }
+
+    String joke() { return nonsense.isEmpty() ? null : Text.pick(Library.pick(nonsense, plugin.rng)); }
+
+    /** 距離只講個大概：五十格為單位。 */
+    static int about(double d) { return Math.max(50, (int) Math.round(d / 50) * 50); }
+
+    static String direction(Location from, Location to) {
+        int i = Math.floorMod((int) Math.round(Math.toDegrees(Math.atan2(to.getX() - from.getX(), -(to.getZ() - from.getZ()))) / 45), 8);
+        return Text.say("dir-" + i);
+    }
+
+    static String tell(Hint h, Location from) {
+        return Text.pick(h.say).replace("{dir}", direction(from, h.at)).replace("{far}", String.valueOf(about(flat(from, h.at)))).replace("{name}", Text.pick(h.name));
+    }
+}

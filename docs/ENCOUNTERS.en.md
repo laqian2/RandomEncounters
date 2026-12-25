@@ -1,0 +1,275 @@
+# All encounters
+
+[繁體中文](ENCOUNTERS.md) | **English**
+
+20 kinds and 128 stories. **Spoilers below.**
+
+Marks: ★ absurd and rare, ⚔ dangerous and skipped on Peaceful, ◈ only in certain places
+
+## People on the road
+
+Shelters, fires, props and people drawn on the spot
+
+Name | Command | 
+--- | --- | ---
+A place for the night | `/encounter come mix camp` | 
+Something is cooking | `/encounter come mix kitchen` | 
+Stopped to look | `/encounter come mix landmark` | 
+Cart at rest | `/encounter come mix cart` | 
+Work by the road | `/encounter come mix workshop` | 
+A roadside garden | `/encounter come mix garden` | ◈
+Warm light in the snow | `/encounter come mix winter` | ◈
+The owners are not people | `/encounter come mix beasts` | ★
+
+## Wild camp
+
+Rest, search the supplies, trade with travellers
+
+Name | Command | 
+--- | --- | ---
+Still warm | `/encounter come camp empty` | 
+Tent in the snow | `/encounter come camp snowed` | ◈
+Lost traveller | `/encounter come camp traveller` | 
+Hunter's camp | `/encounter come camp hunter` | 
+Resting angler | `/encounter come camp angler` | 
+Family trip | `/encounter come camp family` | 
+Clawed-up tent | `/encounter come camp clawed` | ⚔
+Overstayed guests | `/encounter come camp gravebed` | ⚔
+Sleeping creeper | `/encounter come camp creeper` | ★ ⚔
+Llama on holiday | `/encounter come camp llama` | ★
+The snoring tent | `/encounter come camp snoring` | ★
+
+## Tipped wagon
+
+Pick up all the spilled goods for a reward
+
+Name | Command | 
+--- | --- | ---
+Unlucky driver | `/encounter come wagon driver` | 
+Abandoned wagon | `/encounter come wagon empty` | 
+Stuck in the mud | `/encounter come wagon stuck` | 
+Library on the move | `/encounter come wagon library` | 
+The robbers are still here | `/encounter come wagon bandits` | ⚔
+Overturned sled | `/encounter come wagon sled` | ◈
+The horse rides | `/encounter come wagon horse` | ★
+The great pumpkin escape | `/encounter come wagon pumpkins` | ★
+
+## Roadside soup
+
+Add three ingredients for soups with different effects
+
+Name | Command | 
+--- | --- | ---
+Unwatched pot | `/encounter come pot alone` | 
+Wandering cook | `/encounter come pot cook` | 
+Soup stall | `/encounter come pot stall` | 
+The witch's kettle | `/encounter come pot witch` | ◈
+The skeleton kitchen | `/encounter come pot soldiers` | ⚔
+Hot soup in the snow | `/encounter come pot winter` | ◈
+Someone is in the soup | `/encounter come pot bath` | ★
+
+## Wayside shrine
+
+Look empty-handed, then offer what it wants for a blessing
+
+Name | Command | 
+--- | --- | ---
+A quiet shrine | `/encounter come shrine quiet` | 
+The old stump | `/encounter come shrine stump` | ◈
+Wishing well | `/encounter come shrine well` | 
+Shrine in the sand | `/encounter come shrine desert` | ◈
+The pilgrim | `/encounter come shrine pilgrim` | 
+The cat's spot | `/encounter come shrine cat` | 
+The Chicken God | `/encounter come shrine chicken` | ★
+
+## Monster picnic
+
+Share food, steal some, or leave them be
+
+Name | Command | 
+--- | --- | ---
+Zombie and skeleton | `/encounter come picnic classic` | ⚔
+Witches' book club | `/encounter come picnic bookclub` | ⚔
+Husks at the beach | `/encounter come picnic desert` | ⚔ ◈
+Strays on ice | `/encounter come picnic snow` | ⚔ ◈
+Slime nursery | `/encounter come picnic slime` | ⚔ ◈
+First date | `/encounter come picnic date` | ⚔
+Creepers Anonymous | `/encounter come picnic creepers` | ★ ⚔
+
+## Ice fishing
+
+Three tries at the hole
+
+Name | Command | 
+--- | --- | ---
+An empty hole | `/encounter come ice empty` | 
+The old fisher | `/encounter come ice fisher` | 
+Foxes in line | `/encounter come ice foxes` | 
+Someone down there | `/encounter come ice drowned` | ⚔
+Snowmen in a meeting | `/encounter come ice snowmen` | ★
+The bear's turn | `/encounter come ice bear` | ★
+
+## Signpost
+
+Arms point to real villages and ruins. Right-click to ask
+
+Name | Command | 
+--- | --- | ---
+Crossroads | `/encounter come sign crossroads` | 
+Resting hiker | `/encounter come sign hiker` | 
+Notice board | `/encounter come sign board` | 
+Lookout | `/encounter come sign lookout` | 
+Old sign in the woods | `/encounter come sign forest` | ◈
+A suspiciously helpful sign | `/encounter come sign bandits` | ⚔
+The useless sign | `/encounter come sign useless` | ★
+A sign with questions | `/encounter come sign existential` | ★
+
+## Waystation
+
+Tea, repairs, feed for your mount, gossip
+
+Name | Command | 
+--- | --- | ---
+Roadside tea | `/encounter come inn tea` | 
+Horse stop | `/encounter come inn stable` | 
+Travelling smith | `/encounter come inn smith` | 
+Miners' rest | `/encounter come inn miner` | 
+Camel post | `/encounter come inn camel` | ◈
+Sled dog stop | `/encounter come inn huskies` | ◈
+The cats' tea house | `/encounter come inn cats` | ★
+Monsters drink tea too | `/encounter come inn monsters` | ★ ⚔
+
+## Fortune teller
+
+A little luck, and directions that are true
+
+Name | Command | 
+--- | --- | ---
+Wandering seer | `/encounter come fortune teller` | 
+The stargazer | `/encounter come fortune stars` | 
+The herb woman | `/encounter come fortune herbs` | ◈
+Cards that turn themselves | `/encounter come fortune cards` | 
+The all-knowing hen | `/encounter come fortune chicken` | ★
+You were here yesterday | `/encounter come fortune mirror` | ★
+
+## Weather post
+
+Time until dark, the weather, the moon
+
+Name | Command | 
+--- | --- | ---
+The old sundial | `/encounter come weather sundial` | 
+Little windmill | `/encounter come weather mill` | 
+Wind chimes | `/encounter come weather chimes` | 
+Weather station | `/encounter come weather station` | 
+The wool forecast | `/encounter come weather sheep` | ★
+It is his fault | `/encounter come weather blame` | ★
+
+## Hot air balloon
+
+Bring fuel for a reward
+
+Name | Command | 
+--- | --- | ---
+Grounded pilot | `/encounter come balloon pilot` | 
+Tethered balloon | `/encounter come balloon ready` | 
+Nobody aboard | `/encounter come balloon empty` | 
+First sheep in the sky | `/encounter come balloon sheep` | ★
+
+## Scarecrow
+
+Scarecrows turn when you are not looking
+
+Name | Command | 
+--- | --- | ---
+An empty field | `/encounter come field field` | 
+A farmer afraid of his scarecrow | `/encounter come field farmer` | 
+Keeper of the pumpkins | `/encounter come field pumpkins` | 
+That is no scarecrow | `/encounter come field undead` | ⚔
+Red light, green light | `/encounter come field redlight` | ★
+Scarecrow convention | `/encounter come field meeting` | ★
+
+## Trap
+
+Open the cage and see what comes out
+
+Name | Command | 
+--- | --- | ---
+Caged fox | `/encounter come trap fox` | 
+Caged rabbits | `/encounter come trap rabbit` | 
+Caged traveller | `/encounter come trap prisoner` | 
+The guards are still here | `/encounter come trap guarded` | ⚔
+The cocoon that moves | `/encounter come trap cocoon` | 
+The cocoon's owner | `/encounter come trap spiders` | ⚔
+Definitely not a trap | `/encounter come trap cake` | ★
+Caught a creeper | `/encounter come trap creeper` | ★ ⚔
+
+## Stranded boat
+
+Messages in bottles, castaways
+
+Name | Command | 
+--- | --- | ---
+Washed ashore | `/encounter come boat empty` | 
+The castaway | `/encounter come boat castaway` | 
+Sailors still on duty | `/encounter come boat drowned` | ⚔
+The turtles' boat | `/encounter come boat turtle` | 
+A captain at sea, he thinks | `/encounter come boat inland` | ★
+
+## Half-buried
+
+Dig three times, faster with a brush
+
+Name | Command | 
+--- | --- | ---
+Forgotten statue | `/encounter come buried statue` | 
+The archaeologist | `/encounter come buried digger` | 
+The sleeping golem | `/encounter come buried golem` | 
+A bridge to nowhere | `/encounter come buried bridge` | 
+Ancient, since yesterday | `/encounter come buried fake` | ★
+The hand that waves | `/encounter come buried arm` | ★
+
+## Tiny village
+
+Houses up to your knee
+
+Name | Command | 
+--- | --- | ---
+An ordinary day | `/encounter come tiny daily` | ★
+Tiny kingdom | `/encounter come tiny castle` | ★
+The monster attacks | `/encounter come tiny siege` | ★
+Under construction | `/encounter come tiny building` | ★
+
+## A door
+
+Keep knocking and someone answers
+
+Name | Command | 
+--- | --- | ---
+Occupied | `/encounter come door occupied` | ★
+Grandma's house | `/encounter come door grandma` | ★
+The other side | `/encounter come door yourself` | ★
+The salesman | `/encounter come door sales` | ★
+
+## A giant's things
+
+A breakfast much bigger than you
+
+Name | Command | 
+--- | --- | ---
+The giant's breakfast | `/encounter come giant breakfast` | ★
+Living in a boot | `/encounter come giant boot` | ★
+The giant's game | `/encounter come giant games` | ★
+You are on the menu | `/encounter come giant lunchbox` | ★
+
+## Animal business
+
+They have business of their own
+
+Name | Command | 
+--- | --- | ---
+Chicken court | `/encounter come animals court` | ★
+A pig wedding | `/encounter come animals wedding` | ★
+Sheep in concert | `/encounter come animals concert` | ★
+The thieves' den | `/encounter come animals thieves` | ★
+Cows on strike | `/encounter come animals picket` | ★

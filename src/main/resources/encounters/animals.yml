@@ -1,0 +1,63 @@
+# 動物的事  Animal business
+# 寫法和其他檔案一樣，說明在 camp.yml 的開頭｜Written like the others. The notes are at the top of camp.yml
+
+name: "動物的事 | Animal business"
+weight: 10
+radius: 4
+not-in: ["frozen_ocean", "deep_frozen_ocean", "frozen_river"]
+
+stories:
+  court:
+    name: "雞的法庭 | Chicken court"
+    weight: 12
+    absurd: true
+    layout: ["court_bench @ 0 -1.4 0"]
+    npcs:
+      - {mob: chicken, at: 0 -1.4 0 1.08, name: "法官 | The judge", lines: ["咕！（肅靜） | Cluck! (Order!)", "牠敲了一下小木槌。用嘴。 | It bangs the tiny gavel. With its beak."]}
+      - {mob: chicken, at: 0 0.7 180, name: "被告 | The accused", lines: ["咕……（那顆蛋真的不是我的） | Cluck... (That egg is really not mine)"]}
+      - {mob: chicken, at: -1.4 0.3 -120, name: "檢察官 | The prosecutor", lines: ["咕咕咕！（證據就在這裡） | Cluck cluck! (I have the evidence right here)"]}
+      - {mob: chicken, at: 1.4 0.3 120, name: "律師 | The defence", lines: ["咕。（我的當事人當時在孵蛋） | Cluck. (My client was sitting on an egg at the time)"]}
+    see: ["一隻雞被其他雞圍著。你是目擊證人嗎？ | One chicken, surrounded by others. Are you the witness?"]
+  wedding:
+    name: "豬的婚禮 | A pig wedding"
+    weight: 11
+    absurd: true
+    layout: ["flower_arch @ 0 -1 0", "flower_ring @ -2.2 0.4 30 80%", "picnic_feast @ 2.6 0.6 0 80%"]
+    npcs:
+      - {mob: pig, at: -0.55 -0.2 -90, name: "新郎 | The groom", lines: ["牠緊張到把捧花吃掉了。 | It was so nervous it ate the bouquet."]}
+      - {mob: pig, at: 0.55 -0.2 90, name: "新娘 | The bride", lines: ["牠今天特地滾過泥巴。 | It rolled in fresh mud specially for today."]}
+      - {mob: sheep, at: 0 1.6 180, name: "哭得很慘的賓客 | A guest in tears", lines: ["咩——（太美了） | Baaa (It is so beautiful)"]}
+    see: ["花拱門下站著兩隻豬。你沒有收到喜帖，但牠們不介意。 | Two pigs under a flower arch. You were not invited, but they do not mind."]
+  concert:
+    name: "羊的演唱會 | Sheep in concert"
+    weight: 11
+    absurd: true
+    layout: ["stage @ 0 -1.2 0"]
+    npcs:
+      - {mob: sheep, at: -0.7 -1.2 0 0.33, name: "主唱 | Lead singer", lines: ["咩——————！ | Baaaaaaaa!"]}
+      - {mob: sheep, at: 0.7 -1.2 0 0.33, name: "和聲 | Backing vocals", lines: ["咩。 | Baa."]}
+      - {mob: cow, at: -1 1.2 180, name: "死忠歌迷 | Superfan", lines: ["牠跟著哼。哞。 | It hums along. Moo."]}
+      - {mob: chicken, at: 0.8 1.3 180, name: "保全 | Security", lines: ["咕。（請退到線後面） | Cluck. (Behind the line, please)"]}
+    see: ["燈光亮起，全場安靜。牠們只會一首歌。 | The lights come up and the crowd goes quiet. They only know one song."]
+  thieves:
+    name: "賊窩 | The thieves' den"
+    weight: 11
+    absurd: true
+    layout: ["loot_nest @ 0 -0.4 0"]
+    npcs:
+      - {mob: parrot, at: -1.2 0.3 -40, name: "把風的 | The lookout", lines: ["「有人來了！有人來了！」牠把一切都說出去了。 | \"Someone is coming!\" it tells absolutely everyone."]}
+      - {mob: fox, at: 1.2 0.2 40, name: "老大 | The boss", lines: ["牠把一支望遠鏡藏到背後，沒有藏好。 | It hides a spyglass behind its back, badly."]}
+      - {mob: fox, at: 0.2 -1.7 0, name: "會計 | The accountant", lines: ["牠數到三，然後重新開始。 | It counts to three and starts again."]}
+    lines: {steal: ["「小偷！小偷！」鸚鵡大叫。牠們沒資格這樣說。 | \"Thief! Thief!\" screams the parrot. They are in no position to say so."]}
+    gift: animals
+    see: ["亮晶晶的東西堆成一堆。那支手錶你好像在哪裡看過。 | A pile of shiny things. You could swear you have seen that watch before."]
+  picket:
+    name: "乳牛罷工 | Cows on strike"
+    weight: 11
+    absurd: true
+    layout: ["notice_board @ 0 -1.2 0", "hay_stack @ 2.8 -0.6 0 70%"]
+    npcs:
+      - {mob: cow, at: -1.4 0.6 20, name: "工會代表 | Union rep", lines: ["哞。（沒有草，沒有奶） | Moo. (No grass, no milk)", "哞！（週休二日） | Moo! (Weekends off)"]}
+      - {mob: cow, at: 1.4 0.6 -20, name: "成員 | Member", lines: ["牠其實只是站在這裡。 | It was honestly just standing here."]}
+      - {mob: villager, job: farmer, at: 0 2 180, name: "談判中的農夫 | Farmer in negotiations", lines: ["牠們要求看海。我們談到湖了。 | They want a sea view. I have talked them down to a lake."], trades: ["1 emerald > 1 milk_bucket x1"]}
+    see: ["幾隻牛擋在路上，態度很堅定。 | Several cows are blocking the way, and they mean it."]
