@@ -104,6 +104,8 @@ final class Scene {
     private final EncountersPlugin plugin;
     private final List<Entity> all = new ArrayList<>();
     private final Map<Integer, List<Entity>> byPart = new HashMap<>();
+    /** 每一件裡「被拿走就不見」的那幾塊。 */
+    private final Map<Integer, List<Entity>> goods = new HashMap<>();
     private final Map<UUID, Touch> touches = new HashMap<>();
     private final Map<UUID, Library.Npc> npcs = new HashMap<>();
     /** 有東西可以換的人。 */
@@ -127,7 +129,7 @@ final class Scene {
     private final Map<UUID, Set<Location>> heard = new HashMap<>();
     private final Map<UUID, Integer> digs = new HashMap<>();
     private List<Object> topics = List.of();
-    private int cargo, knocks, age, alone;
+    private int cargo, knocks, age, alone, gust;
     private float angle;
     private boolean angry, gifted, ended;
 
@@ -206,6 +208,7 @@ final class Scene {
                 if (q.flag().equals("door")) doors.add((BlockDisplay) d);
                 if (q.flag().equals("soup")) soups.add((BlockDisplay) d);
             }
+            if (q.take()) goods.computeIfAbsent(n, k -> new ArrayList<>()).add(d);
             if (q.flag().equals("spin")) spins.add(new Moving(d, mid, q.size(), turn, null));
             if (q.flag().equals("mill") && p.part().axle() != null) spins.add(new Moving(d, mid, q.size(), turn, new Vector3f((float) p.part().axle()[0], (float) p.part().axle()[1], (float) p.part().axle()[2])));
         }
@@ -409,7 +412,7 @@ final class Scene {
         if (near.isEmpty()) return true;
         if (!spins.isEmpty()) {
             // 風雨越大轉得越快
-            angle += (float) Math.toRadians(center.getWorld().isThundering() ? 55 : center.getWorld().hasStorm() ? 32 : 14);
+            angle += (float) Math.toRadians(center.getWorld().isThundering() ? 55 : center.getWorld().hasStorm() ? 32 : 14) + (age < gust ? 0.6f : 0);
             for (Moving m : spins) {
                 Quaternionf t = m.pivot == null ? new Quaternionf(m.turn).rotateZ(angle) : new Quaternionf().rotateZ(angle).mul(m.turn);
                 Vector3f mid = m.pivot == null ? m.center : new Quaternionf().rotateZ(angle).transform(new Vector3f(m.center).sub(m.pivot)).add(m.pivot);
@@ -470,14 +473,17 @@ final class Scene {
         Touch t = touches.get(e.getUniqueId());
         if (t == null) return;
         if (t.used) {
-            Text.send(p, "empty");
+            Doings.bar(p, "§7" + Text.say("empty"));
             return;
         }
         if (!t.spot.acts().isEmpty() && t.spot.acts().get(0).startsWith("dig ")) {
             dig(p, t);
             return;
         }
-        if (t.spot.once()) t.used = true;
+        if (t.spot.once()) {
+            t.used = true;
+            taken(t.part, e.getLocation().add(0, t.spot.h() / 2, 0));
+        }
         for (String a : t.spot.acts()) act(p, t.part, a);
     }
 
@@ -591,6 +597,7 @@ final class Scene {
                 ItemStack b = Doings.book(plugin, rest);
                 if (b == null) return;
                 Doings.give(p, b);
+                Doings.sound(p.getLocation(), "item.book.page_turn", 1, 1);
                 Text.send(p, "book");
             }
             case "remove" -> drop(part);
@@ -598,7 +605,7 @@ final class Scene {
             case "rest" -> rest(p);
             case "cook" -> cook(p);
             case "offer" -> offer(p);
-            case "steal" -> steal(p);
+            case "steal" -> steal(p, part);
             case "cargo" -> cargo(p, part);
             case "knock" -> knock(p, part);
             case "fish" -> fish(p);
@@ -610,7 +617,12 @@ final class Scene {
             }
             case "mend" -> mend(p);
             case "feed" -> feed(p);
-            case "sky" -> sky(p);
+            case "sky" -> sky(p, rest.trim());
+            case "whirl" -> {
+                gust = age + 12;
+                Doings.sound(center, "block.wooden_trapdoor.open", 0.8f, 0.6f);
+            }
+            case "chime" -> chime();
             case "need" -> need(p, rest);
             case "free" -> free(p, part);
             case "tiny" -> {
@@ -621,15 +633,30 @@ final class Scene {
         }
     }
 
+    /** 裡面的東西被拿走了：標了 take 的那幾塊不見，其他留著。 */
+    private void taken(int part, Location at) {
+        at.getWorld().spawnParticle(Particle.POOF, at, 5, 0.25, 0.15, 0.25, 0.01);
+        List<Entity> l = goods.remove(part);
+        if (l == null) return;
+        List<Entity> rest = byPart.get(part);
+        if (rest != null) rest.removeAll(l);
+        gone(l);
+    }
+
     /** 拿走一整件。 */
     private void drop(int part) {
+        goods.remove(part);
         List<Entity> l = byPart.remove(part);
-        if (l == null) return;
+        if (l != null) gone(l);
+    }
+
+    private void gone(List<Entity> l) {
         for (Entity e : l) {
             touches.remove(e.getUniqueId());
             e.remove();
         }
         all.removeAll(l);
+        spins.removeIf(m -> l.contains(m.it));
     }
 
     private void rest(Player p) {
@@ -722,12 +749,13 @@ final class Scene {
         gift(p);
     }
 
-    private void steal(Player p) {
+    private void steal(Player p, int part) {
         if (gifted) {
-            Text.send(p, "empty");
+            Doings.bar(p, "§7" + Text.say("empty"));
             return;
         }
         gifted = true;
+        taken(part, p.getLocation().add(p.getLocation().getDirection()).add(0, 0.5, 0));
         Doings.loot(plugin, p, story.gift() == null ? "picnic" : story.gift());
         say(p, null, story.lines().get("steal"));
         anger(p);
@@ -859,18 +887,39 @@ final class Scene {
         Text.send(p, "feed");
     }
 
-    /** 看天：還有多久天黑、天氣、月亮、腳下是不是史萊姆區塊。 */
-    private void sky(Player p) {
+    /**
+     * 看天。每種擺設只講自己知道的，寫在動作列：sun 日晷、rain 雨量筒、change 風向雞。
+     * 什麼都沒寫就照舊全部講在聊天欄，自己改過擺設的人不受影響。
+     */
+    private void sky(Player p, String what) {
         org.bukkit.World w = center.getWorld();
         long t = w.getTime();
-        boolean day = t < 12542 || t >= 23460;
-        long left = day ? Math.floorMod(12542 - t, 24000L) : 23460 - t;
-        Text.send(p, day ? "sky-day" : "sky-night", Math.max(1, Math.round(left / 1200.0)));
-        long rain = Math.max(1, Math.round(w.getWeatherDuration() / 1200.0));
-        if (w.hasStorm()) Text.send(p, w.isThundering() ? "sky-thunder" : "sky-rain", rain);
-        else Text.send(p, w.getWeatherDuration() < 6000 && w.getWeatherDuration() > 0 ? "sky-soon" : "sky-clear", rain);
-        Text.send(p, "moon-" + Math.floorMod(w.getFullTime() / 24000, 8L));
-        if (center.getChunk().isSlimeChunk()) Text.send(p, "sky-slime");
+        boolean day = t < 12542 || t >= 23460, all = what.isEmpty();
+        List<String> out = new ArrayList<>();
+        if (all || what.equals("sun")) {
+            long left = day ? Math.floorMod(12542 - t, 24000L) : 23460 - t;
+            if (day || all) out.add(Text.say(day ? "sky-day" : "sky-night", Math.max(1, Math.round(left / 1200.0))));
+            if (!day || all) out.add(Text.say("moon-" + Math.floorMod(w.getFullTime() / 24000, 8L)));
+        }
+        // 用指令放晴時，真正的倒數在另一個計時
+        int turn = Math.max(w.getWeatherDuration(), w.hasStorm() ? 0 : w.getClearWeatherDuration());
+        boolean soon = turn > 0 && turn < 6000;
+        if (all || what.equals("rain")) out.add(Text.say(w.hasStorm() ? w.isThundering() ? "sky-thunder" : "sky-rain" : soon ? "sky-soon" : "sky-clear", Math.max(1, Math.round(turn / 1200.0))));
+        if (what.equals("change")) out.add(Text.say(w.hasStorm() ? soon ? "vane-ending" : "vane-lasting" : soon ? "vane-turning" : "vane-steady"));
+        if (all && center.getChunk().isSlimeChunk()) out.add(Text.say("sky-slime"));
+        for (String s : out) {
+            if (all) p.sendMessage("§7" + s);
+            else Doings.bar(p, "§f" + s);
+        }
+        if (what.equals("change")) Doings.sound(center, "block.copper.hit", 0.6f, 1.4f);
+    }
+
+    /** 風鈴響一聲。腳下是史萊姆區塊時，聲音會黏黏的。 */
+    private void chime() {
+        if (center.getChunk().isSlimeChunk()) {
+            Doings.sound(center, "block.amethyst_block.chime", 1, 0.5f);
+            Doings.sound(center, "entity.slime.squish", 0.6f, 0.7f);
+        } else Doings.sound(center, "block.amethyst_block.chime", 1, 1.2f);
     }
 
     /** 有人缺一樣東西，拿給他就有謝禮，整個場景一次。 */
@@ -923,6 +972,7 @@ final class Scene {
         }
         digs.remove(p.getUniqueId());
         t.used = true;
+        taken(t.part, p.getLocation().add(p.getLocation().getDirection().multiply(1.2)).add(0, 0.4, 0));
         for (String a : t.spot.acts()) act(p, t.part, a.startsWith("dig ") ? "loot " + a.substring(4) : a);
         say(p, null, story.lines().get("dug"));
     }
@@ -953,6 +1003,7 @@ final class Scene {
         stocks.clear();
         all.clear();
         byPart.clear();
+        goods.clear();
         touches.clear();
         npcs.clear();
     }

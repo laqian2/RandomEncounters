@@ -2,6 +2,14 @@
 
 [繁體中文](CHANGELOG.md) | **English**
 
+## 1.1.1
+
+- You can now tell what has been taken: backpacks, supplies, woodpiles, diaries, vegetable crates and herb racks vanish, while fish racks, fields, mine carts, mailboxes, boats, statues and picnic blankets only lose what was in them
+- Weather props each say their own thing, above the hotbar instead of in chat: sundials give the time until dark (the moon at night), rain gauges how long the rain or clear sky lasts, weathercocks whether a change is coming
+- Right-click a windmill and it spins faster for a moment. Right-click wind chimes to ring them. They sound different on a slime chunk
+- Fixed: after clearing the weather with a command, props kept saying a change was close
+- For your own props: end a line under `pieces` with `take` and that piece goes when the prop is emptied
+
 ## 1.1.0
 
 - New encounter "Anglers" with 10 stories: a roadside fish stall, a night fish market, smoked fish, two people arguing over whose was bigger...

@@ -101,7 +101,11 @@ Special names under `lines`:
 
 Under `spots` in `parts.yml`, `do` can be:
 
-`say text`, `loot table`, `rest`, `cook`, `offer`, `need id`, `gossip`, `sky`, `mend`, `feed`, `fish`, `dig table`, `cargo`, `free`, `knock`, `steal`, `book id`, `effect name seconds level`, `sound name`, `remove`, `anger`
+`say text`, `loot table`, `rest`, `cook`, `offer`, `need id`, `gossip`, `sky`, `whirl`, `chime`, `mend`, `feed`, `fish`, `dig table`, `cargo`, `free`, `knock`, `steal`, `book id`, `effect name seconds level`, `sound name`, `remove`, `anger`
+
+`sky` takes `sun` (time until dark, or the moon), `rain` (how long this weather lasts) or `change` (whether it is about to turn) to say just that, above the hotbar. On its own it says everything in chat. `whirl` speeds up a windmill for a moment and `chime` rings the wind chimes.
+
+Spots with `once: true` can be taken once. Add `remove` to `do` to make the whole prop vanish, or end lines under `pieces` with `take` to lose only what was inside, such as `"item:cod 0 1 0 | 0.5 0.5 0.5 | 0 0 0 | take"`.
 
 ## Gossip and data packs
 

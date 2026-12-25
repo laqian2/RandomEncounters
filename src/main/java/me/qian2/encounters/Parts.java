@@ -14,8 +14,8 @@ import java.util.logging.Logger;
 
 /** 積木庫：把 parts.yml 讀成資料。寫錯的那一件會略過並提示，不影響其他的。 */
 final class Parts {
-    /** 一塊方塊或物品。at 是中心，flag 是 glow、spin、mill、door、soup 或空的。 */
-    record Piece(String block, boolean item, Vector3f at, Vector3f size, Quaternionf turn, String flag) {
+    /** 一塊方塊或物品。at 是中心，flag 是 glow、spin、mill、door、soup 或空的。take 是東西被拿走後就不見的那幾塊。 */
+    record Piece(String block, boolean item, Vector3f at, Vector3f size, Quaternionf turn, String flag, boolean take) {
         /** 方塊展示的原點在角落、物品在中心，這裡算出要推回多少。 */
         Vector3f origin() {
             if (item) return new Vector3f(at);
@@ -81,8 +81,10 @@ final class Parts {
             block = block.substring(5);
             if (Material.matchMaterial(block) == null) throw new IllegalArgumentException(block);
         } else if (!block.contains("$")) Bukkit.createBlockData("minecraft:" + block);
+        List<String> extra = new ArrayList<>(List.of((f.length > 3 ? f[3] : "").trim().split("\\s+")));
+        boolean take = extra.remove("take");
         return new Piece(block, item, vec(at), vec(size), new Quaternionf().rotationYXZ((float) Math.toRadians(turn[1]), (float) Math.toRadians(turn[0]), (float) Math.toRadians(turn[2])),
-                f.length > 3 ? f[3].trim() : "");
+                extra.isEmpty() ? "" : extra.get(0), take);
     }
 
     private static Vector3f vec(double[] d) { return new Vector3f((float) d[0], (float) d[1], (float) d[2]); }

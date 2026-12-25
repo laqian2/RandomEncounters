@@ -30,7 +30,7 @@ Everything is made with vanilla mechanics, so players install nothing. **It neve
 - Signpost arms point to real villages, shipwrecks and ruined portals nearby, with distances
 - Travellers gossip about what lies where, which way your bed is, and where you last died
 - Waystations offer tea, repairs and feed for your mount
-- Sundials and weather posts tell you when night falls and when it will rain
+- Sundials tell you when night falls, rain gauges and weathercocks tell you the weather, and wind chimes sound odd above slimes
 - Soup pots, shrines and fortune tellers give small, short effects
 
 **Buy, sell and swap**

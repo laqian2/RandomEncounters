@@ -1,7 +1,7 @@
 # 插件靠這個檔案知道有沒有新版｜The plugin reads this to find new versions
-version: '1.1.0'
+version: '1.1.1'
 needs: '26.3'
-sha256: 2617922de75888ad111ca404cae242d4c86f931a4792e268ebfa985e9f9cd378
+sha256: 810e3e196e7e8a208240f690e2744ac4b5cd09cc5a76fbeb53e62254f8e1a2f5
 notes:
-  zh: [魚攤、貨郎、以物易物：付綠寶石或拿他缺的東西換, 路上可以賣魚，和旅行商團、釣魚插件互通]
-  en: ["Fish stalls, peddlers and swap meets: pay in emeralds or in what they need", "Sell fish on the road, and links with the caravan and fishing plugins"]
+  zh: [拿過的擺設看得出來：小東西消失，大東西只剩空的, 日晷、雨量筒、風向雞各講各的，不再洗聊天欄]
+  en: ["You can tell what has been taken: small props vanish, large ones are left empty", "Sundials, rain gauges and weathercocks each say their own thing, no longer in chat"]

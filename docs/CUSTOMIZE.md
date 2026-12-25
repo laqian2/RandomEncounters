@@ -99,7 +99,11 @@ stories:
 
 `parts.yml` 的 `spots` 裡，`do` 可以寫：
 
-`say 文字`、`loot 獎品`、`rest`、`cook`、`offer`、`need 代號`、`gossip`、`sky`、`mend`、`feed`、`fish`、`dig 獎品`、`cargo`、`free`、`knock`、`steal`、`book 代號`、`effect 效果 秒數 等級`、`sound 聲音`、`remove`、`anger`
+`say 文字`、`loot 獎品`、`rest`、`cook`、`offer`、`need 代號`、`gossip`、`sky`、`whirl`、`chime`、`mend`、`feed`、`fish`、`dig 獎品`、`cargo`、`free`、`knock`、`steal`、`book 代號`、`effect 效果 秒數 等級`、`sound 聲音`、`remove`、`anger`
+
+`sky` 後面可以加 `sun`（多久天黑、月亮）、`rain`（天氣還有多久）或 `change`（快不快要變天），只講那一樣，寫在畫面下方。什麼都不加就全部講在聊天欄。`whirl` 讓風車轉快一下，`chime` 讓風鈴響。
+
+寫了 `once: true` 的只能拿一次。拿完想整件消失就在 `do` 加 `remove`；只想讓裡面的東西不見，就在 `pieces` 那幾行最後寫 `take`，例如 `"item:cod 0 1 0 | 0.5 0.5 0.5 | 0 0 0 | take"`。
 
 ## 八卦和資料包
 
