@@ -18,7 +18,7 @@ Everything is made with vanilla mechanics, so players install nothing. **It neve
 
 **Never the same twice**
 
-- 20 kinds of encounter, 128 stories and nearly 140 props
+- 22 kinds of encounter, 147 stories and 150 props
 - Free mix: shelters, fires, workbenches, small props, landmarks and people are drawn separately and put together on the spot
 - Cloth and wood follow the biome: orange tents in the desert, snow-covered ones in the cold
 - Recent ones show up less, ones you have not seen show up more
@@ -32,6 +32,14 @@ Everything is made with vanilla mechanics, so players install nothing. **It neve
 - Waystations offer tea, repairs and feed for your mount
 - Sundials and weather posts tell you when night falls and when it will rain
 - Soup pots, shrines and fortune tellers give small, short effects
+
+**Buy, sell and swap**
+
+- Fish stalls, peddlers and swap rugs, with goods drawn fresh every time
+- Pay in emeralds, or in what they are short of: coal when the fire is dying, slimeballs when it rains and leaks, carrots for the one pulling the cart
+- Hold a fish and right-click a fish buyer to sell it. Everything is limited, so it is no emerald farm
+
+![Traders](docs/trades.png)
 
 **Things to do**
 
@@ -81,6 +89,7 @@ For admins (permission `encounter.admin`, OP by default):
 | `config.yml` | How often, how absurd, how common each kind is. Usually all you need |
 | `encounters/` | One file per kind. Copy one to make your own |
 | `people.yml` | The people and animals you meet |
+| `market.yml` | What stalls sell, need and charge |
 | `rumors.yml` | What people gossip about |
 | `loot.yml` | Rewards, soups, offerings, diaries |
 | `parts.yml` | What every prop looks like |
@@ -115,8 +124,10 @@ Positions are worked out from the vanilla rules. If a data pack changes where st
 **Is it heavy?**
 With nothing active it looks at player positions once every 10 seconds. There are 3 at most, each with roughly 30 to 100 entities, and nothing is left behind after a restart or crash.
 
-**Does it work with the caravan?**
-Yes. It keeps clear of [RandomCaravan](https://github.com/laqian2/RandomCaravan) camps, and runs fine without it.
+**Does it work with the caravan and fishing plugins?**
+Yes, and it runs fine without them.
+With [RandomCaravan](https://github.com/laqian2/RandomCaravan) it keeps clear of the camps, stalls carry caravan goods, there are 2 more stories, and travellers tell you where a caravan on the road is (2.24.0 or newer).
+With [RandomFishing](https://github.com/laqian2/RandomFishing) you can sell special fish to buyers you meet. They refuse legendary and mythic fish.
 
 ## For developers
 

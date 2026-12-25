@@ -2,9 +2,9 @@
 
 [繁體中文](ENCOUNTERS.md) | **English**
 
-20 kinds and 128 stories. **Spoilers below.**
+22 kinds and 147 stories. **Spoilers below.**
 
-Marks: ★ absurd and rare, ⚔ dangerous and skipped on Peaceful, ◈ only in certain places
+Marks: ★ absurd and rare, ⚔ dangerous and skipped on Peaceful, ◈ only in certain places, ⛺ needs RandomCaravan
 
 ## People on the road
 
@@ -18,6 +18,8 @@ Stopped to look | `/encounter come mix landmark` |
 Cart at rest | `/encounter come mix cart` | 
 Work by the road | `/encounter come mix workshop` | 
 A roadside garden | `/encounter come mix garden` | ◈
+Someone with a fishing rod | `/encounter come mix fishing` | 
+A stall by the road | `/encounter come mix stall` | 
 Warm light in the snow | `/encounter come mix winter` | ◈
 The owners are not people | `/encounter come mix beasts` | ★
 
@@ -215,6 +217,37 @@ The castaway | `/encounter come boat castaway` |
 Sailors still on duty | `/encounter come boat drowned` | ⚔
 The turtles' boat | `/encounter come boat turtle` | 
 A captain at sea, he thinks | `/encounter come boat inland` | ★
+
+## Anglers
+
+Hold a fish and right-click to sell it. Goods and needs change every time
+
+Name | Command | 
+--- | --- | ---
+Roadside fish stall | `/encounter come fishing stall` | 
+Out here since dawn | `/encounter come fishing shore` | ◈
+Smoked fish | `/encounter come fishing smokehouse` | 
+Live fish | `/encounter come fishing live` | 
+Whose was bigger | `/encounter come fishing rivals` | 
+Night fish market | `/encounter come fishing night` | 
+No need to buy ice | `/encounter come fishing frozen` | ◈
+The cat's fish stall | `/encounter come fishing cats` | ★
+Fish who angle for people | `/encounter come fishing worms` | ★
+Caught himself | `/encounter come fishing stuck` | ★
+
+## Small trades
+
+Pay in emeralds, or in whatever they are short of
+
+Name | Command | 
+--- | --- | ---
+A shop on his back | `/encounter come peddler peddler` | 
+Swap meet | `/encounter come peddler swap` | 
+A shop on wheels | `/encounter come peddler cart` | 
+The caravan's scout | `/encounter come peddler scout` | ⛺
+The returns desk | `/encounter come peddler returns` | ⛺
+The man who sells air | `/encounter come peddler air` | ★
+The llama went solo | `/encounter come peddler llama` | ★
 
 ## Half-buried
 

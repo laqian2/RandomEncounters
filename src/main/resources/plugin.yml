@@ -1,9 +1,9 @@
 name: RandomEncounters
-version: '1.0.0'
+version: '1.1.0'
 author: qian2
 main: me.qian2.encounters.EncountersPlugin
 api-version: '1.21'
-softdepend: [RandomCaravan]
+softdepend: [RandomCaravan, RandomFishing]
 description: 在野外走動時，路上會遇到營地、翻倒的貨車、湯鍋、神龕和一些很離譜的東西
 commands:
   encounter:

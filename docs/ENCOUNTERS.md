@@ -2,9 +2,9 @@
 
 **繁體中文** | [English](ENCOUNTERS.en.md)
 
-共 20 種、128 個故事。**會劇透**，想自己遇到的話不要往下看。
+共 22 種、147 個故事。**會劇透**，想自己遇到的話不要往下看。
 
-標記：★ 離譜的，很少見　⚔ 有危險，和平難度不會出現　◈ 只在某些地方才有
+標記：★ 離譜的，很少見　⚔ 有危險，和平難度不會出現　◈ 只在某些地方才有　⛺ 要裝 RandomCaravan
 
 ## 路上的人家
 
@@ -18,6 +18,8 @@
 車子休息中 | `/encounter come mix cart` | 
 路邊的工作 | `/encounter come mix workshop` | 
 路邊的菜園 | `/encounter come mix garden` | ◈
+帶著釣竿的人 | `/encounter come mix fishing` | 
+路邊擺了個攤 | `/encounter come mix stall` | 
 雪地裡的暖光 | `/encounter come mix winter` | ◈
 主人不是人 | `/encounter come mix beasts` | ★
 
@@ -215,6 +217,37 @@
 還沒下班的水手 | `/encounter come boat drowned` | ⚔
 海龜的船 | `/encounter come boat turtle` | 
 以為還在海上的船長 | `/encounter come boat inland` | ★
+
+## 釣魚的人
+
+拿著魚按他就能賣，貨和他缺的東西每次重抽
+
+名字 | 指令 | 
+--- | --- | ---
+路邊魚攤 | `/encounter come fishing stall` | 
+釣了一整天的人 | `/encounter come fishing shore` | ◈
+煙燻魚 | `/encounter come fishing smokehouse` | 
+賣活魚的 | `/encounter come fishing live` | 
+誰釣的比較大 | `/encounter come fishing rivals` | 
+夜裡的魚市 | `/encounter come fishing night` | 
+不用買冰的魚攤 | `/encounter come fishing frozen` | ◈
+貓老闆的魚攤 | `/encounter come fishing cats` | ★
+魚開的釣人店 | `/encounter come fishing worms` | ★
+釣到自己的人 | `/encounter come fishing stuck` | ★
+
+## 路邊的小買賣
+
+付綠寶石，或拿他現在缺的東西換
+
+名字 | 指令 | 
+--- | --- | ---
+背著整間店的人 | `/encounter come peddler peddler` | 
+以物易物 | `/encounter come peddler swap` | 
+邊走邊賣的車 | `/encounter come peddler cart` | 
+商團的探路人 | `/encounter come peddler scout` | ⛺
+退貨攤 | `/encounter come peddler returns` | ⛺
+賣空氣的人 | `/encounter come peddler air` | ★
+羊駝自己出來開店 | `/encounter come peddler llama` | ★
 
 ## 半埋的東西
 

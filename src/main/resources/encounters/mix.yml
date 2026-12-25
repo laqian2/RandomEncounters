@@ -1,7 +1,7 @@
 # 自由組合：每樣東西都從分類裡隨機抽，人物從 people.yml 抽，所以每次都不一樣
 # Free mix: everything is drawn from kinds, and people come from people.yml, so no two are alike
 # #shelter 住的 shelters   #fire 火堆 fires   #pot 鍋子 pots   #seat 座位 seats   #work 工作檯 work spots
-# #stash 補給 supplies   #small 小擺設 small props   #landmark 地標 landmarks   #cart 車 carts   #field 田 fields
+# #stash 補給 supplies   #small 小擺設 small props   #landmark 地標 landmarks   #cart 車 carts   #fishing 釣魚用的 fishing gear   #stall 攤子 stalls   #field 田 fields
 # 分類寫在 parts.yml 的 kinds｜kinds are set in parts.yml
 # 其他寫法看 camp.yml 的開頭｜For the rest see the top of camp.yml
 
@@ -56,6 +56,18 @@ stories:
     layout: ["#field @ -1.5 0.4 0", "#field @ 1.5 0.4 0 70%", "#scare @ 0 -1.6 0 70%"]
     npcs: [{pool: people, at: 0 2.2 180, chance: 75}, {pool: pets, at: 2.4 2 -120, chance: 30}]
     see: ["荒野裡有一塊整整齊齊的田。 | A neat little field in the middle of nowhere."]
+  fishing:
+    name: "帶著釣竿的人 | Someone with a fishing rod"
+    weight: 10
+    layout: ["#fishing @ -1.6 -0.6 15", "#shelter @ 0 -3.4 0 70%", "#fishing @ 1.8 -0.6 -15 70%"]
+    npcs: [{pool: anglers, at: 0.1 0.8 0}, {pool: pets, at: 2.2 1.4 -60, chance: 35}]
+    see: ["附近沒有水，但是有人很有信心。 | There is no water nearby, but someone is confident.", "釣竿擦得很亮，魚的事晚點再說。 | The rods are polished. The fish can wait."]
+  stall:
+    name: "路邊擺了個攤 | A stall by the road"
+    weight: 11
+    layout: ["#stall @ 0 -0.8 0", "#seat/#fire @ -2.6 1.4 40 60%"]
+    npcs: [{pool: traders, at: 0.2 1.1 0}, {pool: people, at: 2.4 1.5 -100, chance: 35}, {pool: pets, at: -2 2.6 120, chance: 30}]
+    see: ["荒郊野外，有人把價錢寫得清清楚楚。 | Middle of nowhere, and someone has priced everything neatly."]
   winter:
     name: "雪地裡的暖光 | Warm light in the snow"
     weight: 26

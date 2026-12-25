@@ -56,6 +56,16 @@ final class Doings {
         return Library.stack(t.substring(gap + 1).trim(), Integer.parseInt(t.substring(0, gap)));
     }
 
+    /** 帶標題的寫法已經被標記為舊的，哪天拿掉了就用沒有標題的。 */
+    @SuppressWarnings("deprecation")
+    static org.bukkit.inventory.Merchant merchant(String title) {
+        try {
+            return org.bukkit.Bukkit.createMerchant(title);
+        } catch (NoSuchMethodError e) {
+            return org.bukkit.Bukkit.createMerchant();
+        }
+    }
+
     /** 背包放不下就掉在腳邊。 */
     static void give(Player p, ItemStack i) {
         for (ItemStack rest : p.getInventory().addItem(i).values()) p.getWorld().dropItem(p.getLocation(), rest);
@@ -66,9 +76,16 @@ final class Doings {
         if (t == null || t.drops().isEmpty()) return false;
         double sum = 0;
         for (Library.Drop d : t.drops()) sum += d.weight();
-        for (int n = plugin.rng.nextInt(t.least(), t.most() + 1); n > 0; n--) {
+        for (int n = plugin.rng.nextInt(t.least(), t.most() + 1), miss = 0; n > 0; n--) {
             double at = plugin.rng.nextDouble() * sum;
             for (Library.Drop d : t.drops()) if ((at -= d.weight()) < 0) {
+                if (d.item().startsWith("caravan:")) {
+                    ItemStack i = Friends.goods(d.item().substring(8));
+                    if (i != null) give(p, i);
+                    // 沒裝商團就重抽
+                    else if (miss++ < 50) n++;
+                    break;
+                }
                 int amount = plugin.rng.nextInt(d.least(), d.most() + 1);
                 while (amount > 0) {
                     ItemStack i = Library.stack(d.item(), amount);

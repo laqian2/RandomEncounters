@@ -1,0 +1,98 @@
+# 釣魚的人和魚攤：買魚、賣魚、換東西  Anglers and fish stalls: buy, sell and swap
+# 賣什麼、缺什麼在 market.yml｜What they sell and need is in market.yml
+# 寫法和其他檔案一樣，說明在 camp.yml 的開頭｜Written like the others. The notes are at the top of camp.yml
+# plugin: 名字 代表裝了那個插件才會出現｜plugin: name means the story only exists with that plugin
+
+name: "釣魚的人 | Anglers"
+weight: 26
+radius: 5
+not-in: ["frozen_ocean", "deep_frozen_ocean", "frozen_river"]
+
+scatter:
+  - pick: 2-3
+    parts: "#fishing"
+    places: [-3.5 0.6 35, 3.5 0.6 -35, -3.2 -2.6 70, 3.2 -2.6 -70, -2.4 3.2 150, 2.4 3.2 -150]
+
+stories:
+  stall:
+    name: "路邊魚攤 | Roadside fish stall"
+    weight: 14
+    layout: ["fish_stall @ 0 -0.9 0"]
+    npcs:
+      - {mob: villager, job: fisherman, at: 0 -1.2 0, name: "魚販 | Fishmonger", shop: fishmonger, gossip: true, lines: ["今天的魚很新鮮，新鮮到還在罵我。 | Very fresh today. So fresh they are still swearing at me.", "不能摸！……摸了就要買。 | No touching! ...If you touched it, you bought it.", "秤是準的。是魚自己變輕了。 | The scale is right. The fish got lighter by itself."]}
+      - {pool: pets, at: 2 1.2 -60, chance: 40}
+    see: ["還沒看到攤子，先聞到海。離這裡最近的海很遠。 | You smell the sea before you see the stall. The sea is far from here.", "冰塊上排滿了魚，有人正在趕蒼蠅，趕得很有節奏。 | Fish lined up on ice. Someone is shooing flies in rhythm."]
+  shore:
+    name: "釣了一整天的人 | Out here since dawn"
+    weight: 22
+    biomes: [".*beach", stony_shore, ".*river", ".*ocean", ".*swamp"]
+    layout: ["jetty @ 0 -0.4 0", "#fire/#shelter @ 0 -3.4 0 70%"]
+    npcs:
+      - {pool: anglers, at: -1.9 0.8 40}
+      - {pool: anglers, at: 2 1 -40, chance: 40}
+    see: ["有人坐在那裡看水。你走了三步，他才「噓」了一聲。 | Someone sits watching the water. Three steps closer and you hear a shush.", "浮標動了一下。整個岸邊都屏住呼吸。是水草。 | The float twitches. The whole shore holds its breath. It was weed."]
+  smokehouse:
+    name: "煙燻魚 | Smoked fish"
+    weight: 11
+    layout: ["smoke_rack @ -0.9 -0.4 15", "smoke_rack/fish_rack @ 1.5 -0.7 -15 70%", "#shelter @ 0 -3.4 0 60%"]
+    npcs: [{mob: villager, job: butcher, at: 0.4 1.1 0, name: "燻魚的人 | Smokehouse keeper", shop: fishmonger, gossip: true, lines: ["要燻六個小時。我從昨天開始餓。 | It takes six hours. I have been hungry since yesterday.", "這煙有七種木頭的味道。其中一種是我的椅子。 | Seven woods in this smoke. One of them was my chair."]}]
+    see: ["煙很香，香到附近的狐狸都在排隊。 | The smoke smells so good that the foxes are queueing."]
+  live:
+    name: "賣活魚的 | Live fish"
+    weight: 11
+    layout: ["fish_tank @ -1.3 -0.6 15", "buckets @ 1.4 -0.4 -15", "#cart @ 0 -3.2 0 60%"]
+    npcs: [{mob: wandering_trader, at: 0.1 0.6 0, name: "賣活魚的人 | Live fish seller", shop: fishmonger, gossip: true, lines: ["每一條都有名字。買了要叫對，不然牠會難過。 | Each has a name. Get it right or it sulks.", "搬水比搬魚累。魚自己不肯走。 | Carrying the water is the hard part. The fish refuse to walk."]}]
+    see: ["一缸水擺在路中間。裡面的魚比你還驚訝。 | A tank of water by the road. The fish look more surprised than you."]
+  rivals:
+    name: "誰釣的比較大 | Whose was bigger"
+    weight: 11
+    layout: ["trophy @ 0 -1.2 0", "rod_stand @ -2.7 -0.4 30 70%"]
+    npcs:
+      - {pool: anglers, at: -1.6 0.7 -90}
+      - {pool: anglers, at: 1.6 0.7 90}
+      - {mob: cat, at: 0.2 1.4 0, chance: 60, name: "評審 | The judge", lines: ["牠一直看著魚，沒有在聽。 | It has eyes only for the fish and is not listening."]}
+    see: ["兩個人張開雙手比長度，一次比一次開。 | Two people hold their hands apart to show how long it was. Wider each time.", "爭論到了第三個小時，魚已經有兩艘船那麼長了。 | Three hours into the argument, the fish is as long as two boats."]
+  night:
+    name: "夜裡的魚市 | Night fish market"
+    weight: 20
+    when: night
+    layout: ["fish_stall @ -1.6 -1 12", "swap_rug @ 2.2 0 -15", "lamp_post @ 0.6 -2.6 0"]
+    npcs:
+      - {mob: villager, job: fisherman, at: -1.6 -1.3 12, name: "夜班魚販 | Night fishmonger", shop: fishmonger, gossip: true, lines: ["晚上的魚比較不會討價還價。 | Fish haggle less at night.", "小聲一點，魚在睡。……永遠地睡。 | Quietly, the fish are asleep. ...Permanently."]}
+      - {mob: wandering_trader, at: 2.2 -1.1 0, name: "睡不著的攤販 | Stallholder who cannot sleep", shop: swapper, gossip: true, lines: ["白天我也開，只是白天沒氣氛。 | I open by day too. No atmosphere, though."]}
+    see: ["黑暗裡亮著一排燈，有人在小聲喊「特價」。 | Lamps in the dark, and someone whispering SALE."]
+  frozen:
+    name: "不用買冰的魚攤 | No need to buy ice"
+    weight: 24
+    biomes: ["snowy_.*", grove, ice_spikes, "old_growth_.*taiga", taiga]
+    layout: ["fish_stall @ 0 -0.9 0", "sled @ -3.2 0.8 60 60%", "#fire @ 2.8 1.4 0 70%"]
+    npcs: [{mob: villager, job: fisherman, at: 0 -1.2 0, name: "很滿意的魚販 | A contented fishmonger", hat: leather_helmet, shop: fishmonger, gossip: true, lines: ["別人賣魚要買冰。我只要買外套。 | Others pay for ice. I only had to buy a coat.", "我的魚都站得很直。凍的。 | My fish have excellent posture. Frozen."]}]
+    see: ["魚插在雪裡，像一排路標。 | Fish stuck upright in the snow, like a row of signposts."]
+  cats:
+    name: "貓老闆的魚攤 | The cat's fish stall"
+    weight: 10
+    absurd: true
+    layout: ["fish_stall @ 0 -0.9 0"]
+    npcs:
+      - {mob: cat, at: 0.1 -0.2 0 0.95, name: "老闆 | The owner", hostile: true, lines: ["牠坐在魚上面。這是牠的魚，每一條都是。 | It is sitting on the fish. They are its fish. All of them.", "牠看著你手上，等你交出來。 | It looks at your hand, waiting for you to pay up."]}
+      - {mob: cat, at: -1.8 1.1 30, name: "會計 | Accountant", lines: ["牠把綠寶石一顆一顆推下桌。帳目很清楚。 | It pushes emeralds off the table one by one. The books balance."]}
+      - {mob: cat, at: 1.9 1.3 -30, name: "品管 | Quality control", lines: ["牠咬了一口，搖搖頭，再咬一口確認。 | It takes a bite, shakes its head, and takes another to be sure."]}
+    lines: {friend: ["牠聞了聞，收下，從攤子底下推出一樣東西給你。 | It sniffs, accepts, and nudges something out from under the counter."], full: ["牠翻了個身，下班了。 | It rolls over. Closed."]}
+    gift: cat
+    see: ["魚攤的老闆是一隻貓。沒有一條魚是要賣的。 | The stall is run by a cat. None of the fish are for sale.", "招牌寫著：「只收魚，不賣魚。」 | The sign says: we take fish. We do not sell fish."]
+  worms:
+    name: "魚開的釣人店 | Fish who angle for people"
+    weight: 10
+    absurd: true
+    layout: ["rod_stand @ -2 -0.6 15", "trophy @ 1.9 -1 -15"]
+    npcs:
+      - {mob: axolotl, at: 0 0.7 0, scale: 1.8, name: "老闆 | The owner", shop: worms, lines: ["用麵包釣最好，早上比較會咬。 | Bread works best. They bite in the morning.", "上次釣到一個大的，會講話，就放走了。 | I caught a big one last time. It could talk, so I let it go."]}
+      - {mob: axolotl, at: -1 1.7 40, baby: true, name: "學徒 | Apprentice", lines: ["牠量了量你的身高，記了下來。 | It measures how tall you are and writes it down."]}
+    see: ["幾隻六角恐龍坐在岸上，釣竿的線往路上甩，餌是一塊麵包。 | Axolotls on dry land, casting onto the road. The bait is a slice of bread."]
+  stuck:
+    name: "釣到自己的人 | Caught himself"
+    weight: 9
+    absurd: true
+    layout: ["jetty @ 0 -0.6 0"]
+    npcs: [{mob: villager, job: fisherman, at: 1.9 0.9 -40, name: "今天的收穫 | Today's catch", hat: fishing_rod, shop: angler, gossip: true, lines: ["量過了，一百九十公分，個人紀錄。 | I measured. One metre ninety. A personal best.", "依照規定，太小的要放回去。我剛好合格。 | Small ones must be thrown back. I just made the cut."]}]
+    see: ["他把鉤子甩出去，鉤到自己的帽子，現在正在跟自己拔河，而且快輸了。 | He cast, hooked his own hat, and is now in a tug of war with himself. He is losing."]

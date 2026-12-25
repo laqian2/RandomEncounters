@@ -34,7 +34,7 @@ final class Rumors {
     private final EncountersPlugin plugin;
     private final List<Place> places = new ArrayList<>();
     private final List<Land> lands = new ArrayList<>();
-    private List<String> nonsense = List.of(), bed = List.of(), grave = List.of(), spawn = List.of(), other = List.of();
+    private List<String> nonsense = List.of(), bed = List.of(), grave = List.of(), spawn = List.of(), other = List.of(), caravan = List.of(), camped = List.of();
 
     Rumors(EncountersPlugin plugin, YamlConfiguration y) {
         this.plugin = plugin;
@@ -49,6 +49,8 @@ final class Rumors {
         grave = y.getStringList("grave");
         spawn = y.getStringList("spawn");
         other = y.getStringList("other");
+        caravan = y.getStringList("caravan");
+        camped = y.getStringList("caravan-camped");
     }
 
     private interface Reader { void read(String id, ConfigurationSection c); }
@@ -152,6 +154,11 @@ final class Rumors {
         if (b != null && near(b, me, 20000) && !bed.isEmpty()) out.add(new Hint("", Library.pick(bed, plugin.rng), b));
         else if (near(me.getWorld().getSpawnLocation(), me, 20000) && !spawn.isEmpty()) out.add(new Hint("", Library.pick(spawn, plugin.rng), me.getWorld().getSpawnLocation()));
         for (Scene s : plugin.scenes) if (s != here && near(s.center, me, 700) && !other.isEmpty()) out.add(new Hint(s.kind.name(), Library.pick(other, plugin.rng), s.center));
+        // 商團不管多遠都查得到位置，太遠的就不講了
+        if (!caravan.isEmpty() || !camped.isEmpty()) for (Friends.Caravan c : Friends.caravans()) {
+            List<String> say = c.camped() ? camped : caravan;
+            if (!say.isEmpty() && near(c.at(), me, 1400)) out.add(new Hint(c.goal(), Library.pick(say, plugin.rng), c.at()));
+        }
         return out;
     }
 

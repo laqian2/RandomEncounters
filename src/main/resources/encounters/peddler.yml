@@ -1,0 +1,62 @@
+# 路邊的小買賣：貨郎、以物易物、商團探路的人  Small trades by the road: peddlers, swappers and caravan scouts
+# 賣什麼、缺什麼在 market.yml｜What they sell and need is in market.yml
+# 寫法和其他檔案一樣，說明在 camp.yml 的開頭｜Written like the others. The notes are at the top of camp.yml
+# plugin: 名字 代表裝了那個插件才會出現｜plugin: name means the story only exists with that plugin
+
+name: "路邊的小買賣 | Small trades"
+weight: 20
+radius: 5
+not-in: ["frozen_ocean", "deep_frozen_ocean", "frozen_river"]
+
+scatter:
+  - pick: 1-3
+    parts: "#seat / #small / #stash"
+    places: [-3.5 0.6 35, 3.5 0.6 -35, -3.2 -2.6 70, 3.2 -2.6 -70, -2.4 3.2 150, 2.4 3.2 -150]
+
+stories:
+  peddler:
+    name: "背著整間店的人 | A shop on his back"
+    weight: 14
+    layout: ["pack_frame @ -1.1 -0.6 15", "#fire/#seat @ 1.6 0.2 -20 70%"]
+    npcs: [{mob: wandering_trader, at: 0.3 0.6 0, name: "貨郎 | Peddler", shop: peddler, gossip: true, lines: ["我把背架放下來了。給我五分鐘，再把我扶起來。 | I have put the pack down. Give me five minutes, then help me up.", "什麼都有！……你要的那個剛好沒有。 | I have everything! ...Except that one thing you want.", "這個？這個是壓著其他東西用的。也可以賣。 | That? That holds the other things down. Also for sale."]}, {pool: pets, at: 1.9 1.6 -60, chance: 40}]
+    see: ["遠遠看以為是一座塔在走路。 | From afar you thought it was a tower out for a walk."]
+  swap:
+    name: "以物易物 | Swap meet"
+    weight: 14
+    layout: ["swap_rug @ 0 0 0", "swap_rug/#stash @ -3 0.6 40 50%"]
+    npcs: [{mob: villager, job: cartographer, at: 0 -1.3 0, name: "什麼都能換的人 | Will swap anything", shop: swapper, gossip: true, lines: ["我早上用一顆石頭換了一隻雞，中午用雞換了一雙鞋。現在缺石頭。 | This morning I swapped a stone for a chicken, then the chicken for shoes. Now I need a stone.", "綠寶石？可以是可以，沒什麼故事。 | Emeralds? Fine, but there is no story in them."]}, {pool: people, at: 2.2 1.3 -120, chance: 45}]
+    see: ["地毯上每樣東西都像是走失的。 | Everything on the rug looks as if it got lost.", "有人用很認真的表情，拿一隻靴子換一個花盆。 | Someone, with great seriousness, is trading a boot for a flowerpot."]
+  cart:
+    name: "邊走邊賣的車 | A shop on wheels"
+    weight: 12
+    layout: ["#cart @ 0 -2 0", "pack_frame/swap_rug @ -2.1 0.6 30 70%"]
+    npcs: [{mob: villager, job: leatherworker, at: 0.2 0.5 0, name: "車主 | Cart owner", shop: peddler, gossip: true, lines: ["車子壞在這裡，所以這裡就是店面。 | The cart broke down here, so here is where the shop is.", "租金便宜，風景好，就是沒有客人。你是第一個。 | Cheap rent, nice view, no customers. You are the first."]}, {pool: pets, at: 2 1 -60, chance: 50}]
+    see: ["車子半邊是貨，半邊是用繩子綁住的希望。 | One half of the cart is goods, the other half is hope and rope."]
+  scout:
+    name: "商團的探路人 | The caravan's scout"
+    weight: 16
+    plugin: RandomCaravan
+    layout: ["sample_chest @ -1.2 -0.5 15", "#shelter @ 0 -3.3 0 70%", "sky_flag @ 2.2 -0.8 0 70%"]
+    npcs: [{mob: wandering_trader, at: 0.4 0.6 0, name: "商團的探路人 | Caravan scout", shop: scout, gossip: true, lines: ["我負責走在最前面，確認前面有沒有路。沒有的話，就說這裡是景點。 | I go ahead to check there is a road. If not, I call it a viewpoint.", "商團的人都很好，就是羊駝不太喜歡我。 | The caravan folk are lovely. The llamas have doubts about me.", "這些是樣品。樣品也可以賣，不要跟隊長說。 | These are samples. I also sell the samples. Do not tell the leader."]}, {mob: llama, at: 2.4 1.2 -50, chance: 60, name: "監督他的羊駝 | The llama keeping an eye on him", lines: ["牠在記他偷懶幾次。 | It is counting how often he slacks off."]}]
+    see: ["一面小旗插在地上，旁邊的人正在假裝很忙。 | A small flag in the ground, and beside it someone pretending to be busy."]
+  returns:
+    name: "退貨攤 | The returns desk"
+    weight: 11
+    plugin: RandomCaravan
+    layout: ["sample_chest @ 0 -0.4 0", "swap_rug @ -2.6 0.8 30 70%"]
+    npcs: [{mob: villager, job: librarian, at: 0 -1.4 0, name: "商團客服 | Caravan customer service", shop: scout, gossip: true, lines: ["要退貨？請填這張、這張，還有這張的背面。 | A return? Fill in this, this, and the back of this.", "盲盒開出來不喜歡，不算瑕疵，算人生。 | Not liking what is in a blind box is not a defect. It is life."]}, {pool: people, at: 0.6 1.7 180, chance: 80}]
+    see: ["有一條隊伍，排的人只有一個，但他站得很有隊伍的樣子。 | There is a queue. It is one person, but he stands like a queue."]
+  air:
+    name: "賣空氣的人 | The man who sells air"
+    weight: 10
+    absurd: true
+    layout: ["pack_frame @ -1.2 -0.5 15", "#seat @ 1.8 0.4 -20 70%"]
+    npcs: [{mob: villager, job: cleric, at: 0.2 0.6 0, name: "賣空氣的人 | Air merchant", shop: air, gossip: true, lines: ["純天然，無添加，也無內容。 | All natural, nothing added, nothing in it.", "不要聞！聞了就算開封。 | Do not sniff! That counts as opening it.", "有人說我騙人。可是瓶子裡真的有空氣。 | People call me a fraud. But there really is air in there."]}]
+    see: ["架子上擺滿空瓶子，每一瓶都貼了標籤，字寫得很用心。 | A shelf of empty bottles, each with a careful handwritten label."]
+  llama:
+    name: "羊駝自己出來開店 | The llama went solo"
+    weight: 10
+    absurd: true
+    layout: ["pack_frame @ -1.7 -0.6 15", "swap_rug @ 1.9 0.5 -15"]
+    npcs: [{mob: llama, at: 0 0.4 0, name: "老闆 | The boss", shop: llama, lines: ["牠嚼著合約，慢慢地。 | It chews the contract, slowly.", "牠開了價。你沒聽懂，但是很有氣勢。 | It names a price. You did not understand, but it had presence.", "牠以前幫人背貨。現在貨是牠的。 | It used to carry other people's goods. Now the goods are its own."]}, {mob: wandering_trader, at: -0.4 -1.5 0, name: "背貨的 | The porter", lines: ["我們換過來了。說真的，比較輕鬆。 | We swapped jobs. Honestly, this is easier."]}]
+    see: ["羊駝站在前面招呼客人，商人站在後面背貨。 | The llama greets customers. The trader stands behind, carrying the load."]

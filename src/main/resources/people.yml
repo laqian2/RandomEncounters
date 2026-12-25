@@ -13,7 +13,7 @@ people:
   - {mob: villager, job: fletcher, name: "練箭的新手 | Archery beginner", gossip: true, hand: bow, lines: ["我瞄準樹，射中了我的午餐。 | I aimed at the tree and hit my lunch.", "你站在那邊很安全。大概。 | You are safe over there. Probably."], trades: ["8 stick > 1 emerald x2", "1 emerald > 10 arrow x2"]}
   - {mob: villager, job: cleric, name: "睡不著的僧人 | Sleepless monk", gossip: true, lines: ["我在尋找內心的平靜。你有看到嗎？ | I am looking for inner peace. Have you seen it?", "我發誓三年不說話。今天是第一天。 | I vowed three years of silence. Today is day one."], trades: ["2 emerald > 1 glowstone x2", "1 emerald > 2 candle x3"]}
   - {mob: villager, job: toolsmith, name: "發明家 | Inventor", gossip: true, lines: ["這台機器可以自動做出一台一樣的機器。問題是第一台。 | This machine builds copies of itself. The trouble is the first one.", "不要碰那個拉桿！……那是拐杖，但還是不要碰。 | Do not touch that lever! ...It is a walking stick, but still."], trades: ["2 iron_ingot > 6 redstone x2", "2 emerald > 1 spyglass x1"]}
-  - {mob: villager, job: fisherman, name: "找海的漁夫 | Fisherman looking for the sea", gossip: true, hand: fishing_rod, lines: ["有人說海往前走就到了。那是六年前。 | They said the sea was straight ahead. That was six years ago."], trades: ["1 emerald > 3 cooked_cod x3"]}
+  - {mob: villager, job: fisherman, name: "找海的漁夫 | Fisherman looking for the sea", gossip: true, hand: fishing_rod, lines: ["有人說海往前走就到了。那是六年前。 | They said the sea was straight ahead. That was six years ago."], shop: angler}
   - {mob: villager, job: leatherworker, name: "修鞋的人 | Cobbler", gossip: true, lines: ["走路的人都會來找我，跑的人比較晚來，跌倒的人馬上來。 | Walkers come to me. Runners come later. Fallers come at once."], trades: ["3 leather > 1 leather_boots x1", "2 leather > 1 emerald x2"]}
   - {mob: villager, job: nitwit, name: "什麼都不做的人 | Someone doing nothing", gossip: true, lines: ["我很忙，我在等。等什麼？這就是我在忙的。 | I am busy waiting. For what? That is what I am working out.", "我本來要說一件很重要的事。 | I was about to say something very important."]}
   - {mob: wandering_trader, name: "賣不掉東西的商人 | Unsuccessful trader", gossip: true, lines: ["這把鏟子只用過一次。挖太深了。 | This shovel was used only once. The hole was too deep.", "打折！……還是打折。……拜託。 | Sale! ...Still on sale. ...Please."], trades: ["1 emerald > 1 flower_pot x2", "1 emerald > 1 blue_orchid x2", "2 emerald > 1 name_tag x1"]}
@@ -23,6 +23,30 @@ people:
   - {mob: villager, job: leatherworker, name: "冷到不想講話的人 | Too cold to talk", gossip: true, biomes: ["snowy_.*", "frozen_.*", grove, ice_spikes], lines: ["喀喀喀喀。 | Brrrrr.", "我、我、我很好。 | I, I, I am fine."], trades: ["1 coal > 1 emerald x2", "2 emerald > 1 leather_chestplate x1"]}
   - {mob: villager, job: shepherd, name: "賞花的人 | Flower watcher", gossip: true, biomes: [cherry_grove, flower_forest, sunflower_plains, meadow], lines: ["不要踩！……不是你，是蜜蜂。 | Do not step there! ...Not you. The bee."], trades: ["1 emerald > 2 pink_petals x4", "1 honey_bottle > 1 emerald x2"]}
   - {mob: villager, job: cartographer, name: "被鸚鵡吵醒的人 | Woken by parrots", gossip: true, biomes: [".*jungle"], lines: ["牠學我打呼。牠打得比我好。 | It copies my snoring. It is better at it than I am."], trades: ["1 emerald > 3 melon_slice x3", "1 emerald > 2 cocoa_beans x3"]}
+
+  - {mob: wandering_trader, name: "迷路的貨郎 | Lost peddler", gossip: true, shop: peddler, lines: ["我在找市場。你站在這裡，那這裡就是市場。 | I was looking for the market. You are here, so this is the market."]}
+  - {mob: villager, job: leatherworker, name: "收舊貨的人 | Junk collector", gossip: true, shop: swapper, lines: ["你的垃圾，我的寶藏。我的寶藏，我太太的垃圾。 | Your junk is my treasure. My treasure is my wife's junk."]}
+
+# 釣魚的人，水邊和魚攤旁會抽到。shop 是 market.yml 的攤子
+# Anglers, met by the water and near fish stalls. shop is a stall in market.yml
+anglers:
+  - {mob: villager, job: fisherman, name: "什麼都沒釣到的人 | Caught nothing", gossip: true, hand: fishing_rod, shop: angler, lines: ["不是沒釣到，是還沒開始釣到。 | It is not that I caught nothing. I have not begun catching yet.", "我在這裡坐了一天。魚也在下面坐了一天。 | I sat here all day. So did the fish, down there."]}
+  - {mob: villager, job: fisherman, name: "很會講故事的人 | Teller of tall tales", gossip: true, hand: fishing_rod, shop: angler, lines: ["那條魚有這——麼大。照片也很大，所以沒帶。 | That fish was THIS big. So was the picture, so I left it at home.", "牠咬了餌、吃了船，還跟我說謝謝。 | It took the bait, ate the boat, and said thank you."]}
+  - {mob: villager, job: shepherd, name: "陪釣的人 | Here for company", gossip: true, hand: bread, shop: angler, lines: ["我不釣魚，我負責說「快上鉤了」。 | I do not fish. My job is to say: any moment now.", "便當比較重要。 | Lunch is the important part."]}
+  - {mob: villager, job: toolsmith, name: "只買裝備的人 | All the gear", gossip: true, hand: fishing_rod, shop: angler, lines: ["這支竿子很貴，所以我不敢碰水。 | This rod was expensive, so I keep it away from water.", "裝備齊了，就差時間、技術和魚。 | I have everything except time, skill and fish."]}
+  - {mob: villager, job: cleric, name: "把魚放回去的人 | Puts them all back", gossip: true, hand: water_bucket, shop: angler, lines: ["釣上來，道歉，放回去。一天四十次。 | Catch, apologise, release. Forty times a day.", "有一條我認識，每次都是牠。 | I know one of them. It is always the same one."]}
+  - {mob: villager, job: leatherworker, name: "補網的人 | Net mender", gossip: true, hand: string, shop: angler, lines: ["網子就是一堆洞，用線綁在一起。 | A net is a lot of holes tied together.", "補好這個洞，旁邊就會多兩個。 | I fix one hole and two appear beside it."]}
+  - {mob: wandering_trader, name: "收魚的人 | Fish buyer", gossip: true, hand: cod, shop: fishmonger, lines: ["我買魚，不問來歷。 | I buy fish and ask no questions.", "這條看起來有心事。算你便宜。 | This one looks troubled. I will give you a discount."]}
+  - {mob: villager, job: fisherman, name: "冰天雪地的釣客 | Cold-weather angler", gossip: true, hand: fishing_rod, hat: leather_helmet, shop: angler, biomes: ["snowy_.*", grove, ice_spikes, ".*taiga"], lines: ["鼻子？鼻子在釣竿那邊，等一下去拿。 | My nose? Over by the rod. I will fetch it later."]}
+  - {mob: villager, job: fisherman, name: "沼澤的老釣客 | Old swamp angler", gossip: true, hand: fishing_rod, shop: angler, biomes: [".*swamp"], lines: ["這裡的魚會自己走上來。那個不是魚？……喔。 | Fish here walk right up to you. That was not a fish? ...Oh."]}
+
+# 擺攤的人  People who run stalls
+traders:
+  - {mob: wandering_trader, name: "話很多的攤販 | Chatty stallholder", gossip: true, shop: peddler, lines: ["看看不用錢，看太久會開始算。 | Looking is free. Looking for too long is not."]}
+  - {mob: villager, job: mason, name: "話很少的攤販 | Quiet stallholder", gossip: true, shop: swapper, lines: ["嗯。 | Mm.", "……這個好。 | ...This one is good."]}
+  - {mob: villager, job: fisherman, name: "半路上的魚販 | Fishmonger on the road", gossip: true, shop: fishmonger, lines: ["本來要去市場，魚等不了，我就在這裡開了。 | I was going to market. The fish could not wait, so I opened here."]}
+  - {mob: villager, job: farmer, name: "順便賣一下的人 | Selling on the side", gossip: true, shop: peddler, lines: ["我只是在搬家，不小心就變成擺攤了。 | I was only moving house. It turned into a stall by accident."]}
+  - {mob: villager, job: cartographer, name: "只收故事的人 | Would rather have a story", gossip: true, shop: swapper, lines: ["錢可以，東西也可以，好故事打八折。……那是騙你的。 | Money is fine, goods are fine, and a good story gets a discount. ...That was a lie."]}
 
 # 跟著人一起來的動物  Animals that come along
 pets:

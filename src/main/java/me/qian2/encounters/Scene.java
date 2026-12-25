@@ -23,6 +23,7 @@ import org.bukkit.entity.Villager;
 import org.bukkit.entity.WanderingTrader;
 import org.bukkit.inventory.EntityEquipment;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.Merchant;
 import org.bukkit.inventory.MerchantRecipe;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.potion.PotionEffect;
@@ -105,6 +106,13 @@ final class Scene {
     private final Map<Integer, List<Entity>> byPart = new HashMap<>();
     private final Map<UUID, Touch> touches = new HashMap<>();
     private final Map<UUID, Library.Npc> npcs = new HashMap<>();
+    /** 有東西可以換的人。 */
+    private final Map<UUID, Merchant> shops = new HashMap<>();
+    private final Map<UUID, Market.Stock> stocks = new HashMap<>();
+    private final Map<UUID, Integer> fishSold = new HashMap<>();
+    /** 剛剛問過要不要賣的那條魚。 */
+    private final Map<UUID, ItemStack> asked = new HashMap<>();
+    private final Set<String> around = new HashSet<>();
     private final List<Moving> spins = new ArrayList<>();
     private final List<BlockDisplay> doors = new ArrayList<>(), soups = new ArrayList<>();
     private final List<Air> airs = new ArrayList<>();
@@ -135,6 +143,7 @@ final class Scene {
         Map<String, String> style = plugin.library.style(EncountersPlugin.biome(center), plugin.rng);
         try {
             for (int i = 0; i < plan.parts().size(); i++) build(i, plan.parts().get(i), style);
+            for (Ground.Placed p : plan.parts()) around.addAll(p.part().kinds());
             for (int i = 0; i < plan.people().size(); i++) npc(plan.people().get(i), plan.npcs().get(i));
             List<String> own = story.lines().get("arms");
             if (own != null) {
@@ -328,9 +337,8 @@ final class Scene {
                 if (job != null) v.setProfession(job);
             }
             if (e instanceof AbstractVillager v) {
-                List<MerchantRecipe> r = new ArrayList<>();
-                for (String s : n.trades()) r.add(Doings.trade(s));
-                v.setRecipes(r);
+                // 原版會自己補一批貨，先清空
+                v.setRecipes(List.of());
             }
             EntityEquipment q = l.getEquipment();
             if (q != null) {
@@ -346,6 +354,25 @@ final class Scene {
         });
         if (!made.isValid()) return;
         npcs.put(made.getUniqueId(), n);
+        open(made, n);
+    }
+
+    /** 擺出這個人的貨。村民和流浪商人用自己的，其他生物另外做一個交易視窗。 */
+    private void open(Entity e, Library.Npc n) {
+        List<MerchantRecipe> r = new ArrayList<>();
+        for (String s : n.trades()) r.add(Doings.trade(s));
+        if (n.shop() != null) {
+            org.bukkit.World w = center.getWorld();
+            Market.Stock s = plugin.library.market.stock(n.shop(), around, EncountersPlugin.biome(center), w.getTime() >= 13000 && w.getTime() < 23000, w.hasStorm(), plugin.rng);
+            if (s != null) {
+                stocks.put(e.getUniqueId(), s);
+                r.addAll(s.trades());
+            }
+        }
+        if (r.isEmpty()) return;
+        Merchant m = e instanceof AbstractVillager v ? v : Doings.merchant(n.name() == null ? "" : Text.pick(n.name()));
+        m.setRecipes(r);
+        shops.put(e.getUniqueId(), m);
     }
 
     /** 帽子不會被太陽曬壞，怪物白天才不會燒起來。 */
@@ -434,20 +461,24 @@ final class Scene {
 
     boolean has(Entity e) { return touches.containsKey(e.getUniqueId()) || npcs.containsKey(e.getUniqueId()); }
 
-    /** 回傳 true 表示已經處理，不要再跑原版的反應。 */
-    boolean click(Player p, Entity e) {
+    void click(Player p, Entity e) {
         Library.Npc n = npcs.get(e.getUniqueId());
-        if (n != null) return talk(p, e, n);
+        if (n != null) {
+            talk(p, e, n);
+            return;
+        }
         Touch t = touches.get(e.getUniqueId());
-        if (t == null) return false;
+        if (t == null) return;
         if (t.used) {
             Text.send(p, "empty");
-            return true;
+            return;
         }
-        if (!t.spot.acts().isEmpty() && t.spot.acts().get(0).startsWith("dig ")) return dig(p, t);
+        if (!t.spot.acts().isEmpty() && t.spot.acts().get(0).startsWith("dig ")) {
+            dig(p, t);
+            return;
+        }
         if (t.spot.once()) t.used = true;
         for (String a : t.spot.acts()) act(p, t.part, a);
-        return true;
     }
 
     private void say(Player p, String who, List<String> lines) {
@@ -456,8 +487,8 @@ final class Scene {
         p.sendMessage(who == null ? "§7" + s : "§f" + who + "§7" + Text.colon() + s);
     }
 
-    private boolean talk(Player p, Entity e, Library.Npc n) {
-        if (angry && n.hostile()) return false;
+    private void talk(Player p, Entity e, Library.Npc n) {
+        if (angry && n.hostile()) return;
         String name = n.name() == null ? null : Text.pick(n.name());
         ItemStack hand = p.getInventory().getItemInMainHand();
         if (n.hostile() && hand.getType().isEdible()) {
@@ -469,11 +500,68 @@ final class Scene {
                 say(p, name, story.lines().get("friend"));
                 gift(p);
             }
-            return true;
+            return;
         }
+        Market.Stock s = stocks.get(e.getUniqueId());
+        if (s != null && s.fish() && sellFish(p, name, hand)) return;
         if (n.caged()) say(p, name, n.lines());
         else if (!n.gossip() || !gossip(p, name)) say(p, name, n.lines());
-        if (e instanceof AbstractVillager v && v.getRecipeCount() > 0) return false;
+        Merchant m = shops.get(e.getUniqueId());
+        if (m == null) return;
+        if (m.getTrader() != null && m.getTrader() != p) {
+            Text.send(p, "shop-busy");
+            return;
+        }
+        if (s != null) {
+            say(p, name, s.says());
+            if (s.fish() && !fishSold.containsKey(p.getUniqueId())) {
+                fishSold.put(p.getUniqueId(), 0);
+                Text.send(p, "fish-hint");
+            }
+        }
+        p.openMerchant(m, true);
+    }
+
+    /** 手上是釣魚插件的特殊魚：先問，同一條再按一次才賣。不是特殊魚就是 false。 */
+    private boolean sellFish(Player p, String who, ItemStack hand) {
+        Friends.Fish f = Friends.fish(hand);
+        int each = 1;
+        if (f == null) {
+            // 普通的魚八條一次。不放進交易視窗，不然自動放料會把特殊魚也放進去
+            boolean raw = switch (hand.getType()) {
+                case COD, SALMON, TROPICAL_FISH, PUFFERFISH -> !hand.hasItemMeta();
+                default -> false;
+            };
+            if (!raw || hand.getAmount() < 8) return false;
+            f = new Friends.Fish("plain", false);
+            each = 8;
+        }
+        UUID id = p.getUniqueId();
+        int sold = fishSold.getOrDefault(id, 0), most = plugin.library.market.fishEach;
+        Library.Table prize = plugin.library.loot.get("fish-" + f.rarity());
+        // 傳說和神話的太珍貴，不收，免得手滑賣掉
+        if (prize == null || prize.drops().isEmpty()) {
+            Text.send(p, "fish-keep");
+            return true;
+        }
+        if (sold >= most) {
+            Text.send(p, "fish-enough", most);
+            return true;
+        }
+        if (!hand.isSimilar(asked.get(id))) {
+            asked.put(id, hand.clone());
+            Text.send(p, each > 1 ? "fish-ask-plain" : f.big() ? "fish-ask-big" : "fish-ask", most - sold);
+            Doings.sound(p.getLocation(), "entity.villager.ambient", 0.7f, 1.1f);
+            return true;
+        }
+        asked.remove(id);
+        fishSold.put(id, sold + 1);
+        // 創造模式也真的收走，不然可以一直賣
+        hand.setAmount(hand.getAmount() - each);
+        Doings.loot(plugin, p, "fish-" + f.rarity());
+        if (f.big()) Doings.loot(plugin, p, "fish-big");
+        Doings.sound(p.getLocation(), "entity.villager.yes", 0.8f, 1);
+        Text.send(p, "fish-sold");
         return true;
     }
 
@@ -706,6 +794,9 @@ final class Scene {
 
     // ==================== 旅途上的幫忙 ====================
 
+    /** 商隊會走動，所以差不多的地方就算講過了。 */
+    private static boolean known(Set<Location> told, Rumors.Hint h) { return told.stream().anyMatch(t -> t.getWorld().equals(h.at().getWorld()) && Rumors.flat(t, h.at()) < 60); }
+
     /** 講一則這位玩家還沒聽過的，並用幾點光指個方向。每人最多三則，沒得講就是 false。 */
     private boolean gossip(Player p, String who) {
         Set<Location> told = heard.computeIfAbsent(p.getUniqueId(), k -> new HashSet<>());
@@ -714,11 +805,11 @@ final class Scene {
         // 跟自己有關的多半先講
         if (!mine.isEmpty() && plugin.rng.nextInt(3) > 0) l = mine;
         else l.addAll(mine);
-        l.removeIf(h -> told.contains(h.at()));
+        l.removeIf(h -> known(told, h));
         if (l.isEmpty()) {
             l = new ArrayList<>(hints);
             l.addAll(mine);
-            l.removeIf(h -> told.contains(h.at()));
+            l.removeIf(h -> known(told, h));
         }
         if (l.isEmpty()) return false;
         Rumors.Hint h = Library.pick(l, plugin.rng);
@@ -821,20 +912,19 @@ final class Scene {
     }
 
     /** 要挖三下。拿刷子一下抵兩下。 */
-    private boolean dig(Player p, Touch t) {
+    private void dig(Player p, Touch t) {
         boolean brush = p.getInventory().getItemInMainHand().getType() == org.bukkit.Material.BRUSH;
         int n = digs.merge(p.getUniqueId(), brush ? 2 : 1, Integer::sum);
         Doings.sound(p.getLocation(), "item.brush.brushing.generic", 1, 0.9f + n * 0.1f);
         p.getWorld().spawnParticle(Particle.CLOUD, p.getLocation().add(p.getLocation().getDirection().multiply(1.2)).add(0, 0.6, 0), 6, 0.2, 0.1, 0.2, 0.01);
         if (n < 3) {
             Text.send(p, "dig");
-            return true;
+            return;
         }
         digs.remove(p.getUniqueId());
         t.used = true;
         for (String a : t.spot.acts()) act(p, t.part, a.startsWith("dig ") ? "loot " + a.substring(4) : a);
         say(p, null, story.lines().get("dug"));
-        return true;
     }
 
     /** 惹怒所有怪物。和平難度沒有怪物。 */
@@ -857,10 +947,10 @@ final class Scene {
 
     void end() {
         ended = true;
-        for (Entity e : all) {
-            if (e instanceof AbstractVillager v && v.getTrader() != null) v.getTrader().closeInventory();
-            e.remove();
-        }
+        for (Merchant m : shops.values()) if (m.getTrader() != null) m.getTrader().closeInventory();
+        for (Entity e : all) e.remove();
+        shops.clear();
+        stocks.clear();
         all.clear();
         byPart.clear();
         touches.clear();

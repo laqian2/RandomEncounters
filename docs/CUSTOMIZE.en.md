@@ -19,10 +19,32 @@ people:
 | `lines` | One is said at random on right-click |
 | `gossip: true` | Tells what is really nearby |
 | `trades` | `cost > result xTimes`. Join two costs with `+` |
+| `shop` | A stall in `market.yml`, with goods drawn fresh every time |
 | `hat`, `hand`, `baby`, `scale` | Hat, held item, baby, size |
 | `biomes` | Only in these biomes. `.*` matches anything |
 
 Texts are "Chinese | English". With no `|`, both languages use the same text.
+
+## Stalls
+
+`market.yml` has two halves. `shops` is what they sell:
+
+```yaml
+shops:
+  honey:
+    offers: 2-3                      # how many goods each time
+    needs: 1                         # how many things they are short of
+    wants: bottle bread              # what they may be short of
+    goods:
+      - 2 honey_bottle = 1 x3 *10    # amount item = emeralds xtimes *how common
+      - 1 caravan:snack = 6 x1 *4    # a RandomCaravan item, skipped without it
+    buys:
+      - 6 honeycomb > 1 emerald x2   # what they pay emeralds for, one line each time
+```
+
+`needs` is what they are short of. `item: 6 coal` means 6 coal equal one emerald. `near: fire` needs a fire close by, and there are `biomes` and `when: rain` too.
+
+Then add `shop: honey` to a person. Keep `buys` cheaper than `goods`, or players will resell for profit.
 
 ## Add a prop
 
@@ -40,7 +62,7 @@ my_chair:
 - One line per piece: `block x y z | width height depth | turn X Y Z | extras`. Positions are the centre, y 0 is the ground, +z is the front
 - `$cloth`, `$trim`, `$post`, `$plank`, `$dark` and `$log` change with the biome
 - `item:apple` shows an item
-- Kinds: `shelter` `fire` `pot` `seat` `work` `stash` `small` `landmark` `cart` `field`
+- Kinds: `shelter` `fire` `pot` `seat` `work` `stash` `small` `landmark` `cart` `field` `fishing` `stall`
 
 Avoid chests, beds, signs, banners and heads. How they show up has not been tested.
 
@@ -62,7 +84,7 @@ stories:
     see: ["茶還是熱的。 | The tea is still hot."]
 ```
 
-Stories also take `absurd: true`, `danger: true`, `when: night`, `biomes`, `gift` (a reward) and `extra` (more parts).
+Stories also take `absurd: true`, `danger: true`, `when: night`, `biomes`, `gift` (a reward), `extra` (more parts) and `plugin: RandomCaravan` (only with that plugin).
 
 Special names under `lines`:
 

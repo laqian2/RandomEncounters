@@ -19,8 +19,30 @@ people:
 | `lines` | 右鍵時隨機說一句 |
 | `gossip: true` | 會講附近真的有什麼 |
 | `trades` | `付的 > 得到的 x次數`，付兩樣用 `+` |
+| `shop` | `market.yml` 裡的攤子，貨每次重抽 |
 | `hat`、`hand`、`baby`、`scale` | 帽子、手上的東西、幼年、大小 |
 | `biomes` | 只在這些生態域出現，`.*` 代表任何字 |
+
+## 小攤子
+
+`market.yml` 分兩塊。`shops` 是賣什麼：
+
+```yaml
+shops:
+  honey:
+    offers: 2-3                      # 每次擺幾樣
+    needs: 1                         # 每次缺幾種
+    wants: bottle bread              # 可能缺什麼
+    goods:
+      - 2 honey_bottle = 1 x3 *10    # 數量 東西 = 幾顆綠寶石 x次數 *多常見
+      - 1 caravan:snack = 6 x1 *4    # 旅行商團的商品，沒裝就跳過
+    buys:
+      - 6 honeycomb > 1 emerald x2   # 用綠寶石收的，每次抽一行
+```
+
+`needs` 是缺什麼，`item: 6 coal` 代表 6 個煤炭抵一顆綠寶石。`near: fire` 是旁邊有火堆才會缺，還有 `biomes` 和 `when: rain`。
+
+然後在人物那行加 `shop: honey`。`buys` 的價錢要比 `goods` 低，不然會被倒賣。
 
 ## 多加一件擺設
 
@@ -38,7 +60,7 @@ my_chair:
 - 一行是一塊：`方塊 x y z | 寬 高 深 | 轉 X Y Z | 特別的`。位置是中心，y 0 是地面，+z 是正面
 - `$cloth`、`$trim`、`$post`、`$plank`、`$dark`、`$log` 會照生態域換材料
 - `item:apple` 可以放物品
-- 分類有：`shelter` `fire` `pot` `seat` `work` `stash` `small` `landmark` `cart` `field`
+- 分類有：`shelter` `fire` `pot` `seat` `work` `stash` `small` `landmark` `cart` `field` `fishing` `stall`
 
 不要用箱子、床、告示牌、旗幟、頭顱這類特殊方塊，沒有測過它們顯示出來的樣子。
 
@@ -60,7 +82,7 @@ stories:
     see: ["茶還是熱的。 | The tea is still hot."]
 ```
 
-故事還能寫：`absurd: true`、`danger: true`、`when: night`、`biomes`、`gift`（獎品）、`extra`（多擺的東西）。
+故事還能寫：`absurd: true`、`danger: true`、`when: night`、`biomes`、`gift`（獎品）、`plugin: RandomCaravan`（裝了那個插件才會出現）、`extra`（多擺的東西）。
 
 `lines` 底下的特別名字：
 

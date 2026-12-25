@@ -1,7 +1,7 @@
 # 插件靠這個檔案知道有沒有新版｜The plugin reads this to find new versions
-version: '1.0.0'
+version: '1.1.0'
 needs: '26.3'
-sha256: aed2ab9993fa4cb279d45b26cade9a1811c26c9f2dde0434f6dedc8eef3adcf0
+sha256: 2617922de75888ad111ca404cae242d4c86f931a4792e268ebfa985e9f9cd378
 notes:
-  zh: [第一版：20 種奇遇、128 個故事, 路標和八卦指向真的地方]
-  en: ["The first version: 20 kinds of encounter, 128 stories", Signposts and gossip point to real places]
+  zh: [魚攤、貨郎、以物易物：付綠寶石或拿他缺的東西換, 路上可以賣魚，和旅行商團、釣魚插件互通]
+  en: ["Fish stalls, peddlers and swap meets: pay in emeralds or in what they need", "Sell fish on the road, and links with the caravan and fishing plugins"]

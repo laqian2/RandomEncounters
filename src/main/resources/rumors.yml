@@ -147,6 +147,15 @@ bed: ["你看起來很想家。你的床在{dir}邊，大約 {far} 格。 | You 
 spawn: ["世界開始的地方在{dir}邊，大約 {far} 格。 | The place where the world began is {dir}, about {far} blocks."]
 other: ["剛剛在{dir}邊 {far} 格看到「{name}」，不去看看嗎？ | I just passed \"{name}\" {far} blocks {dir}. Not going to look?"]
 
+# 旅行商團正在附近趕路時（要 RandomCaravan 2.24.0 以上）。{name} 是他們要去的地方
+# When a caravan is on the road nearby, needs RandomCaravan 2.24.0 or newer. {name} is where it is heading
+caravan:
+  - "一隊羊駝往{name}去了，現在大約在{dir}邊 {far} 格。跑一下追得上。 | A line of llamas is heading for {name}, about {far} blocks {dir}. You could catch up."
+  - "聽到駝鈴了嗎？{dir}邊，{far} 格左右，商團在趕路。 | Hear the bells? {dir}, some {far} blocks. A caravan on the move."
+  - "我剛剛被羊駝吐了口水。{dir}邊 {far} 格，你會認得牠們的。 | A llama just spat on me. {far} blocks {dir}. You will know them when you see them."
+caravan-camped:
+  - "商團今晚在{dir}邊 {far} 格的地方紮營，明天要去{name}。 | The caravan is camped {far} blocks {dir} tonight. Tomorrow it goes on to {name}."
+
 # 沒有消息可講的時候  When there is nothing left to tell
 nonsense:
   - "聽說有人把整個世界的樹都砍了，然後覺得少了點什麼。 | I hear someone cut down every tree in the world, then felt something was missing."

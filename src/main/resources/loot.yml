@@ -73,6 +73,31 @@ loot:
   animals:
     rolls: 1-2
     items: [2-5 egg *4, 2-5 feather *4, 1-3 white_wool *3, 1-2 golden_carrot *1, 2-4 apple *4, 1 name_tag *0.5, 1-2 emerald *3]
+  smoked:
+    rolls: 1
+    items: [2-4 cooked_cod *5, 2-3 cooked_salmon *5, 2-4 charcoal *2]
+  # 把魚賣給小攤子換到的。caravan: 開頭是旅行商團的商品，沒裝就抽別的。沒有 fish-epic，傳說和神話魚他不收
+  # What stalls pay for fish. caravan: is an item from RandomCaravan, skipped without it. No fish-epic: they will not take legendary or mythic fish
+  fish-plain:
+    rolls: 1
+    items: [1 emerald *8, 2-3 string *2, 1 bread *2]
+  fish-common:
+    rolls: 1
+    items: [1-2 emerald *10, 1-2 experience_bottle *3, 1 nautilus_shell *2, 1 caravan:snack *2, 1 caravan:toss *2]
+  fish-uncommon:
+    rolls: 1
+    items: [3-5 emerald *10, 3-5 experience_bottle *3, 2 nautilus_shell *2, 1 caravan:food *2, 1 caravan:fake *2]
+  fish-rare:
+    rolls: 1
+    items: [8-12 emerald *10, 1 sponge *2, 1 caravan:box *4, 1 caravan:hat *2]
+  # 量過長度的大魚，再多給一次  Measured big fish earn this on top
+  fish-big:
+    rolls: 1
+    items: [3-6 emerald *8, 1 golden_carrot *3, 2-4 experience_bottle *3]
+  # 離譜的貓老闆  The cat's idea of a reward
+  cat:
+    rolls: 1-2
+    items: [1-3 string *5, 1 rabbit_hide *4, 1 feather *4, 1 dead_bush *2, 1 leather_boots *1, 1 music_disc_cat *0.3, 1 emerald *2]
 
 # 湯：同一種放越多越有效，三樣都一樣時間加倍，三樣都不同看運氣。效果是「效果 秒數 等級」
 # Soups: the most common ingredient decides. Three of a kind lasts twice as long, three different ones are a gamble. Effects are "effect seconds level"

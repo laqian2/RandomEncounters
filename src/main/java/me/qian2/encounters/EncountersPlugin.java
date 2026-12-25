@@ -27,7 +27,7 @@ import java.util.logging.Level;
 public final class EncountersPlugin extends JavaPlugin {
     /** 裝好後自己會生出來的奇遇檔。使用者刪掉的不會再長回來。 */
     private static final String[] BUILT_IN = {"mix", "camp", "wagon", "pot", "shrine", "picnic", "tiny", "door", "ice",
-            "sign", "inn", "fortune", "weather", "balloon", "field", "trap", "boat", "buried", "giant", "animals"};
+            "sign", "inn", "fortune", "weather", "balloon", "field", "trap", "boat", "buried", "giant", "animals", "fishing", "peddler"};
 
     final Random rng = new Random();
     final List<Scene> scenes = new ArrayList<>();
@@ -63,7 +63,7 @@ public final class EncountersPlugin extends JavaPlugin {
     }
 
     private void read() {
-        for (String f : List.of("config.yml", "advanced.yml", "parts.yml", "loot.yml", "rumors.yml", "people.yml")) updates.sync(f);
+        for (String f : List.of("config.yml", "advanced.yml", "parts.yml", "loot.yml", "rumors.yml", "people.yml", "market.yml")) updates.sync(f);
         for (String f : BUILT_IN) {
             String name = "encounters/" + f + ".yml";
             boolean deleted = !new File(getDataFolder(), name).exists() && new File(getDataFolder(), ".defaults/" + name).exists();

@@ -757,9 +757,85 @@ p = Part('loot_nest', (0.8, 0.8), '藏寶的窩  Treasure nest')
 for i in range(9): a = i*0.7; p.box('$log[axis=x]' if i % 2 else '$post[axis=x]', math.cos(a)*0.55, 0.1+0.05*(i % 3), math.sin(a)*0.55, 0.75, 0.1, 0.1, 0, -math.degrees(a)+80+(i % 3)*12, 6*(i % 3-1))
 p.box('hay_block', 0, 0.06, 0, 0.9, 0.1, 0.9, 0, 20); p.box('gold_block', 0.1, 0.17, 0.05, 0.16, 0.14, 0.16, 0, 30); p.item('clock', -0.18, 0.17, 0.1, 0.3, 70); p.item('spyglass', 0.05, 0.18, -0.2, 0.4, 90, 0, 60); p.item('emerald', 0.25, 0.15, -0.1, 0.24, 80); p.item('golden_helmet', -0.12, 0.2, -0.12, 0.34, 60); p.spot(0, 0, 0, 1.2, 0.5, 'steal')
 
+# ───────────── 釣魚和小買賣 ─────────────
+p = Part('fish_stall', (1.8, 1.3), '魚攤  Fish stall', tall=4)
+for x in (-1.55, 1.55): p.pole((x, 0, 0.85), (x, 2.0, 0.85), 0.1); p.pole((x, 0, -0.85), (x, 2.45, -0.85), 0.1)
+for i in range(6): p.strip('$trim' if i % 2 else '$cloth', (-1.45+i*0.58, 2.5, -1.0), (-1.45+i*0.58, 1.98, 1.15), 0.585, 0.05); p.box('$trim' if i % 2 else '$cloth', -1.45+i*0.58, 1.87, 1.15, 0.585, 0.24, 0.04, 10)
+p.box('$plank', 0, 0.38, 0.3, 2.7, 0.76, 0.75); p.box('$dark', 0, 0.1, 0.69, 2.74, 0.1, 0.03); p.box('$dark', 0, 0.62, 0.69, 2.74, 0.08, 0.03)
+p.box('snow_block', 0, 0.86, 0.32, 2.5, 0.16, 0.8, 10); p.box('packed_ice', -0.95, 0.93, 0.15, 0.3, 0.16, 0.3, 10, 25); p.box('packed_ice', 0.35, 0.94, 0.08, 0.24, 0.16, 0.26, 10, -30)
+for i, x in enumerate((-1.02, -0.68, -0.34, 0.0, 0.34)): p.item(('cod', 'cod', 'salmon', 'salmon', 'tropical_fish')[i], x, 0.95-0.03*(i % 2), 0.42, 0.46, 100, 0, 38+7*(i % 3))
+p.box('$dark', 0.98, 0.98, 0.3, 0.4, 0.08, 0.4); p.box('iron_block', 0.98, 1.16, 0.3, 0.06, 0.3, 0.06); p.box('iron_block', 0.98, 1.31, 0.3, 0.46, 0.05, 0.05, 0, 0, 9); p.box('gold_block', 0.77, 1.2, 0.3, 0.18, 0.03, 0.18); p.box('gold_block', 1.19, 1.26, 0.3, 0.18, 0.03, 0.18); p.item('cod', 0.77, 1.26, 0.3, 0.24, 90, 40)
+p.pole((-1.5, 2.12, -0.55), (1.5, 2.12, -0.55), 0.05)
+for i, x in enumerate((-1.1, -0.65, 0.15, 0.7, 1.15)): p.item(('salmon', 'cod', 'cod', 'pufferfish', 'salmon')[i], x, 1.86-0.04*(i % 2), -0.55, 0.42, 0, 12*(i % 3)-10, 45)
+p.box('lantern[hanging=true]', -0.25, 1.86, 0.2, 0.45, 0.45, 0.45, f='glow'); p.box('barrel[facing=up]', -1.15, 0.27, -0.6, 0.5, 0.54, 0.5, 0, 12); p.spot(0, 0.3, 0.45, 2.2, 0.9, 'say 冰塊上的魚瞪著你。你先眨眼了。 | A fish on the ice stares at you. You blink first. // 秤有點歪，歪的方向對老闆有利。 | The scale is a little off, in the owner\'s favour. // 牌子寫：「今天的魚，昨天的價錢，前天的笑話。」 | A sign: today\'s fish, yesterday\'s prices, last week\'s jokes.')
+p = Part('fish_crates', (0.8, 0.6), '冰魚箱  Crates of fish on ice')
+def crate(p, x, y, z, w, r, fish):
+    p.box('$plank', x, y+0.17, z, w, 0.34, 0.5, 0, r); p.box('$dark', x, y+0.08, z, w+0.03, 0.06, 0.53, 0, r); p.box('$dark', x, y+0.28, z, w+0.03, 0.06, 0.53, 0, r); p.box('snow_block', x, y+0.35, z, w-0.1, 0.05, 0.4, 0, r)
+    for i, k in enumerate(fish): p.item(k, x-w/2+0.2+i*0.22, y+0.4+0.015*i, z, 0.36, 90, 0, r+45+15*(i % 2))
+crate(p, -0.35, 0, 0.05, 0.75, 8, ('cod', 'cod', 'salmon')); crate(p, 0.45, 0, -0.05, 0.65, -14, ('salmon', 'salmon')); crate(p, 0.1, 0.36, -0.22, 0.7, 4, ('tropical_fish', 'cod', 'tropical_fish')); p.spot(0, 0, 0, 1.3, 0.9, 'loot fish', once=True)
+p = Part('rod_stand', (0.9, 0.5), '釣竿架  Rod stand')
+for x in (-0.75, 0.75): p.pole((x, 0, -0.25), (x, 1.05, 0), 0.07); p.pole((x, 0, 0.25), (x, 1.05, 0), 0.07)
+p.box('$post[axis=x]', 0, 0.95, 0, 1.7, 0.07, 0.07); p.box('$dark', 0, 0.12, 0, 1.6, 0.08, 0.3)
+for i, x in enumerate((-0.52, -0.17, 0.18, 0.53)): b = ('$post[axis=z]', 'oak_planks', '$dark', 'birch_planks')[i]; t = (2.0, 2.25, 1.85, 2.15)[i]; p.pole((x, 0.16, 0.1), (x+0.05*(i-1.5), t, -0.42-0.06*i), 0.045, b); p.box('$dark', x, 0.42, 0.05, 0.075, 0.4, 0.075, 18); p.box('iron_block', x, 0.66, 0.06, 0.1, 0.1, 0.12, 18); p.box('white_wool', x+0.05*(i-1.5), t-0.42, -0.42-0.06*i, 0.012, 0.84, 0.012); p.box(('red_wool', 'white_wool', 'red_wool', 'yellow_terracotta')[i], x+0.05*(i-1.5), t-0.87, -0.42-0.06*i, 0.08, 0.09, 0.08)
+p.spot(0, 0, 0, 1.5, 1.6, 'say 四支釣竿，每支都有名字。最左邊那支叫「再一下」。 | Four rods, each with a name. The one on the left is called Just One More. // 線都理得很整齊，看得出來是個有耐心的人。 | Every line is neatly wound. This is a patient person. // 有一支沒有鉤子。旁邊寫著：「想休息的時候用。」 | One has no hook. A note says: for when I want to rest.')
+p = Part('fish_tank', (0.9, 0.7), '活魚缸  Tank of live fish')
+for x in (-0.6, 0.6): p.box('$dark', x, 0.2, 0, 0.18, 0.4, 0.8)
+p.box('$plank', 0, 0.44, 0, 1.6, 0.09, 0.95); p.box('sand', 0, 0.53, 0, 1.36, 0.08, 0.72); p.box('light_blue_stained_glass', 0, 0.9, 0, 1.4, 0.8, 0.76)
+for x in (-0.7, 0.7):
+    for z in (-0.38, 0.38): p.box('$post[axis=y]', x, 0.92, z, 0.07, 0.9, 0.07)
+for z in (-0.38, 0.38): p.box('$post[axis=x]', 0, 1.35, z, 1.47, 0.06, 0.07)
+for x in (-0.7, 0.7): p.box('$post[axis=z]', x, 1.35, 0, 0.07, 0.06, 0.8)
+for x, y, z, k, a in ((-0.36, 0.98, 0.12, 'tropical_fish', 10), (0.1, 0.8, -0.1, 'tropical_fish', 160), (0.4, 1.1, 0.1, 'pufferfish', -20), (-0.1, 1.15, -0.18, 'cod', 30)): p.item(k, x, y, z, 0.3, 0, a, -45 if a < 90 else 45)
+p.box('moss_block', -0.5, 0.75, -0.22, 0.06, 0.42, 0.05, 6, 0, 8); p.box('moss_block', 0.55, 0.7, -0.15, 0.05, 0.32, 0.05, -5, 0, -8); p.box('cobblestone', 0.22, 0.61, 0.18, 0.2, 0.13, 0.17, 0, 30); p.spot(0, 0.4, 0, 1.5, 1.0, 'say 牠們排成一排看著你，像在等公車。 | They line up and look at you, as if waiting for a bus. // 你敲了敲玻璃。河豚敲了回來。 | You tap the glass. The pufferfish taps back. // 其中一條一直往左游，然後驚訝地發現牆。 | One keeps swimming left, then is surprised by the wall.')
+p = Part('smoke_rack', (0.9, 0.8), '煙燻魚架  Smoking rack')
+for x in (-0.7, 0.7):
+    for z in (-0.5, 0.5): p.pole((x, 0, z), (x*0.8, 1.95, z*0.3), 0.075)
+for y, z in ((1.05, 0.28), (1.05, -0.28), (1.5, 0.0)): p.pole((-0.78, y, z), (0.78, y, z), 0.045)
+for i, x in enumerate((-0.45, -0.15, 0.15, 0.45)): p.item('cooked_salmon' if i % 2 else 'cooked_cod', x, 0.86, 0.28, 0.4, 0, 80+8*i, 45); p.item('cooked_cod' if i % 2 else 'cooked_salmon', x+0.06, 0.86, -0.28, 0.4, 0, 95-9*i, 45)
+for x in (-0.3, 0.05, 0.38): p.item('cooked_salmon', x, 1.31, 0, 0.4, 0, 88, 45)
+p.box('campfire[lit=true]', 0, 0.3, 0, 0.62, 0.55, 0.62, f='glow'); p.strip('$cloth', (0, 2.02, -0.02), (0, 1.55, 0.5), 1.45, 0.05); p.strip('$cloth', (0, 2.02, 0.02), (0, 1.55, -0.5), 1.45, 0.05)
+p.k['smoke'] = (0, 1.7, 0); p.k['sound'] = 'block.campfire.crackle'; p.spot(0, 0, 0, 1.4, 1.5, 'loot smoked', once=True)
+p = Part('buckets', (0.8, 0.5), '一排水桶  Buckets')
+for i, (x, z, s2) in enumerate(((-0.5, 0.05, 1), (0.02, -0.1, 1.15), (0.5, 0.08, 0.95))):
+    w = 0.38*s2
+    for k in range(4): p.box('light_gray_wool' if i == 1 else '$plank', x, 0.2*s2, z, w, 0.4*s2, w*0.42, 0, k*45+i*9)
+    p.box('cyan_concrete', x, 0.4*s2, z, w*0.62, 0.02, w*0.62, 0, 22+i*9); p.item(('salmon', 'tropical_fish', 'cod')[i], x+0.02, 0.44*s2, z, 0.34, 0, 40*i+20, (10, -50, 30)[i])
+p.spot(0, 0, 0, 1.3, 0.8, 'say 水桶裡的魚探出頭，看了看天氣，又縮回去了。 | A fish pokes its head out, checks the weather, and goes back in. // 三桶水，兩條魚，一個不想解釋的人。 | Three buckets, two fish, and someone who will not explain.')
+p = Part('trophy', (0.8, 0.5), '掛起來的大魚  The big one')
+for x in (-0.75, 0.75): p.pole((x, 0, -0.3), (x*0.93, 2.35, 0), 0.09); p.pole((x, 0, 0.3), (x*0.93, 2.35, 0), 0.09)
+p.box('$post[axis=x]', 0, 2.3, 0, 1.75, 0.1, 0.1); p.box('white_wool', 0, 2.12, 0, 0.03, 0.3, 0.03); p.item('salmon', 0, 1.35, 0, 1.45, 0, 12, 45); p.box('$plank', 0, 0.32, 0.12, 0.8, 0.26, 0.05, -14); p.item('gold_ingot', 0, 0.35, 0.17, 0.2, -14)
+p.spot(0, 0.2, 0, 1.2, 1.9, 'say 牌子寫著：「本來更大，路上縮水了。」 | The sign says: it was bigger, it shrank on the way. // 尺只畫到牠的一半，後面用寫的：「還有很多」。 | The ruler reaches halfway. After that it just says: and lots more. // 近看，尾巴是縫上去的。 | Up close, the tail has been sewn on.')
+p = Part('jetty', (1.3, 1.2), '釣魚的小平台  Fishing platform')
+for x in (-0.9, 0.9):
+    for z in (-0.85, 0.85): p.box('$log[axis=y]', x, 0.3, z, 0.2, 0.62 if z < 0 else 0.86, 0.2)
+for i in range(6): p.box('$plank' if i % 3 else '$dark', 0, 0.4+0.006*(i % 2), -0.85+i*0.34, 2.2, 0.07, 0.31, 0, 1.5*((i*7) % 3-1))
+p.box('$plank', -0.5, 0.72, -0.35, 0.5, 0.06, 0.5, 0, 20)
+for a, b in ((-1, -1), (1, -1), (-1, 1), (1, 1)): p.box('$post[axis=y]', -0.5+a*0.16, 0.57, -0.35+b*0.16, 0.06, 0.28, 0.06, 0, 20)
+p.pole((0.15, 0.5, 0.5), (0.35, 1.5, 1.6), 0.045); p.box('white_wool', 0.35, 0.95, 1.6, 0.012, 1.1, 0.012); p.box('red_wool', 0.35, 0.38, 1.6, 0.1, 0.1, 0.1); p.box('$log[axis=y]', 0.15, 0.5, 0.45, 0.16, 0.22, 0.16); p.box('lantern', 0.9, 0.96, 0.85, 0.42, 0.42, 0.42, f='glow'); p.item('sweet_berries', 0.55, 0.47, -0.35, 0.26, 90); p.item('bread', 0.72, 0.47, -0.1, 0.3, 90, 0, 40)
+p.spot(0, 0.3, 0, 1.8, 0.8, 'rest', 'say 你坐下來看著浮標。它沒有動。很好。 | You sit and watch the float. It does not move. Lovely. // 旁邊刻了很多正字，最後一格寫：「那是水草」。 | Tally marks cover the plank. The last one says: that was weed.')
+p = Part('pack_frame', (0.7, 0.6), '貨郎的背架  Peddler\'s pack')
+for x in (-0.42, 0.42): p.pole((x, 0, 0.32), (x, 2.0, -0.12), 0.07); p.pole((x, 0, -0.45), (x, 1.35, 0.0), 0.06)
+for y in (0.35, 0.85, 1.35): p.box('$plank', 0, y, 0.28-y*0.16, 0.98, 0.05, 0.52)
+p.box('barrel[facing=up]', -0.2, 0.58, 0.2, 0.4, 0.42, 0.4); p.box('$cloth', 0.24, 0.52, 0.2, 0.32, 0.3, 0.36, 0, 10); p.box('$trim', 0.2, 1.06, 0.12, 0.42, 0.38, 0.38, 0, -8); p.box('bookshelf', -0.24, 1.03, 0.12, 0.34, 0.32, 0.32, 0, 6); p.box('$cloth', 0, 1.62, 0.02, 0.82, 0.24, 0.42, 0, 0, 3); p.box('$dark', -0.25, 1.62, 0.02, 0.06, 0.26, 0.44, 0, 0, 3); p.box('$dark', 0.25, 1.62, 0.02, 0.06, 0.26, 0.44, 0, 0, 3)
+p.strip('$trim', (0, 2.12, -0.35), (0, 1.9, 0.62), 1.15, 0.04); p.box('lantern[hanging=true]', 0.55, 1.72, 0.35, 0.4, 0.4, 0.4, f='glow'); p.item('iron_shovel', -0.56, 1.0, 0.1, 0.55, 0, 90, 135); p.item('spyglass', 0.54, 0.95, 0.3, 0.4, 0, 90, 20); p.item('bell', -0.5, 1.72, 0.4, 0.28)
+p.spot(0, 0, 0.05, 1.1, 2.0, 'say 這個背架比主人還高。 | The pack is taller than its owner. // 每樣東西都用繩子綁著，繩子也用繩子綁著。 | Everything is tied down with rope. So is the rope. // 最底層有個格子寫著「不賣」，裡面是一顆石頭。 | The bottom shelf says NOT FOR SALE. It holds one pebble.')
+p = Part('swap_rug', (1.2, 0.9), '以物易物的地毯  Swap rug')
+p.box('$cloth', 0, 0.03, 0, 2.2, 0.04, 1.5, 0, 4); p.box('$trim', 0, 0.035, 0, 1.9, 0.045, 1.2, 0, 4); p.box('$cloth', 0, 0.04, 0, 1.6, 0.045, 0.9, 0, 4)
+for i, (k, x, z) in enumerate((('clock', -0.65, 0.3), ('goat_horn', -0.25, 0.32), ('music_disc_cat', 0.2, 0.3), ('fishing_rod', 0.65, 0.2), ('nautilus_shell', -0.1, -0.1), ('leather_boots', 0.4, -0.2))): p.item(k, x, 0.08, z, 0.38, 90, 0, i*37)
+p.box('potted_poppy', -0.62, 0.3, -0.25, 0.5, 0.5, 0.5); p.box('$plank', 0.95, 0.16, -0.45, 0.4, 0.3, 0.3, 0, -20); p.box('candle[candles=2,lit=true]', 0.95, 0.55, -0.45, 0.5, 0.5, 0.5, f='glow')
+p.spot(0, 0, 0, 1.8, 0.5, 'say 一隻左腳的靴子。右腳的在別人那裡，他們還在談。 | One left boot. Someone else has the right one. Talks continue. // 每樣東西旁邊都有一張紙條，寫著上一個主人是誰。 | Each thing has a note naming its last owner. // 地毯本身也可以換，但要先把上面的東西換完。 | The rug is up for trade too, once everything on it is gone.')
+p = Part('sample_chest', (1.0, 0.7), '商團的樣品箱  Caravan sample chest')
+p.box('$dark', 0, 0.27, 0, 1.3, 0.5, 0.75); p.box('gold_block', 0, 0.27, 0.385, 0.16, 0.2, 0.03)
+for x in (-0.5, 0.5): p.box('gold_block', x, 0.27, 0, 0.07, 0.52, 0.78)
+p.box('$dark', 0, 0.86, -0.42, 1.3, 0.75, 0.1, -14); p.box('red_wool', 0, 0.86, -0.36, 1.18, 0.62, 0.04, -14); p.box('red_wool', 0, 0.53, 0.02, 1.18, 0.05, 0.62)
+for i, (k, x, z) in enumerate((('amethyst_shard', -0.42, 0.1), ('music_disc_otherside', -0.14, -0.05), ('goat_horn', 0.16, 0.12), ('ender_eye', 0.44, -0.02))): p.item(k, x, 0.66, z, 0.32, -25, 0, i*11-15)
+for i, k in enumerate(('red_wool', 'yellow_terracotta', 'red_wool')): p.box(k, -0.35+i*0.35, 1.28, -0.52, 0.3, 0.12, 0.03, -14, 0, 4*(i-1))
+p.box('lantern', 0.95, 0.24, 0.3, 0.5, 0.5, 0.5, f='glow'); p.spot(0, 0, 0, 1.4, 1.1, 'say 每一格都有編號，還有一格寫著「貨在路上」。 | Every slot is numbered. One says: on its way. // 箱蓋裡面刻著一隻羊駝。牠看起來很滿意。 | A llama is carved inside the lid. It looks pleased.')
+
 KINDS = dict(shelter='tent_a tent_lean tent_cone hammock tent_dome', snow_shelter='tent_snow tent_a tent_cone', fire='fire_logs fire_spit fire_stones', pot='pot_tripod pot_big pot_clay pot_witch',
- seat='bench cushions stool_table rug hay_stack', work='map_table woodpile fish_rack spice_rack anvil_bench star_table rain_gauge veg_crate card_rug mine_cart hitching', stash='supplies backpack crab_pots',
- small='lamp_post laundry incense flower_ring wind_chimes weather_vane guitar sky_flag garden_gnome parasol sandbags bones_game mailbox diary cargo_books cargo_pots fence_bit',
+ seat='bench cushions stool_table rug hay_stack', work='map_table woodpile fish_rack spice_rack anvil_bench star_table rain_gauge veg_crate card_rug mine_cart hitching smoke_rack fish_tank', stash='supplies backpack crab_pots fish_crates',
+ fishing='rod_stand fish_rack fish_crates buckets crab_pots smoke_rack fish_tank trophy', stall='pack_frame swap_rug fish_stall',
+ small='lamp_post laundry incense flower_ring wind_chimes weather_vane guitar sky_flag garden_gnome parasol sandbags bones_game mailbox diary cargo_books cargo_pots fence_bit buckets rod_stand trophy',
  landmark='sign_post sign_tall sign_old windmill sundial shrine_wood shrine_stone shrine_well shrine_cairn shrine_stump columns stone_head stone_hand balloon_up watch_tower tea_stall fortune_tent notice_board old_robot',
  cart='wagon_cover wagon_hay wagon_barrel wagon_vardo sled mine_cart', field='crops_wheat crops_carrot crops_pumpkin', scare='scarecrow scarecrow_pumpkin')
 seen = set(); L = ['# 積木庫：每一件擺設長什麼樣子。encounters 資料夾裡的奇遇用這裡的名字來擺',

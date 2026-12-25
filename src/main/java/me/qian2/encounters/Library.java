@@ -29,7 +29,7 @@ final class Library {
     record Scatter(int least, int most, List<String> parts, List<double[]> places) {}
 
     /** 奇遇裡的人或怪物。calm 是沒被惹怒前不會動。 */
-    record Npc(EntityType type, double x, double z, double yaw, double up, String name, List<String> lines, List<String> trades, String hat, String hand, String job, double scale, boolean baby, boolean hostile, boolean gossip, boolean caged, String pool, double chance, List<Pattern> biomes) {}
+    record Npc(EntityType type, double x, double z, double yaw, double up, String name, List<String> lines, List<String> trades, String hat, String hand, String job, double scale, boolean baby, boolean hostile, boolean gossip, boolean caged, String pool, double chance, List<Pattern> biomes, String shop) {}
 
     record Story(String id, String name, double weight, boolean absurd, boolean danger, String when, List<Pattern> biomes, List<Slot> slots, List<Scatter> scatters, List<Npc> npcs,
                  List<String> see, Map<String, List<String>> lines, String gift) {}
@@ -51,6 +51,7 @@ final class Library {
     final Map<String, Table> loot = new HashMap<>();
     final Map<String, Taste> soups = new LinkedHashMap<>(), offerings = new LinkedHashMap<>(), needs = new LinkedHashMap<>();
     Rumors rumors;
+    Market market;
     final Map<String, List<Npc>> people = new HashMap<>();
     final Map<String, List<List<String>>> books = new HashMap<>();
     final Set<Material> ground = new HashSet<>(), wild = new HashSet<>(), iceGround = new HashSet<>();
@@ -99,6 +100,7 @@ final class Library {
         each(l, "offerings", (id, c) -> offerings.put(id, taste(id, c)));
         each(l, "needs", (id, c) -> needs.put(id, taste(id, c)));
         rumors = new Rumors(plugin, YamlConfiguration.loadConfiguration(new File(dir, "rumors.yml")));
+        market = new Market(plugin, YamlConfiguration.loadConfiguration(new File(dir, "market.yml")));
         ConfigurationSection bs = l.getConfigurationSection("books");
         if (bs != null) for (String id : bs.getKeys(false)) {
             List<List<String>> all = new ArrayList<>();
@@ -191,11 +193,15 @@ final class Library {
         int gap = t.indexOf(' ');
         int[] n = range(t.substring(0, gap));
         String item = t.substring(gap + 1).trim();
-        stack(item, 1);
+        if (!item.startsWith("caravan:")) stack(item, 1);
         return new Drop(item, n[0], n[1], w);
     }
 
+    private static final Pattern BOTH = Pattern.compile("\"([^\"]*\\|[^\"]*)\"");
+
+    /** 物品名稱也可以寫「中文 | English」。 */
     static ItemStack stack(String item, int amount) {
+        if (item.indexOf('|') >= 0) item = BOTH.matcher(item).replaceAll(m -> java.util.regex.Matcher.quoteReplacement("\"" + Text.pick(m.group(1)) + "\""));
         ItemStack i = Bukkit.getItemFactory().createItemStack(item.contains(":") && !item.contains("[") ? item : "minecraft:" + item);
         i.setAmount(Math.max(1, Math.min(i.getMaxStackSize(), amount)));
         return i;
@@ -213,6 +219,8 @@ final class Library {
         List<Scatter> scatter = scatters(y.getMapList("scatter"));
         Map<String, Story> stories = new LinkedHashMap<>();
         each(y, "stories", (k, c) -> {
+            // 要搭配別的插件才說得通的故事，沒裝就當作沒有
+            if (c.contains("plugin") && !Friends.here(c.getString("plugin"))) return;
             List<Slot> s = new ArrayList<>(c.contains("layout") ? slots(c.getStringList("layout")) : base);
             s.addAll(slots(c.getStringList("extra")));
             List<Npc> npcs = new ArrayList<>();
@@ -279,7 +287,7 @@ final class Library {
     private Npc npc(Map<?, ?> m) {
         if (m.get("pool") != null) {
             double[] at = Parts.numbers(String.valueOf(m.get("at")), 3);
-            return new Npc(null, at[0], at[1], at[2], at.length > 3 ? at[3] : 0, null, List.of(), List.of(), null, null, null, 1, false, false, false, false, String.valueOf(m.get("pool")), chance(m), List.of());
+            return new Npc(null, at[0], at[1], at[2], at.length > 3 ? at[3] : 0, null, List.of(), List.of(), null, null, null, 1, false, false, false, false, String.valueOf(m.get("pool")), chance(m), List.of(), null);
         }
         EntityType t = EntityType.valueOf(String.valueOf(m.get("mob")).toUpperCase(Locale.ROOT));
         if (!t.isAlive() || t == EntityType.PLAYER) throw new IllegalArgumentException(t.name());
@@ -289,7 +297,7 @@ final class Library {
         if (hat != null) stack(hat, 1);
         if (hand != null) stack(hand, 1);
         return new Npc(t, at[0], at[1], at[2], at.length > 3 ? at[3] : 0, m.get("name") == null ? null : String.valueOf(m.get("name")), strings(m.get("lines")), strings(m.get("trades")), hat, hand, m.get("job") == null ? null : String.valueOf(m.get("job")),
-                m.get("scale") instanceof Number n ? Math.max(0.1, Math.min(4, n.doubleValue())) : 1, Boolean.TRUE.equals(m.get("baby")), Boolean.TRUE.equals(m.get("hostile")), Boolean.TRUE.equals(m.get("gossip")), Boolean.TRUE.equals(m.get("caged")), null, chance(m), patterns(strings(m.get("biomes"))));
+                m.get("scale") instanceof Number n ? Math.max(0.1, Math.min(4, n.doubleValue())) : 1, Boolean.TRUE.equals(m.get("baby")), Boolean.TRUE.equals(m.get("hostile")), Boolean.TRUE.equals(m.get("gossip")), Boolean.TRUE.equals(m.get("caged")), null, chance(m), patterns(strings(m.get("biomes"))), m.get("shop") == null ? null : String.valueOf(m.get("shop")));
     }
 
     /** 這個生態域的材料，每一種隨機挑一個，整個場景用同一套。 */
@@ -308,7 +316,7 @@ final class Library {
         // 只有這種地方才有的人，優先出現
         List<Npc> local = l.stream().filter(n -> !n.biomes.isEmpty()).toList();
         Npc n = !local.isEmpty() && rng.nextInt(3) == 0 ? pick(local, rng) : pick(l, rng);
-        return new Npc(n.type, slot.x, slot.z, slot.yaw, slot.up, n.name, n.lines, n.trades, n.hat, n.hand, n.job, n.scale, n.baby, n.hostile, n.gossip, n.caged, null, 100, List.of());
+        return new Npc(n.type, slot.x, slot.z, slot.yaw, slot.up, n.name, n.lines, n.trades, n.hat, n.hand, n.job, n.scale, n.baby, n.hostile, n.gossip, n.caged, null, 100, List.of(), n.shop);
     }
 
     static <T> T pick(List<T> l, Random r) { return l.get(r.nextInt(l.size())); }

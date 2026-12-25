@@ -24,7 +24,8 @@ final class Touching implements Listener {
 
     Touching(EncountersPlugin plugin) { this.plugin = plugin; }
 
-    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+    /** 比釣魚插件早一步，不然拿著魚點這裡的漁夫，會打開它的攤子。 */
+    @EventHandler(priority = EventPriority.NORMAL, ignoreCancelled = true)
     public void click(PlayerInteractEntityEvent e) {
         if (plugin.scenes.isEmpty()) return;
         Scene s = plugin.of(e.getRightClicked());
@@ -33,7 +34,9 @@ final class Touching implements Listener {
             e.setCancelled(true);
             return;
         }
-        if (s.click(e.getPlayer(), e.getRightClicked())) e.setCancelled(true);
+        // 交易視窗也由我們打開，所以原版和其他插件的反應都不用跑
+        e.setCancelled(true);
+        s.click(e.getPlayer(), e.getRightClicked());
     }
 
     @EventHandler(ignoreCancelled = true)

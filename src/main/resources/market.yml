@@ -1,0 +1,206 @@
+# ==========================================
+#   路邊的小買賣  Small trades by the road
+# ==========================================
+# 在 people.yml 或 encounters 裡的人加上 shop: 攤子代號，他就會照這裡做生意
+# Give anyone in people.yml or encounters a shop: name and they trade by this file
+#
+# 每次遇到都重抽：抽幾樣貨、抽他現在缺什麼。每樣貨都能付綠寶石，有些也能用他缺的東西換
+# Drawn fresh every time: a few goods, and what he is short of. Everything can be paid in emeralds, some also in what he needs
+#
+# goods   數量 東西 = 幾顆綠寶石 x換幾次 *多常見（預設 x1 *10）
+#         amount item = price in emeralds xhow many times *how common (default x1 *10)
+#         caravan:box 是旅行商團的商品，沒裝 RandomCaravan 就不會出現
+#         caravan:box is an item from RandomCaravan, skipped without it
+# offers  每次擺幾樣  how many goods       needs  每次缺幾種  how many things he is short of
+# wants   他可能缺什麼，代號寫在下面的 needs  what he may be short of, from the needs list below
+# buys    他用綠寶石收的東西，每次抽一行  things he pays emeralds for, one line per visit
+# fish    true 就收魚：拿在手上按他。給什麼寫在 loot.yml 的 fish-...  true buys fish held in hand. Pay is under fish-... in loot.yml
+
+# 每人在同一個攤子最多賣幾次魚  Fish sales per player at each stall
+fish-each: 3
+
+# 缺的東西：item 是幾個抵一顆綠寶石。near 是旁邊有這種擺設（parts.yml 的 kinds）、biomes 是在這種地方、when 是 day night rain 才會缺
+# Needs: item is how many equal one emerald. Only when a prop of that kind is near, in those biomes, or at that time (day, night, rain)
+needs:
+  coal: {item: 6 coal, near: fire pot, say: "火快熄了。有煤炭的話，可以抵錢。 | The fire is dying. I will take coal as payment."}
+  logs: {item: 8 oak_log, near: fire pot, say: "柴不夠燒到晚上，橡木原木也收。 | Not enough wood for tonight. Oak logs are as good as money."}
+  string: {item: 8 string, say: "線又斷了。有蜘蛛絲就不用付綠寶石。 | My line snapped again. Bring string and keep your emeralds."}
+  bread: {item: 3 bread, say: "我三天沒吃麵包了。麵包也算錢。 | Three days without bread. Bread counts as money here."}
+  carrot: {item: 10 carrot, near: cart, say: "拉車的那隻只肯為紅蘿蔔工作。 | The one pulling the cart works for carrots only."}
+  wheat: {item: 9 wheat, near: cart, say: "牲口餓了，小麥可以抵錢。 | The animals are hungry. Wheat will do."}
+  paper: {item: 12 paper, say: "包東西的紙用完了，有紙可以換。 | I am out of wrapping paper. I will swap for some."}
+  leather: {item: 4 leather, say: "鞋底磨破了，有皮革什麼都好談。 | My soles are gone. For leather, anything can be arranged."}
+  torch: {item: 16 torch, when: night, say: "天黑了我才發現火把用完了。火把也收。 | I noticed I was out of torches after dark. I will take torches."}
+  slime: {item: 2 slime_ball, when: rain, say: "漏水了！有史萊姆球可以補一補。 | It leaks! A slimeball or two would patch it."}
+  ice: {item: 4 ice, near: fishing stall, biomes: ["(?!snowy|frozen|ice_|grove).*"], say: "冰快化光了，冰塊比綠寶石有用。 | My ice is melting. Right now ice beats emeralds."}
+  cactus: {item: 8 cactus, biomes: [desert, ".*badlands"], say: "仙人掌裡有水，我現在只在乎這個。 | There is water in a cactus. It is all I care about."}
+  sugar: {item: 10 sugar_cane, biomes: [".*beach", ".*river", ".*swamp", ".*jungle"], say: "我想自己做糖，結果只差甘蔗。 | I want to make my own sugar. I am only missing the cane."}
+  wool: {item: 4 white_wool, biomes: ["snowy_.*", "frozen_.*", grove, ice_spikes, ".*taiga"], say: "好冷。白色羊毛，有多少收多少。 | So cold. White wool, as much as you can spare."}
+  berries: {item: 10 sweet_berries, biomes: [".*taiga", ".*forest", grove], say: "我答應女兒帶莓果回去，路上吃完了。 | I promised my daughter berries. I ate them on the way."}
+  slab: {item: 10 stick, near: fishing, say: "魚架又垮了，木棒可以抵錢。 | The rack fell over again. Sticks will do for payment."}
+  kelp: {item: 14 kelp, near: fishing stall, say: "用海帶包魚最新鮮，有海帶嗎？ | Fish keeps best in kelp. Got any?"}
+  bottle: {item: 6 glass_bottle, say: "瓶子不夠裝了，空瓶也可以換。 | I am short on bottles. Empty ones will do."}
+
+shops:
+  # 魚販  Fishmonger
+  fishmonger:
+    offers: 3-5
+    needs: 1-2
+    wants: ice coal logs string bread paper slab kelp torch slime cactus wool
+    fish: true
+    goods:
+      - 4 cooked_cod = 1 x4 *12
+      - 3 cooked_salmon = 1 x4 *12
+      - 1 pufferfish = 2 x2 *6
+      - 1 tropical_fish_bucket = 4 x1 *7
+      - 1 pufferfish_bucket = 3 x1 *4
+      - 1 axolotl_bucket = 14 x1 *2
+      - 8 ink_sac = 2 x2 *7
+      - 3 glow_ink_sac = 3 x2 *6
+      - 1 nautilus_shell = 5 x2 *6
+      - 12 dried_kelp = 1 x3 *7
+      - 2 sea_pickle = 1 x3 *6
+      - 1 sponge = 12 x1 *3
+      - 1 caravan:snack = 6 x2 *6
+      - 1 caravan:food = 8 x2 *6
+    buys:
+      - 24 kelp > 1 emerald x2
+      - 6 clay_ball + 6 paper > 1 emerald x2
+      - 20 snowball > 1 emerald x2
+      - 12 string > 1 emerald x2
+  # 釣魚的人：賣裝備和路上撈到的怪東西  Anglers: gear, and odd things they pulled up
+  angler:
+    offers: 3-4
+    needs: 1-2
+    wants: string coal logs bread slab torch slime berries sugar wool leather
+    fish: true
+    goods:
+      - 1 fishing_rod = 2 x2 *10
+      - '1 fishing_rod[enchantments={lure:1,unbreaking:2}] = 9 x1 *6'
+      - '1 fishing_rod[enchantments={luck_of_the_sea:1,unbreaking:1}] = 9 x1 *6'
+      - '1 enchanted_book[stored_enchantments={lure:2}] = 14 x1 *3'
+      - '1 enchanted_book[stored_enchantments={luck_of_the_sea:2}] = 14 x1 *3'
+      - 1 oak_boat = 1 x2 *8
+      - 1 water_bucket = 3 x1 *5
+      - 3 cooked_salmon = 1 x3 *8
+      - 6 lily_pad = 1 x3 *6
+      - 1 name_tag = 6 x1 *5
+      - 1 saddle = 6 x1 *4
+      - 1 nautilus_shell = 5 x1 *5
+      - 2 prismarine_crystals = 2 x2 *4
+      - '1 leather_boots[custom_name="釣上來的左腳鞋 | A left boot, freshly caught"] = 1 x1 *5'
+      - 1 caravan:toss = 6 x2 *5
+      - 1 caravan:fake = 7 x1 *5
+    buys:
+      - 14 stick + 6 string > 1 emerald x2
+      - 12 string > 1 emerald x2
+      - 3 leather > 1 emerald x2
+  # 什麼都賣一點的貨郎  Peddlers with a bit of everything
+  peddler:
+    offers: 4-5
+    needs: 1-2
+    wants: bread leather paper bottle carrot wheat torch slime cactus wool berries sugar coal
+    goods:
+      - 16 torch = 1 x3 *9
+      - 1 lead = 2 x2 *7
+      - 1 name_tag = 6 x1 *6
+      - 1 bundle = 5 x1 *6
+      - 1 lantern = 1 x3 *8
+      - 1 clock = 4 x1 *5
+      - 1 compass = 3 x1 *5
+      - 1 spyglass = 4 x1 *5
+      - 1 bell = 12 x1 *2
+      - 1 saddle = 6 x1 *4
+      - 4 cookie = 1 x4 *7
+      - 2 pumpkin_pie = 1 x3 *7
+      - 3 firework_rocket = 1 x4 *7
+      - 1 painting = 1 x3 *6
+      - 1 goat_horn = 8 x1 *2
+      - 6 candle = 2 x2 *6
+      - 1 honeycomb = 1 x4 *5
+      - 1 caravan:snack = 6 x2 *6
+      - 1 caravan:sound = 16 x1 *4
+      - 1 caravan:hat = 18 x1 *4
+    buys:
+      - 10 leather > 2 emerald x1
+      - 18 paper > 1 emerald x2
+      - 4 rabbit_hide > 1 emerald x2
+      - 12 feather > 1 emerald x2
+  # 以物易物：價錢低，但缺的東西多  Swappers: low prices, long list of needs
+  swapper:
+    offers: 4-6
+    needs: 3-4
+    wants: bread leather paper bottle string coal logs torch slime cactus wool berries sugar ice carrot wheat
+    goods:
+      - 1 flower_pot = 1 x2 *6
+      - 1 clock = 3 x1 *6
+      - 1 music_disc_13 = 10 x1 *2
+      - 1 music_disc_cat = 10 x1 *2
+      - 2 amethyst_shard = 1 x3 *7
+      - 2 honey_bottle = 1 x2 *6
+      - 1 armor_stand = 2 x1 *6
+      - 1 item_frame = 1 x4 *7
+      - 3 scaffolding = 1 x4 *5
+      - 1 brush = 2 x1 *6
+      - 1 turtle_scute = 5 x1 *3
+      - 1 shears = 2 x1 *5
+      - 3 glow_berries = 1 x3 *6
+      - 1 cobweb = 2 x2 *4
+      - '1 leather_boots[custom_name="只有右腳的鞋 | A right boot, no left"] = 1 x1 *5'
+      - 1 caravan:fake = 6 x1 *7
+      - 1 caravan:toss = 5 x2 *6
+  # 商團派出來探路的人，沒裝 RandomCaravan 就賣普通的旅行用品  A caravan scout. Plain travel goods without RandomCaravan
+  scout:
+    offers: 4-5
+    needs: 1-2
+    wants: carrot wheat leather bread paper torch slime cactus wool
+    goods:
+      - 1 caravan:box = 20 x1 *14
+      - 1 caravan:snack = 6 x3 *10
+      - 1 caravan:food = 7 x2 *10
+      - 1 caravan:toss = 6 x2 *9
+      - 1 caravan:hat = 18 x1 *8
+      - 1 caravan:sound = 16 x1 *7
+      - 1 caravan:fake = 7 x1 *8
+      - 1 caravan:brew = 36 x1 *3
+      - 1 lead = 2 x2 *4
+      - 1 compass = 3 x1 *4
+      - 16 torch = 1 x2 *4
+    buys:
+      - 14 carrot > 1 emerald x2
+      - 1 hay_block > 1 emerald x2
+  # 離譜的  Absurd ones
+  air:
+    offers: 4
+    needs: 1
+    wants: paper bread
+    goods:
+      - '1 glass_bottle[custom_name="山頂的空氣 | Air from a mountain top",lore=["打開就沒有了 | Gone once opened"]] = 1 x2 *10'
+      - '1 glass_bottle[custom_name="昨天的空氣 | Yesterday''s air",lore=["保存期限：昨天 | Best before: yesterday"]] = 1 x2 *10'
+      - '1 glass_bottle[custom_name="苦力怕旁邊的空氣 | Air from beside a creeper",lore=["裝得很匆忙 | Bottled in a hurry"]] = 1 x2 *10'
+      - '1 glass_bottle[custom_name="別人嘆的氣 | Somebody''s sigh",lore=["還有點溫度 | Still a little warm"]] = 1 x2 *10'
+      - '1 glass_bottle[custom_name="空的瓶子 | An empty bottle",lore=["這瓶真的沒有東西 | This one really has nothing in it"]] = 3 x1 *6'
+      - 1 wind_charge = 1 x4 *8
+      - 1 dragon_breath = 6 x1 *3
+  llama:
+    offers: 3-4
+    needs: 1
+    wants: wheat carrot
+    goods:
+      - 2 brown_wool = 1 x3 *8
+      - 1 lead = 1 x1 *8
+      - '1 snowball[custom_name="羊駝的口水 | Llama spit",lore=["現做的 | Freshly made"]] = 1 x4 *12'
+      - 1 brown_carpet = 1 x4 *7
+      - 1 caravan:snack = 5 x2 *6
+      - 2 leather = 1 x1 *6
+  worms:
+    offers: 3-4
+    needs: 1
+    wants: bread berries kelp
+    goods:
+      - '1 bread[custom_name="給人用的餌 | Bait for humans",lore=["咬了會被拉走 | One bite and up you go"]] = 1 x4 *12'
+      - '1 emerald[custom_name="會動的綠寶石 | A wriggling emerald",lore=["後面好像有一條線 | There seems to be a line attached"]] = 2 x2 *8'
+      - 1 heart_of_the_sea = 40 x1 *1
+      - 1 nautilus_shell = 5 x2 *8
+      - 3 tropical_fish = 1 x2 *6
+      - 1 fishing_rod = 2 x1 *6
