@@ -13,6 +13,7 @@
 #         caravan:box is an item from RandomCaravan, skipped without it
 # offers  每次擺幾樣  how many goods       needs  每次缺幾種  how many things he is short of
 # wants   他可能缺什麼，代號寫在下面的 needs  what he may be short of, from the needs list below
+# money   他收什麼錢，不寫就是綠寶石  what he takes as money, emeralds by default
 # buys    他用綠寶石收的東西，每次抽一行  things he pays emeralds for, one line per visit
 # fish    true 就收魚：拿在手上按他。給什麼寫在 loot.yml 的 fish-...  true buys fish held in hand. Pay is under fish-... in loot.yml
 
@@ -41,7 +42,113 @@ needs:
   kelp: {item: 14 kelp, near: fishing stall, say: "用海帶包魚最新鮮，有海帶嗎？ | Fish keeps best in kelp. Got any?"}
   bottle: {item: 6 glass_bottle, say: "瓶子不夠裝了，空瓶也可以換。 | I am short on bottles. Empty ones will do."}
 
+  # 地獄和終界的人缺的  Wanted in the Nether and the End
+  water: {item: 1 potion, biomes: [nether_wastes, crimson_forest, warped_forest, soul_sand_valley, basalt_deltas], say: "水！一瓶水，什麼都好商量。 | Water! One bottle and we can talk about anything."}
+  snowball: {item: 8 snowball, biomes: [nether_wastes, crimson_forest, warped_forest, soul_sand_valley, basalt_deltas], say: "有雪球嗎？拿來敷額頭的。 | Got snowballs? For my forehead."}
+  cobble: {item: 48 cobblestone, say: "我要鋪路回家，圓石當錢收。 | I have a road home to pave. Cobblestone is money."}
+  apples: {item: 5 apple, say: "好久沒看到蘋果了，蘋果可以抵錢。 | I have not seen an apple in ages. Apples will do."}
+  flowers: {item: 4 poppy, biomes: ["end_.*"], say: "你有花嗎？紅的。這裡什麼都是黃的。 | Do you have a flower? A red one. Everything here is yellow."}
+
 shops:
+  # 地獄的旅人  Nether travellers
+  nether_traveller:
+    offers: 3-5
+    needs: 1-2
+    wants: water snowball bread cobble leather apples string logs
+    goods:
+      - '1 potion[potion_contents={potion:"minecraft:fire_resistance"}] = 6 x2 *12'
+      - 1 flint_and_steel = 2 x1 *8
+      - 2 obsidian = 3 x3 *9
+      - 2 magma_cream = 2 x2 *7
+      - 4 nether_wart = 2 x2 *8
+      - 8 quartz = 2 x3 *8
+      - 4 glowstone = 3 x2 *7
+      - 1 lodestone = 24 x1 *2
+      - 2 cooked_porkchop = 1 x3 *8
+      - 1 golden_boots = 8 x1 *5
+      - 3 crying_obsidian = 5 x1 *4
+      - 4 shroomlight = 3 x2 *5
+      - 8 basalt = 1 x3 *5
+      - 1 saddle = 6 x1 *4
+      - 1 warped_fungus_on_a_stick = 4 x1 *5
+      - 1 caravan:snack = 6 x2 *5
+  # 冰店  The ice bar
+  icebar:
+    offers: 3-4
+    needs: 1-2
+    wants: water snowball sugar bread apples
+    goods:
+      - 2 packed_ice = 2 x3 *10
+      - 1 blue_ice = 4 x1 *5
+      - 8 snowball = 1 x3 *8
+      - 1 milk_bucket = 3 x2 *10
+      - 2 honey_bottle = 2 x2 *8
+      - 4 melon_slice = 1 x4 *8
+      - '1 potion[potion_contents={potion:"minecraft:fire_resistance"}] = 6 x2 *9'
+      - '1 snowball[custom_name="地獄冰淇淋 | Nether ice cream",lore=["吃快一點 | Eat quickly"]] = 1 x4 *8'
+      - 1 caravan:snack = 5 x2 *6
+  # 豬布林只收金錠  Piglins only take gold ingots
+  piglin:
+    money: gold_ingot
+    offers: 4-5
+    needs: 0
+    goods:
+      - 1 ender_pearl = 6 x2 *7
+      - 4 string = 1 x3 *7
+      - 4 leather = 3 x2 *8
+      - 8 quartz = 2 x3 *8
+      - 1 crying_obsidian = 3 x2 *8
+      - 2 obsidian = 3 x2 *8
+      - 1 fire_charge = 1 x4 *7
+      - 12 blackstone = 1 x3 *7
+      - 1 gilded_blackstone = 3 x2 *6
+      - 6 nether_brick = 1 x3 *5
+      - 4 soul_sand = 1 x3 *6
+      - '1 potion[potion_contents={potion:"minecraft:fire_resistance"}] = 6 x1 *7'
+      - '1 golden_sword[custom_name="用過一次的寶劍 | Sword, used once",enchantments={looting:1}] = 12 x1 *3'
+      - '1 golden_helmet[custom_name="豬布林皇冠 | Piglin crown",enchantments={fire_protection:2}] = 12 x1 *4'
+      - '1 cobblestone[custom_name="很像金子的石頭 | A stone much like gold",lore=["牠說是真的 | It says it is real"]] = 1 x1 *5'
+  # 終界的旅人  End travellers
+  end_traveller:
+    offers: 3-5
+    needs: 1-2
+    wants: bread apples flowers cobble paper string leather berries
+    goods:
+      - 4 firework_rocket = 2 x3 *12
+      - 2 phantom_membrane = 6 x1 *8
+      - 1 ender_pearl = 5 x2 *8
+      - 4 chorus_fruit = 1 x3 *9
+      - 16 purpur_block = 3 x3 *7
+      - 16 end_stone_bricks = 2 x3 *6
+      - 2 end_rod = 2 x3 *8
+      - 1 chorus_flower = 5 x1 *5
+      - '1 potion[potion_contents={potion:"minecraft:slow_falling"}] = 6 x2 *10'
+      - 3 bread = 1 x3 *6
+      - 1 dragon_breath = 6 x1 *4
+      - 1 carved_pumpkin = 1 x1 *6
+      - 1 caravan:snack = 6 x2 *5
+      - 1 caravan:toss = 6 x1 *4
+  # 終界使者收歌萊果，賣的是撿來的方塊  Endermen take chorus fruit and sell blocks they picked up
+  enderman:
+    money: chorus_fruit
+    offers: 4-5
+    needs: 0
+    goods:
+      - 4 grass_block = 2 x3 *10
+      - 4 podzol = 3 x2 *7
+      - 4 mycelium = 4 x2 *6
+      - 2 melon = 2 x2 *6
+      - 1 pumpkin = 1 x2 *6
+      - 8 sand = 1 x4 *7
+      - 8 gravel = 1 x4 *6
+      - 4 clay = 2 x3 *7
+      - 4 cactus = 1 x3 *6
+      - 1 tnt = 4 x1 *4
+      - 2 red_mushroom = 1 x3 *6
+      - 2 crimson_nylium = 3 x2 *6
+      - 2 warped_nylium = 3 x2 *6
+      - 1 ender_pearl = 8 x2 *8
+      - '1 grass_block[custom_name="你家院子的一塊 | A piece of your garden",lore=["不好意思 | Sorry"]] = 1 x1 *6'
   # 魚販  Fishmonger
   fishmonger:
     offers: 3-5

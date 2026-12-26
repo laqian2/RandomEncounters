@@ -74,6 +74,11 @@ final class Touching implements Listener {
     @EventHandler
     public void load(EntitiesLoadEvent e) { for (Entity x : e.getEntities()) if (plugin.stray(x)) x.remove(); }
 
+    @EventHandler(priority = EventPriority.MONITOR)
+    public void arrive(org.bukkit.event.player.PlayerChangedWorldEvent e) {
+        if (e.getPlayer().getWorld().getEnvironment() == org.bukkit.World.Environment.NETHER) plugin.doors.put(e.getPlayer().getUniqueId(), e.getPlayer().getLocation());
+    }
+
     @EventHandler
     public void join(PlayerJoinEvent e) { plugin.greet(e.getPlayer()); }
 

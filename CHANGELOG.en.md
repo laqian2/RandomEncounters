@@ -2,6 +2,17 @@
 
 [繁體中文](CHANGELOG.md) | **English**
 
+## 1.3.0
+
+- Encounters in the Nether and the End: 36 new stories, each only in its own world
+- Nether: an ice bar, a half-mended portal, a grave keeper, a strider stop, a magma hot spring... Piglins only take gold ingots, and one bar settles the toll
+- End: wing repairs, a chorus grower, a museum of blocks, a tea where nobody looks, fishing in the void... Endermen take chorus fruit for the blocks they picked up
+- Signposts and gossip point to Nether fortresses, bastions and End cities (cities are right about 4 times in 5). In the Nether, someone may tell you where you came in
+- 27 new props and 25 new passers-by. Tents and cloth match crimson and warped forests and the End
+- Not for you? Set `nether` or `end` to `false` in `config.yml`
+- Encounters no longer appear by themselves near rails, redstone, torches, carpets or portals, and never sit on top of them
+- Mobs in encounters no longer count towards the vanilla mob cap
+
 ## 1.2.1
 
 - Fixed: near your own base, `/encounter come` kept saying there was no flat spot, however flat it was. It now ignores how long you have lived there and only avoids builds

@@ -30,6 +30,12 @@ leave:
 ground: [grass_block, dirt, coarse_dirt, podzol, rooted_dirt, mycelium, moss_block, pale_moss_block, sand, red_sand, gravel, sandstone, red_sandstone, stone, andesite, diorite, granite, tuff, calcite, deepslate, snow_block, mud, clay, terracotta, white_terracotta, orange_terracotta, yellow_terracotta, brown_terracotta, red_terracotta, light_gray_terracotta]
 # 冰釣可以擺的地面  Ground for ice fishing
 ice-ground: [ice, packed_ice, snow_block, grass_block]
+# 地獄和終界可以擺的地面  Ground in the Nether and the End
+nether-ground: [netherrack, crimson_nylium, warped_nylium, soul_sand, soul_soil, basalt, blackstone, gravel, nether_quartz_ore, nether_gold_ore, nether_wart_block, warped_wart_block]
+end-ground: [end_stone]
+# 那裡附近有這些不算有人蓋東西（地面已經算在內）  These do not count as builds there (ground already does not)
+nether-wild-blocks: [magma_block, glowstone, shroomlight, bone_block, ancient_debris, bedrock, crimson_stem, warped_stem, brown_mushroom, red_mushroom]
+end-wild-blocks: [chorus_plant, chorus_flower, bedrock]
 # 附近有這些不算有人蓋東西（上面兩種、木頭、樹葉、水已經算在內）  These nearby do not count as builds (ground, logs, leaves and water already do not)
 wild-blocks: [blue_ice, powder_snow, muddy_mangrove_roots, mangrove_roots, mossy_cobblestone, "*_mushroom_block", mushroom_stem, cactus, bamboo, "*_ore", magma_block, obsidian, pointed_dripstone, dripstone_block, sulfur, cinnabar, pumpkin, melon, "infested_*", bee_nest]
 
@@ -129,6 +135,37 @@ styles:
     log: [spruce_log]
     leaf: [spruce_leaves]
     soil: [snow_block]
+  nether:
+    biomes: [nether_wastes, crimson_forest, warped_forest, soul_sand_valley, basalt_deltas]
+    cloth: [red_terracotta, brown_terracotta, gray_terracotta, black_terracotta]
+    trim: [light_gray_terracotta, white_terracotta, orange_terracotta]
+    post: [stripped_crimson_stem, basalt]
+    plank: [crimson_planks]
+    dark: [polished_blackstone, dark_oak_planks]
+    log: [crimson_stem]
+    leaf: [nether_wart_block]
+    stone: [blackstone, polished_blackstone]
+    stone2: [blackstone, basalt, netherrack]
+    soil: [soul_soil]
+  warped:
+    biomes: [warped_forest, soul_sand_valley]
+    cloth: [cyan_terracotta, light_gray_terracotta, gray_terracotta, blue_terracotta]
+    post: [stripped_warped_stem, basalt]
+    plank: [warped_planks]
+    log: [warped_stem]
+    leaf: [warped_wart_block]
+  end:
+    biomes: [the_end, "end_.*", small_end_islands]
+    cloth: [purple_terracotta, magenta_terracotta, blue_terracotta, black_terracotta]
+    trim: [white_terracotta, pink_terracotta, light_gray_terracotta]
+    post: [purpur_pillar, stripped_birch_log]
+    plank: [birch_planks, purpur_block]
+    dark: [dark_oak_planks, obsidian]
+    log: [purpur_pillar, birch_log]
+    leaf: [purpur_block]
+    stone: [end_stone_bricks]
+    stone2: [end_stone_bricks, end_stone, purpur_block]
+    soil: [end_stone]
 
 rumors:
   # 八卦最遠講到幾格外  How far away rumours can reach, in blocks
@@ -153,6 +190,10 @@ messages:
   door-quiet: "沒有人再回應了 | No one answers any more"
   ice-wait: "你把線放進冰洞裡等著…… | You lower the line into the hole and wait..."
   ice-done: "魚都被你嚇跑了 | You have scared off all the fish"
+  wrong-world-nether: "這個只有地獄才有 | That one only exists in the Nether"
+  wrong-world-the_end: "這個只有終界才有 | That one only exists in the End"
+  wrong-world-normal: "這個只有主世界才有 | That one only exists in the overworld"
+  sign-island: "中央島 | Middle island"
   sign-spawn: "世界中心 | World spawn"
   dig: "再挖一下，底下有東西 | Keep digging, there is something here"
   mend: "修好了一些，一人只修一次 | Patched up a little. One repair each"

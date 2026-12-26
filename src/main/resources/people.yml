@@ -68,3 +68,40 @@ beasts:
   - {mob: chicken, name: "管家 | Housekeeper", lines: ["咕。（請脫鞋） | Cluck. (Shoes off, please)"]}
   - {mob: rabbit, name: "很緊張的室友 | Nervous roommate", lines: ["牠一直看時鐘。 | It keeps checking the time."]}
   - {mob: llama, name: "房東 | Landlord", lines: ["牠來收房租。你最好有。 | It is here for the rent. You had better have it."]}
+
+# 地獄的旅人  Travellers in the Nether
+nether_people:
+  - {mob: villager, job: toolsmith, name: "眉毛燒掉的人 | No eyebrows", gossip: true, shop: nether_traveller, lines: ["我本來有眉毛。 | I used to have eyebrows.", "這裡沒有水。我帶了一桶，它「嘶」了一聲就走了。 | There is no water here. I brought a bucket. It hissed and left."]}
+  - {mob: villager, job: cartographer, name: "畫地獄地圖的 | Nether mapmaker", gossip: true, hand: filled_map, lines: ["地圖畫好了。全部是紅的。 | The map is finished. It is all red.", "這裡一步，外面八步。所以我在這裡減肥比較慢。 | One step here is eight outside, so losing weight takes longer."]}
+  - {mob: wandering_trader, name: "走捷徑的商人 | Taking the shortcut", gossip: true, shop: nether_traveller, lines: ["走地獄比較快。快很多。快到沒有時間後悔。 | The Nether is quicker. Much quicker. No time for regrets.", "羊駝不肯進來。牠比我聰明。 | The llama refused to come. It is cleverer than I am."]}
+  - {mob: villager, job: cleric, name: "找地獄疙瘩的 | After nether wart", gossip: true, shop: nether_traveller, lines: ["堡壘裡有。堡壘裡也有別的。 | There is some in the fortress. There are other things in the fortress.", "我只是要一把疙瘩，為什麼每次都要跑。 | I only want a handful of wart. Why does it always end in running?"]}
+  - {mob: villager, job: armorer, name: "穿金靴子的人 | Golden boots", gossip: true, hat: golden_helmet, lines: ["出門一定要戴一件金的。這不是時尚，是保險。 | Always wear something gold. It is not fashion, it is insurance."]}
+  - {mob: villager, job: butcher, name: "自備午餐的人 | Brought his own lunch", gossip: true, hand: cooked_porkchop, lines: ["豬排不要在牠們面前吃。我學到了。 | Do not eat pork chops in front of them. I have learned."]}
+  - {mob: villager, job: mason, name: "收集玄武岩的人 | Basalt collector", gossip: true, shop: nether_traveller, biomes: [basalt_deltas, soul_sand_valley], lines: ["灰的，黑的，深灰的。我的客廳會很漂亮。 | Grey, black, dark grey. My living room will be lovely."]}
+  - {mob: villager, job: shepherd, name: "怕藍色森林的人 | Will not enter the blue woods", gossip: true, biomes: [warped_forest, crimson_forest], lines: ["那片森林太安靜了，而且每個人都很高。 | Those woods are too quiet, and everyone in them is very tall."]}
+
+# 豬布林的路人  Piglins passing by
+piglins:
+  - {mob: piglin, name: "看上你靴子的 | Eyeing your boots", hand: golden_sword, lines: ["牠蹲下來看你的鞋子，看了很久。 | It crouches to inspect your boots. For a long time."]}
+  - {mob: piglin, name: "正在咬金塊的 | Chewing gold", hand: gold_ingot, lines: ["牠咬了一口，搖頭，再咬一口。 | It takes a bite, shakes its head, and bites again."]}
+  - {mob: piglin, name: "戴皇冠的 | Wears a crown", hat: golden_helmet, lines: ["哼。（叫我陛下） | Snort. (Address me as Majesty)"]}
+  - {mob: piglin, baby: true, name: "偷跑出來的 | Snuck out", lines: ["牠把手指放在嘴巴前面。 | It puts a finger to its lips."]}
+  - {mob: hoglin, name: "其實很乖 | Quite gentle really", scale: 0.8, lines: ["牠用鼻子頂了你一下，你飛了半步。 | It nudges you with its nose. You travel half a step."]}
+  - {mob: zombified_piglin, name: "去過外面的 | Has been outside", hand: golden_sword, lines: ["牠去過一次外面的世界。大家都說牠回來以後變了。 | It went to the outside world once. They say it came back changed."]}
+
+# 終界的旅人  Travellers in the End
+end_people:
+  - {mob: villager, job: librarian, name: "失眠的人 | Cannot sleep", gossip: true, lines: ["床在這裡會爆炸。我試過，兩次。 | Beds explode here. I tried. Twice.", "我算過星星，一顆都沒有。 | I counted the stars. There are none."]}
+  - {mob: villager, job: leatherworker, name: "剛學會飛的人 | New at flying", gossip: true, shop: end_traveller, lines: ["飛很簡單。停下來是進階課程。 | Flying is easy. Stopping is the advanced class."]}
+  - {mob: wandering_trader, name: "走太遠的商人 | Went too far", gossip: true, shop: end_traveller, lines: ["我在找下一個村莊。這條路好像有點長。 | I am looking for the next village. This road seems a little long."]}
+  - {mob: villager, job: cartographer, name: "丟東西下去的人 | Drops things", gossip: true, lines: ["我丟了一顆石頭，還在等聲音。 | I dropped a stone. Still waiting for the sound.", "不要往下看。也不要往上看。看我就好。 | Do not look down. Do not look up either. Just look at me."]}
+  - {mob: villager, job: cleric, name: "收集珍珠的人 | Pearl collector", gossip: true, shop: end_traveller, lines: ["丟出去，人就到了。膝蓋晚一點到。 | Throw it and you arrive. Your knees arrive later."]}
+  - {mob: villager, job: mason, name: "想把紫色帶回家的人 | Wants it all in purple", gossip: true, shop: end_traveller, biomes: [end_highlands, end_midlands], lines: ["我太太說家裡要紫色的。她沒說要去哪裡買。 | My wife wants the house in purple. She did not say where to buy it."]}
+  - {mob: villager, job: fletcher, name: "屠龍退休的人 | Retired dragon slayer", gossip: true, hand: bow, lines: ["我打過那隻龍。其實是旁邊的人打的，我在旁邊的旁邊。 | I fought that dragon. Well, the person beside me did. I was beside them."]}
+
+# 終界使者的路人  Endermen passing by
+endermen:
+  - {mob: enderman, name: "很高的客人 | A tall visitor", lines: ["……（你先看我的，不對，不要看） | ... (You looked first. No, do not look)"]}
+  - {mob: enderman, name: "剛撿到東西的 | Found something", hand: grass_block, lines: ["牠抱著一塊草地，非常開心。大概吧。 | It hugs a block of grass, delighted. Probably."]}
+  - {mob: enderman, name: "一直眨眼的 | Blinks a lot", scale: 0.85, lines: ["牠消失了一下，又回來。忘了拿東西。 | It vanishes, then returns. It forgot something."]}
+  - {mob: endermite, name: "跟班 | Tag-along", lines: ["吱吱。 | Skitter skitter."]}

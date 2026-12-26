@@ -27,10 +27,12 @@ import java.util.logging.Level;
 public final class EncountersPlugin extends JavaPlugin {
     /** 裝好後自己會生出來的奇遇檔。使用者刪掉的不會再長回來。 */
     private static final String[] BUILT_IN = {"mix", "camp", "wagon", "pot", "shrine", "picnic", "tiny", "door", "ice",
-            "sign", "inn", "fortune", "weather", "balloon", "field", "trap", "boat", "buried", "giant", "animals", "fishing", "peddler"};
+            "sign", "inn", "fortune", "weather", "balloon", "field", "trap", "boat", "buried", "giant", "animals", "fishing", "peddler", "nether", "piglin", "end", "ender"};
 
     final Random rng = new Random();
     final List<Scene> scenes = new ArrayList<>();
+    /** 每個人是從哪裡進地獄的，迷路時有人會講。只記在記憶體。 */
+    final java.util.Map<java.util.UUID, Location> doors = new java.util.HashMap<>();
     Library library;
     Finds finds;
     Roam roam;
@@ -116,7 +118,7 @@ public final class EncountersPlugin extends JavaPlugin {
     /** 這種生物大約多寬（一半）。 */
     double bulk(org.bukkit.entity.EntityType t) {
         return switch (t) {
-            case HORSE, POLAR_BEAR, SPIDER, LLAMA, CAMEL, COW, MULE, DONKEY, SHEEP, PIG -> 1.0;
+            case HOGLIN, ZOGLIN, STRIDER, MAGMA_CUBE, HORSE, POLAR_BEAR, SPIDER, LLAMA, CAMEL, COW, MULE, DONKEY, SHEEP, PIG -> 1.0;
             default -> 0.5;
         };
     }
@@ -140,7 +142,13 @@ public final class EncountersPlugin extends JavaPlugin {
 
     boolean allowed(World w) {
         List<String> l = getConfig().getStringList("worlds");
-        return l.isEmpty() ? w.getEnvironment() == World.Environment.NORMAL : l.contains(w.getName());
+        if (!l.isEmpty()) return l.contains(w.getName());
+        return switch (w.getEnvironment()) {
+            case NORMAL -> true;
+            case NETHER -> getConfig().getBoolean("nether", true);
+            case THE_END -> getConfig().getBoolean("end", true);
+            default -> false;
+        };
     }
 
     boolean keptOut(Location at) {
@@ -294,6 +302,10 @@ public final class EncountersPlugin extends JavaPlugin {
             Text.send(s, "no-such", String.join(" ", library.encounters.keySet()));
             return;
         }
+        if (only != null && library.encounters.get(only).world() != Library.realm(p.getWorld())) {
+            Text.send(s, "wrong-world-" + library.encounters.get(only).world().name().toLowerCase(Locale.ROOT));
+            return;
+        }
         Scene x = null;
         if (only != null) x = summon(p, only, which);
         // 沒指定種類時，抽到難擺的就換一種再試
@@ -320,7 +332,10 @@ public final class EncountersPlugin extends JavaPlugin {
             out.addAll(EVERYONE);
             if (admin) out.addAll(ADMIN);
         } else if (admin && a[0].equalsIgnoreCase("come")) {
-            if (a.length == 2) out.addAll(library.encounters.keySet());
+            if (a.length == 2) for (Library.Encounter e : library.encounters.values()) {
+                // 只列出這個世界叫得出來的
+                if (!(s instanceof Player p) || e.world() == Library.realm(p.getWorld())) out.add(e.id());
+            }
             else if (a.length == 3 && library.encounters.containsKey(a[1].toLowerCase(Locale.ROOT))) out.addAll(library.encounters.get(a[1].toLowerCase(Locale.ROOT)).stories().keySet());
         }
         String typed = a[a.length - 1].toLowerCase(Locale.ROOT);

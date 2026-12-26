@@ -23,7 +23,7 @@ final class Market {
     /** 他可能缺的東西：amount 個抵一顆綠寶石。near、biomes、when 都對才會缺。 */
     private record Need(String item, int amount, String say, List<String> near, List<Pattern> biomes, String when) {}
 
-    private record Shop(int[] offers, int[] needs, List<String> wants, List<Good> goods, List<String> buys, boolean fish) {}
+    private record Shop(int[] offers, int[] needs, List<String> wants, List<Good> goods, List<String> buys, boolean fish, String money) {}
 
     /** 擺好的攤子。says 是他說自己缺什麼。 */
     record Stock(List<MerchantRecipe> trades, List<String> says, boolean fish) {}
@@ -62,8 +62,13 @@ final class Market {
             }
             List<String> wants = words(c.getString("wants", ""));
             for (String w : wants) if (!needs.containsKey(w)) bad(plugin, id, "wants " + w);
-            shops.put(id, new Shop(Library.range(c.getString("offers", "3-4")), Library.range(c.getString("needs", "1-2")), wants, goods, buys, c.getBoolean("fish")));
+            shops.put(id, new Shop(Library.range(c.getString("offers", "3-4")), Library.range(c.getString("needs", "1-2")), wants, goods, buys, c.getBoolean("fish"), money(c.getString("money", "emerald"))));
         });
+    }
+
+    private static String money(String s) {
+        Library.stack(s, 1);
+        return s;
     }
 
     private interface Reader { void read(String id, ConfigurationSection c); }
@@ -122,11 +127,11 @@ final class Market {
             shelf.remove(g);
             ItemStack it = g.item.startsWith("caravan:") ? Friends.goods(g.item.substring(8)) : Library.stack(g.item, g.amount);
             if (it == null) continue;
-            out.add(recipe(it, g.times, Library.stack("emerald", g.price), null));
+            out.add(recipe(it, g.times, Library.stack(s.money, g.price), null));
             // 每一種缺的東西至少用得到一次，其他的看運氣
             if (!lack.isEmpty() && (sold < lack.size() || rng.nextInt(2) == 0)) {
                 Need n = lack.get(sold % lack.size());
-                MerchantRecipe r = swap(it, g, n);
+                MerchantRecipe r = swap(it, g, n, s.money);
                 if (r != null) {
                     out.add(r);
                     // 只說真的換得到東西的
@@ -140,12 +145,12 @@ final class Market {
     }
 
     /** 便宜的全用東西換；貴的一半綠寶石、一半東西。 */
-    private static MerchantRecipe swap(ItemStack it, Good g, Need n) {
+    private static MerchantRecipe swap(ItemStack it, Good g, Need n, String money) {
         int part = g.price <= 6 ? g.price : g.price / 2, stack = Library.stack(n.item, 64).getMaxStackSize();
-        if (n.item.equals(it.getType().getKey().getKey())) return null;
+        if (n.item.equals(money) || n.item.equals(it.getType().getKey().getKey())) return null;
         part = Math.min(part, stack / n.amount);
         if (part < 1) return null;
-        return recipe(it, g.times, Library.stack(n.item, part * n.amount), part == g.price ? null : Library.stack("emerald", g.price - part));
+        return recipe(it, g.times, Library.stack(n.item, part * n.amount), part == g.price ? null : Library.stack(money, g.price - part));
     }
 
     private static MerchantRecipe recipe(ItemStack get, int times, ItemStack pay, ItemStack more) {

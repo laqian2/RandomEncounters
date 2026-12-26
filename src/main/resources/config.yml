@@ -65,6 +65,12 @@ chance:
   fishing: 26
   # 路邊的小買賣  Small traders by the road
   peddler: 20
+  # 地獄的旅人、豬布林，只有地獄才有  Nether travellers and piglins, only in the Nether
+  nether: 40
+  piglin: 30
+  # 終界的旅人、終界使者，只有終界才有  End travellers and endermen, only in the End
+  end: 40
+  ender: 30
   # 半埋的遺跡  Half-buried things
   buried: 12
   # 以下都是離譜的，還要先抽中上面的 absurd
@@ -77,7 +83,11 @@ chance:
 # 整個伺服器同時最多幾個  The most at once on the whole server
 most-at-once: 3
 
-# 只在這些世界有，留空就是所有主世界  Only in these worlds, empty for every overworld
+# 地獄和終界要不要有  Whether the Nether and the End have them
+nether: true
+end: true
+
+# 只在這些世界有，留空就是全部（地獄和終界看上面兩行）  Only in these worlds, empty for all of them (the two lines above decide the Nether and the End)
 worlds: []
 
 # 這些地方不要出現：「世界 x1 z1 x2 z2」。離建築太近的地方本來就會避開

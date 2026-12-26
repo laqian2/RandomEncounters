@@ -154,7 +154,7 @@ final class Scene {
                 signs.clear();
             }
             boolean curious = !signs.isEmpty() || plan.people().stream().anyMatch(Library.Npc::gossip) || plan.parts().stream().anyMatch(p -> p.part().spots().stream().anyMatch(q -> q.acts().stream().anyMatch(a -> a.startsWith("gossip"))));
-            if (curious) topics = plugin.library.rumors.topics(plugin.rng);
+            if (curious) topics = plugin.library.rumors.topics(center.getWorld(), plugin.rng);
         } catch (RuntimeException | LinkageError e) {
             // 擺到一半壞掉也不能留東西
             end();
@@ -268,9 +268,10 @@ final class Scene {
         }
         if (hints.size() >= 6) topics = List.of();
         // 附近什麼都沒有的話，至少指得到世界開始的地方
-        Location home = center.getWorld().getSpawnLocation();
-        if (topics.isEmpty() && Rumors.flat(home, center) > 60) for (Sign s : signs) {
-            if (s.done == 0) arm(s, Text.say("sign-spawn") + " " + Rumors.about(Rumors.flat(home, center)), (float) Math.toDegrees(Math.atan2(-(home.getX() - s.at.getX()), home.getZ() - s.at.getZ())));
+        boolean end = Library.realm(center.getWorld()) == org.bukkit.World.Environment.THE_END;
+        Location home = end ? new Location(center.getWorld(), 0, 64, 0) : center.getWorld().getSpawnLocation();
+        if (topics.isEmpty() && Library.realm(center.getWorld()) != org.bukkit.World.Environment.NETHER && Rumors.flat(home, center) > 60) for (Sign s : signs) {
+            if (s.done == 0) arm(s, Text.say(end ? "sign-island" : "sign-spawn") + " " + Rumors.about(Rumors.flat(home, center)), (float) Math.toDegrees(Math.atan2(-(home.getX() - s.at.getX()), home.getZ() - s.at.getZ())));
         }
     }
 
@@ -324,6 +325,8 @@ final class Scene {
             if (e instanceof Mob m) {
                 m.setAware(false);
                 m.setAI(false);
+                // 這樣就不佔原版的生怪名額，生怪塔不受影響
+                m.setRemoveWhenFarAway(false);
             }
             l.setCanPickupItems(false);
             l.setSilent(true);
@@ -352,6 +355,11 @@ final class Scene {
                     q.setHelmetDropChance(0);
                     q.setItemInMainHandDropChance(0);
                 }
+            }
+            // 終界使者手上的方塊是另外記的
+            if (e instanceof org.bukkit.entity.Enderman m && n.hand() != null) {
+                org.bukkit.Material b = org.bukkit.Material.matchMaterial(n.hand());
+                if (b != null && b.isBlock()) m.setCarriedBlock(b.createBlockData());
             }
             if (!n.hostile()) l.setInvulnerable(true);
         });
@@ -497,7 +505,7 @@ final class Scene {
         if (angry && n.hostile()) return;
         String name = n.name() == null ? null : Text.pick(n.name());
         ItemStack hand = p.getInventory().getItemInMainHand();
-        if (n.hostile() && hand.getType().isEdible()) {
+        if (n.hostile() && (hand.getType().isEdible() || e instanceof org.bukkit.entity.PiglinAbstract && (hand.getType() == org.bukkit.Material.GOLD_INGOT || hand.getType() == org.bukkit.Material.GOLD_NUGGET))) {
             if (!fed.add(e.getUniqueId())) say(p, name, story.lines().get("full"));
             else {
                 take(p, hand);

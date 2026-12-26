@@ -1,0 +1,100 @@
+# 地獄裡的旅人  Travellers in the Nether
+# 寫法和其他檔案一樣，說明在 camp.yml 的開頭｜Written like the others. The notes are at the top of camp.yml
+# world: nether 或 end 代表只在那個世界出現，不寫就是主世界｜world: nether or end keeps it in that world. Without it, the overworld
+
+name: "地獄路上 | Nether roads"
+world: nether
+weight: 40
+radius: 4
+
+scatter:
+  - pick: 1-2
+    parts: "#nsmall"
+    places: [-3 0.4 35, 3 0.4 -35, -2.6 -2.2 70, 2.6 -2.2 -70, -2 2.6 150, 2 2.6 -150]
+
+stories:
+  camp:
+    name: "千萬不要睡在這裡 | Do not sleep here"
+    weight: 14
+    layout: ["#nshelter @ 0 -2.2 0", "#nfire @ 0 1.2 0"]
+    npcs: [{pool: nether_people, at: -1.6 0.6 60}, {pool: nether_people, at: 1.7 0.9 -60, chance: 30}]
+    see: ["有人在地獄搭了帳篷。床墊上寫著「只能坐」。 | Somebody pitched a tent in the Nether. The mattress says: sitting only.", "火是藍的，人是黑的，都是煙燻的。 | The fire is blue and the people are black. That is the smoke."]
+  signs:
+    name: "地獄也有路標 | Signposts, even here"
+    weight: 15
+    layout: ["sign_tall/sign_post @ 0 -0.8 0", "soul_lamp @ -1.7 -1.2 20 70%"]
+    npcs: [{pool: nether_people, at: 1.4 0.8 -20, chance: 80}]
+    see: ["路標被烤得有點彎，字還看得清楚。 | The heat has bent the signpost a little, but you can still read it."]
+  icebar:
+    name: "地獄唯一的冰店 | The only ice bar in the Nether"
+    weight: 13
+    layout: ["cool_bar @ 0 -0.6 0"]
+    npcs: [{mob: wandering_trader, at: 0 -1.5 0, name: "賣冰的 | Ice seller", shop: icebar, gossip: true, lines: ["我進了二十塊冰。現在剩四塊，和一灘很貴的水。 | I came in with twenty blocks of ice. I have four left, and one very expensive puddle.", "右鍵吧檯，第一杯請你，喝了不怕燒。 | Try the counter. First glass is on me, and it keeps the fire off.", "競爭對手？在地獄賣冰沒有競爭對手。 | Competitors? Nobody competes with me down here."]}, {pool: nether_people, at: 1.2 1.3 -160, chance: 50}]
+    see: ["遠遠看到藍白相間的棚子，你以為是中暑。 | A blue and white awning in the distance. You assume it is heatstroke."]
+  portal:
+    name: "修傳送門的人 | The portal mender"
+    weight: 13
+    layout: ["broken_portal @ 0 -1 0"]
+    npcs: [{mob: villager, job: mason, at: -0.4 0.9 0, name: "修門師傅 | Portal mender", shop: nether_traveller, gossip: true, lines: ["上一個客人說趕時間，走了一半的門。他有一半到家了。 | My last customer was in a hurry and used half a portal. Half of him got home.", "記得進來的地方放個記號。我現在就是別人的記號。 | Always mark where you came in. These days I am the mark.", "黑曜石不貴，貴的是走回去拿黑曜石。 | Obsidian is cheap. Walking back for it is not."]}]
+    see: ["一座缺了角的門，和一個站在旁邊嘆氣的人。 | A gate with a corner missing, and someone beside it, sighing."]
+  mushrooms:
+    name: "採菇的一家 | Fungus pickers"
+    weight: 24
+    biomes: [crimson_forest, warped_forest]
+    layout: ["fungus_crates @ -1.2 -0.4 15", "pot_clay/pot_tripod @ 1.4 -0.2 -10", "#nshelter @ 0 -3.2 0 50%"]
+    npcs: [{mob: villager, job: farmer, at: 0 1 0, name: "採菇人 | Fungus picker", shop: nether_traveller, gossip: true, lines: ["紅的配藍的，煮出來是紫的，喝了會做夢。 | Red with blue makes purple soup, and purple soup makes dreams.", "豬布獸怕藍色的。我把帽子染藍了，牠還是追我。 | Hoglins hate the blue ones. I dyed my hat blue. They chased me anyway."]}, {mob: villager, baby: true, at: 1.6 1.4 -50, chance: 60, name: "小採菇人 | Little picker", lines: ["我負責咬一口看看。目前都還活著。 | I am in charge of tasting. Still alive so far."]}]
+    see: ["有人在紅色的樹下排箱子，排得比超市還整齊。 | Under the red trees, someone is lining up crates, neater than any shop."]
+  graves:
+    name: "靈魂砂谷的守墓人 | Keeper of the soul sand"
+    weight: 24
+    biomes: [soul_sand_valley, basalt_deltas]
+    layout: ["soul_graves @ 0 -0.7 0", "soul_lamp @ -2.2 0.3 0", "nether_fire @ 2.4 0.7 0 60%"]
+    npcs: [{mob: skeleton, at: 0.6 1.3 10, name: "守墓人 | The keeper", hat: "leather_helmet[dyed_color=4210752]", hand: iron_shovel, lines: ["喀。（小聲一點，他們在睡） | Clack. (Quietly, they are asleep)", "牠把一朵花擺正，退後兩步，又擺歪一點。 | It straightens a flower, steps back, then tilts it again.", "喀喀。（位子還有，不急） | Clack clack. (We have room, but no hurry)"]}]
+    see: ["風吹過砂子，聲音像有人在念名單。 | The wind over the sand sounds like someone reading a list."]
+  striders:
+    name: "熾足獸驛站 | Strider stop"
+    weight: 12
+    layout: ["hitching @ 0 -1 0", "soul_lamp @ -2.4 0.2 20 70%"]
+    npcs: [{mob: strider, at: -0.9 0.9 20, name: "計程獸 | Cab", lines: ["牠一直發抖。這裡對牠來說太冷了。 | It is shivering. It is far too cold for it here."]}, {mob: strider, at: 1.1 1.2 -25, baby: true, name: "實習中 | Trainee", chance: 70, lines: ["牠試著踩了一下地面，嚇得跳起來。 | It tries the ground with one foot and jumps."]}, {pool: nether_people, at: 2.4 0.2 -60}]
+    see: ["幾隻紅色的長腳傢伙排成一排等客人，表情都不太情願。 | A row of red long-legged things waits for fares. None look keen."]
+  lost:
+    name: "迷路第三天 | Lost, day three"
+    weight: 12
+    layout: ["nether_fire @ 0 0.4 0", "diary_nether @ -1.6 -0.6 20", "ash_shelter @ 0 -2.6 0 70%"]
+    npcs: [{mob: villager, job: cartographer, at: 1.5 0.9 -40, name: "迷路的人 | A lost man", hand: compass, gossip: true, shop: nether_traveller, lines: ["指南針一直轉。我也跟著轉。我們感情變好了。 | The compass keeps spinning, so I spin with it. We have grown close.", "我沿路放了麵包屑。豬布林撿走了，說不是金的，又丟回來。 | I left a trail of crumbs. The piglins picked them up, said they were not gold, and threw them back."]}]
+    see: ["地上畫了三個箭頭，全部指向同一堆灰。 | Three arrows are scratched in the ground, all pointing at the same heap of ash."]
+  ambush:
+    name: "骨頭路障 | The bone roadblock"
+    weight: 9
+    danger: true
+    layout: ["sandbags @ 0 0.6 0", "nether_fire @ 0 -1.4 0"]
+    npcs:
+      - {mob: wither_skeleton, at: -1.4 -0.4 0, name: "站哨的 | On watch", hand: stone_sword, hostile: true, lines: ["牠擋在你前面，不說話。 | It stands in your way and says nothing."]}
+      - {mob: skeleton, at: 1.4 -0.6 0, name: "也在站哨 | Also on watch", hand: bow, hostile: true, lines: ["喀。（口令？） | Clack. (Password?)"]}
+    lines: {ambush: ["「口令？」你想了一下，想太久了。 | \"Password?\" You think about it. Too long."], friend: ["牠收下，讓開半步。口令原來是吃的。 | It takes it and moves half a step. The password was food."], full: ["牠揮揮手，叫你快走。 | It waves you along."]}
+    gift: nether
+    see: ["有人用沙包堆了一道牆，後面有火光和骨頭的聲音。 | A wall of sandbags, firelight behind it, and the sound of bones."]
+  spa:
+    name: "岩漿溫泉 | Magma hot spring"
+    weight: 10
+    absurd: true
+    layout: ["magma_tub @ 0 -0.2 0"]
+    scatter: []
+    npcs: [{mob: magma_cube, at: -2.4 0.4 60, name: "第二次來的客人 | A regular", lines: ["牠一伸一縮，看起來很放鬆。 | It stretches and squashes. It looks relaxed."]}, {mob: villager, job: cleric, at: 2.4 0.5 -60, name: "溫泉老闆 | Spa owner", hat: white_wool, gossip: true, lines: ["水溫？一千度，剛剛好。 | Temperature? A thousand degrees. Perfect.", "先沖澡再下去。沖澡的地方也是岩漿。 | Shower before you get in. The shower is also lava."]}]
+    see: ["「歡迎光臨，請自備皮膚。」 | Welcome. Please bring your own skin."]
+  beach:
+    name: "來度假的 | On holiday"
+    weight: 10
+    absurd: true
+    layout: ["parasol @ -0.6 -0.6 0", "rug @ 1.3 -0.2 -10"]
+    scatter: []
+    npcs: [{mob: husk, at: -0.7 0.8 0, name: "曬太陽的 | Sunbather", hat: "leather_helmet[dyed_color=16351261]", lines: ["牠把墨鏡推上去看你，又推下來。 | It lifts its sunglasses to look at you, then lowers them.", "這裡沒有太陽。牠說沒關係，有心意。 | There is no sun here. It says it is the thought that counts."]}, {mob: strider, baby: true, at: 1.4 1 -40, name: "救生員 | Lifeguard", lines: ["牠盯著岩漿，非常認真。 | It watches the lava with great care."]}]
+    see: ["岩漿邊插了一支陽傘，還有人幫沙子抹平。 | A parasol by the lava, and someone has smoothed the sand."]
+  snowman:
+    name: "雪人的願望 | The snowman's wish"
+    weight: 9
+    absurd: true
+    layout: ["snowman @ 0 -0.4 0", "cool_bar @ 0 -3 0 60%"]
+    scatter: []
+    npcs: [{mob: villager, job: shepherd, at: 1.7 0.6 -50, name: "幫他搧風的人 | The one fanning him", hand: feather, gossip: true, lines: ["他說想看一次地獄。我說好。我們都沒有想清楚。 | He wanted to see the Nether once. I said yes. Neither of us thought it through.", "他說他不熱。他說他不熱已經說了十次。 | He says he is not hot. He has said so ten times."]}]
+    see: ["一個雪人站在地獄裡，臉上是努力過的笑容。 | A snowman in the Nether, wearing the smile of someone doing their best."]

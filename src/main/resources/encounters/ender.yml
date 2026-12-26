@@ -1,0 +1,63 @@
+# 終界使者：不要看他們的眼睛，他們其實很害羞  Endermen. Do not look them in the eye, they are shy
+# 寫法和其他檔案一樣，說明在 camp.yml 的開頭｜Written like the others. The notes are at the top of camp.yml
+# world: nether 或 end 代表只在那個世界出現，不寫就是主世界｜world: nether or end keeps it in that world. Without it, the overworld
+
+name: "終界使者的事 | Ender affairs"
+world: end
+weight: 30
+radius: 4
+
+scatter:
+  - pick: 0-2
+    parts: end_lamp / block_heap / chorus_planter
+    places: [-3 0.4 35, 3 0.4 -35, -2.6 -2.2 70, 2.6 -2.2 -70]
+
+stories:
+  museum:
+    name: "方塊博物館 | The museum of blocks"
+    weight: 14
+    layout: ["block_museum @ 0 -0.6 0"]
+    npcs: [{mob: enderman, at: 0 -2 0, name: "館長 | Curator", lines: ["……（這些都是合法撿到的） | ... (These were all found legally)", "牠伸出很長的手，把草地方塊轉正一度。 | A very long arm turns the grass block by one degree.", "……（不要用閃光，也不要用眼睛） | ... (No flash photography, and no eyes)"]}, {pool: endermen, at: 1.6 1.5 -160, chance: 60}]
+    see: ["四塊很普通的方塊，被當成寶物圍起來。 | Four very ordinary blocks, roped off like treasure."]
+  garden:
+    name: "從遠方搬來的草地 | A garden from far away"
+    weight: 13
+    layout: ["grass_patch @ 0 0 0"]
+    npcs: [{mob: enderman, at: -1.9 -0.4 -60, name: "園丁 | Gardener", hand: poppy, lines: ["牠蹲下來聞花。蹲下來還是很高。 | It crouches to smell the flowers. Crouching, it is still very tall.", "……（一次只能搬一塊，花了三年） | ... (One block at a time. Three years)"]}, {mob: rabbit, at: 0.7 1.6 160, chance: 40, name: "也是搬來的 | Also brought here", lines: ["牠不知道自己在哪裡，但是草很好吃。 | It has no idea where it is, but the grass is good."]}]
+    gift: tea
+    see: ["整片黃白色的石頭上，有一塊小小的綠。 | On all that pale stone, one small patch of green."]
+  finds:
+    name: "撿來的都在這裡 | Lost property"
+    weight: 14
+    layout: ["block_heap @ -1 -0.6 0", "swap_rug @ 1.4 0 -10 70%"]
+    npcs: [{mob: enderman, at: 0.2 -1.9 0, name: "失物招領 | Lost property office", shop: enderman, lines: ["……（這是你的嗎？付了就是你的） | ... (Is this yours? It is once you pay)", "牠收歌萊果。綠寶石牠看不懂。 | It takes chorus fruit. Emeralds mean nothing to it."]}, {pool: endermen, at: 2.4 1.4 -90, chance: 50}]
+    see: ["一堆從各地搬來的方塊，和一個不太想被看到的老闆。 | A heap of blocks from everywhere, and a shopkeeper who would rather not be seen."]
+  tea:
+    name: "不要對看的茶會 | The tea where nobody looks"
+    weight: 13
+    layout: ["back_tea @ 0 0 0"]
+    npcs: [{mob: enderman, at: -1.9 0 90, name: "看左邊的 | Looking left", lines: ["……（茶很好。我猜的） | ... (The tea is good. I assume)"]}, {mob: enderman, at: 1.9 0 -90, name: "看右邊的 | Looking right", lines: ["……（請問我對面有人嗎？） | ... (Is anyone sitting across from me?)"]}, {mob: enderman, at: 0 -1.8 180, chance: 60, name: "看後面的 | Looking away", lines: ["牠一直在跟茶壺聊天。 | It has been chatting to the teapot."]}]
+    lines: {asleep: ["1"]}
+    see: ["大家背對著桌子坐，氣氛很融洽。 | Everyone sits with their back to the table. The mood is warm."]
+  scared:
+    name: "一直被看的那個 | The one who was looked at"
+    weight: 11
+    layout: ["block_heap @ -1.6 -0.6 0", "end_lamp @ 1.6 -0.8 0"]
+    npcs: [{mob: enderman, at: 0.1 0.4 0, hat: carved_pumpkin, name: "戴南瓜的 | Wearing a pumpkin", lines: ["……（戴上這個，就沒有人知道我在看哪裡） | ... (With this on, nobody knows where I am looking)", "南瓜裡面傳來很小聲的「謝謝你沒有尖叫」。 | From inside the pumpkin, very quietly: thank you for not screaming."]}, {mob: endermite, at: 1.2 1.3 -60, chance: 60, name: "牠的朋友 | Its friend", lines: ["吱。（牠人很好） | Skitter. (He is very nice)"]}]
+    see: ["這次換牠戴南瓜。 | This time it is the one wearing the pumpkin."]
+  umbrellas:
+    name: "雨傘專賣店 | The umbrella shop"
+    weight: 10
+    absurd: true
+    layout: ["umbrella_stand @ 0 -0.6 0"]
+    scatter: []
+    npcs: [{mob: enderman, at: 0.1 -2 0, name: "怕水的老闆 | Afraid of water", shop: enderman, lines: ["……（你聽過「雨」嗎？） | ... (Have you heard of rain?)", "……（買一送一，兩支都要撐） | ... (Buy one, get one. Use both)"]}, {mob: enderman, at: 1.9 1 -120, chance: 60, hat: cauldron, name: "預防勝於治療 | Better safe than sorry", lines: ["牠頭上頂著一個鍋子，以防萬一。 | It has a cauldron on its head, just in case."]}]
+    see: ["終界從來不下雨，店裡卻擠滿了客人。 | It never rains in the End, yet the shop is packed."]
+  movers:
+    name: "一次一塊搬家公司 | One-block-at-a-time Removals"
+    weight: 10
+    absurd: true
+    layout: ["block_heap @ 0 -0.8 0", "tiny_tower @ -2.3 0 20 60%"]
+    scatter: []
+    npcs: [{mob: enderman, at: -0.9 1 20, hand: grass_block, name: "搬家師傅 | Mover", lines: ["……（還剩四千六百塊） | ... (Four thousand six hundred to go)"]}, {mob: enderman, at: 1.1 1.1 -20, hand: oak_planks, name: "也是師傅 | Also a mover", lines: ["……（客人要的是城堡） | ... (The customer ordered a castle)"]}, {mob: villager, job: mason, at: 2.6 -0.2 -80, name: "等新家的客人 | Waiting for his house", lines: ["報價很便宜。工期寫「會的」。 | The quote was cheap. Under completion date it says: yes.", "他們先搬走了我的門。然後就沒有回來過。 | They took my door first. Then they never came back."]}]
+    see: ["「搬家只要一顆歌萊果！」小字寫著「一塊一顆」。 | MOVE HOUSE FOR ONE CHORUS FRUIT! The small print says: per block."]

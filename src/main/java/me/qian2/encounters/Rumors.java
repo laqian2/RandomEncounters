@@ -23,10 +23,10 @@ import java.util.Random;
  */
 final class Rumors {
     /** 一種結構的擺放規則，數字和原版資料包裡的一樣。 */
-    private record Place(String name, int spacing, int separation, int salt, String spigot, boolean triangular, int y, int around, Biome[] biomes, List<String> say) {}
+    private record Place(String name, int spacing, int separation, int salt, String spigot, boolean triangular, int y, int around, Biome[] biomes, List<String> say, World.Environment world, int[] share) {}
 
     /** 一種值得去的地方。 */
-    private record Land(String name, Biome[] biomes, List<String> say) {}
+    private record Land(String name, Biome[] biomes, List<String> say, World.Environment world) {}
 
     /** 一則打聽到的消息。 */
     record Hint(String name, String say, Location at) {}
@@ -34,16 +34,16 @@ final class Rumors {
     private final EncountersPlugin plugin;
     private final List<Place> places = new ArrayList<>();
     private final List<Land> lands = new ArrayList<>();
-    private List<String> nonsense = List.of(), bed = List.of(), grave = List.of(), spawn = List.of(), other = List.of(), caravan = List.of(), camped = List.of();
+    private List<String> nonsense = List.of(), bed = List.of(), grave = List.of(), spawn = List.of(), other = List.of(), caravan = List.of(), camped = List.of(), door = List.of(), island = List.of();
 
     Rumors(EncountersPlugin plugin, YamlConfiguration y) {
         this.plugin = plugin;
         each(y, "places", (id, c) -> {
             int spacing = c.getInt("spacing"), separation = c.getInt("separation");
             if (spacing < 1 || separation < 0 || separation >= spacing) throw new IllegalArgumentException("spacing");
-            places.add(new Place(c.getString("name", id), spacing, separation, c.getInt("salt"), c.getString("spigot-seed"), c.getBoolean("triangular"), c.getInt("y", 72), Math.max(0, Math.min(128, c.getInt("around", 20))), biomes(c), c.getStringList("say")));
+            places.add(new Place(c.getString("name", id), spacing, separation, c.getInt("salt"), c.getString("spigot-seed"), c.getBoolean("triangular"), c.getInt("y", 72), Math.max(0, Math.min(128, c.getInt("around", 20))), biomes(c), c.getStringList("say"), Library.realm(c.getString("world", "overworld")), share(c.getString("share"))));
         });
-        each(y, "lands", (id, c) -> lands.add(new Land(c.getString("name", id), biomes(c), c.getStringList("say"))));
+        each(y, "lands", (id, c) -> lands.add(new Land(c.getString("name", id), biomes(c), c.getStringList("say"), Library.realm(c.getString("world", "overworld")))));
         nonsense = y.getStringList("nonsense");
         bed = y.getStringList("bed");
         grave = y.getStringList("grave");
@@ -51,6 +51,8 @@ final class Rumors {
         other = y.getStringList("other");
         caravan = y.getStringList("caravan");
         camped = y.getStringList("caravan-camped");
+        door = y.getStringList("door");
+        island = y.getStringList("island");
     }
 
     private interface Reader { void read(String id, ConfigurationSection c); }
@@ -79,8 +81,9 @@ final class Rumors {
     }
 
     /** 要去打聽的事，順序隨機。每一件都很快，但還是一次只做一件。 */
-    List<Object> topics(Random rng) {
-        List<Object> l = new ArrayList<>(places), m = new ArrayList<>(lands);
+    List<Object> topics(World w, Random rng) {
+        World.Environment e = Library.realm(w);
+        List<Object> l = new ArrayList<>(places.stream().filter(p -> p.world == e).toList()), m = new ArrayList<>(lands.stream().filter(p -> p.world == e).toList());
         Collections.shuffle(l, rng);
         Collections.shuffle(m, rng);
         // 結構比較有用，先問
@@ -128,8 +131,28 @@ final class Rumors {
             if (flat(l, from) <= far) found.add(l);
         }
         found.sort(java.util.Comparator.comparingDouble(l -> flat(l, from)));
-        for (Location l : found) if (fits(l, p)) return l;
+        for (Location l : found) if (fits(l, p) && chosen(l, p)) return l;
         return null;
+    }
+
+    /** 「前面的 自己的 總共的」：同一個位置只會有其中一種時，自己抽到的範圍。 */
+    private static int[] share(String s) {
+        if (s == null) return null;
+        String[] p = s.trim().split("\\s+");
+        int[] n = {Integer.parseInt(p[0]), Integer.parseInt(p[1]), Integer.parseInt(p[2])};
+        if (n[0] < 0 || n[1] < 1 || n[2] < n[0] + n[1]) throw new IllegalArgumentException("share");
+        return n;
+    }
+
+    /** 地獄要塞和堡壘遺蹟搶同一個位置，照原版的算法看這次輪到誰。 */
+    private static boolean chosen(Location l, Place p) {
+        if (p.share == null) return true;
+        long seed = l.getWorld().getSeed();
+        Random r = new Random(seed);
+        long a = r.nextLong(), b = r.nextLong();
+        r.setSeed((l.getBlockX() >> 4) * a ^ (l.getBlockZ() >> 4) * b ^ seed);
+        int n = r.nextInt(p.share[2]);
+        return n >= p.share[0] && n < p.share[0] + p.share[1];
     }
 
     /** 生態域對了才會有。有些結構地勢太低就不會生成，所以四周也要是同樣的生態域。 */
@@ -152,7 +175,11 @@ final class Rumors {
         Location me = p.getLocation(), g = p.getLastDeathLocation(), b = p.getRespawnLocation();
         if (g != null && near(g, me, 3000) && !grave.isEmpty()) out.add(new Hint("", Library.pick(grave, plugin.rng), g));
         if (b != null && near(b, me, 20000) && !bed.isEmpty()) out.add(new Hint("", Library.pick(bed, plugin.rng), b));
-        else if (near(me.getWorld().getSpawnLocation(), me, 20000) && !spawn.isEmpty()) out.add(new Hint("", Library.pick(spawn, plugin.rng), me.getWorld().getSpawnLocation()));
+        else if (Library.realm(me.getWorld()) == World.Environment.NORMAL && near(me.getWorld().getSpawnLocation(), me, 20000) && !spawn.isEmpty()) out.add(new Hint("", Library.pick(spawn, plugin.rng), me.getWorld().getSpawnLocation()));
+        Location in = plugin.doors.get(p.getUniqueId());
+        if (in != null && near(in, me, 20000) && !door.isEmpty() && Library.realm(me.getWorld()) == World.Environment.NETHER) out.add(new Hint("", Library.pick(door, plugin.rng), in));
+        Location mid = new Location(me.getWorld(), 0, 64, 0);
+        if (Library.realm(me.getWorld()) == World.Environment.THE_END && near(mid, me, 20000) && !island.isEmpty()) out.add(new Hint("", Library.pick(island, plugin.rng), mid));
         for (Scene s : plugin.scenes) if (s != here && near(s.center, me, 700) && !other.isEmpty()) out.add(new Hint(s.kind.name(), Library.pick(other, plugin.rng), s.center));
         // 商團不管多遠都查得到位置，太遠的就不講了
         if (!caravan.isEmpty() || !camped.isEmpty()) for (Friends.Caravan c : Friends.caravans()) {

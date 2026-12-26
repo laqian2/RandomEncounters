@@ -2,7 +2,7 @@
 
 **繁體中文** | [English](ENCOUNTERS.en.md)
 
-共 22 種、147 個故事。**會劇透**，想自己遇到的話不要往下看。
+共 26 種、183 個故事。**會劇透**，想自己遇到的話不要往下看。
 
 標記：★ 離譜的，很少見　⚔ 有危險，和平難度不會出現　◈ 只在某些地方才有　⛺ 要裝 RandomCaravan
 
@@ -248,6 +248,70 @@
 退貨攤 | `/encounter come peddler returns` | ⛺
 賣空氣的人 | `/encounter come peddler air` | ★
 羊駝自己出來開店 | `/encounter come peddler llama` | ★
+
+## 地獄路上（地獄）
+
+冰店、修門、藍色的火堆，記得你從哪扇門進來
+
+名字 | 指令 | 
+--- | --- | ---
+千萬不要睡在這裡 | `/encounter come nether camp` | 
+地獄也有路標 | `/encounter come nether signs` | 
+地獄唯一的冰店 | `/encounter come nether icebar` | 
+修傳送門的人 | `/encounter come nether portal` | 
+採菇的一家 | `/encounter come nether mushrooms` | ◈
+靈魂砂谷的守墓人 | `/encounter come nether graves` | ◈
+熾足獸驛站 | `/encounter come nether striders` | 
+迷路第三天 | `/encounter come nether lost` | 
+骨頭路障 | `/encounter come nether ambush` | ⚔
+岩漿溫泉 | `/encounter come nether spa` | ★
+來度假的 | `/encounter come nether beach` | ★
+雪人的願望 | `/encounter come nether snowman` | ★
+
+## 豬布林的事（地獄）
+
+只收金錠；兇的那幾個給金子就沒事
+
+名字 | 指令 | 
+--- | --- | ---
+金子市集 | `/encounter come piglin market` | 
+地上的生意 | `/encounter come piglin swap` | 
+打獵回來的 | `/encounter come piglin hunters` | 
+賭金子的牌局 | `/encounter come piglin cards` | 
+小豬布林放學 | `/encounter come piglin nursery` | 
+過路費 | `/encounter come piglin toll` | ⚔
+豬布林銀行 | `/encounter come piglin bank` | ★
+金靴時裝週 | `/encounter come piglin fashion` | ★
+
+## 終界的旅人（終界）
+
+修鞘翅、賣煙火、指向終界城
+
+名字 | 指令 | 
+--- | --- | ---
+沒有早晨的營地 | `/encounter come end camp` | 
+最後一根路標 | `/encounter come end signs` | 
+鞘翅維修站 | `/encounter come end wings` | 
+歌萊果農 | `/encounter come end chorus` | 
+停在天上的船 | `/encounter come end boat` | 
+數柱子的學者 | `/encounter come end watcher` | 
+往下看的人 | `/encounter come end lost` | 
+對著虛空釣魚 | `/encounter come end voidfish` | ★
+終界看屋 | `/encounter come end estate` | ★
+
+## 終界使者的事（終界）
+
+用歌萊果跟終界使者買方塊
+
+名字 | 指令 | 
+--- | --- | ---
+方塊博物館 | `/encounter come ender museum` | 
+從遠方搬來的草地 | `/encounter come ender garden` | 
+撿來的都在這裡 | `/encounter come ender finds` | 
+不要對看的茶會 | `/encounter come ender tea` | 
+一直被看的那個 | `/encounter come ender scared` | 
+雨傘專賣店 | `/encounter come ender umbrellas` | ★
+一次一塊搬家公司 | `/encounter come ender movers` | ★
 
 ## 半埋的東西
 

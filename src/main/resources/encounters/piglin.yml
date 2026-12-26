@@ -1,0 +1,73 @@
+# 豬布林：認金子，不認綠寶石  Piglins. They want gold, not emeralds
+# 寫法和其他檔案一樣，說明在 camp.yml 的開頭｜Written like the others. The notes are at the top of camp.yml
+# world: nether 或 end 代表只在那個世界出現，不寫就是主世界｜world: nether or end keeps it in that world. Without it, the overworld
+
+name: "豬布林的事 | Piglin business"
+world: nether
+weight: 30
+radius: 4
+not-in: [soul_sand_valley, basalt_deltas]
+
+scatter:
+  - pick: 0-2
+    parts: soul_lamp / pelt_rack / fungus_crates / cargo_pots
+    places: [-3 0.4 35, 3 0.4 -35, -2.6 -2.2 70, 2.6 -2.2 -70]
+
+stories:
+  market:
+    name: "金子市集 | The gold market"
+    weight: 15
+    layout: ["gold_stall @ 0 -0.8 0"]
+    npcs: [{mob: piglin, at: 0 -1.4 0, name: "豬老闆 | The boss", shop: piglin, lines: ["牠咬了一口金塊，滿意地點頭，然後寫在你的帳上。 | It bites a gold bar, nods, and puts it on your bill.", "哼！（不收綠的） | Snort! (No green ones)", "牠用很慢的速度數了一次，又數了一次，一直是三。 | It counts slowly, then again. It is always three."]}, {pool: piglins, at: 1.9 0.9 -40}, {pool: piglins, at: -1.9 1 40, chance: 50}]
+    see: ["這裡的價錢只有一種顏色。 | Prices here come in one colour only."]
+  swap:
+    name: "地上的生意 | Business on the ground"
+    weight: 13
+    layout: ["swap_rug @ 0 0 0", "nether_fire @ -2.6 0.4 0 60%"]
+    npcs: [{mob: piglin, at: 0 -1.3 0, name: "什麼都看兩眼的 | Looks twice at everything", hand: gold_ingot, shop: piglin, lines: ["牠拿起東西看了看，聞了聞，丟回去，又拿起來。 | It picks a thing up, looks, sniffs, puts it back, picks it up again.", "牠說這是古董。昨天還是你丟掉的。 | It says this is an antique. You threw it away yesterday."]}, {pool: piglins, at: 1.8 1.1 -120, chance: 60}]
+    see: ["毯子上的東西看起來都很眼熟。 | Everything on the rug looks familiar."]
+  hunters:
+    name: "打獵回來的 | Back from the hunt"
+    weight: 12
+    layout: ["pelt_rack @ -1.4 -0.6 15", "nether_fire @ 1.2 0 0"]
+    npcs: [{mob: piglin, at: -0.4 1 0, name: "獵人 | Hunter", hand: crossbow, shop: piglin, lines: ["牠張開雙手比大小。手不夠長，所以請朋友幫忙。 | It spreads its arms to show the size. Not wide enough, so a friend helps."]}, {pool: piglins, at: 2.6 0.7 -60}]
+    see: ["烤肉的味道。至少你希望那是烤肉。 | The smell of roast meat. At least you hope so."]
+  cards:
+    name: "賭金子的牌局 | Cards for gold"
+    weight: 12
+    layout: ["card_rug @ 0 0 0", "soul_lamp @ -1.8 -1.3 0"]
+    npcs: [{mob: piglin, at: -1.5 0 -90, name: "一直輸的 | Losing", lines: ["牠把牌蓋起來，又掀開偷看，忘了那是自己的。 | It hides its cards, then sneaks a look, forgetting they are its own."]}, {mob: piglin, at: 1.5 0 90, name: "一直贏的 | Winning", hat: golden_helmet, lines: ["牠袖子裡有五張金色的牌。牠沒有袖子。 | It has five gold cards up its sleeve. It has no sleeves."]}, {mob: magma_cube, at: 0 1.7 180, chance: 50, name: "發牌的 | Dealer", lines: ["牌都有點焦。 | All the cards are slightly burnt."]}]
+    see: ["每一張牌都是金色的，所以沒有人知道誰贏。 | Every card is gold, so nobody knows who is winning."]
+  nursery:
+    name: "小豬布林放學 | Piglin school run"
+    weight: 11
+    layout: ["bones_game @ 0 0 0", "fungus_crates @ -2 -1 20 60%"]
+    npcs: [{mob: piglin, baby: true, at: -1 0.8 60, name: "大寶 | Eldest", lines: ["牠給你看牠的寶貝：一顆金粒，和一顆長得像金粒的石頭。 | It shows you its treasures: a gold nugget, and a stone that looks like one."]}, {mob: piglin, baby: true, at: 1 0.9 -60, name: "二寶 | Middle", lines: ["牠騎過豬布獸，牠說。用很大的動作說。 | It has ridden a hoglin, it says, with very large gestures."]}, {mob: hoglin, baby: true, at: 0.1 1.8 180, chance: 70, name: "被騎的 | The ridden", lines: ["牠看起來需要放假。 | It looks as if it needs a holiday."]}, {mob: piglin, at: 2.2 -0.6 -60, name: "很累的大人 | A tired adult", lines: ["牠看著你，慢慢地搖了搖頭。你懂。 | It looks at you and slowly shakes its head. You understand."]}]
+    see: ["一群小的在追一個更小的。大人假裝沒看到。 | Small ones chase an even smaller one. The adult pretends not to see."]
+  toll:
+    name: "過路費 | Toll road"
+    weight: 11
+    danger: true
+    layout: ["toll_gate @ 0 0.4 0", "gold_pile @ 0 -1.4 0"]
+    npcs:
+      - {mob: piglin, at: -1.2 -0.5 0, name: "收錢的 | Collector", hand: golden_sword, hostile: true, lines: ["牠伸出手，掌心向上，很有耐心。給一塊金子就好。 | It holds out a hand, palm up, very patient. One gold bar will do."]}
+      - {mob: piglin, at: 1.3 -0.5 0, name: "負責兇的 | In charge of being scary", hand: crossbow, hostile: true, lines: ["牠哼了一聲。同事叫牠再兇一點。 | It snorts. Its colleague asks for more menace."]}
+    lines: {friend: ["牠咬了咬，收下，還找了你一點東西。 | It bites it, pockets it, and even gives you change."], full: ["牠揮手叫你走，後面還有人在排隊。沒有人在排隊。 | It waves you on, there is a queue behind you. There is no queue."], steal: ["那堆金子原來有人在看。 | Someone was watching that gold after all."]}
+    gift: piglin
+    see: ["柵門旁邊的路很寬。牠們很希望你沒有注意到。 | The road beside the gate is wide open. They hope you have not noticed."]
+  bank:
+    name: "豬布林銀行 | First Bank of Piglin"
+    weight: 10
+    absurd: true
+    layout: ["piglin_bank @ 0 -0.6 0"]
+    scatter: []
+    npcs: [{mob: piglin, at: 0 -1.5 0, name: "行員 | Teller", hat: "leather_helmet[dyed_color=1908001]", shop: piglin, lines: ["您的餘額是：我的。 | Your balance is: mine.", "牠請你抽號碼牌。你是一號。牠叫了二號。 | It asks you to take a number. You are number one. It calls number two."]}, {mob: zombified_piglin, at: 1.3 1.2 -170, name: "等很久的客人 | Has been waiting", lines: ["牠還在等。你看了看牠的樣子，決定改天再來。 | It is still waiting. You look at its condition and decide to come back another day."]}]
+    see: ["地獄中央有一個櫃檯，牌子寫著「營業中」，旁邊寫著「不給錢」。 | A counter in the middle of the Nether. OPEN, says one sign. NO WITHDRAWALS, says the other."]
+  fashion:
+    name: "金靴時裝週 | Golden Boot Fashion Week"
+    weight: 10
+    absurd: true
+    layout: ["catwalk @ 0 0 0"]
+    scatter: []
+    npcs: [{mob: piglin, at: 0 1 0 0.28, name: "本季主打 | This season's look", hat: golden_helmet, hand: golden_sword, lines: ["牠轉了一圈，停住，等掌聲。 | It turns once, stops, and waits for applause."]}, {mob: piglin, at: -1.7 0.6 -90, name: "評審 | Judge", lines: ["牠給了十分。每個人都是十分，因為都是金的。 | It scores ten. Everyone gets ten, since everyone is in gold."]}, {mob: piglin_brute, at: 1.8 0.4 90, name: "保全 | Security", hand: golden_axe, lines: ["牠看了看你的鐵靴子，很難過。 | It looks at your iron boots and feels sorry."]}, {mob: hoglin, at: 2.1 -1.7 60, chance: 50, name: "也想走秀 | Wants a turn", lines: ["伸展台撐不住牠，大家都在想怎麼開口。 | The runway will not hold it, and nobody knows how to say so."]}]
+    see: ["紅毯、蠟燭、金靴子。你是全場最不亮的。 | Red carpet, candles, golden boots. You are the dullest thing here."]

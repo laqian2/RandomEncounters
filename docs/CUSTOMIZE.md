@@ -60,7 +60,7 @@ my_chair:
 - 一行是一塊：`方塊 x y z | 寬 高 深 | 轉 X Y Z | 特別的`。位置是中心，y 0 是地面，+z 是正面
 - `$cloth`、`$trim`、`$post`、`$plank`、`$dark`、`$log` 會照生態域換材料
 - `item:apple` 可以放物品
-- 分類有：`shelter` `fire` `pot` `seat` `work` `stash` `small` `landmark` `cart` `field` `fishing` `stall`
+- 分類有：`shelter` `fire` `pot` `seat` `work` `stash` `small` `landmark` `cart` `field` `fishing` `stall`，地獄的 `nshelter` `nfire` `nsmall`，終界的 `eshelter` `esmall`
 
 不要用箱子、床、告示牌、旗幟、頭顱這類特殊方塊，沒有測過它們顯示出來的樣子。
 
@@ -81,6 +81,8 @@ stories:
     npcs: [{pool: people, at: 1.8 0 90}]
     see: ["茶還是熱的。 | The tea is still hot."]
 ```
+
+檔案開頭加 `world: nether` 或 `world: end`，就只在那個世界出現；不寫是主世界。攤子加 `money: gold_ingot` 就改收金錠。
 
 故事還能寫：`absurd: true`、`danger: true`、`when: night`、`biomes`、`gift`（獎品）、`plugin: RandomCaravan`（裝了那個插件才會出現）、`extra`（多擺的東西）。
 

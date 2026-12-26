@@ -18,7 +18,7 @@ Everything is made with vanilla mechanics, so players install nothing. **It neve
 
 **Never the same twice**
 
-- 22 kinds of encounter, 147 stories and 150 props
+- 26 kinds of encounter, 183 stories and 177 props
 - Free mix: shelters, fires, workbenches, small props, landmarks and people are drawn separately and put together on the spot
 - Cloth and wood follow the biome: orange tents in the desert, snow-covered ones in the cold
 - Recent ones show up less, ones you have not seen show up more
@@ -49,6 +49,14 @@ Everything is made with vanilla mechanics, so players install nothing. **It neve
 - Gather a driver's spilled goods, fuel a balloon, let a fox out of a trap
 - Monsters are having a picnic. Share your food, steal theirs, or walk quietly past
 - Scarecrows turn towards you when you are not looking
+
+**The Nether and the End**
+
+- An ice bar in the Nether, a piglin market that only takes gold, a half-mended portal
+- Wing repairs in the End, and a museum of blocks run by endermen
+- Signposts to Nether fortresses, bastions and End cities
+
+![The Nether and the End](docs/worlds.png)
 
 **The absurd ones**
 

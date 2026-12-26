@@ -76,7 +76,12 @@ final class Roam {
 
     private boolean counts(Player p) {
         if (p.getGameMode() == GameMode.SPECTATOR || p.isFlying() || p.isGliding() || p.isDead()) return false;
-        return plugin.allowed(p.getWorld()) && p.getLocation().getY() >= p.getWorld().getSeaLevel() - 12;
+        return plugin.allowed(p.getWorld()) && switch (Library.realm(p.getWorld())) {
+            // 基岩天花板上不算
+            case NETHER -> p.getLocation().getY() < 122;
+            case THE_END -> true;
+            default -> p.getLocation().getY() >= p.getWorld().getSeaLevel() - 12;
+        };
     }
 
     /** way 是走的方向（弧度）。only、which 是指定的奇遇和故事，near、far 是 0 就照設定。 */
@@ -164,6 +169,7 @@ final class Roam {
     }
 
     private static boolean suits(Library.Encounter e, Library.Story s, String biome, World w, boolean absurd, String which, boolean forced) {
+        if (e.world() != Library.realm(w)) return false;
         if (which != null) return s.id().equals(which);
         return s.absurd() == absurd && s.weight() > 0 && (forced ? !s.danger() || w.getDifficulty() != Difficulty.PEACEFUL : fits(e, s, biome, w));
     }

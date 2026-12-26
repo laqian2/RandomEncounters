@@ -1,0 +1,76 @@
+# 終界外島的旅人  Travellers on the outer End islands
+# 寫法和其他檔案一樣，說明在 camp.yml 的開頭｜Written like the others. The notes are at the top of camp.yml
+# world: nether 或 end 代表只在那個世界出現，不寫就是主世界｜world: nether or end keeps it in that world. Without it, the overworld
+
+name: "終界的旅人 | Travellers in the End"
+world: end
+weight: 40
+radius: 4
+biomes: [end_highlands, end_midlands, end_barrens]
+
+scatter:
+  - pick: 1-2
+    parts: "#esmall"
+    places: [-3 0.4 35, 3 0.4 -35, -2.6 -2.2 70, 2.6 -2.2 -70, -2 2.6 150, 2 2.6 -150]
+
+stories:
+  camp:
+    name: "沒有早晨的營地 | A camp with no morning"
+    weight: 14
+    layout: ["#eshelter @ 0 -2.2 0", "end_lamp/fire_stones @ 0 1.2 0"]
+    npcs: [{pool: end_people, at: -1.6 0.7 60}, {pool: end_people, at: 1.7 0.9 -60, chance: 30}]
+    see: ["帳篷外面掛著牌子：「早上再叫我」。這裡沒有早上。 | A sign on the tent: wake me in the morning. There is no morning here.", "很小的一點光，在很大的一片黑裡面。 | A very small light in a very large dark."]
+  signs:
+    name: "最後一根路標 | The last signpost"
+    weight: 15
+    layout: ["sign_tall/sign_post @ 0 -0.8 0", "end_lamp @ -1.6 -1.1 20 80%"]
+    npcs: [{pool: end_people, at: 1.4 0.8 -20, chance: 80}]
+    see: ["立路標的人走到這裡，木頭剛好用完。 | Whoever put these up ran out of wood right here."]
+  wings:
+    name: "鞘翅維修站 | Wing repairs"
+    weight: 14
+    layout: ["wing_rack @ 0 -0.9 0", "end_lamp @ -2 0.4 0 70%"]
+    npcs: [{mob: villager, job: leatherworker, at: 1.7 0.6 -30, name: "補翅膀的 | Wing mender", shop: end_traveller, gossip: true, lines: ["破一個洞沒關係，兩個洞也還好，三個洞就叫披風。 | One hole is fine. Two is all right. Three holes and it is a cape.", "拿著鞘翅按架子，我幫你縫幾針。不要在飛的時候來找我。 | Hold your wings and use the rack, I will stitch them. Do not come to me mid-flight."]}]
+    see: ["架子上晾著兩對翅膀，風一吹就想走。 | Two pairs of wings on a rack. A breeze, and they want to leave."]
+  chorus:
+    name: "歌萊果農 | Chorus grower"
+    weight: 13
+    layout: ["chorus_planter @ -1.4 -0.4 0", "chorus_planter @ 1.3 -0.7 30", "stool_table @ 0 -2.4 0 60%"]
+    npcs: [{mob: villager, job: farmer, at: 0 0.9 0, name: "果農 | Grower", shop: end_traveller, gossip: true, lines: ["吃一顆會換地方。我本來在另一座島種的。 | Eat one and you move somewhere else. I used to farm on another island.", "收成最難的是找到自己。 | The hardest part of the harvest is finding yourself."]}]
+    see: ["有人在石頭上種水果，而且種得起來。 | Someone is growing fruit on bare rock, and it is working."]
+  boat:
+    name: "停在天上的船 | A boat in the sky"
+    weight: 11
+    layout: ["rowboat @ 0 -0.4 10", "end_lamp @ -2.3 0.6 0"]
+    npcs: [{mob: wandering_trader, at: 1.4 1 -40, name: "很有自信的船長 | A confident captain", shop: end_traveller, gossip: true, lines: ["退潮了，等一下就會漲回來。我等了兩年。 | The tide is out. It will be back. I have waited two years.", "船在天上飛的那些人，用的也是船。所以我沒有走錯。 | They have ships up there too, so I am not in the wrong place."]}]
+    see: ["一艘小船擱在石頭上，四周幾千格都沒有水。 | A rowboat on the rocks, with no water for thousands of blocks."]
+  watcher:
+    name: "數柱子的學者 | Counting the pillars"
+    weight: 12
+    layout: ["telescope @ 0 -0.4 0", "diary_end @ -1.6 0.2 20", "end_shelter @ 0 -3 0 50%"]
+    npcs: [{mob: villager, job: librarian, at: 1.3 0.7 -40, name: "觀察員 | Observer", shop: end_traveller, gossip: true, lines: ["十根柱子，十顆水晶，一隻脾氣很差的鳥。 | Ten pillars, ten crystals, one bird with a temper.", "我寫了四十頁，其中三十九頁是「牠在看我」。 | I have written forty pages. Thirty-nine of them say it is looking at me."]}]
+    see: ["有人把望遠鏡對準黑暗，非常專心。 | Someone aims a telescope at the dark, deep in concentration."]
+  lost:
+    name: "往下看的人 | Looking down"
+    weight: 11
+    layout: ["bench/cushions @ 0 -0.4 0", "diary_end @ -1.8 0 20"]
+    npcs: [{pool: end_people, at: 0.4 0.9 0}, {mob: cat, at: 1.7 0.5 -40, chance: 60, name: "不肯靠近邊邊 | Keeps from the edge", lines: ["牠把東西推下去，聽了很久。沒有聲音。 | It pushes something over the edge and listens for a long time. Nothing."]}]
+    see: ["坐在世界的邊邊，腳晃啊晃。 | Someone sits at the edge of the world, swinging their feet."]
+  voidfish:
+    name: "對著虛空釣魚 | Fishing in the void"
+    weight: 11
+    absurd: true
+    layout: ["void_pier @ 0 -0.4 0"]
+    scatter: []
+    npcs: [{mob: villager, job: fisherman, at: -1.7 0.6 40, name: "很有耐心的人 | A patient man", hand: fishing_rod, gossip: true, lines: ["線放了八百格，還沒到底。可是剛剛有東西動了一下。 | Eight hundred blocks of line and no bottom yet. But something moved just now.", "釣到過一隻鞋。鞋子是熱的。 | I caught a shoe once. It was warm."]}]
+    lines: {catch: ["線很輕，但是拉起來很久。 | The line is light, but it takes a long time to pull in.", "有東西從下面放了開手。 | Something down there let go."]}
+    gift: void
+    see: ["小碼頭伸向什麼都沒有的地方，浮標掛在半空中。 | A small pier reaches out over nothing. The float hangs in mid-air."]
+  estate:
+    name: "終界看屋 | End homes for sale"
+    weight: 10
+    absurd: true
+    layout: ["tiny_castle/tiny_tower @ 0 -0.6 0", "end_lamp @ -2.2 0.2 0"]
+    scatter: []
+    npcs: [{mob: wandering_trader, at: 1.7 0.6 -40, name: "終界房仲 | End estate agent", shop: end_traveller, lines: ["安靜、視野好、沒有鄰居，也沒有地板。 | Quiet, great views, no neighbours, and no floor.", "日照？這個……房子是節能設計。 | Sunlight? It is, well, an energy-saving design.", "上一個屋主走得很突然。往下走的。 | The last owner left suddenly. Downwards."]}]
+    see: ["「稀有釋出！永無日曬！」 | RARE LISTING! NO SUN DAMAGE, EVER!"]

@@ -62,7 +62,7 @@ my_chair:
 - One line per piece: `block x y z | width height depth | turn X Y Z | extras`. Positions are the centre, y 0 is the ground, +z is the front
 - `$cloth`, `$trim`, `$post`, `$plank`, `$dark` and `$log` change with the biome
 - `item:apple` shows an item
-- Kinds: `shelter` `fire` `pot` `seat` `work` `stash` `small` `landmark` `cart` `field` `fishing` `stall`
+- Kinds: `shelter` `fire` `pot` `seat` `work` `stash` `small` `landmark` `cart` `field` `fishing` `stall`, in the Nether `nshelter` `nfire` `nsmall`, in the End `eshelter` `esmall`
 
 Avoid chests, beds, signs, banners and heads. How they show up has not been tested.
 
@@ -83,6 +83,8 @@ stories:
     npcs: [{pool: people, at: 1.8 0 90}]
     see: ["茶還是熱的。 | The tea is still hot."]
 ```
+
+Put `world: nether` or `world: end` at the top of the file to keep it in that world. Without it, the overworld. Stalls with `money: gold_ingot` take gold instead of emeralds.
 
 Stories also take `absurd: true`, `danger: true`, `when: night`, `biomes`, `gift` (a reward), `extra` (more parts) and `plugin: RandomCaravan` (only with that plugin).
 

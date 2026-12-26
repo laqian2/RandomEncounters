@@ -102,6 +102,44 @@ places:
     biomes: [ocean, cold_ocean, frozen_ocean, lukewarm_ocean, warm_ocean, deep_ocean, deep_cold_ocean, deep_frozen_ocean, deep_lukewarm_ocean, beach, snowy_beach]
     say: ["{dir}邊 {far} 格有艘沉船。船長說他是故意停在那裡的。 | A ship went down {far} blocks {dir}. The captain says he meant to park there."]
 
+  # 地獄和終界。world 不寫就是主世界。share 是「前面的 自己的 總共的」：要塞和堡壘搶同一個位置，照原版的比重輪流
+  # Nether and End. No world means the overworld. share is "before mine total": fortresses and bastions share the same spots, by vanilla weight
+  fortress:
+    name: "地獄要塞 | Nether fortress"
+    world: nether
+    spacing: 27
+    separation: 4
+    salt: 30084232
+    spigot-seed: seed-nether
+    around: 0
+    share: 0 2 5
+    biomes: [nether_wastes, soul_sand_valley, crimson_forest, warped_forest, basalt_deltas]
+    say: ["{dir}邊大約 {far} 格有座黑磚的橋，上面有會飛的火。帶牛奶，還有勇氣。 | A bridge of dark brick, about {far} blocks {dir}. Fire flies over it. Bring milk, and courage.", "往{dir} {far} 格聽得到骨頭走路的聲音。那就是要塞。 | Go {dir} for {far} blocks and you hear bones walking. That is the fortress."]
+  bastion:
+    name: "堡壘遺蹟 | Bastion remnant"
+    world: nether
+    spacing: 27
+    separation: 4
+    salt: 30084232
+    spigot-seed: seed-nether
+    around: 0
+    share: 2 3 5
+    biomes: [nether_wastes, soul_sand_valley, crimson_forest, warped_forest]
+    say: ["{dir}邊 {far} 格有座黑色的大房子，裡面全是金子，還有全部的豬布林。 | A big black building {far} blocks {dir}. All the gold is in there, and so are all the piglins.", "穿一雙金靴子再往{dir}走 {far} 格。沒穿的話，用跑的。 | Put on golden boots before you go {far} blocks {dir}. If you have none, run."]
+  end_city:
+    name: "終界城 | End city"
+    world: end
+    spacing: 20
+    separation: 11
+    salt: 10387313
+    spigot-seed: seed-endcity
+    triangular: true
+    # 地勢不夠高就不會有城，算不出來，所以只認島的中央，大約八成準
+    # Low ground gets no city and that cannot be worked out, so only the middle of an island counts. Right about 4 times in 5
+    around: 28
+    biomes: [end_highlands]
+    say: ["{dir}邊 {far} 格應該有座紫色的塔。盒子會咬人，咬了會飛起來。 | There should be a purple tower {far} blocks {dir}. The boxes bite, and the bite makes you float.", "往{dir} {far} 格，我好像看到燈。有時候旁邊還停著一艘船。 | I think I saw lights {far} blocks {dir}. Sometimes there is a ship beside them."]
+
 # 值得去看看的地方  Lands worth a visit
 lands:
   cherry:
@@ -141,11 +179,37 @@ lands:
     biomes: [flower_forest, sunflower_plains]
     say: ["{dir}邊 {far} 格開滿了花，蜜蜂很兇但很公平。 | Flowers as far as you can see, {far} blocks {dir}. The bees are fierce but fair."]
 
+  crimson:
+    name: "緋紅森林 | Crimson forest"
+    world: nether
+    biomes: [crimson_forest]
+    say: ["{dir}邊 {far} 格是紅色的森林，豬布獸在裡面散步。不要陪牠散步。 | Red forest, {far} blocks {dir}. Hoglins go for walks there. Do not join them."]
+  warped:
+    name: "扭曲森林 | Warped forest"
+    world: nether
+    biomes: [warped_forest]
+    say: ["{dir}邊 {far} 格的森林是藍綠色的，很安靜，豬布獸不敢去。眼睛看地上就好。 | The forest {far} blocks {dir} is teal and quiet, and hoglins stay out. Keep your eyes on the ground."]
+  soul:
+    name: "靈魂砂谷 | Soul sand valley"
+    world: nether
+    biomes: [soul_sand_valley]
+    say: ["{dir}邊 {far} 格的砂子會抓你的腳。骨頭很多，石英也很多。 | The sand {far} blocks {dir} grabs your feet. Plenty of bones there, and plenty of quartz."]
+  basalt:
+    name: "玄武岩三角洲 | Basalt deltas"
+    world: nether
+    biomes: [basalt_deltas]
+    say: ["{dir}邊 {far} 格全是灰，還有會跳的岩漿。鞋子會壞。 | All ash {far} blocks {dir}, and lava that hops. Bad for your shoes."]
+
 # 只跟聽的人有關的  Only about the person listening
 grave: ["你是不是在{dir}邊 {far} 格的地方跌倒過？……很大力地跌倒。 | Did you take a fall {far} blocks {dir} of here? ...A very hard fall.", "有人說{dir}邊 {far} 格的地上掉了一堆東西，跟你的尺寸一樣。 | They say a pile of things was dropped {far} blocks {dir}. Just your size."]
 bed: ["你看起來很想家。你的床在{dir}邊，大約 {far} 格。 | You look homesick. Your bed is {dir}, about {far} blocks.", "{dir}邊 {far} 格，有一張床在想你。 | {far} blocks {dir}, a bed is missing you."]
 spawn: ["世界開始的地方在{dir}邊，大約 {far} 格。 | The place where the world began is {dir}, about {far} blocks."]
 other: ["剛剛在{dir}邊 {far} 格看到「{name}」，不去看看嗎？ | I just passed \"{name}\" {far} blocks {dir}. Not going to look?"]
+
+# 在地獄：你是從哪扇門進來的  In the Nether: the portal you came in by
+door: ["你進來的那扇門在{dir}邊，{far} 格左右。我看到你走出來，姿勢不錯。 | The portal you came through is {dir}, about {far} blocks. I saw you step out. Nice form.", "想回去嗎？{dir}邊 {far} 格，紫色的，有雞叫。 | Going home? {far} blocks {dir}. Purple, with chicken noises."]
+# 在終界：中間那座島  In the End: the island in the middle
+island: ["中間那座島在{dir}邊，{far} 格。柱子上本來有東西在發光。 | The middle island is {dir}, {far} blocks. Things used to glow on top of the pillars."]
 
 # 旅行商團正在附近趕路時（要 RandomCaravan 2.24.0 以上）。{name} 是他們要去的地方
 # When a caravan is on the road nearby, needs RandomCaravan 2.24.0 or newer. {name} is where it is heading

@@ -2,6 +2,7 @@ package me.qian2.encounters;
 
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
+import org.bukkit.World;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.EntityType;
@@ -34,7 +35,7 @@ final class Library {
     record Story(String id, String name, double weight, boolean absurd, boolean danger, String when, List<Pattern> biomes, List<Slot> slots, List<Scatter> scatters, List<Npc> npcs,
                  List<String> see, Map<String, List<String>> lines, String gift) {}
 
-    record Encounter(String id, String name, double weight, List<Pattern> biomes, List<Pattern> notIn, boolean ice, int radius, Map<String, Story> stories) {}
+    record Encounter(String id, String name, double weight, List<Pattern> biomes, List<Pattern> notIn, boolean ice, int radius, Map<String, Story> stories, World.Environment world) {}
 
     record Style(List<Pattern> biomes, Map<String, List<String>> blocks) {}
 
@@ -54,7 +55,7 @@ final class Library {
     Market market;
     final Map<String, List<Npc>> people = new HashMap<>();
     final Map<String, List<List<String>>> books = new HashMap<>();
-    final Set<Material> ground = new HashSet<>(), wild = new HashSet<>(), iceGround = new HashSet<>();
+    final Set<Material> ground = new HashSet<>(), wild = new HashSet<>(), iceGround = new HashSet<>(), netherGround = new HashSet<>(), netherWild = new HashSet<>(), endGround = new HashSet<>(), endWild = new HashSet<>();
     private final EncountersPlugin plugin;
 
     Library(EncountersPlugin plugin) { this.plugin = plugin; }
@@ -67,6 +68,12 @@ final class Library {
         materials(advanced.getStringList("wild-blocks"), wild);
         wild.addAll(ground);
         wild.addAll(iceGround);
+        materials(advanced.getStringList("nether-ground"), netherGround);
+        materials(advanced.getStringList("nether-wild-blocks"), netherWild);
+        netherWild.addAll(netherGround);
+        materials(advanced.getStringList("end-ground"), endGround);
+        materials(advanced.getStringList("end-wild-blocks"), endWild);
+        endWild.addAll(endGround);
         each(advanced, "styles", (id, c) -> {
             Map<String, List<String>> b = new HashMap<>();
             for (String k : c.getKeys(false)) if (!k.equals("biomes")) {
@@ -232,8 +239,21 @@ final class Library {
                     c.contains("scatter") ? scatters(c.getMapList("scatter")) : scatter, npcs, c.getStringList("see"), lines, c.getString("gift")));
         });
         return new Encounter(id, y.getString("name", id), Math.max(0, y.getDouble("weight", 10)), patterns(y.getStringList("biomes")), patterns(y.getStringList("not-in")), "ice".equals(y.getString("ground")),
-                Math.max(1, Math.min(8, y.getInt("radius", 5))), stories);
+                Math.max(1, Math.min(8, y.getInt("radius", 5))), stories, realm(y.getString("world", "overworld")));
     }
+
+    /** 奇遇檔的 world：overworld、nether、end。 */
+    static World.Environment realm(String s) {
+        return switch (s.trim().toLowerCase(Locale.ROOT)) {
+            case "nether" -> World.Environment.NETHER;
+            case "end" -> World.Environment.THE_END;
+            case "overworld" -> World.Environment.NORMAL;
+            default -> throw new IllegalArgumentException("world: " + s);
+        };
+    }
+
+    /** 自訂的世界當成主世界。 */
+    static World.Environment realm(World w) { return w.getEnvironment() == World.Environment.NETHER || w.getEnvironment() == World.Environment.THE_END ? w.getEnvironment() : World.Environment.NORMAL; }
 
     private List<String> known(String names) {
         List<String> out = new ArrayList<>();

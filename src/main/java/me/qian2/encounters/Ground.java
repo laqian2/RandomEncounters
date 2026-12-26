@@ -29,11 +29,19 @@ final class Ground {
     record Plan(Location center, Library.Encounter kind, Library.Story story, List<Placed> parts, List<Library.Npc> people, List<Location> npcs, double score) {}
 
     /** 一欄地面。y 是可以站的高度，ok 是可以擺東西。 */
-    private record Col(double y, boolean ok, boolean wild, boolean plant) {}
+    private record Col(double y, boolean ok, boolean wild, boolean plant, int room) {}
+
+    /** 人放的小東西：不算擋路，但也不能壓上去。 */
+    private static final Set<Material> LAID = laid();
+    /** 地獄從頭頂幾格往下找、最多往下幾格。 */
+    private static final int UP = 6, DOWN = 14, TALL = 6;
 
     private final EncountersPlugin plugin;
     private final World world;
-    private final boolean ice, asked;
+    private final boolean ice, asked, cave;
+    private final Set<Material> ground, wilds;
+    /** 地獄有天花板，所以從這個高度附近找地面。 */
+    private int level;
     /** 有地方是因為旁邊有人蓋東西才不能擺。 */
     boolean builds;
     private final Map<Long, Col> cols = new HashMap<>();
@@ -45,6 +53,11 @@ final class Ground {
         this.world = world;
         this.ice = ice;
         this.asked = asked;
+        Library lib = plugin.library;
+        World.Environment e = Library.realm(world);
+        cave = e == World.Environment.NETHER;
+        ground = cave ? lib.netherGround : e == World.Environment.THE_END ? lib.endGround : ice ? lib.iceGround : lib.ground;
+        wilds = cave ? lib.netherWild : e == World.Environment.THE_END ? lib.endWild : lib.wild;
     }
 
     private boolean loaded(int x, int z) {
@@ -59,23 +72,45 @@ final class Ground {
 
     private Col col(int x, int z) {
         return cols.computeIfAbsent(key(x, z), k -> {
-            if (!loaded(x, z)) return new Col(0, false, true, false);
-            Library lib = plugin.library;
-            Block top = world.getHighestBlockAt(x, z, HeightMap.MOTION_BLOCKING_NO_LEAVES);
+            if (!loaded(x, z)) return new Col(0, false, true, false, 0);
+            Block top = cave ? floor(x, z) : world.getHighestBlockAt(x, z, HeightMap.MOTION_BLOCKING_NO_LEAVES);
+            if (top == null) return new Col(0, false, true, false, 0);
             Material m = top.getType();
-            boolean wild = lib.wild.contains(m) || top.isLiquid() || Tag.LOGS.isTagged(m) || Tag.LEAVES.isTagged(m);
-            if (!(ice ? lib.iceGround : lib.ground).contains(m)) return new Col(top.getY() + 1, false, wild, false);
+            boolean wild = wilds.contains(m) || top.isLiquid() || Tag.LOGS.isTagged(m) || Tag.LEAVES.isTagged(m);
             Block a = top.getRelative(0, 1, 0);
+            Material on = a.getType();
+            if (LAID.contains(on)) return new Col(top.getY() + 1, false, asked && wild, false, 0);
+            if (!ground.contains(m) || on == Material.FIRE || on == Material.SOUL_FIRE) return new Col(top.getY() + 1, false, wild, false, 0);
             double y = top.getY() + 1;
             boolean plant = false;
-            if (a.getType() == Material.SNOW) y += ((Snow) a.getBlockData()).getLayers() / 8.0;
+            if (on == Material.SNOW) y += ((Snow) a.getBlockData()).getLayers() / 8.0;
             else if (!a.isEmpty()) plant = true;
             for (int i = 1; i <= 3; i++) {
                 Block b = top.getRelative(0, i, 0);
-                if (!b.isEmpty() && (!b.isPassable() || b.isLiquid())) return new Col(y, false, wild, plant);
+                if (!b.isEmpty() && (!b.isPassable() || b.isLiquid())) return new Col(y, false, wild, plant, 0);
             }
-            return new Col(y, true, wild, plant);
+            int room = 3;
+            if (cave) while (room < TALL && top.getRelative(0, room + 1, 0).isEmpty()) room++;
+            return new Col(y, true, wild, plant, room);
         });
+    }
+
+    /** 地獄：從附近的高度往下，找頭上空著的第一塊實心。沒有就是 null（懸崖或整片石頭）。 */
+    private Block floor(int x, int z) {
+        int hi = Math.min(level + UP, 122), low = Math.max(level - DOWN, world.getMinHeight() + 1);
+        boolean open = false;
+        for (int y = hi; y >= low; y--) {
+            Block b = world.getBlockAt(x, y, z);
+            if (b.isPassable() && !b.isLiquid()) open = true;
+            else if (open || y == hi - UP) return b;
+        }
+        return null;
+    }
+
+    private static Set<Material> laid() {
+        Set<Material> s = java.util.EnumSet.of(Material.REDSTONE_WIRE, Material.REPEATER, Material.COMPARATOR, Material.LEVER, Material.TORCH, Material.SOUL_TORCH, Material.REDSTONE_TORCH, Material.TRIPWIRE);
+        for (Tag<Material> t : List.of(Tag.RAILS, Tag.WOOL_CARPETS, Tag.PRESSURE_PLATES, Tag.BUTTONS, Tag.PORTALS)) s.addAll(t.getValues());
+        return s;
     }
 
     /** 附近有人蓋的東西，或有人長期待著，就不去。 */
@@ -94,7 +129,17 @@ final class Ground {
 
     /** 在 x z 擺看看；擺不下就回傳 null。 */
     Plan plan(int x, int z, Library.Encounter kind, Library.Story story, Random rng, Location viewer) {
+        if (cave) {
+            // 玩家的高度先找；每個地點的高度不同，之前看過的不能沿用
+            cols.clear();
+            level = viewer.getBlockY();
+        }
         Col mid = col(x, z);
+        if (cave && mid.ok && Math.abs(mid.y - level) > 2) {
+            level = (int) mid.y;
+            cols.clear();
+            mid = col(x, z);
+        }
         if (!mid.ok || !untouched(x, z, kind.radius())) return null;
         Location center = new Location(world, x + 0.5, mid.y, z + 0.5);
         if (plugin.keptOut(center) || !world.getNearbyEntities(center, 40, 24, 40, e -> e.getScoreboardTags().contains("random_caravan")).isEmpty()) return null;
@@ -208,7 +253,7 @@ final class Ground {
             Location at = local(center, yaw, sx * x + ox, z + oz);
             at.setYaw((float) (yaw + sx * turn));
             Set<Long> cells = new HashSet<>();
-            double y = flat(at, fx, fz, center.getY(), taken, cells, p.tall() > 3);
+            double y = flat(at, fx, fz, center.getY(), taken, cells, (int) Math.ceil(p.tall()));
             if (Double.isNaN(y)) continue;
             at.setY(y);
             taken.addAll(cells);
@@ -218,7 +263,7 @@ final class Ground {
     }
 
     /** 腳下每一格都一樣高、沒被別件佔走，回傳高度，不行就是 NaN。 */
-    private double flat(Location at, double fx, double fz, double near, Set<Long> taken, Set<Long> cells, boolean sky) {
+    private double flat(Location at, double fx, double fz, double near, Set<Long> taken, Set<Long> cells, int tall) {
         double y = Double.NaN;
         int nx = Math.max(1, (int) Math.ceil(fx * 2 / 0.45)), nz = Math.max(1, (int) Math.ceil(fz * 2 / 0.45));
         for (int i = 0; i <= nx; i++) for (int j = 0; j <= nz; j++) {
@@ -229,7 +274,9 @@ final class Ground {
             Col c = col(l.getBlockX(), l.getBlockZ());
             if (!c.ok || Math.abs(c.y - near) > 1.01) return Double.NaN;
             // 高的東西上面不能有樹葉
-            if (sky && world.getHighestBlockYAt(l.getBlockX(), l.getBlockZ(), HeightMap.MOTION_BLOCKING) + 1 > c.y + 0.01) return Double.NaN;
+            if (cave) {
+                if (tall > c.room) return Double.NaN;
+            } else if (tall > 3 && world.getHighestBlockYAt(l.getBlockX(), l.getBlockZ(), HeightMap.MOTION_BLOCKING) + 1 > c.y + 0.01) return Double.NaN;
             if (Double.isNaN(y)) y = c.y;
             // 積雪厚度差一點點沒關係，取低的，才不會浮起來
             else if (Math.abs(c.y - y) > 0.26) return Double.NaN;

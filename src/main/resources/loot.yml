@@ -94,6 +94,33 @@ loot:
   fish-big:
     rolls: 1
     items: [3-6 emerald *8, 1 golden_carrot *3, 2-4 experience_bottle *3]
+  # 地獄  The Nether
+  nether:
+    rolls: 2
+    items: [4-8 quartz *6, 3-6 glowstone_dust *5, 4-9 gold_nugget *5, 1-2 magma_cream *4, 2-4 nether_wart *4, 1 golden_carrot *3, 1-2 obsidian *3, '1 potion[potion_contents={potion:"minecraft:fire_resistance"}] *3', 1 fire_charge *2, 1 music_disc_pigstep *0.1]
+  fungus:
+    rolls: 1-2
+    items: [2-4 crimson_fungus *5, 2-4 warped_fungus *5, 1-3 shroomlight *2, 2-5 nether_wart *3, 3-6 twisting_vines *2]
+  hunt:
+    rolls: 1
+    items: [2-4 cooked_porkchop *6, 1-3 leather *4]
+  piglin:
+    rolls: 2
+    items: [3-8 gold_nugget *6, 1-3 gold_ingot *5, 2-6 string *3, 1 ender_pearl *2, 1-3 leather *3, 4-8 blackstone *2, 1 crying_obsidian *2, 1 golden_carrot *3]
+  # 終界  The End
+  end:
+    rolls: 2
+    items: [2-4 chorus_fruit *6, 1-2 ender_pearl *4, 2-4 firework_rocket *4, 1 phantom_membrane *3, 4-8 purpur_block *3, 1-2 end_rod *4, 3-6 experience_bottle *2]
+  chorus:
+    rolls: 1
+    items: [2-4 chorus_fruit *6, 1 chorus_flower *3, 2-4 popped_chorus_fruit *3]
+  tea:
+    rolls: 1
+    items: [1-2 chorus_fruit *5, 1 ender_pearl *4, 1 honey_bottle *2, 1 carved_pumpkin *2]
+  # 對著虛空釣到的  Caught in the void
+  void:
+    rolls: 1
+    items: [1 ender_pearl *4, 1-2 chorus_fruit *4, 1 string *3, 1 bone *3, 1 glass_bottle *3, '1 leather_boots[custom_name="還是熱的鞋 | A shoe, still warm"] *2', 1 name_tag *1, 1 music_disc_far *0.2, '1 paper[custom_name="別再釣了 | Please stop fishing",lore=["署名：下面 | Signed: down here"]] *2']
   # 離譜的貓老闆  The cat's idea of a reward
   cat:
     rolls: 1-2
@@ -199,6 +226,17 @@ books:
     - ["給下一個人 | To whoever comes next", "一個路過的人 | Someone passing by", "柴火留給你，水在桶子裡。\n\n半夜如果聽到有人敲帳篷，不要理他。 | The firewood is yours. Water is in the barrel.\n\nIf something knocks on the tent at night, ignore it.", "帳篷是布做的。\n\n敲不出聲音。 | The tent is made of cloth.\n\nYou cannot knock on cloth."]
     - ["食譜：石頭湯 | Recipe: stone soup", "山裡的廚師 | A mountain cook", "一顆好石頭。\n一鍋水。\n耐心。 | One good stone.\nOne pot of water.\nPatience.", "煮三小時後，把石頭拿出來，加牛肉、馬鈴薯和胡蘿蔔。\n\n石頭是裝飾。 | After three hours, take out the stone and add beef, potatoes and carrots.\n\nThe stone is for looks."]
     - ["羊駝觀察報告 | Llama field report", "生物學家 | A biologist", "早上：牠看著我。\n中午：牠看著我。\n晚上：牠吐我口水。 | Morning: it looks at me.\nNoon: it looks at me.\nEvening: it spits on me.", "結論：牠從早上就決定好了。 | Conclusion: it had decided by morning."]
+  nether:
+    - ["地獄日記 | Nether diary", "眉毛還在的人 | Still has eyebrows", "第一天\n\n很溫暖。 | Day 1\n\nWarm.", "第二天\n\n太溫暖了。 | Day 2\n\nToo warm.", "第三天\n\n我想念雨。我連雨聲都學會了：滴、滴、嘶。 | Day 3\n\nI miss rain. I can do the sound now: drip, drip, hiss."]
+    - ["床的說明 | About beds", "受害者 | A victim", "不要。 | Don't."]
+    - ["豬布林禮儀 | Piglin manners", "還活著的外交官 | A living diplomat", "一、穿金的。\n二、不要碰箱子。\n三、不要碰金子。\n四、不要碰牠們。 | 1. Wear gold.\n2. Do not touch chests.\n3. Do not touch gold.\n4. Do not touch them.", "五、如果已經碰了，跑。 | 5. If you already did, run."]
+    - ["回家的路 | The way home", "畫箭頭的人 | The one drawing arrows", "我沿路畫了箭頭，這樣就不會迷路。 | I drew arrows all the way, so I will not get lost.", "我忘了箭頭是指回去，還是指過去。 | I forgot whether they point back or on."]
+    - ["熾足獸觀察 | On striders", "乘客 | A passenger", "牠走在岩漿上，完全不怕。\n走到地面上，開始發抖。\n\n我們都有自己的岩漿。 | It walks on lava without fear.\nOn dry land it shivers.\n\nWe all have our own lava."]
+  end:
+    - ["終界日記 | End diary", "不知道第幾天的人 | Lost count", "今天是第……今天是今天。 | Today is day... Today is today.", "這裡很安靜。安靜到我聽得到自己在想「好安靜」。 | It is quiet here. So quiet I can hear myself think: how quiet."]
+    - ["不要看牠們 | Do not look", "一直看地板的人 | Eyes on the floor", "我學會看地板了。\n地板很好看，黃黃的。 | I have learned to watch the floor.\nIt is a nice floor. Yellowish.", "今天地板上有兩隻很長的腳。 | Today there were two very long feet on it."]
+    - ["島和島 | Island to island", "橋樑工人 | Bridge builder", "我用石頭鋪橋，鋪了八百格。 | I built a bridge of stone, eight hundred blocks.", "回頭一看，牠們一塊一塊搬走了。\n\n牠們還幫我分類。 | I looked back. They had carried it off, block by block.\n\nThey had even sorted it."]
+    - ["船 | The ship", "在下面看的人 | Looking up from below", "天上有一艘船，船頭有一顆龍的頭。\n\n我對它揮手。它沒有回。 | There is a ship in the sky with a dragon's head on the bow.\n\nI waved. It did not wave back."]
   letter:
     - ["帳單 | A bill", "地下帳單部 | Billing", "親愛的住戶：\n\n您的門已逾期未繳。請於收到此信前繳清。 | Dear resident,\n\nPayment for your door is overdue. Please pay before you receive this letter."]
     - ["鄰居來信 | From next door", "隔壁 | Next door", "嗨！我是你隔壁的門。\n\n你半夜開關太大聲了。 | Hi! I am the door next to yours.\n\nPlease close more quietly at night."]

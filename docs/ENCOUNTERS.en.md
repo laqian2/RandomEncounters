@@ -2,7 +2,7 @@
 
 [繁體中文](ENCOUNTERS.md) | **English**
 
-22 kinds and 147 stories. **Spoilers below.**
+26 kinds and 183 stories. **Spoilers below.**
 
 Marks: ★ absurd and rare, ⚔ dangerous and skipped on Peaceful, ◈ only in certain places, ⛺ needs RandomCaravan
 
@@ -248,6 +248,70 @@ The caravan's scout | `/encounter come peddler scout` | ⛺
 The returns desk | `/encounter come peddler returns` | ⛺
 The man who sells air | `/encounter come peddler air` | ★
 The llama went solo | `/encounter come peddler llama` | ★
+
+## Nether roads (Nether)
+
+An ice bar, a portal mender, blue fires, and people who remember your portal
+
+Name | Command | 
+--- | --- | ---
+Do not sleep here | `/encounter come nether camp` | 
+Signposts, even here | `/encounter come nether signs` | 
+The only ice bar in the Nether | `/encounter come nether icebar` | 
+The portal mender | `/encounter come nether portal` | 
+Fungus pickers | `/encounter come nether mushrooms` | ◈
+Keeper of the soul sand | `/encounter come nether graves` | ◈
+Strider stop | `/encounter come nether striders` | 
+Lost, day three | `/encounter come nether lost` | 
+The bone roadblock | `/encounter come nether ambush` | ⚔
+Magma hot spring | `/encounter come nether spa` | ★
+On holiday | `/encounter come nether beach` | ★
+The snowman's wish | `/encounter come nether snowman` | ★
+
+## Piglin business (Nether)
+
+Gold ingots only. The scary ones calm down if you hand over gold
+
+Name | Command | 
+--- | --- | ---
+The gold market | `/encounter come piglin market` | 
+Business on the ground | `/encounter come piglin swap` | 
+Back from the hunt | `/encounter come piglin hunters` | 
+Cards for gold | `/encounter come piglin cards` | 
+Piglin school run | `/encounter come piglin nursery` | 
+Toll road | `/encounter come piglin toll` | ⚔
+First Bank of Piglin | `/encounter come piglin bank` | ★
+Golden Boot Fashion Week | `/encounter come piglin fashion` | ★
+
+## Travellers in the End (End)
+
+Wing repairs, rockets, and signposts to End cities
+
+Name | Command | 
+--- | --- | ---
+A camp with no morning | `/encounter come end camp` | 
+The last signpost | `/encounter come end signs` | 
+Wing repairs | `/encounter come end wings` | 
+Chorus grower | `/encounter come end chorus` | 
+A boat in the sky | `/encounter come end boat` | 
+Counting the pillars | `/encounter come end watcher` | 
+Looking down | `/encounter come end lost` | 
+Fishing in the void | `/encounter come end voidfish` | ★
+End homes for sale | `/encounter come end estate` | ★
+
+## Ender affairs (End)
+
+Buy blocks from endermen with chorus fruit
+
+Name | Command | 
+--- | --- | ---
+The museum of blocks | `/encounter come ender museum` | 
+A garden from far away | `/encounter come ender garden` | 
+Lost property | `/encounter come ender finds` | 
+The tea where nobody looks | `/encounter come ender tea` | 
+The one who was looked at | `/encounter come ender scared` | 
+The umbrella shop | `/encounter come ender umbrellas` | ★
+One-block-at-a-time Removals | `/encounter come ender movers` | ★
 
 ## Half-buried
 
