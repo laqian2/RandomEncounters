@@ -7,6 +7,7 @@
 # npcs 的 at：x z 朝向 高度（可不寫）｜at for npcs: x z turn height (optional)
 # caged: true 關在籠子裡，do 寫 free 的地方打開後放出來｜caged ones are let out by a spot with free
 # see 是走近時看到的字，absurd: true 算離譜，danger: true 和平難度不會出現｜see is shown on approach, absurd uses the absurd chance, danger is skipped on Peaceful
+# hear 遠遠就聽得到：「聲音 音高 一次幾下 停幾秒」，那裡有人在才會響｜hear carries far: "sound pitch times rest-seconds", only while somebody is there
 
 name: "野外營地 | Wild camp"
 weight: 30
@@ -43,6 +44,7 @@ stories:
     see: ["有個人把地圖轉了一圈又一圈。 | Someone keeps turning a map around and around."]
   hunter:
     name: "獵人的營地 | Hunter's camp"
+    hear: ["minecraft:block.wood.hit 0.9~1.1 3~6 14~26"]
     weight: 11
     extra: ["woodpile @ 2.8 -0.4 -30 80%"]
     npcs:
@@ -57,6 +59,7 @@ stories:
     see: ["烤魚的味道飄得很遠。 | You could smell the fish from a long way off."]
   family:
     name: "一家人出遊 | Family trip"
+    hear: ["minecraft:entity.villager.celebrate 1.1~1.4 1~2 12~28", "minecraft:entity.villager.yes 1~1.3 2~3 14~30"]
     weight: 7
     extra: ["stool_table @ 2.7 -0.4 -20", "laundry @ -3 -0.3 30 70%"]
     npcs:

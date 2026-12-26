@@ -127,6 +127,33 @@ final class Ground {
         return lived <= 0 || world.getChunkAt(x >> 4, z >> 4).getInhabitedTime() <= lived;
     }
 
+    /**
+     * 這一點現在沒有任何人看得到：離得比 reach 遠（遊戲根本不會畫出來）、不在視線方向、或被擋住。
+     * 用在東西出現和收掉的時候，不能在人眼前憑空冒出來或不見。
+     */
+    static boolean hidden(Location at, double tall, double reach) {
+        for (Player p : at.getWorld().getPlayers()) {
+            if (p.getGameMode() == org.bukkit.GameMode.SPECTATOR) continue;
+            Location eye = p.getEyeLocation();
+            for (double up : new double[]{tall, 0.4}) {
+                Vector to = at.toVector().setY(at.getY() + up).subtract(eye.toVector());
+                double d = to.length();
+                if (d > reach) continue;
+                if (d < 4) return false;
+                if (eye.getDirection().dot(to) / d < 0.3) continue;
+                if (at.getWorld().rayTraceBlocks(eye, to, d - 1, org.bukkit.FluidCollisionMode.NEVER, true) == null) return false;
+            }
+        }
+        return true;
+    }
+
+    /** 整組擺下去，每一件都沒有人看得到。view 是設定檔的顯示距離。 */
+    static boolean hidden(Plan t, double view) {
+        for (Placed p : t.parts()) if (!hidden(p.at(), Math.max(0.6, Math.min(6, p.part().tall())), view * p.part().view() * 64 + 4)) return false;
+        for (Location l : t.npcs()) if (!hidden(l, 1.8, 52)) return false;
+        return true;
+    }
+
     /** 在 x z 擺看看；擺不下就回傳 null。 */
     Plan plan(int x, int z, Library.Encounter kind, Library.Story story, Random rng, Location viewer) {
         if (cave) {
@@ -219,8 +246,6 @@ final class Ground {
             score += want * 0.5;
         }
         for (Col c : cols.values()) if (c.plant) score += 0.004;
-        Vector to = center.toVector().subtract(viewer.toVector());
-        if (viewer.getDirection().dot(to.clone().normalize()) > 0.4 && world.rayTraceBlocks(viewer.clone().add(0, 1.6, 0), to.clone().add(new Vector(0, 0.2, 0)), to.length() - 2, org.bukkit.FluidCollisionMode.NEVER, true) == null) score += 3;
         return new Plan(center, kind, story, out, people, npcs, score);
     }
 

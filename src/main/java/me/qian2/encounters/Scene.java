@@ -5,6 +5,7 @@ import org.bukkit.Difficulty;
 import org.bukkit.GameMode;
 import org.bukkit.Location;
 import org.bukkit.Particle;
+import org.bukkit.SoundCategory;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.block.data.BlockData;
 import org.bukkit.entity.AbstractVillager;
@@ -180,7 +181,7 @@ final class Scene {
     }
 
     private void build(int n, Ground.Placed p, Map<String, String> style) {
-        float view = (float) (Math.max(0.2, Math.min(2, plugin.advanced().getDouble("view-range", 0.8))) * p.part().view());
+        float view = (float) (plugin.view() * p.part().view());
         if (p.part().watch()) watchers.add(new Watcher(n, p.at().clone()));
         if (p.part().arms() != null) signs.add(new Sign(n, p.at(), p.part().arms(), style));
         for (Parts.Piece q : p.part().pieces()) {
@@ -413,10 +414,11 @@ final class Scene {
             if (d < keep * keep) around = true;
             if (d < 32 * 32) near.add(p);
         }
+        if (around && !story.hear().isEmpty()) call();
         alone = around ? 0 : alone + 1;
         if (alone > plugin.advanced().getInt("leave.after-seconds", 120) * 2) return false;
         // 一直沒人發現，或待太久沒人理，也收掉
-        if (near.isEmpty() && age > plugin.advanced().getInt("leave.longest-minutes", 20) * 120) return false;
+        if (near.isEmpty() && age > plugin.advanced().getInt("leave.longest-minutes", 20) * 120 && (age % 4 == 0 && unseen() || age > plugin.advanced().getInt("leave.longest-minutes", 20) * 240)) return false;
         if (near.isEmpty()) return true;
         if (!spins.isEmpty()) {
             // 風雨越大轉得越快
@@ -452,6 +454,35 @@ final class Scene {
             Location look = l.getLocation().setDirection(best.getEyeLocation().toVector().subtract(l.getEyeLocation().toVector()));
             l.setRotation(look.getYaw(), look.getPitch());
         }
+        return true;
+    }
+
+    /** 遠遠就聽得到：打鐵、說笑。每個人聽到的大小照距離調，遠的小聲、近的也不吵。 */
+    private void call() {
+        if (angry || npcs.isEmpty()) return;
+        if (hits <= 0) {
+            if (age < heardAt) return;
+            tune = Library.pick(story.hear(), plugin.rng);
+            hits = plugin.rng.nextInt(tune.least(), Math.max(tune.least(), tune.most()) + 1);
+        }
+        for (Player p : center.getWorld().getPlayers()) {
+            double d = p.getLocation().distance(center);
+            if (d < 72 && !found.contains(p.getUniqueId()) && rounds.getOrDefault(p.getUniqueId(), 0) < 4) p.playSound(center, tune.sound(), SoundCategory.NEUTRAL, d > 20 ? (float) (d / 12) : 0.5f, (float) plugin.rng.nextDouble(tune.low(), tune.high() + 0.001));
+        }
+        if (--hits > 0) return;
+        // 每個人最多聽四輪，走到了就不響；一直重複會煩
+        for (Player p : center.getWorld().getPlayers()) if (p.getLocation().distanceSquared(center) < 72 * 72) rounds.merge(p.getUniqueId(), 1, Integer::sum);
+        heardAt = age + 2 * plugin.rng.nextInt(tune.from(), tune.to() + 1);
+    }
+
+    private final Map<UUID, Integer> rounds = new HashMap<>();
+    private Library.Heard tune;
+    private int hits, heardAt = 6;
+
+    /** 現在收掉不會有人看到。 */
+    private boolean unseen() {
+        double view = plugin.view();
+        for (Entity e : all) if (e.isValid() && (e instanceof LivingEntity || e instanceof Display) && !Ground.hidden(e.getLocation(), 1.6, view * 90)) return false;
         return true;
     }
 

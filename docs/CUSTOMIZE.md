@@ -84,7 +84,9 @@ stories:
 
 檔案開頭加 `world: nether` 或 `world: end`，就只在那個世界出現；不寫是主世界。攤子加 `money: gold_ingot` 就改收金錠。
 
-故事還能寫：`absurd: true`、`danger: true`、`when: night`、`biomes`、`gift`（獎品）、`plugin: RandomCaravan`（裝了那個插件才會出現）、`extra`（多擺的東西）。
+故事還能寫：`absurd: true`、`danger: true`、`when: night`、`biomes`、`gift`（獎品）、`plugin: RandomCaravan`（裝了那個插件才會出現）、`extra`（多擺的東西）、`hear`（遠遠就聽得到的聲音，讓人循著找過來）。
+
+`hear` 一行一種：`聲音 音高 一次幾下 停幾秒`，例如 `hear: ["minecraft:block.anvil.place 1.6~1.8 4~7 9~18"]`。那裡要有人在才會響，打起來就停。
 
 `lines` 底下的特別名字：
 

@@ -86,7 +86,9 @@ stories:
 
 Put `world: nether` or `world: end` at the top of the file to keep it in that world. Without it, the overworld. Stalls with `money: gold_ingot` take gold instead of emeralds.
 
-Stories also take `absurd: true`, `danger: true`, `when: night`, `biomes`, `gift` (a reward), `extra` (more parts) and `plugin: RandomCaravan` (only with that plugin).
+Stories also take `absurd: true`, `danger: true`, `when: night`, `biomes`, `gift` (a reward), `extra` (more parts), `plugin: RandomCaravan` (only with that plugin) and `hear` (sounds that carry far, so people can follow them).
+
+`hear` takes one kind per line: `sound pitch times rest-seconds`, for example `hear: ["minecraft:block.anvil.place 1.6~1.8 4~7 9~18"]`. It only plays while somebody is there, and stops in a fight.
 
 Special names under `lines`:
 

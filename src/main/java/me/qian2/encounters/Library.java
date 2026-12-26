@@ -33,7 +33,10 @@ final class Library {
     record Npc(EntityType type, double x, double z, double yaw, double up, String name, List<String> lines, List<String> trades, String hat, String hand, String job, double scale, boolean baby, boolean hostile, boolean gossip, boolean caged, String pool, double chance, List<Pattern> biomes, String shop) {}
 
     record Story(String id, String name, double weight, boolean absurd, boolean danger, String when, List<Pattern> biomes, List<Slot> slots, List<Scatter> scatters, List<Npc> npcs,
-                 List<String> see, Map<String, List<String>> lines, String gift) {}
+                 List<String> see, Map<String, List<String>> lines, String gift, List<Heard> hear) {}
+
+    /** 遠遠就聽得到的聲音：一次響 least~most 下，中間停 from~to 秒。 */
+    record Heard(String sound, double low, double high, int least, int most, int from, int to) {}
 
     record Encounter(String id, String name, double weight, List<Pattern> biomes, List<Pattern> notIn, boolean ice, int radius, Map<String, Story> stories, World.Environment world, Material icon) {}
 
@@ -221,6 +224,25 @@ final class Library {
         return false;
     }
 
+    private static final Pattern HEARD = Pattern.compile("([a-z0-9_.:]+)\\s+([0-9.]+)(?:[~-]([0-9.]+))?\\s+(\\d+)(?:[~-](\\d+))?\\s+(\\d+)(?:[~-](\\d+))?");
+
+    /** 「聲音 音高 幾下 停幾秒」，看不懂的那行略過。 */
+    private List<Heard> heard(String where, List<String> l) {
+        List<Heard> out = new ArrayList<>();
+        for (String s : l) {
+            java.util.regex.Matcher m = HEARD.matcher(s.trim());
+            if (!m.matches()) {
+                plugin.getLogger().warning(where + " hear 看不懂，略過｜not valid, skipped: " + s);
+                continue;
+            }
+            double low = Double.parseDouble(m.group(2));
+            int least = Integer.parseInt(m.group(4)), from = Math.max(2, Integer.parseInt(m.group(6)));
+            out.add(new Heard(m.group(1), low, m.group(3) == null ? low : Math.max(low, Double.parseDouble(m.group(3))), Math.max(1, least),
+                    Math.min(12, m.group(5) == null ? Math.max(1, least) : Math.max(1, Integer.parseInt(m.group(5)))), from, m.group(7) == null ? from : Math.max(from, Integer.parseInt(m.group(7)))));
+        }
+        return out;
+    }
+
     private Encounter encounter(String id, YamlConfiguration y) {
         List<Slot> base = slots(y.getStringList("layout"));
         List<Scatter> scatter = scatters(y.getMapList("scatter"));
@@ -236,7 +258,7 @@ final class Library {
             ConfigurationSection ls = c.getConfigurationSection("lines");
             if (ls != null) for (String q : ls.getKeys(false)) lines.put(q, ls.getStringList(q));
             stories.put(k, new Story(k, c.getString("name", k), Math.max(0, c.getDouble("weight", 10)), c.getBoolean("absurd"), c.getBoolean("danger"), c.getString("when", "any"), patterns(c.getStringList("biomes")), s,
-                    c.contains("scatter") ? scatters(c.getMapList("scatter")) : scatter, npcs, c.getStringList("see"), lines, c.getString("gift")));
+                    c.contains("scatter") ? scatters(c.getMapList("scatter")) : scatter, npcs, c.getStringList("see"), lines, c.getString("gift"), heard(id + "." + k, c.getStringList("hear"))));
         });
         return new Encounter(id, y.getString("name", id), Math.max(0, y.getDouble("weight", 10)), patterns(y.getStringList("biomes")), patterns(y.getStringList("not-in")), "ice".equals(y.getString("ground")),
                 Math.max(1, Math.min(8, y.getInt("radius", 5))), stories, realm(y.getString("world", "overworld")), Material.matchMaterial(y.getString("icon", "")));

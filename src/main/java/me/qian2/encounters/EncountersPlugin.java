@@ -327,6 +327,9 @@ public final class EncountersPlugin extends JavaPlugin {
         else Text.send(s, "come", Text.pick(x.kind.name()), Text.pick(x.story.name()), x.center.getBlockX(), x.center.getBlockY(), x.center.getBlockZ());
     }
 
+    /** 擺設的顯示距離倍數。 */
+    double view() { return Math.max(0.2, Math.min(2, advanced().getDouble("view-range", 0.8))); }
+
     /** 在玩家附近放一個。只放在擺得下的地方，找不到就是 null。 */
     Scene summon(Player p, String only, String which) {
         Ground.Plan plan = roam.find(p, 0, only, which, 9, 30);

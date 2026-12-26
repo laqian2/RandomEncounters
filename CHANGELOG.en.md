@@ -2,6 +2,13 @@
 
 [繁體中文](CHANGELOG.md) | **English**
 
+## 1.5.0
+
+- Encounters no longer pop up in front of you. They are only placed where nobody present can see them at that moment
+- Encounters left alone for too long also wait until nobody is looking before they go
+- Some can be heard from afar: the travelling smith hammering, laughter from the family trip and the tea house, the hunter chopping wood. Follow the sound to find them. Each player hears it four times at most, and it stops once you arrive
+- Stories can take `hear`, see `docs/CUSTOMIZE.en.md`
+
 ## 1.4.0
 
 - Encounters in the Nether and the End: 36 new stories, each only in its own world

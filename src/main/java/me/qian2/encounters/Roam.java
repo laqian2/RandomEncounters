@@ -96,9 +96,11 @@ final class Roam {
         Library.Story story = null;
         Ground.Plan best = null;
         Ground g = null;
-        int good = 0, tries = only == null ? 14 : 60;
-        for (int i = 0; i < tries && good < 3; i++) {
-            double a = only == null ? way + plugin.rng.nextDouble(-0.75, 0.75) : plugin.rng.nextDouble(Math.PI * 2), d = plugin.rng.nextDouble(near, far);
+        int good = 0, tries = only == null ? 24 : 60;
+        double view = plugin.view();
+        for (int i = 0; i < tries && good < (only == null ? 1 : 3); i++) {
+            // 前面大多看得到，所以也找兩側的；還沒轉頭看過的地方，走過去才會發現
+            double a = only == null ? way + (i % 2 == 0 ? plugin.rng.nextDouble(-0.75, 0.75) : (plugin.rng.nextBoolean() ? 1 : -1) * plugin.rng.nextDouble(0.75, 1.9)) : plugin.rng.nextDouble(Math.PI * 2), d = plugin.rng.nextDouble(near, far);
             int x = (int) Math.floor(me.getX() + Math.cos(a) * d), z = (int) Math.floor(me.getZ() + Math.sin(a) * d);
             if (!world.isChunkLoaded(x >> 4, z >> 4)) continue;
             // 抽一次就固定，不會因為某一種難擺就老是換成別種；走到一半都擺不下才重抽
@@ -109,10 +111,12 @@ final class Roam {
                 story = (Library.Story) c[1];
                 g = new Ground(plugin, world, kind.ice(), only != null);
             }
+            // 先看這一帶有沒有人看得到，省得白擺
+            if (only == null && !Ground.hidden(new Location(world, x + 0.5, world.getEnvironment() == World.Environment.NETHER ? me.getY() : world.getHighestBlockYAt(x, z) + 1, z + 0.5), 1.8, view * 64 + 4)) continue;
             Ground.Plan t = g.plan(x, z, kind, story, plugin.rng, me);
             if (t == null || only == null && !fits(kind, story, EncountersPlugin.biome(t.center()), world)) continue;
             // 不要突然冒在別人眼前
-            if (only == null && !Ground.clear(t.center(), 24)) continue;
+            if (only == null && (!Ground.clear(t.center(), 24) || !Ground.hidden(t, view))) continue;
             good++;
             if (best == null || t.score() < best.score()) best = t;
         }
