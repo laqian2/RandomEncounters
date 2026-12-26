@@ -1,7 +1,7 @@
 # 插件靠這個檔案知道有沒有新版｜The plugin reads this to find new versions
-version: '1.6.1'
+version: '1.6.2'
 needs: '26.3'
-sha256: fb7e803f3fdabac066d506bebfeb40811468347c8db95cbc4f45302c48b2edb1
+sha256: 58b07dc046764d6b7af55698a44c8038e16f9b942337dd6737992b227ce60878
 notes:
-  zh: ["每個世界只講自己的八卦，地獄和終界有自己的廢話了", "地獄的重生點會說成重生錨，不是床"]
-  en: ["People only talk about the world they are in. The Nether and the End have their own small talk", "A Nether respawn point is called an anchor, not a bed"]
+  zh: ["測試箱子的說明看得到了", "自訂說明補齊所有參數"]
+  en: ["Test chest descriptions show again", "The guide lists every option"]

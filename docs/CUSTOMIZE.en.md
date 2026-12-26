@@ -23,6 +23,8 @@ people:
 | `hat`, `hand`, `baby`, `scale` | Hat, held item, baby, size |
 | `biomes` | Only in these biomes. `.*` matches anything |
 
+Pools in `people.yml`: `people` for the overworld, `anglers`, `traders` for stalls, `pets`, `beasts` for monsters, `piglins` for the Nether and `endermen` for the End. You can add pools of your own.
+
 Texts are "Chinese | English". With no `|`, both languages use the same text.
 
 ## Stalls
@@ -41,6 +43,8 @@ shops:
     buys:
       - 6 honeycomb > 1 emerald x2   # what they pay emeralds for, one line each time
 ```
+
+Stalls with `fish: true` also buy the fish players hold. `fish-each` at the top sets how many sales each player gets, and the pay is under the names starting with `fish-` in `loot.yml`.
 
 `needs` is what they are short of. `item: 6 coal` means 6 coal equal one emerald. `near: fire` needs a fire close by, and there are `biomes` and `when: rain` too.
 
@@ -62,7 +66,22 @@ my_chair:
 - One line per piece: `block x y z | width height depth | turn X Y Z | extras`. Positions are the centre, y 0 is the ground, +z is the front
 - `$cloth`, `$trim`, `$post`, `$plank`, `$dark` and `$log` change with the biome
 - `item:apple` shows an item
+- The last field takes `glow` for full light, `spin` to turn in place, `mill` to turn around `axle`, `door` to open, `soup` to change colour and `take` to vanish once emptied
 - Kinds: `shelter` `fire` `pot` `seat` `work` `stash` `small` `landmark` `cart` `field` `fishing` `stall`, in the Nether `nshelter` `nfire` `nsmall`, in the End `eshelter` `esmall`
+
+| Option | Meaning | If left out |
+| --- | --- | --- |
+| `foot` | Half the ground it needs: x z, at most 6 | `0.5 0.5` |
+| `kinds` | Its kinds, one or more | Never drawn at random |
+| `pieces` | The pieces | Required |
+| `spots` | [Places to right-click](#places-to-right-click) | None |
+| `smoke` | Where smoke rises: x y z | None |
+| `sound` | A sound it keeps making up close | None |
+| `tall` | Room it needs above. Over 3 needs open sky | 3 |
+| `view` | How far it shows, compared to normal | 1 |
+| `watch` | `true` to turn while nobody looks | No |
+| `arms` | Heights of signpost arms, one number per arm | None |
+| `axle` | What a windmill turns around: x y z | None |
 
 Avoid chests, beds, signs, banners and heads. How they show up has not been tested.
 
@@ -84,6 +103,48 @@ stories:
     see: ["茶還是熱的。 | The tea is still hot."]
 ```
 
+At the top of the file:
+
+| Option | Meaning | If left out |
+| --- | --- | --- |
+| `name` | The name | File name |
+| `weight` | How common it is. `chance` in `config.yml` wins | 10 |
+| `radius` | How much room it takes, 1 to 8 | 5 |
+| `world` | `overworld` `nether` `end` | Overworld |
+| `biomes`, `not-in` | Only in, or never in, these biomes. `.*` matches anything | Anywhere |
+| `ground` | `ice` to stand on ice | Natural ground |
+| `tight` | `true` for ones meant for narrow places | No |
+| `layout` | What is always there | None |
+| `scatter` | Extras at random: `pick` how many, `parts` to pick from, `places` they can go `[x z turn]` | None |
+| `icon` | Item shown in the test chest | Picked for you |
+
+Each story under `stories`:
+
+| Option | Meaning | If left out |
+| --- | --- | --- |
+| `name`, `weight` | Name, and how common it is within this encounter | The id, 10 |
+| `layout`, `scatter` | Replace the ones at the top | Those at the top |
+| `extra` | More parts on top of `layout` | None |
+| `npcs` | People and animals, see below | None |
+| `see` | Text shown on approach | None |
+| `lines` | Lines for special moments, see below | None |
+| `gift` | Reward at the end, a name from `loot.yml` | None |
+| `hear` | Sounds that carry far | None |
+| `absurd`, `danger` | `true` for absurd ones, and dangerous ones (skipped on Peaceful) | No |
+| `when` | `day` or `night` | Any time |
+| `biomes` | Only in these biomes | Anywhere |
+| `plugin` | Only with this plugin installed | Always |
+
+`npcs` use the table for people, plus:
+
+| Option | Meaning |
+| --- | --- |
+| `at` | Where they stand: x z turn height, height optional |
+| `pool` | Draws somebody from a pool in `people.yml`, no `mob` needed |
+| `chance` | % chance they are there |
+| `hostile` | `true` to attack |
+| `caged` | `true` to start locked up until a spot with `free` lets them out |
+
 Put `world: nether` or `world: end` at the top of the file to keep it in that world. Without it, the overworld. Small Nether encounters can add `tight: true` to be picked when nothing bigger fits. Use `radius: 2` and small props. Stalls with `money: gold_ingot` take gold instead of emeralds.
 
 Stories also take `absurd: true`, `danger: true`, `when: night`, `biomes`, `gift` (a reward), `extra` (more parts), `plugin: RandomCaravan` (only with that plugin) and `hear` (sounds that carry far, so people can follow them).
@@ -100,20 +161,84 @@ Special names under `lines`:
 | `knock`, `open` | One line per knock, and what happens when the door opens |
 | `arms` | Your own words on a signpost, pointing anywhere |
 | `creep` | Scarecrows come closer while unseen |
+| `rest`, `offer` | After a rest, after an offering |
+| `wants` | An id under `offerings` in `loot.yml`, to fix what a shrine wants |
+| `asleep` | They are asleep and will not look at you |
+| `tiny` | Said when a house in a tiny village is used |
 
 ## Places to right-click
 
 Under `spots` in `parts.yml`, `do` can be:
 
-`say text`, `loot table`, `rest`, `cook`, `offer`, `need id`, `gossip`, `sky`, `whirl`, `chime`, `mend`, `feed`, `fish`, `dig table`, `cargo`, `free`, `knock`, `steal`, `book id`, `effect name seconds level`, `sound name`, `remove`, `anger`
+```yaml
+  spots:
+    - {at: "0 0 0 0.9 0.9", once: true, do: ["loot camp", "sound block.barrel.open", "remove"]}
+```
+
+`at` is x y z width height. `do` runs in order:
+
+| Write | What it does |
+| --- | --- |
+| `say text` | Says a line. Separate several with `//` to pick one |
+| `loot name` | Gives a reward from `loot.yml` |
+| `dig name` | The same after three digs, faster with a brush |
+| `rest` | Sit down and heal, once a minute |
+| `cook` | Add an ingredient. Three make a soup |
+| `offer` | Make an offering. The right one brings a blessing |
+| `need id` | Asks for something under `needs`, then gives the `gift` |
+| `gossip` | Tells what is really nearby |
+| `sky` | Time until dark, weather, moon |
+| `mend`, `feed` | Repairs the held item, feeds a mount, once each |
+| `fish` | Three tries at an ice hole |
+| `cargo` | Picks up goods. All of them give the `gift` |
+| `free` | Opens the cage |
+| `knock` | Knocks on the door |
+| `steal` | Steals something and upsets the monsters |
+| `book id` | Gives a book from `books` |
+| `effect name seconds level` | A potion effect |
+| `sound name` | Plays a sound |
+| `whirl`, `chime` | Speeds up a windmill, rings the chimes |
+| `remove` | The whole prop vanishes |
+| `anger` | Makes the monsters here attack |
 
 `sky` takes `sun` (time until dark, or the moon), `rain` (how long this weather lasts) or `change` (whether it is about to turn) to say just that, above the hotbar. On its own it says everything in chat. `whirl` speeds up a windmill for a moment and `chime` rings the wind chimes.
 
 Spots with `once: true` can be taken once. Add `remove` to `do` to make the whole prop vanish, or end lines under `pieces` with `take` to lose only what was inside, such as `"item:cod 0 1 0 | 0.5 0.5 0.5 | 0 0 0 | take"`.
 
+## Rewards, soups, offerings, books
+
+All in `loot.yml`:
+
+| Section | How to write it |
+| --- | --- |
+| `loot` | `rolls` is how many draws. Each line of `items` is `amount item *how common`, such as `2-4 bread *8` |
+| `soups` | `items` that make it, `effects` with seconds, `color` of the soup (a block), `say` after drinking |
+| `offerings` | What shrines want: `items`, `effects`, `say` |
+| `needs` | What somebody is short of: `name`, `items` |
+| `books` | Each is `[title, author, page one, page two...]` |
+
 ## Gossip and data packs
 
+In `rumors.yml`, `places` are structures and `lands` are biomes. `bed`, `grave`, `spawn`, `anchor`, `door` and `island` are your bed, where you died, world spawn, your respawn anchor, the portal you came through and the main End island. `other` is another encounter, and `caravan` and `caravan-camped` are caravans on the road. Add lines to any `say`, with `{dir}` for the direction, `{far}` for the distance and `{name}` for the name.
+
+Entries under `places` also take `y` for the rough height, `around` for how far the biome must reach, `triangular` for triangular spread, `share` for structures that share spots, and `spigot-seed` for the name of the seed in `spigot.yml`.
+
+
 The numbers in `rumors.yml` match `structure_set` in the vanilla data pack. If a data pack adds structures, copy their `spacing`, `separation`, `salt` and biomes here and signposts will point to them. Small talk is written per world: `nonsense`, `nonsense-nether` and `nonsense-end`. Book ids in `loot.yml` can also end in `-nether` or `-end` for a version used only there.
+
+## Other settings
+
+`advanced.yml`, with every setting explained in the file:
+
+| Setting | Meaning |
+| --- | --- |
+| `max-pieces`, `view-range` | Most pieces in one encounter, how far it shows. Smaller is cheaper |
+| `place` | How far away they appear, how far apart, how far from builds, when a place counts as lived in |
+| `leave` | How far and how long before they go |
+| `ground` and those ending in `-ground` or `wild-blocks` | Ground to stand on, and blocks that do not count as builds |
+| `styles` | Cloth and wood for each biome |
+| `rumors.farthest` | How far away gossip reaches |
+| `messages` | Every text |
 
 ## Other plugins
 

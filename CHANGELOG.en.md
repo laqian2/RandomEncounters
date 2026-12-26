@@ -2,6 +2,12 @@
 
 [繁體中文](CHANGELOG.md) | **English**
 
+## 1.6.2
+
+- Fixed: every description in the test chest was hidden
+- The customizing guide now lists every option for encounters, stories, people, props and what right-clicking does
+- The marks in the encounter list (absurd, dangerous, certain places) did not show and now do
+
 ## 1.6.1
 
 - People and signs only talk about the world they are in. With no news to share, signs and card tables in the Nether and the End used to bring up meadows, llamas and villagers. Both now have 8 lines of their own

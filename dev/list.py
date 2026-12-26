@@ -11,8 +11,8 @@ for i, (file, head, link) in enumerate((('ENCOUNTERS.md', '# 奇遇總表', '**�
     if i == 0: L[-2] = '標記：★ 離譜的，很少見　⚔ 有危險，和平難度不會出現　◈ 只在某些地方才有　⛺ 要裝 RandomCaravan'
     for k, e in E.items():
         w = {'nether': ('（地獄）', ' (Nether)'), 'end': ('（終界）', ' (End)')}.get(e.get('world'), ('', ''))[i]
-        L += [f'## {p(e["name"], i)}{w}', '', W[k][i], '', ('名字' if i == 0 else 'Name')+' | '+('指令' if i == 0 else 'Command')+' | ', '--- | --- | ---']
-        for q, s in e['stories'].items(): L.append(f'{p(s["name"], i)} | `/encounter come {k} {q}` | '+' '.join(m for m, b in (('★', s.get('absurd')), ('⛺', s.get('plugin')), ('⚔', s.get('danger')), ('◈', s.get('biomes'))) if b))
+        L += [f'## {p(e["name"], i)}{w}', '', W[k][i], '', ('名字' if i == 0 else 'Name')+' | '+('指令' if i == 0 else 'Command')+' | '+('標記' if i == 0 else 'Marks'), '--- | --- | ---']
+        for q, s in e['stories'].items(): L.append(f'{p(s["name"], i)} | `/encounter come {k} {q}` | '+(' '.join(m for m, b in (('★', s.get('absurd')), ('⛺', s.get('plugin')), ('⚔', s.get('danger')), ('◈', s.get('biomes'))) if b) or '-'))
         L.append('')
     open(R+'docs/'+file, 'w').write('\n'.join(L))
 print(len(E), n)

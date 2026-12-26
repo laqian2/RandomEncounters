@@ -23,6 +23,8 @@ people:
 | `hat`、`hand`、`baby`、`scale` | 帽子、手上的東西、幼年、大小 |
 | `biomes` | 只在這些生態域出現，`.*` 代表任何字 |
 
+`people.yml` 的池子：`people` 主世界的人、`anglers` 釣魚的、`traders` 擺攤的、`pets` 動物、`beasts` 怪物、`piglins` 地獄、`endermen` 終界。也可以自己取一個新的池子。
+
 ## 小攤子
 
 `market.yml` 分兩塊。`shops` 是賣什麼：
@@ -39,6 +41,8 @@ shops:
     buys:
       - 6 honeycomb > 1 emerald x2   # 用綠寶石收的，每次抽一行
 ```
+
+`fish: true` 的攤子還會收玩家手上的魚，每人最多賣幾次看最上面的 `fish-each`，給什麼寫在 `loot.yml` 的 `fish-` 開頭那幾項。
 
 `needs` 是缺什麼，`item: 6 coal` 代表 6 個煤炭抵一顆綠寶石。`near: fire` 是旁邊有火堆才會缺，還有 `biomes` 和 `when: rain`。
 
@@ -60,7 +64,22 @@ my_chair:
 - 一行是一塊：`方塊 x y z | 寬 高 深 | 轉 X Y Z | 特別的`。位置是中心，y 0 是地面，+z 是正面
 - `$cloth`、`$trim`、`$post`、`$plank`、`$dark`、`$log` 會照生態域換材料
 - `item:apple` 可以放物品
+- 最後一欄可以寫 `glow` 發亮、`spin` 原地轉、`mill` 繞著 `axle` 轉、`door` 會打開、`soup` 會換顏色、`take` 被拿走就不見
 - 分類有：`shelter` `fire` `pot` `seat` `work` `stash` `small` `landmark` `cart` `field` `fishing` `stall`，地獄的 `nshelter` `nfire` `nsmall`，終界的 `eshelter` `esmall`
+
+| 參數 | 意思 | 沒寫的話 |
+| --- | --- | --- |
+| `foot` | 佔地的一半：左右 前後，最大 6 | `0.5 0.5` |
+| `kinds` | 分類，可以寫好幾個 | 不會被隨機抽到 |
+| `pieces` | 每一塊 | 一定要寫 |
+| `spots` | [可以右鍵的地方](#可以右鍵的地方) | 無 |
+| `smoke` | 冒煙的位置：x y z | 無 |
+| `sound` | 靠近時一直有的聲音 | 無 |
+| `tall` | 上面要多高的空間，超過 3 就要露天 | 3 |
+| `view` | 多遠看得到，是一般的幾倍 | 1 |
+| `watch` | `true` 會趁人沒看時轉過來 | 否 |
+| `arms` | 路標指標的高度，幾個數字就有幾支 | 無 |
+| `axle` | 風車的轉軸：x y z | 無 |
 
 不要用箱子、床、告示牌、旗幟、頭顱這類特殊方塊，沒有測過它們顯示出來的樣子。
 
@@ -82,6 +101,48 @@ stories:
     see: ["茶還是熱的。 | The tea is still hot."]
 ```
 
+檔案開頭可以寫：
+
+| 參數 | 意思 | 沒寫的話 |
+| --- | --- | --- |
+| `name` | 名字 | 檔名 |
+| `weight` | 比重，`config.yml` 的 `chance` 有寫就照那邊 | 10 |
+| `radius` | 佔多大，1～8 | 5 |
+| `world` | `overworld` `nether` `end` | 主世界 |
+| `biomes`、`not-in` | 只在、不在哪些生態域，`.*` 代表任何字 | 都可以 |
+| `ground` | 寫 `ice` 就擺在冰上 | 天然地面 |
+| `tight` | `true` 是窄的地方專用 | 否 |
+| `layout` | 固定要擺的 | 無 |
+| `scatter` | 隨機撒的：`pick` 挑幾件、`parts` 從哪些挑、`places` 可以放的位置 `[x z 朝向]` | 無 |
+| `icon` | 測試箱子裡的圖示，寫物品代號 | 自動挑 |
+
+`stories` 底下每個故事可以寫：
+
+| 參數 | 意思 | 沒寫的話 |
+| --- | --- | --- |
+| `name`、`weight` | 名字、在這種奇遇裡的比重 | 代號、10 |
+| `layout`、`scatter` | 換掉檔案開頭的 | 用開頭的 |
+| `extra` | 在 `layout` 之外多擺的 | 無 |
+| `npcs` | 裡面的人和動物，見下面 | 無 |
+| `see` | 走近時看到的字 | 無 |
+| `lines` | 特別時候說的話，見下面 | 無 |
+| `gift` | 完成後的獎品，`loot.yml` 裡的名字 | 無 |
+| `hear` | 遠遠就聽得到的聲音 | 無 |
+| `absurd`、`danger` | `true` 算離譜的、有危險（和平難度不出現） | 否 |
+| `when` | `day`、`night` | 都可以 |
+| `biomes` | 只在這些生態域 | 都可以 |
+| `plugin` | 裝了這個插件才會出現 | 都可以 |
+
+`npcs` 用人物那張表的寫法，另外可以加：
+
+| 參數 | 意思 |
+| --- | --- |
+| `at` | 站在哪：x z 朝向 高度，高度可以不寫 |
+| `pool` | 從 `people.yml` 的池子隨機抽一位，不用寫 `mob` |
+| `chance` | 有百分之幾會來 |
+| `hostile` | `true` 會攻擊 |
+| `caged` | `true` 關在籠子裡，有 `free` 的地方打開後放出來 |
+
 檔案開頭加 `world: nether` 或 `world: end`，就只在那個世界出現；不寫是主世界。地獄的小奇遇可以再寫 `tight: true`，地方太小、別種都擺不下時就抽它，`radius` 用 2、擺設用小件的。攤子加 `money: gold_ingot` 就改收金錠。
 
 故事還能寫：`absurd: true`、`danger: true`、`when: night`、`biomes`、`gift`（獎品）、`plugin: RandomCaravan`（裝了那個插件才會出現）、`extra`（多擺的東西）、`hear`（遠遠就聽得到的聲音，讓人循著找過來）。
@@ -98,20 +159,84 @@ stories:
 | `knock`、`open` | 敲門說的每一句、開門時做的事 |
 | `arms` | 路標自己寫字，方向會亂指 |
 | `creep` | 稻草人會趁你沒看時靠近 |
+| `rest`、`offer` | 休息時、供奉後說的話 |
+| `wants` | 寫 `loot.yml` 的 `offerings` 代號，指定神龕只想要哪一種 |
+| `asleep` | 睡著的，不會轉頭看你 |
+| `tiny` | 按小村莊的房子時說的 |
 
 ## 可以右鍵的地方
 
 `parts.yml` 的 `spots` 裡，`do` 可以寫：
 
-`say 文字`、`loot 獎品`、`rest`、`cook`、`offer`、`need 代號`、`gossip`、`sky`、`whirl`、`chime`、`mend`、`feed`、`fish`、`dig 獎品`、`cargo`、`free`、`knock`、`steal`、`book 代號`、`effect 效果 秒數 等級`、`sound 聲音`、`remove`、`anger`
+```yaml
+  spots:
+    - {at: "0 0 0 0.9 0.9", once: true, do: ["loot camp", "sound block.barrel.open", "remove"]}
+```
+
+`at` 是 x y z 寬 高，`do` 照順序做：
+
+| 寫法 | 做什麼 |
+| --- | --- |
+| `say 文字` | 說一句，用 `//` 隔開就隨機挑 |
+| `loot 名字` | 給 `loot.yml` 的獎品 |
+| `dig 名字` | 挖三下才給，拿刷子比較快 |
+| `rest` | 坐下休息回血，每分鐘一次 |
+| `cook` | 放食材煮湯，三樣煮好 |
+| `offer` | 供奉，供對東西有祝福 |
+| `need 代號` | 要交 `needs` 裡的東西，交了給 `gift` |
+| `gossip` | 講附近真的有什麼 |
+| `sky` | 多久天黑、天氣、月亮 |
+| `mend`、`feed` | 修手上的東西、餵坐騎，每人一次 |
+| `fish` | 對冰洞釣三次 |
+| `cargo` | 撿貨，全部撿齊給 `gift` |
+| `free` | 打開籠子 |
+| `knock` | 敲門 |
+| `steal` | 偷東西，附近的怪會生氣 |
+| `book 代號` | 給一本 `books` 裡的書 |
+| `effect 效果 秒數 等級` | 藥水效果 |
+| `sound 聲音` | 播一個聲音 |
+| `whirl`、`chime` | 風車轉快、風鈴響 |
+| `remove` | 整件擺設消失 |
+| `anger` | 讓裡面的怪生氣 |
 
 `sky` 後面可以加 `sun`（多久天黑、月亮）、`rain`（天氣還有多久）或 `change`（快不快要變天），只講那一樣，寫在畫面下方。什麼都不加就全部講在聊天欄。`whirl` 讓風車轉快一下，`chime` 讓風鈴響。
 
 寫了 `once: true` 的只能拿一次。拿完想整件消失就在 `do` 加 `remove`；只想讓裡面的東西不見，就在 `pieces` 那幾行最後寫 `take`，例如 `"item:cod 0 1 0 | 0.5 0.5 0.5 | 0 0 0 | take"`。
 
+## 獎品、湯、供品、書
+
+都在 `loot.yml`：
+
+| 哪一段 | 怎麼寫 |
+| --- | --- |
+| `loot` | `rolls` 抽幾次，`items` 每行 `數量 物品 *多常見`，例如 `2-4 bread *8` |
+| `soups` | `items` 哪些食材、`effects` 效果和秒數、`color` 湯的顏色（方塊）、`say` 喝了說什麼 |
+| `offerings` | 神龕想要的：`items`、`effects`、`say` |
+| `needs` | 有人缺的：`name`、`items` |
+| `books` | 每一篇是 `[書名, 作者, 第一頁, 第二頁……]` |
+
 ## 八卦和資料包
 
+`rumors.yml` 裡：`places` 是結構，`lands` 是生態域，`bed`、`grave`、`spawn`、`anchor`、`door`、`island` 是你的床、死掉的地方、出生點、重生錨、進來的傳送門、終界主島，`other` 是別的奇遇，`caravan`、`caravan-camped` 是趕路的商隊。每一段的 `say` 都可以加句子，`{dir}` 是方向、`{far}` 是幾格、`{name}` 是名字。
+
+`places` 還可以寫 `y` 大概多高、`around` 四周幾格內也要是同樣的生態域、`triangular` 用三角分布、`share` 和別的結構共用位置、`spigot-seed` 是 `spigot.yml` 裡種子的名字。
+
+
 `rumors.yml` 的數字和原版資料包的 `structure_set` 一樣。資料包加了新結構的話，把它的 `spacing`、`separation`、`salt` 和生態域抄進來，路標就會指得到。沒消息時的廢話分世界寫：`nonsense` 主世界、`nonsense-nether` 地獄、`nonsense-end` 終界。`loot.yml` 的書也可以加 `-nether`、`-end` 寫成那個世界專用的。
+
+## 其他設定
+
+`advanced.yml`，每一項的說明都寫在檔案裡：
+
+| 設定 | 意思 |
+| --- | --- |
+| `max-pieces`、`view-range` | 一個奇遇最多幾塊、多遠看得到。調小比較省 |
+| `place` | 出現在幾格外、兩個隔多遠、離建築多遠、待多久算有人住 |
+| `leave` | 走多遠、過多久收掉 |
+| `ground` 開頭和 `-ground`、`wild-blocks` 結尾的 | 可以擺的地面、不算有人蓋的方塊 |
+| `styles` | 每種生態域的布料和木頭 |
+| `rumors.farthest` | 八卦最遠講到幾格外 |
+| `messages` | 全部文字 |
 
 ## 其他插件
 
