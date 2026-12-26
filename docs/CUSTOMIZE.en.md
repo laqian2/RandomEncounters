@@ -117,6 +117,7 @@ At the top of the file:
 | `layout` | What is always there | None |
 | `scatter` | Extras at random: `pick` how many, `parts` to pick from, `places` they can go `[x z turn]` | None |
 | `icon` | Item shown in the test chest | Picked for you |
+| `enabled` | `false` turns it off | `true` |
 
 Each story under `stories`:
 
@@ -134,6 +135,7 @@ Each story under `stories`:
 | `when` | `day` or `night` | Any time |
 | `biomes` | Only in these biomes | Anywhere |
 | `plugin` | Only with this plugin installed | Always |
+| `enabled` | `false` turns it off | `true` |
 
 `npcs` use the table for people, plus:
 

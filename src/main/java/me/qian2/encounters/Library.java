@@ -1,5 +1,6 @@
 package me.qian2.encounters;
 
+import me.qian2.shared.Text;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.World;
@@ -137,6 +138,7 @@ final class Library {
             try {
                 YamlConfiguration y = new YamlConfiguration();
                 y.load(f);
+                if (!y.getBoolean("enabled", true)) continue;
                 Encounter e = encounter(id, y);
                 if (!e.stories.isEmpty()) encounters.put(id, e);
             } catch (Exception e) {
@@ -249,6 +251,7 @@ final class Library {
         Map<String, Story> stories = new LinkedHashMap<>();
         each(y, "stories", (k, c) -> {
             // 要搭配別的插件才說得通的故事，沒裝就當作沒有
+            if (!c.getBoolean("enabled", true)) return;
             if (c.contains("plugin") && !Friends.here(c.getString("plugin"))) return;
             List<Slot> s = new ArrayList<>(c.contains("layout") ? slots(c.getStringList("layout")) : base);
             s.addAll(slots(c.getStringList("extra")));

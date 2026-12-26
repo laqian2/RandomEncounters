@@ -2,6 +2,11 @@
 
 [繁體中文](CHANGELOG.md) | **English**
 
+## 1.7.0
+
+- Encounters and stories can be turned off with `enabled: false`
+- The parts all four Random plugins share now come from one copy, so a fix reaches every one of them
+
 ## 1.6.2
 
 - Fixed: every description in the test chest was hidden

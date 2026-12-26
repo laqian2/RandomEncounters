@@ -1,7 +1,7 @@
 # 插件靠這個檔案知道有沒有新版｜The plugin reads this to find new versions
-version: '1.6.2'
+version: '1.7.0'
 needs: '26.3'
-sha256: 58b07dc046764d6b7af55698a44c8038e16f9b942337dd6737992b227ce60878
+sha256: 8dc29a2bb5df5b6274d2e73bf891cd3bcb89b7ddafc2852d63214b63b8ad18c3
 notes:
-  zh: ["測試箱子的說明看得到了", "自訂說明補齊所有參數"]
-  en: ["Test chest descriptions show again", "The guide lists every option"]
+  zh: ["不想要的奇遇或故事可以寫 enabled: false"]
+  en: ["Turn an encounter or a story off with enabled: false"]

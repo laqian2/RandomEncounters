@@ -1,5 +1,6 @@
 package me.qian2.encounters;
 
+import me.qian2.shared.Text;
 import org.bukkit.Bukkit;
 import org.bukkit.Difficulty;
 import org.bukkit.GameMode;

@@ -115,6 +115,7 @@ stories:
 | `layout` | 固定要擺的 | 無 |
 | `scatter` | 隨機撒的：`pick` 挑幾件、`parts` 從哪些挑、`places` 可以放的位置 `[x z 朝向]` | 無 |
 | `icon` | 測試箱子裡的圖示，寫物品代號 | 自動挑 |
+| `enabled` | `false` 就不會出現 | `true` |
 
 `stories` 底下每個故事可以寫：
 
@@ -132,6 +133,7 @@ stories:
 | `when` | `day`、`night` | 都可以 |
 | `biomes` | 只在這些生態域 | 都可以 |
 | `plugin` | 裝了這個插件才會出現 | 都可以 |
+| `enabled` | `false` 就不會出現 | `true` |
 
 `npcs` 用人物那張表的寫法，另外可以加：
 

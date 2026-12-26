@@ -1,5 +1,6 @@
 package me.qian2.encounters;
 
+import me.qian2.shared.Text;
 import net.md_5.bungee.api.ChatMessageType;
 import net.md_5.bungee.api.chat.TextComponent;
 import org.bukkit.Location;

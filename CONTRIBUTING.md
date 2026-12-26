@@ -22,6 +22,7 @@ mvn package
 | --- | --- |
 | `src/main/java/me/qian2/encounters/` | 程式 |
 | `src/main/java/me/qian2/encounters/api/` | 給其他插件用的 |
+| `src/main/java/me/qian2/shared/` | 四個 Random 插件共用的，正本在 [RandomEvents](https://github.com/laqian2/RandomEvents)，這裡不要改，跑 `bash .github/shared.sh` 拿最新的 |
 | `src/main/resources/` | 預設的設定檔 |
 | `dev/parts.py` | 產生 `parts.yml`，改造型請改這裡 |
 | `dev/render.py` | 把積木畫成色塊圖 |

@@ -1,5 +1,9 @@
 package me.qian2.encounters;
 
+import me.qian2.shared.AutoUpdate;
+import me.qian2.shared.Chest;
+import me.qian2.shared.Text;
+import me.qian2.shared.Updates;
 import me.qian2.encounters.api.EncounterStartEvent;
 import net.md_5.bungee.api.chat.ClickEvent;
 import net.md_5.bungee.api.chat.TextComponent;
@@ -47,7 +51,7 @@ public final class EncountersPlugin extends JavaPlugin {
     @Override
     public void onEnable() {
         updates = new Updates(this);
-        auto = new AutoUpdate(this);
+        auto = new AutoUpdate(this, getFile(), this::getConfig, "encounter.admin", (to, k, a) -> Text.say(k, a));
         read();
         finds = new Finds(this);
         roam = new Roam(this);
@@ -108,8 +112,6 @@ public final class EncountersPlugin extends JavaPlugin {
     YamlConfiguration advanced() { return advanced; }
 
     org.bukkit.configuration.file.FileConfiguration settings() { return getConfig(); }
-
-    File file() { return getFile(); }
 
     int total() {
         int n = 0;

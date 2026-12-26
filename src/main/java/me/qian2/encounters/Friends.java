@@ -32,7 +32,7 @@ final class Friends {
         Plugin p = Bukkit.getPluginManager().getPlugin(CARAVAN);
         if (p == null || !p.isEnabled()) return null;
         try {
-            Method m = Class.forName("me.danny.caravan.api.CaravanApi", true, p.getClass().getClassLoader()).getMethod(method, types);
+            Method m = Class.forName(p.getClass().getPackageName() + ".api.CaravanApi", true, p.getClass().getClassLoader()).getMethod(method, types);
             return m.invoke(null, args);
         } catch (ReflectiveOperationException | RuntimeException | LinkageError e) {
             return null;
