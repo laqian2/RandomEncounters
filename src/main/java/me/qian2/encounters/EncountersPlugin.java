@@ -245,9 +245,23 @@ public final class EncountersPlugin extends JavaPlugin {
             default -> {
                 for (String k : EVERYONE) help(s, k);
                 if (admin) for (String k : ADMIN) help(s, k);
+                page(s);
             }
         }
         return true;
+    }
+
+    private static final String PAGE = "https://github.com/laqian2/RandomEncounters";
+
+    /** 最後一行：點了打開 GitHub 頁面。後台不能點，直接印網址。 */
+    private static void page(CommandSender s) {
+        if (!(s instanceof Player p)) {
+            s.sendMessage(PAGE);
+            return;
+        }
+        TextComponent t = new TextComponent(TextComponent.fromLegacyText("§b§nGitHub§r §7" + Text.say("help-github")));
+        t.setClickEvent(new ClickEvent(ClickEvent.Action.OPEN_URL, PAGE));
+        p.spigot().sendMessage(t);
     }
 
     private void help(CommandSender s, String k) {

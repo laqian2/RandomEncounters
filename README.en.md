@@ -8,7 +8,7 @@ A Minecraft server plugin for Paper and Spigot 26.3
 
 Author: qian2
 
-![Encounters](docs/encounters.png)
+![Artwork, not a screenshot](docs/cover.png)
 
 Walk through the wild and you come across a tent, a signpost, a pot of soup with nobody watching it. Have a look, have a chat, take a little something. It vanishes after you leave.
 
@@ -22,6 +22,8 @@ Everything is made with vanilla mechanics, so players install nothing. **It neve
 - Free mix: shelters, fires, workbenches, small props, landmarks and people are drawn separately and put together on the spot
 - Cloth and wood follow the biome: orange tents in the desert, snow-covered ones in the cold
 - Recent ones show up less, ones you have not seen show up more
+
+![Encounters](docs/encounters.png)
 
 ![Free mix](docs/mix.png)
 

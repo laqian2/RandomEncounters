@@ -1,7 +1,7 @@
 # 插件靠這個檔案知道有沒有新版｜The plugin reads this to find new versions
-version: '1.1.1'
+version: '1.1.2'
 needs: '26.3'
-sha256: 810e3e196e7e8a208240f690e2744ac4b5cd09cc5a76fbeb53e62254f8e1a2f5
+sha256: 3ebfa5f107b4b9d2804a3cc0261fa2aa3a12830edfaa9e2528fabb205ef498d9
 notes:
-  zh: [拿過的擺設看得出來：小東西消失，大東西只剩空的, 日晷、雨量筒、風向雞各講各的，不再洗聊天欄]
-  en: ["You can tell what has been taken: small props vanish, large ones are left empty", "Sundials, rain gauges and weathercocks each say their own thing, no longer in chat"]
+  zh: ["/encounter help 最下面可以點開 GitHub 頁面"]
+  en: ["/encounter help now has a link to the GitHub page"]

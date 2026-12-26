@@ -2,6 +2,10 @@
 
 [繁體中文](CHANGELOG.md) | **English**
 
+## 1.1.2
+
+- `/encounter help` now ends with a GitHub line. Click it to open this page
+
 ## 1.1.1
 
 - You can now tell what has been taken: backpacks, supplies, woodpiles, diaries, vegetable crates and herb racks vanish, while fish racks, fields, mine carts, mailboxes, boats, statues and picnic blankets only lose what was in them

@@ -206,6 +206,7 @@ messages:
   reloaded: "已重新讀取：%s 種奇遇、%s 個故事 | Reloaded: %s encounters, %s stories"
   no-permission: "你沒有權限 | You do not have permission"
   players-only: "要在遊戲裡用 | Use this in game"
+  help-github: "說明、更新內容、回報問題（點一下打開） | Guide, changes and bug reports (click to open)"
   help-help: "看說明 | This help"
   help-list: "看自己遇過哪些 | See what you have found"
   help-come: "在附近放一個，例如 come camp empty | Place one nearby, such as come camp empty"
