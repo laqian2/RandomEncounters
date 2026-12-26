@@ -34,7 +34,8 @@ final class Rumors {
     private final EncountersPlugin plugin;
     private final List<Place> places = new ArrayList<>();
     private final List<Land> lands = new ArrayList<>();
-    private List<String> nonsense = List.of(), bed = List.of(), grave = List.of(), spawn = List.of(), other = List.of(), caravan = List.of(), camped = List.of(), door = List.of(), island = List.of();
+    private final java.util.Map<World.Environment, List<String>> nonsense = new java.util.EnumMap<>(World.Environment.class);
+    private List<String> anchor = List.of(), bed = List.of(), grave = List.of(), spawn = List.of(), other = List.of(), caravan = List.of(), camped = List.of(), door = List.of(), island = List.of();
 
     Rumors(EncountersPlugin plugin, YamlConfiguration y) {
         this.plugin = plugin;
@@ -44,7 +45,10 @@ final class Rumors {
             places.add(new Place(c.getString("name", id), spacing, separation, c.getInt("salt"), c.getString("spigot-seed"), c.getBoolean("triangular"), c.getInt("y", 72), Math.max(0, Math.min(128, c.getInt("around", 20))), biomes(c), c.getStringList("say"), Library.realm(c.getString("world", "overworld")), share(c.getString("share"))));
         });
         each(y, "lands", (id, c) -> lands.add(new Land(c.getString("name", id), biomes(c), c.getStringList("say"), Library.realm(c.getString("world", "overworld")))));
-        nonsense = y.getStringList("nonsense");
+        nonsense.put(World.Environment.NORMAL, y.getStringList("nonsense"));
+        nonsense.put(World.Environment.NETHER, y.getStringList("nonsense-nether"));
+        nonsense.put(World.Environment.THE_END, y.getStringList("nonsense-end"));
+        anchor = y.getStringList("anchor");
         bed = y.getStringList("bed");
         grave = y.getStringList("grave");
         spawn = y.getStringList("spawn");
@@ -174,8 +178,11 @@ final class Rumors {
         List<Hint> out = new ArrayList<>();
         Location me = p.getLocation(), g = p.getLastDeathLocation(), b = p.getRespawnLocation();
         if (g != null && near(g, me, 3000) && !grave.isEmpty()) out.add(new Hint("", Library.pick(grave, plugin.rng), g));
-        if (b != null && near(b, me, 20000) && !bed.isEmpty()) out.add(new Hint("", Library.pick(bed, plugin.rng), b));
-        else if (Library.realm(me.getWorld()) == World.Environment.NORMAL && near(me.getWorld().getSpawnLocation(), me, 20000) && !spawn.isEmpty()) out.add(new Hint("", Library.pick(spawn, plugin.rng), me.getWorld().getSpawnLocation()));
+        World.Environment e = Library.realm(me.getWorld());
+        // 地獄裡的重生點是重生錨，不能說成床
+        List<String> home = e == World.Environment.NETHER ? anchor : bed;
+        if (b != null && near(b, me, 20000) && !home.isEmpty()) out.add(new Hint("", Library.pick(home, plugin.rng), b));
+        else if (e == World.Environment.NORMAL && near(me.getWorld().getSpawnLocation(), me, 20000) && !spawn.isEmpty()) out.add(new Hint("", Library.pick(spawn, plugin.rng), me.getWorld().getSpawnLocation()));
         Location in = plugin.doors.get(p.getUniqueId());
         if (in != null && near(in, me, 20000) && !door.isEmpty() && Library.realm(me.getWorld()) == World.Environment.NETHER) out.add(new Hint("", Library.pick(door, plugin.rng), in));
         Location mid = new Location(me.getWorld(), 0, 64, 0);
@@ -191,7 +198,11 @@ final class Rumors {
 
     private static boolean near(Location a, Location b, double far) { return a.getWorld() != null && a.getWorld().equals(b.getWorld()) && flat(a, b) > 60 && flat(a, b) < far; }
 
-    String joke() { return nonsense.isEmpty() ? null : Text.pick(Library.pick(nonsense, plugin.rng)); }
+    /** 沒消息時的廢話，只講這個世界的。這個世界沒有寫就不說話。 */
+    String joke(World w) {
+        List<String> l = nonsense.getOrDefault(Library.realm(w), List.of());
+        return l.isEmpty() ? null : Text.pick(Library.pick(l, plugin.rng));
+    }
 
     /** 距離只講個大概：五十格為單位。 */
     static int about(double d) { return Math.max(50, (int) Math.round(d / 50) * 50); }

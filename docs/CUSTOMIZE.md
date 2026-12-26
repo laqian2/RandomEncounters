@@ -111,7 +111,7 @@ stories:
 
 ## 八卦和資料包
 
-`rumors.yml` 的數字和原版資料包的 `structure_set` 一樣。資料包加了新結構的話，把它的 `spacing`、`separation`、`salt` 和生態域抄進來，路標就會指得到。
+`rumors.yml` 的數字和原版資料包的 `structure_set` 一樣。資料包加了新結構的話，把它的 `spacing`、`separation`、`salt` 和生態域抄進來，路標就會指得到。沒消息時的廢話分世界寫：`nonsense` 主世界、`nonsense-nether` 地獄、`nonsense-end` 終界。`loot.yml` 的書也可以加 `-nether`、`-end` 寫成那個世界專用的。
 
 ## 其他插件
 

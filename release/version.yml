@@ -1,7 +1,7 @@
 # 插件靠這個檔案知道有沒有新版｜The plugin reads this to find new versions
-version: '1.6.0'
+version: '1.6.1'
 needs: '26.3'
-sha256: f2f2e3f805985639e5db01411ced5aaee76d674e3ee31e681521d14ddb5f8497
+sha256: fb7e803f3fdabac066d506bebfeb40811468347c8db95cbc4f45302c48b2edb1
 notes:
-  zh: ["地獄容易遇到多了，窄洞和玄武岩三角洲也會有", "新的地獄角落 10 個小奇遇"]
-  en: ["The Nether is far less empty, tunnels and basalt deltas included", "10 small encounters for Nether nooks"]
+  zh: ["每個世界只講自己的八卦，地獄和終界有自己的廢話了", "地獄的重生點會說成重生錨，不是床"]
+  en: ["People only talk about the world they are in. The Nether and the End have their own small talk", "A Nether respawn point is called an anchor, not a bed"]

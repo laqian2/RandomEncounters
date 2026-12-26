@@ -113,7 +113,7 @@ Spots with `once: true` can be taken once. Add `remove` to `do` to make the whol
 
 ## Gossip and data packs
 
-The numbers in `rumors.yml` match `structure_set` in the vanilla data pack. If a data pack adds structures, copy their `spacing`, `separation`, `salt` and biomes here and signposts will point to them.
+The numbers in `rumors.yml` match `structure_set` in the vanilla data pack. If a data pack adds structures, copy their `spacing`, `separation`, `salt` and biomes here and signposts will point to them. Small talk is written per world: `nonsense`, `nonsense-nether` and `nonsense-end`. Book ids in `loot.yml` can also end in `-nether` or `-end` for a version used only there.
 
 ## Other plugins
 

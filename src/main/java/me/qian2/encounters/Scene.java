@@ -633,7 +633,7 @@ final class Scene {
                 if (f != null) p.addPotionEffect(f);
             }
             case "book" -> {
-                ItemStack b = Doings.book(plugin, rest);
+                ItemStack b = Doings.book(plugin, rest, center.getWorld());
                 if (b == null) return;
                 Doings.give(p, b);
                 Doings.sound(p.getLocation(), "item.book.page_turn", 1, 1);
@@ -650,7 +650,7 @@ final class Scene {
             case "fish" -> fish(p);
             case "gossip" -> {
                 if (!gossip(p, null)) {
-                    String j = plugin.library.rumors.joke();
+                    String j = plugin.library.rumors.joke(center.getWorld());
                     if (j != null) p.sendMessage("§7" + j);
                 }
             }

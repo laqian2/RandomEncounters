@@ -203,6 +203,8 @@ lands:
 # 只跟聽的人有關的  Only about the person listening
 grave: ["你是不是在{dir}邊 {far} 格的地方跌倒過？……很大力地跌倒。 | Did you take a fall {far} blocks {dir} of here? ...A very hard fall.", "有人說{dir}邊 {far} 格的地上掉了一堆東西，跟你的尺寸一樣。 | They say a pile of things was dropped {far} blocks {dir}. Just your size."]
 bed: ["你看起來很想家。你的床在{dir}邊，大約 {far} 格。 | You look homesick. Your bed is {dir}, about {far} blocks.", "{dir}邊 {far} 格，有一張床在想你。 | {far} blocks {dir}, a bed is missing you."]
+# 地獄裡的重生點是重生錨，不是床｜In the Nether you respawn at an anchor, not a bed
+anchor: ["{dir}邊大約 {far} 格有顆會嗡嗡叫的石頭，它認得你。 | A humming stone about {far} blocks {dir}. It knows you.", "你的重生錨在{dir}邊，{far} 格左右。我幫你看過了，還亮著，大概。 | Your respawn anchor is {dir}, some {far} blocks. I checked. Still lit, more or less."]
 spawn: ["世界開始的地方在{dir}邊，大約 {far} 格。 | The place where the world began is {dir}, about {far} blocks."]
 other: ["剛剛在{dir}邊 {far} 格看到「{name}」，不去看看嗎？ | I just passed \"{name}\" {far} blocks {dir}. Not going to look?"]
 
@@ -221,6 +223,8 @@ caravan-camped:
   - "商團今晚在{dir}邊 {far} 格的地方紮營，明天要去{name}。 | The caravan is camped {far} blocks {dir} tonight. Tomorrow it goes on to {name}."
 
 # 沒有消息可講的時候  When there is nothing left to tell
+# 沒消息可講時的廢話，每個世界講自己的：nonsense 主世界、nonsense-nether 地獄、nonsense-end 終界
+# Small talk when there is no news. Each world has its own: nonsense, nonsense-nether, nonsense-end
 nonsense:
   - "聽說有人把整個世界的樹都砍了，然後覺得少了點什麼。 | I hear someone cut down every tree in the world, then felt something was missing."
   - "不要跟羊駝吵架，你吵不贏。 | Never argue with a llama. You will not win."
@@ -228,3 +232,23 @@ nonsense:
   - "我認識一個人，他往下挖了一直線。以前認識。 | I know a man who dug straight down. Knew."
   - "雞從蛋來，蛋從雞來，錢從村民來。 | Chickens come from eggs, eggs from chickens, and money from villagers."
   - "有一扇門站在草原上，敲了會有人回。大家都說我喝多了。 | There is a door in a field, and if you knock, someone answers. Everyone says I drank too much."
+
+nonsense-nether:
+  - "昨天很熱。今天也很熱。明天的預報出來了，很熱。 | Yesterday was hot. Today is hot. The forecast for tomorrow is in. Hot."
+  - "聽說有人在這裡鋪床睡覺。他睡得很沉，也睡得很散。 | I hear someone put down a bed here. He slept deeply, and in several places."
+  - "熾足獸走在岩漿上，從來不說燙。我問過，牠抖了一下。 | Striders walk on lava and never say it is hot. I asked one. It shivered."
+  - "豬布林不收欠條。我寫了一張金色的，也不行。 | Piglins do not take an IOU. I wrote one in gold ink. Still no."
+  - "挖到金子之前先看後面。挖到金子之後，後面就有人了。 | Look behind you before you mine gold. Afterwards there will be someone there."
+  - "靈魂砂底下有聲音。它說「你踩到我了」。 | There is a voice under the soul sand. It says: you are standing on me."
+  - "上面那個哭聲不是難過，是在瞄準。 | That crying up there is not sadness. It is aiming."
+  - "這裡的天花板挖不穿。有人挖了三年，現在他說他喜歡天花板。 | You cannot dig through the ceiling here. A man tried for three years. Now he says he likes it."
+
+nonsense-end:
+  - "我跟一個很高的人對看了一眼。一眼就夠了。 | I made eye contact with someone very tall. Once was enough."
+  - "這裡沒有白天。所以也沒有人遲到。 | There is no daytime here, so nobody is ever late."
+  - "我認識一個人，他說要去邊邊看一下。他還在看，應該。 | I know a man who went to look over the edge. He is still looking, I think."
+  - "歌萊果吃了會換地方。我請客，客人就不見了。 | Chorus fruit moves you somewhere else. I had guests over, once."
+  - "那些盒子不會動。你轉過去的時候也不會。大概。 | Those boxes do not move. Not even when you turn around. Probably."
+  - "有人把龍蛋點了一下，它就跑了。跟我養過的每隻寵物一樣。 | Someone poked the dragon egg and it vanished. Like every pet I ever had."
+  - "地圖我畫好了：黃色，沒有，黃色，沒有，沒有。 | I finished the map: yellow, nothing, yellow, nothing, nothing."
+  - "搭橋的時候不要數還剩幾塊。數了會少。 | Never count your blocks while bridging. Counting makes them fewer."

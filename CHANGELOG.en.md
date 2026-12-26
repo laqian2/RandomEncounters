@@ -2,6 +2,13 @@
 
 [繁體中文](CHANGELOG.md) | **English**
 
+## 1.6.1
+
+- People and signs only talk about the world they are in. With no news to share, signs and card tables in the Nether and the End used to bring up meadows, llamas and villagers. Both now have 8 lines of their own
+- A respawn point in the Nether is called a respawn anchor, not "your bed"
+- The bottle in the End rowboat now holds letters written for the End
+- `rumors.yml` gains `nonsense-nether`, `nonsense-end` and `anchor`. Books in `loot.yml` can end in `-nether` or `-end` to be used only in that world
+
 ## 1.6.0
 
 - The Nether is far less empty. Encounters used to need a wide flat area, so tunnels and basalt deltas had almost none. They now follow ground you can walk to, on every level, and never end up in a cave you cannot reach

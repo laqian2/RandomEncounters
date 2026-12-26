@@ -100,6 +100,17 @@ final class Doings {
     }
 
     /** 書是原版的書，拔掉插件也能看。每一篇：書名、作者、內文…… */
+    /** 這個世界有自己的版本就用它的：地獄找「代號-nether」、終界找「代號-end」。 */
+    static ItemStack book(EncountersPlugin plugin, String id, org.bukkit.World w) {
+        String own = id.trim() + switch (Library.realm(w)) {
+            case NETHER -> "-nether";
+            case THE_END -> "-end";
+            default -> "";
+        };
+        List<List<String>> l = plugin.library.books.get(own);
+        return book(plugin, l == null || l.isEmpty() ? id : own);
+    }
+
     static ItemStack book(EncountersPlugin plugin, String id) {
         List<List<String>> all = plugin.library.books.get(id);
         if (all == null || all.isEmpty()) return null;

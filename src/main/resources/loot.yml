@@ -218,6 +218,7 @@ needs:
     say: "食物瞬間消失了。 | The food is gone in an instant."
 
 # 書：每一篇是 [書名, 作者, 第一頁, 第二頁……]  Books: each is [title, author, page one, page two...]
+# 代號後面加 -nether、-end 就是那個世界專用的版本｜Add -nether or -end to an id for a version used only in that world
 books:
   diary:
     - ["露營日記 | Camping diary", "不想透露姓名的旅人 | A traveller", "第一天\n\n帳篷搭好了，只花四個小時。\n\n說明書還剩兩根柱子沒用到。 | Day 1\n\nThe tent is up. It only took four hours.\n\nThere are two poles left over.", "第二天\n\n帳篷倒了。\n\n我知道那兩根柱子是做什麼的了。 | Day 2\n\nThe tent fell down.\n\nI now know what the two poles were for."]
@@ -241,6 +242,9 @@ books:
     - ["帳單 | A bill", "地下帳單部 | Billing", "親愛的住戶：\n\n您的門已逾期未繳。請於收到此信前繳清。 | Dear resident,\n\nPayment for your door is overdue. Please pay before you receive this letter."]
     - ["鄰居來信 | From next door", "隔壁 | Next door", "嗨！我是你隔壁的門。\n\n你半夜開關太大聲了。 | Hi! I am the door next to yours.\n\nPlease close more quietly at night."]
     - ["生日快樂 | Happy birthday", "媽 | Mum", "不知道你搬到哪裡，所以我寄給每一扇門。\n\n記得吃飯。 | I did not know where you moved, so I wrote to every door.\n\nRemember to eat."]
+  bottle-end:
+    - ["瓶中信 | Message in a bottle", "天上的漂流者 | Adrift up here", "如果有人撿到這封信：我把瓶子往下丟的。\n\n你是怎麼撿到的？ | If you find this: I dropped the bottle over the edge.\n\nHow did you get it?", "回信請往上丟。 | Please throw your reply upwards."]
+    - ["航海日誌 | Ship's log", "很有自信的船長 | A confident captain", "第一天：無風，無浪，無水。 | Day one: no wind, no waves, no water.", "第九百天：同上。\n\n船況良好，完全沒有進水。 | Day nine hundred: same.\n\nThe ship is sound. Not a drop has got in."]
   bottle:
     - ["瓶中信 | Message in a bottle", "漂流的人 | A castaway", "如果有人撿到這封信：我很好。\n\n這座島有椰子……不，那是石頭。 | If you find this: I am fine.\n\nThis island has coconuts... no, those are rocks.", "第三天，我發現這不是島。\n\n是湖中間的一塊地。岸就在旁邊。 | On day three I learned this is not an island.\n\nIt is a patch in a lake. The shore is right there."]
     - ["船長的遺言 | The captain's last words", "船長 | The captain", "寶藏就埋在我最喜歡的地方。 | The treasure is buried in my favourite place.", "我最喜歡的地方是床。\n\n請不要翻我的床。 | My favourite place is bed.\n\nPlease leave my bed alone."]
