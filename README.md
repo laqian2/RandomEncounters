@@ -84,7 +84,7 @@ Minecraft 伺服器插件，支援 Paper、Spigot 26.3
 | `/encounter status` | 看場上有哪些、在哪裡 |
 | `/encounter clear` | 收掉場上全部 |
 | `/encounter reload` | 重新讀設定 |
-| `/encounter update` | 檢查並下載新版 |
+| `/encounter update` | 檢查並下載新版，其他 Random 系列一起。只更新這個就加 `only` |
 
 ## 設定檔
 

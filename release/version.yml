@@ -1,7 +1,7 @@
 # 插件靠這個檔案知道有沒有新版｜The plugin reads this to find new versions
-version: '1.1.2'
+version: '1.2.0'
 needs: '26.3'
-sha256: 3ebfa5f107b4b9d2804a3cc0261fa2aa3a12830edfaa9e2528fabb205ef498d9
+sha256: fc09a1556e61ee6681332b9c922c0a12738f6d251313868f59ff2d66c92c44f8
 notes:
-  zh: ["/encounter help 最下面可以點開 GitHub 頁面"]
-  en: ["/encounter help now has a link to the GitHub page"]
+  zh: ["/encounter update 一次更新所有已安裝的 Random 系列", "不會下載這台伺服器跑不動的版本"]
+  en: ["/encounter update now covers every installed Random plugin", "Never downloads a version this server cannot run"]

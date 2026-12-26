@@ -82,7 +82,7 @@ For admins (permission `encounter.admin`, OP by default):
 | `/encounter status` | See what is active and where |
 | `/encounter clear` | Remove all of them |
 | `/encounter reload` | Reload the settings |
-| `/encounter update` | Check for and download updates |
+| `/encounter update` | Check for and download new versions of every Random plugin. Add `only` for just this one |
 
 ## Settings
 

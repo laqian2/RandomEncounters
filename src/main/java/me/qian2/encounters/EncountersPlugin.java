@@ -241,7 +241,7 @@ public final class EncountersPlugin extends JavaPlugin {
                 read();
                 Text.send(s, "reloaded", library.encounters.size(), total());
             }
-            case "update" -> auto.now(s);
+            case "update" -> auto.all(s, a);
             default -> {
                 for (String k : EVERYONE) help(s, k);
                 if (admin) for (String k : ADMIN) help(s, k);

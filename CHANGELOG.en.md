@@ -2,6 +2,12 @@
 
 [繁體中文](CHANGELOG.md) | **English**
 
+## 1.2.0
+
+- `/encounter update` now checks and downloads every installed Random plugin at once. `/encounter update only` does just this one
+- Before a download is used, the Minecraft and Java it needs are checked. If this server is too old, the current version stays and you are told what is missing
+- If an even newer version comes out before you restart, that one is downloaded instead
+
 ## 1.1.2
 
 - `/encounter help` now ends with a GitHub line. Click it to open this page
