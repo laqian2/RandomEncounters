@@ -2,7 +2,7 @@
 
 **繁體中文** | [English](ENCOUNTERS.en.md)
 
-共 26 種、183 個故事。**會劇透**，想自己遇到的話不要往下看。
+共 27 種、193 個故事。**會劇透**，想自己遇到的話不要往下看。
 
 標記：★ 離譜的，很少見　⚔ 有危險，和平難度不會出現　◈ 只在某些地方才有　⛺ 要裝 RandomCaravan
 
@@ -282,6 +282,23 @@
 過路費 | `/encounter come piglin toll` | ⚔
 豬布林銀行 | `/encounter come piglin bank` | ★
 金靴時裝週 | `/encounter come piglin fashion` | ★
+
+## 地獄的角落（地獄）
+
+兩三格就擺得下，窄洞和玄武岩縫隙裡的都是這種
+
+名字 | 指令 | 
+--- | --- | ---
+靠著牆歇一下 | `/encounter come nook rest` | 
+卡在縫裡的人 | `/encounter come nook stuck` | 
+躲惡魂的人 | `/encounter come nook hiding` | 
+挖錯方向的礦工 | `/encounter come nook miner` | 
+藏私房錢的豬布林 | `/encounter come nook savings` | ◈
+誰留的一盞燈 | `/encounter come nook lamp` | 
+擠成一團的岩漿怪 | `/encounter come nook cubes` | 
+走丟的小熾足獸 | `/encounter come nook strider` | 
+等電梯的人 | `/encounter come nook lift` | ★
+還沒長大的惡魂 | `/encounter come nook ghast` | ★
 
 ## 終界的旅人（終界）
 

@@ -82,7 +82,7 @@ stories:
     see: ["茶還是熱的。 | The tea is still hot."]
 ```
 
-檔案開頭加 `world: nether` 或 `world: end`，就只在那個世界出現；不寫是主世界。攤子加 `money: gold_ingot` 就改收金錠。
+檔案開頭加 `world: nether` 或 `world: end`，就只在那個世界出現；不寫是主世界。地獄的小奇遇可以再寫 `tight: true`，地方太小、別種都擺不下時就抽它，`radius` 用 2、擺設用小件的。攤子加 `money: gold_ingot` 就改收金錠。
 
 故事還能寫：`absurd: true`、`danger: true`、`when: night`、`biomes`、`gift`（獎品）、`plugin: RandomCaravan`（裝了那個插件才會出現）、`extra`（多擺的東西）、`hear`（遠遠就聽得到的聲音，讓人循著找過來）。
 

@@ -1,0 +1,77 @@
+# 地獄的角落：窄洞、懸崖邊、玄武岩縫隙，兩三格就擺得下  Nooks in the Nether that fit in two or three blocks
+# 寫法和其他檔案一樣，說明在 camp.yml 的開頭｜Written like the others. The notes are at the top of camp.yml
+# tight: true 代表地方太小、別種都擺不下時，就抽這裡面的｜tight: true makes this the fallback when nothing bigger fits
+
+name: "地獄的角落 | Nether nooks"
+world: nether
+icon: magma_cream
+tight: true
+weight: 12
+radius: 2
+
+scatter: []
+
+stories:
+  rest:
+    name: "靠著牆歇一下 | Leaning on the wall"
+    weight: 14
+    layout: ["nether_fire/soul_lamp @ 0 0 0"]
+    npcs: [{pool: nether_people, at: 1.2 0.5 -50}]
+    see: ["轉個彎，有一點藍色的光，和一個不想動的人。 | Round the corner, a little blue light and someone who does not want to move."]
+  stuck:
+    name: "卡在縫裡的人 | Stuck in a crack"
+    weight: 13
+    layout: ["backpack @ 0.9 0.2 -20"]
+    npcs: [{mob: villager, job: mason, at: 0 0 0, name: "卡住的人 | Stuck man", shop: nether_traveller, gossip: true, lines: ["我不是卡住，我是在思考。已經思考兩天了。 | I am not stuck, I am thinking. I have been thinking for two days.", "不要拉！……好，拉一下。……不要拉！ | Do not pull! ...Fine, pull a little. ...Do not pull!"]}]
+    see: ["這條縫比看起來窄。有人已經幫你確認過了。 | This crack is narrower than it looks. Someone has checked for you."]
+  hiding:
+    name: "躲惡魂的人 | Hiding from a ghast"
+    weight: 13
+    layout: ["cargo_pots/fungus_crates @ 1 0 -15 80%"]
+    npcs: [{mob: villager, job: shepherd, at: 0 0 0, name: "壓低聲音的人 | Whispering man", hand: shield, gossip: true, lines: ["噓。牠在上面哭。不要安慰牠，我試過了。 | Shh. It is crying up there. Do not comfort it, I tried.", "火球可以打回去。我知道這件事的時候已經沒有帽子了。 | You can hit the fireballs back. I learned that after losing my hat."]}]
+    see: ["角落裡伸出一隻手，叫你蹲下。 | A hand reaches out of a corner and waves you down."]
+  miner:
+    name: "挖錯方向的礦工 | Dug the wrong way"
+    weight: 13
+    layout: ["soul_lamp @ 0.9 -0.5 0", "fungus_crates/cargo_pots @ -1.1 -0.2 15 50%"]
+    npcs: [{mob: villager, job: toolsmith, at: 0 0.4 0, name: "找遠古遺骸的人 | After ancient debris", hand: iron_pickaxe, hat: golden_helmet, shop: nether_traveller, gossip: true, lines: ["有人說挖十五層。我從一百層開始挖。 | They said dig at fifteen. I started at a hundred.", "我挖到石英、挖到岩漿、挖到隔壁的豬。就是沒挖到那個。 | I found quartz, lava, and somebody's pig. Everything but that."]}]
+    see: ["前面的洞不像是自然形成的，比較像是賭氣挖的。 | This tunnel does not look natural. It looks like it was dug out of spite."]
+  savings:
+    name: "藏私房錢的豬布林 | A piglin's secret savings"
+    weight: 13
+    biomes: [nether_wastes, crimson_forest, basalt_deltas]
+    layout: ["gold_block_stash @ 0.9 0.1 -15"]
+    npcs: [{mob: piglin, at: 0 0.2 20, name: "什麼都沒藏的 | Hiding nothing", hand: gold_nugget, shop: piglin, lines: ["牠站到金子前面，張開雙手。牠比金子小。 | It steps in front of the gold and spreads its arms. It is smaller than the gold.", "哼。（你沒看到，我也沒看到） | Snort. (You saw nothing. I saw nothing)"]}]
+    see: ["有人在角落數金子，數到一半發現你在看。 | Someone is counting gold in a corner, and notices you halfway through."]
+  lamp:
+    name: "誰留的一盞燈 | A lamp somebody left"
+    weight: 11
+    layout: ["soul_lamp @ 0 0 0", "diary_nether @ -0.9 0.4 20"]
+    npcs: []
+    see: ["有人在這裡點了一盞燈，讓後面的人不會走錯。 | Someone lit a lamp here so the next one would not take the wrong turn."]
+  cubes:
+    name: "擠成一團的岩漿怪 | A squeeze of magma cubes"
+    weight: 11
+    layout: ["incense/soul_lamp @ 1 -0.3 0 60%"]
+    npcs: [{mob: magma_cube, at: 0 0 0, scale: 0.8, name: "最下面的 | Bottom one", lines: ["牠被壓著，但是看起來很開心。 | It is being squashed and seems delighted."]}, {mob: magma_cube, at: -0.8 0.7 40, scale: 0.5, name: "掉下來的 | Fell off", lines: ["牠正在排隊等下一輪。 | It is queueing for another go."]}]
+    see: ["「啪嗒、啪嗒。」轉角有人在玩疊羅漢。 | Plop, plop. Someone round the corner is building a pile."]
+  strider:
+    name: "走丟的小熾足獸 | A lost little strider"
+    weight: 12
+    layout: ["nether_fire @ 0.9 -0.4 0 70%"]
+    npcs: [{mob: strider, baby: true, at: 0 0.5 20, name: "在發抖的 | Shivering", lines: ["牠靠過來，因為你比石頭暖一點。 | It leans on you, since you are slightly warmer than the rock.", "牠看著岩漿湖，像在看家。 | It gazes at the lava lake like someone looking at home."]}]
+    see: ["很小的腳印，一路從岩漿邊走到這裡，越走越歪。 | Tiny footprints lead here from the lava, wobblier with each step."]
+  lift:
+    name: "等電梯的人 | Waiting for the lift"
+    weight: 10
+    absurd: true
+    layout: ["soul_lamp @ 0.9 -0.4 0"]
+    npcs: [{mob: villager, job: librarian, at: 0 0.2 180, name: "趕時間的上班族 | Late for work", hand: paper, gossip: true, lines: ["它卡在三樓。這裡是地下一百二十八樓。 | It is stuck on three. This is basement one hundred and twenty-eight.", "我按過了。你再按一次也不會比較快。 | I have pressed it. Pressing it again will not help."]}]
+    see: ["有人面對岩壁站得很直，每隔幾秒看一次手錶。 | Someone stands very straight, facing bare rock, checking his watch."]
+  ghast:
+    name: "還沒長大的惡魂 | A ghast, not yet grown"
+    weight: 10
+    absurd: true
+    layout: ["incense/soul_lamp @ 0.9 -0.3 0 70%"]
+    npcs: [{mob: ghast, at: 0 0 0 0.6, scale: 0.16, name: "想當壞人的 | Wants to be scary", lines: ["牠對你吐了一顆火球。火星。一點點煙。 | It spits a fireball at you. A spark. A wisp of smoke.", "牠哭得很小聲，你聽成了開水壺。 | It cries so softly you took it for a kettle."]}]
+    see: ["一顆白色的東西飄在角落，正在練習生氣。 | Something small and white floats in the corner, practising being angry."]

@@ -1,7 +1,7 @@
 # 插件靠這個檔案知道有沒有新版｜The plugin reads this to find new versions
-version: '1.5.0'
+version: '1.6.0'
 needs: '26.3'
-sha256: 7e635d255332548ef52f63aa93c0b0ff7f502fdafe7c9cd000af7adc52586a0c
+sha256: f2f2e3f805985639e5db01411ced5aaee76d674e3ee31e681521d14ddb5f8497
 notes:
-  zh: ["奇遇不再突然冒在眼前", "走路鐵匠、一家人和獵人遠遠就聽得到"]
-  en: ["Encounters no longer pop up in front of you", "Some can be heard from afar"]
+  zh: ["地獄容易遇到多了，窄洞和玄武岩三角洲也會有", "新的地獄角落 10 個小奇遇"]
+  en: ["The Nether is far less empty, tunnels and basalt deltas included", "10 small encounters for Nether nooks"]

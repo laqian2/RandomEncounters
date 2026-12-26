@@ -2,7 +2,7 @@
 
 [繁體中文](ENCOUNTERS.md) | **English**
 
-26 kinds and 183 stories. **Spoilers below.**
+27 kinds and 193 stories. **Spoilers below.**
 
 Marks: ★ absurd and rare, ⚔ dangerous and skipped on Peaceful, ◈ only in certain places, ⛺ needs RandomCaravan
 
@@ -282,6 +282,23 @@ Piglin school run | `/encounter come piglin nursery` |
 Toll road | `/encounter come piglin toll` | ⚔
 First Bank of Piglin | `/encounter come piglin bank` | ★
 Golden Boot Fashion Week | `/encounter come piglin fashion` | ★
+
+## Nether nooks (Nether)
+
+Fits in two or three blocks, for tight tunnels and basalt cracks
+
+Name | Command | 
+--- | --- | ---
+Leaning on the wall | `/encounter come nook rest` | 
+Stuck in a crack | `/encounter come nook stuck` | 
+Hiding from a ghast | `/encounter come nook hiding` | 
+Dug the wrong way | `/encounter come nook miner` | 
+A piglin's secret savings | `/encounter come nook savings` | ◈
+A lamp somebody left | `/encounter come nook lamp` | 
+A squeeze of magma cubes | `/encounter come nook cubes` | 
+A lost little strider | `/encounter come nook strider` | 
+Waiting for the lift | `/encounter come nook lift` | ★
+A ghast, not yet grown | `/encounter come nook ghast` | ★
 
 ## Travellers in the End (End)
 

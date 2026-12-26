@@ -38,7 +38,7 @@ final class Library {
     /** 遠遠就聽得到的聲音：一次響 least~most 下，中間停 from~to 秒。 */
     record Heard(String sound, double low, double high, int least, int most, int from, int to) {}
 
-    record Encounter(String id, String name, double weight, List<Pattern> biomes, List<Pattern> notIn, boolean ice, int radius, Map<String, Story> stories, World.Environment world, Material icon) {}
+    record Encounter(String id, String name, double weight, List<Pattern> biomes, List<Pattern> notIn, boolean ice, int radius, Map<String, Story> stories, World.Environment world, Material icon, boolean tight) {}
 
     record Style(List<Pattern> biomes, Map<String, List<String>> blocks) {}
 
@@ -261,7 +261,7 @@ final class Library {
                     c.contains("scatter") ? scatters(c.getMapList("scatter")) : scatter, npcs, c.getStringList("see"), lines, c.getString("gift"), heard(id + "." + k, c.getStringList("hear"))));
         });
         return new Encounter(id, y.getString("name", id), Math.max(0, y.getDouble("weight", 10)), patterns(y.getStringList("biomes")), patterns(y.getStringList("not-in")), "ice".equals(y.getString("ground")),
-                Math.max(1, Math.min(8, y.getInt("radius", 5))), stories, realm(y.getString("world", "overworld")), Material.matchMaterial(y.getString("icon", "")));
+                Math.max(1, Math.min(8, y.getInt("radius", 5))), stories, realm(y.getString("world", "overworld")), Material.matchMaterial(y.getString("icon", "")), y.getBoolean("tight"));
     }
 
     /** 奇遇檔的 world：overworld、nether、end。 */

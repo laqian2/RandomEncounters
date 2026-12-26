@@ -84,7 +84,7 @@ stories:
     see: ["茶還是熱的。 | The tea is still hot."]
 ```
 
-Put `world: nether` or `world: end` at the top of the file to keep it in that world. Without it, the overworld. Stalls with `money: gold_ingot` take gold instead of emeralds.
+Put `world: nether` or `world: end` at the top of the file to keep it in that world. Without it, the overworld. Small Nether encounters can add `tight: true` to be picked when nothing bigger fits. Use `radius: 2` and small props. Stalls with `money: gold_ingot` take gold instead of emeralds.
 
 Stories also take `absurd: true`, `danger: true`, `when: night`, `biomes`, `gift` (a reward), `extra` (more parts), `plugin: RandomCaravan` (only with that plugin) and `hear` (sounds that carry far, so people can follow them).
 

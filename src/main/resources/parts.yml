@@ -3793,6 +3793,23 @@ gold_pile:
       do:
         - 'steal'
 
+# 藏起來的金子  Hidden gold
+gold_block_stash:
+  foot: 0.5 0.45
+  pieces:
+    - "$stone2 -0.3 0.16 -0.22 | 0.42 0.34 0.36 | 0 20 0"
+    - "$stone2 0.3 0.12 -0.2 | 0.36 0.26 0.34 | 0 -15 0"
+    - "gold_block 0.02 0.13 0.05 | 0.27 0.24 0.25 | 0 12 0"
+    - "gold_block 0.06 0.32 0.02 | 0.19 0.16 0.18 | 0 38 0"
+    - "item:gold_ingot -0.25 0.04 0.25 | 0.3 0.3 0.3 | 90 0 20"
+    - "item:gold_nugget 0.32 0.03 0.24 | 0.24 0.24 0.24 | 90 0 0"
+    - "$cloth -0.06 0.39 -0.11 | 0.4 0.04 0.723 | -4.762 91.591 0"
+  # 可以右鍵的地方：x y z 寬 高  Places to right-click: x y z width height
+  spots:
+    - at: 0 0 0 0.9 0.6
+      do:
+        - 'say 金子旁邊壓著一張紙：「不是我的」。 | A note under the gold: not mine. // 你一伸手，後面就有人清喉嚨。 | You reach out, and someone behind you clears their throat.'
+
 # 晾豬布獸皮的架子  Hoglin hide rack
 pelt_rack:
   foot: 1.2 0.5

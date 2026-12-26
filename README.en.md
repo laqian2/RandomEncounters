@@ -18,7 +18,7 @@ Everything is made with vanilla mechanics, so players install nothing. **It neve
 
 **Never the same twice**
 
-- 26 kinds of encounter, 183 stories and 177 props
+- 27 kinds of encounter, 193 stories and 178 props
 - Free mix: shelters, fires, workbenches, small props, landmarks and people are drawn separately and put together on the spot
 - Cloth and wood follow the biome: orange tents in the desert, snow-covered ones in the cold
 - Recent ones show up less, ones you have not seen show up more

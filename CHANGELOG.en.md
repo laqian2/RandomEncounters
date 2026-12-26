@@ -2,6 +2,14 @@
 
 [繁體中文](CHANGELOG.md) | **English**
 
+## 1.6.0
+
+- The Nether is far less empty. Encounters used to need a wide flat area, so tunnels and basalt deltas had almost none. They now follow ground you can walk to, on every level, and never end up in a cave you cannot reach
+- In a test of 80 random spots, each try found a place 91% of the time, up from 14%
+- Props and people in the Nether shift aside to fit, across height differences of up to two blocks
+- New encounter "Nether nooks" with 10 stories that fit in two or three blocks: a man stuck in a crack, someone hiding from a ghast, a miner who dug the wrong way, a piglin hiding its savings...
+- Encounter files can set `tight: true` to be picked when there is little room
+
 ## 1.5.0
 
 - Encounters no longer pop up in front of you. They are only placed where nobody present can see them at that moment

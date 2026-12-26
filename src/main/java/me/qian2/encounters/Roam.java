@@ -21,7 +21,8 @@ import java.util.UUID;
  * 所以掛機、原地繞圈、傳送、飛行都刷不出來。
  */
 final class Roam {
-    private static final int CELL = 32;
+    /** 地獄彎來彎去，看不到的地方比較近，不用離那麼遠。 */
+    private static final int CELL = 32, CAVE = 26;
 
     private static final class Walker {
         Location last;
@@ -98,22 +99,35 @@ final class Roam {
         Ground g = null;
         int good = 0, tries = only == null ? 24 : 60;
         double view = plugin.view();
+        // 地獄只看走得到的地方；四周都是岩漿走不出去，才照直線距離碰運氣
+        boolean cave = world.getEnvironment() == World.Environment.NETHER;
+        List<int[]> spots = cave ? Ground.walk(me, only == null ? Math.min(near, CAVE) : near, far) : List.of();
+        if (cave) tries = only == null ? 60 : 90;
         for (int i = 0; i < tries && good < (only == null ? 1 : 3); i++) {
             // 前面大多看得到，所以也找兩側的；還沒轉頭看過的地方，走過去才會發現
             double a = only == null ? way + (i % 2 == 0 ? plugin.rng.nextDouble(-0.75, 0.75) : (plugin.rng.nextBoolean() ? 1 : -1) * plugin.rng.nextDouble(0.75, 1.9)) : plugin.rng.nextDouble(Math.PI * 2), d = plugin.rng.nextDouble(near, far);
             int x = (int) Math.floor(me.getX() + Math.cos(a) * d), z = (int) Math.floor(me.getZ() + Math.sin(a) * d);
+            int y = me.getBlockY();
+            if (spots.size() >= 30) {
+                int[] s = spots.get(plugin.rng.nextInt(spots.size()));
+                // 多半往前面挑
+                if (only == null && i % 3 != 0) for (int k = 0; k < 6 && Math.cos(Math.atan2(s[2] - me.getZ(), s[0] - me.getX()) - way) < 0.3; k++) s = spots.get(plugin.rng.nextInt(spots.size()));
+                x = s[0];
+                y = s[1];
+                z = s[2];
+            }
             if (!world.isChunkLoaded(x >> 4, z >> 4)) continue;
             // 抽一次就固定，不會因為某一種難擺就老是換成別種；走到一半都擺不下才重抽
-            if (kind == null || i % 7 == 0 && best == null) {
-                Object[] c = choose(p, EncountersPlugin.biome(new Location(world, x, me.getY(), z)), only, which);
+            if (kind == null || i % 7 == 0 && best == null || cave && only == null && i == tries * 2 / 3) {
+                Object[] c = choose(p, EncountersPlugin.biome(new Location(world, x, y, z)), only, which, cave && only == null && i >= tries * 2 / 3);
                 if (c == null) continue;
                 kind = (Library.Encounter) c[0];
                 story = (Library.Story) c[1];
                 g = new Ground(plugin, world, kind.ice(), only != null);
             }
             // 先看這一帶有沒有人看得到，省得白擺
-            if (only == null && !Ground.hidden(new Location(world, x + 0.5, world.getEnvironment() == World.Environment.NETHER ? me.getY() : world.getHighestBlockYAt(x, z) + 1, z + 0.5), 1.8, view * 64 + 4)) continue;
-            Ground.Plan t = g.plan(x, z, kind, story, plugin.rng, me);
+            if (only == null && !Ground.hidden(new Location(world, x + 0.5, world.getEnvironment() == World.Environment.NETHER ? y : world.getHighestBlockYAt(x, z) + 1, z + 0.5), 1.8, view * 64 + 4)) continue;
+            Ground.Plan t = g.plan(x, y, z, kind, story, plugin.rng, me);
             if (t == null || only == null && !fits(kind, story, EncountersPlugin.biome(t.center()), world)) continue;
             // 不要突然冒在別人眼前
             if (only == null && (!Ground.clear(t.center(), 24) || !Ground.hidden(t, view))) continue;
@@ -132,7 +146,10 @@ final class Roam {
     }
 
     /** 先決定離不離譜，再抽種類，最後抽故事。最近遇過的機會很小，沒遇過的機會加倍。 */
-    Object[] choose(Player p, String biome, String only, String which) {
+    Object[] choose(Player p, String biome, String only, String which) { return choose(p, biome, only, which, false); }
+
+    /** tight 是地方太小，只抽小的那種。 */
+    private Object[] choose(Player p, String biome, String only, String which, boolean tight) {
         World world = p.getWorld();
         boolean absurd = plugin.rng.nextDouble() * 100 < plugin.getConfig().getDouble("absurd", 4);
         Walker w = walkers.get(p.getUniqueId());
@@ -143,6 +160,7 @@ final class Roam {
             List<Double> weights = new ArrayList<>();
             for (Library.Encounter e : plugin.library.encounters.values()) {
                 if (only != null ? !e.id().equals(only) : plugin.getConfig().getDouble("chance." + e.id(), e.weight()) <= 0) continue;
+                if (tight && !e.tight()) continue;
                 boolean any = false;
                 for (Library.Story s : e.stories().values()) any |= suits(e, s, biome, world, absurd, which, only != null);
                 if (!any) continue;

@@ -68,6 +68,8 @@ chance:
   # 地獄的旅人、豬布林，只有地獄才有  Nether travellers and piglins, only in the Nether
   nether: 40
   piglin: 30
+  # 地獄的窄洞和角落，地方太小時一定是這種  Nooks in the Nether, always picked when there is little room
+  nook: 12
   # 終界的旅人、終界使者，只有終界才有  End travellers and endermen, only in the End
   end: 40
   ender: 30

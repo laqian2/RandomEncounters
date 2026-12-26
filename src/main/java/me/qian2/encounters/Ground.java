@@ -12,6 +12,7 @@ import org.bukkit.util.Vector;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
 
+import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
@@ -33,8 +34,8 @@ final class Ground {
 
     /** 人放的小東西：不算擋路，但也不能壓上去。 */
     private static final Set<Material> LAID = laid();
-    /** 地獄從頭頂幾格往下找、最多往下幾格。 */
-    private static final int UP = 6, DOWN = 14, TALL = 6;
+    /** 地獄從要站的地方往上幾格開始找、最多往下幾格。 */
+    private static final int HEAD = 2, DOWN = 8, TALL = 6;
 
     private final EncountersPlugin plugin;
     private final World world;
@@ -95,16 +96,56 @@ final class Ground {
         });
     }
 
-    /** 地獄：從附近的高度往下，找頭上空著的第一塊實心。沒有就是 null（懸崖或整片石頭）。 */
+    /** 地獄：level 是要站的高度，從頭頂往下找第一塊實心。頭上那塊就是實心的話就是牆。沒有就是 null（懸崖）。 */
     private Block floor(int x, int z) {
-        int hi = Math.min(level + UP, 122), low = Math.max(level - DOWN, world.getMinHeight() + 1);
-        boolean open = false;
+        int hi = Math.min(level + HEAD, 122), low = Math.max(level - DOWN, world.getMinHeight() + 1);
         for (int y = hi; y >= low; y--) {
             Block b = world.getBlockAt(x, y, z);
-            if (b.isPassable() && !b.isLiquid()) open = true;
-            else if (open || y == hi - UP) return b;
+            if (!b.isPassable() || b.isLiquid()) return b;
         }
         return null;
+    }
+
+    /**
+     * 地獄：從玩家腳下一格一格走出去，回傳走得到、離他 near 到 far 格的地方。
+     * 窄洞、上下層、被牆隔開的另一個洞穴都分得出來，才不會放在他永遠看不到的地方。
+     */
+    static List<int[]> walk(Location from, double near, double far) {
+        World w = from.getWorld();
+        List<int[]> out = new ArrayList<>();
+        ArrayDeque<int[]> next = new ArrayDeque<>();
+        Set<Long> seen = new HashSet<>();
+        int sx = from.getBlockX(), sz = from.getBlockZ(), sy = from.getBlockY();
+        // 跳起來或踩在半磚上也要找得到腳下
+        while (sy > from.getBlockY() - 5 && !stand(w, sx, sy, sz)) sy--;
+        next.add(new int[]{sx, sy, sz});
+        seen.add(spot(sx, sy, sz));
+        while (!next.isEmpty() && seen.size() < STEPS) {
+            int[] c = next.poll();
+            double d = Math.hypot(c[0] - sx, c[2] - sz);
+            if (d >= near) out.add(c);
+            for (int[] way : WAYS) {
+                int x = c[0] + way[0], z = c[2] + way[1];
+                if (Math.hypot(x - sx, z - sz) > far || !w.isChunkLoaded(x >> 4, z >> 4)) continue;
+                for (int y = c[1] + 1; y >= c[1] - 3; y--) {
+                    if (y > 118 || !stand(w, x, y, z)) continue;
+                    if (seen.add(spot(x, y, z))) next.add(new int[]{x, y, z});
+                    break;
+                }
+            }
+        }
+        return out;
+    }
+
+    private static final int STEPS = 7000;
+    private static final int[][] WAYS = {{1, 0}, {0, 1}, {-1, 0}, {0, -1}};
+
+    private static long spot(int x, int y, int z) { return (x & 0x3ffffffL) << 38 | (z & 0x3ffffffL) << 12 | y & 0xfffL; }
+
+    private static boolean stand(World w, int x, int y, int z) {
+        if (!w.getBlockAt(x, y - 1, z).getType().isSolid()) return false;
+        Material a = w.getBlockAt(x, y, z).getType();
+        return !a.isSolid() && a != Material.LAVA && a != Material.WATER && !w.getBlockAt(x, y + 1, z).getType().isSolid();
     }
 
     private static Set<Material> laid() {
@@ -155,19 +196,16 @@ final class Ground {
     }
 
     /** 在 x z 擺看看；擺不下就回傳 null。 */
-    Plan plan(int x, int z, Library.Encounter kind, Library.Story story, Random rng, Location viewer) {
-        if (cave) {
-            // 玩家的高度先找；每個地點的高度不同，之前看過的不能沿用
+    Plan plan(int x, int y, int z, Library.Encounter kind, Library.Story story, Random rng, Location viewer) {
+        if (cave && level != y) {
+            // 每個高度看到的地面不同，換高度就要重看
             cols.clear();
-            level = viewer.getBlockY();
+            level = y;
         }
         Col mid = col(x, z);
-        if (cave && mid.ok && Math.abs(mid.y - level) > 2) {
-            level = (int) mid.y;
-            cols.clear();
-            mid = col(x, z);
-        }
-        if (!mid.ok || !untouched(x, z, kind.radius())) return null;
+        // 地獄的地形常常擺不下，先擺擺看，最後才看附近有沒有人蓋東西，比較省
+        boolean later = cave && !asked;
+        if (!mid.ok || !later && !untouched(x, z, kind.radius())) return null;
         Location center = new Location(world, x + 0.5, mid.y, z + 0.5);
         if (plugin.keptOut(center) || !world.getNearbyEntities(center, 40, 24, 40, e -> e.getScoreboardTags().contains("random_caravan")).isEmpty()) return null;
         // 正面大致朝著玩家來的方向，左右偏一點才不會每次一樣
@@ -212,7 +250,13 @@ final class Ground {
                 }
             }
             if (on != null) l = local(on.at(), yaw, (mirror ? -1 : 1) * (n.x() - under.x()), n.z() - under.z());
-            else if (!c.ok || Math.abs(c.y - center.getY()) > 1.6) return null;
+            else if (!c.ok || Math.abs(c.y - center.getY()) > 1.6) {
+                // 地獄坑坑洞洞的，站不了就往旁邊挪一點
+                Location aside = cave ? aside(l, center.getY(), taken) : null;
+                if (aside == null) return null;
+                l = aside;
+                c = col(l.getBlockX(), l.getBlockZ());
+            }
             l.setY((on != null ? on.at().getY() : c.y) + n.up());
             l.setYaw((float) (yaw + (mirror ? -n.yaw() : n.yaw())));
             npcs.add(l);
@@ -245,8 +289,19 @@ final class Ground {
             }
             score += want * 0.5;
         }
+        if (later && !untouched(x, z, kind.radius())) return null;
         for (Col c : cols.values()) if (c.plant) score += 0.004;
         return new Plan(center, kind, story, out, people, npcs, score);
+    }
+
+    private Location aside(Location l, double near, Set<Long> taken) {
+        for (double r = 0.8; r <= 1.7; r += 0.8) for (int i = 0; i < 8; i++) {
+            double x = l.getX() + Math.cos(i * Math.PI / 4) * r, z = l.getZ() + Math.sin(i * Math.PI / 4) * r;
+            Col c = col((int) Math.floor(x), (int) Math.floor(z));
+            if (!c.ok || Math.abs(c.y - near) > 2.1 || taken.contains(key((int) Math.floor(x * 2), (int) Math.floor(z * 2)))) continue;
+            return new Location(world, x, l.getY(), z, l.getYaw(), 0);
+        }
+        return null;
     }
 
     /** 場景裡的 x z 換成世界座標。+z 是正面。 */
@@ -273,6 +328,7 @@ final class Ground {
             fx = (hi.x - lo.x) / 2;
             fz = (hi.z - lo.z) / 2;
         }
+        if (cave) nudge++;
         for (int i = 0; i < 1 + nudge * 4; i++) {
             double ox = i == 0 ? 0 : (i % 2 == 0 ? 0 : i % 4 == 1 ? 0.8 : -0.8) * ((i + 3) / 4), oz = i == 0 || i % 2 != 0 ? 0 : (i % 4 == 2 ? 0.8 : -0.8) * ((i + 3) / 4);
             Location at = local(center, yaw, sx * x + ox, z + oz);
@@ -297,7 +353,7 @@ final class Ground {
             if (taken.contains(cell)) return Double.NaN;
             cells.add(cell);
             Col c = col(l.getBlockX(), l.getBlockZ());
-            if (!c.ok || Math.abs(c.y - near) > 1.01) return Double.NaN;
+            if (!c.ok || Math.abs(c.y - near) > (cave ? 2.01 : 1.01)) return Double.NaN;
             // 高的東西上面不能有樹葉
             if (cave) {
                 if (tall > c.room) return Double.NaN;
