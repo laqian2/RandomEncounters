@@ -88,6 +88,7 @@ Minecraft 伺服器插件，支援 Paper、Spigot 26.3
 
 | 指令 | 用途 |
 | --- | --- |
+| `/encounter menu [關鍵字]` | 打開測試箱子，點一種就在附近出現 |
 | `/encounter come [種類] [故事]` | 在附近放一個，按 Tab 有清單 |
 | `/encounter status` | 看場上有哪些、在哪裡 |
 | `/encounter clear` | 收掉場上全部 |

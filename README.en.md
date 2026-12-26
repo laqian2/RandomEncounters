@@ -86,6 +86,7 @@ For admins (permission `encounter.admin`, OP by default):
 
 | Command | What it does |
 | --- | --- |
+| `/encounter menu [word]` | Open the test chest and click one to place it nearby |
 | `/encounter come [kind] [story]` | Place one nearby. Tab lists them |
 | `/encounter status` | See what is active and where |
 | `/encounter clear` | Remove all of them |

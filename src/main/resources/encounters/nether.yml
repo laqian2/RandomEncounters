@@ -4,6 +4,7 @@
 
 name: "地獄路上 | Nether roads"
 world: nether
+icon: soul_lantern
 weight: 40
 radius: 4
 

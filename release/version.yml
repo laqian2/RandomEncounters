@@ -1,7 +1,7 @@
 # 插件靠這個檔案知道有沒有新版｜The plugin reads this to find new versions
-version: '1.3.0'
+version: '1.4.0'
 needs: '26.3'
-sha256: 0f89cb35968c0f937b216ec17307c541a1edaae9c5ba6c41c305ee24212259d3
+sha256: 5ef8c96a747cd33b530f844d0592723579ada1c37758cabd97d4ddb57616b99a
 notes:
   zh: ["地獄和終界也有奇遇了，36 個新故事", "路標指得到地獄要塞、堡壘遺蹟和終界城"]
   en: ["Encounters in the Nether and the End, 36 new stories", "Signposts to fortresses, bastions and End cities"]

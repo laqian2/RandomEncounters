@@ -88,6 +88,9 @@ final class Market {
 
     private static List<String> words(String s) { return s.isBlank() ? List.of() : List.of(s.trim().split("\\s+")); }
 
+    /** 每個攤子賣的東西，測試箱子用。 */
+    List<String> goods() { return new java.util.TreeMap<>(shops).values().stream().flatMap(s -> s.goods.stream()).map(Good::item).toList(); }
+
     private static Good good(String s) {
         int eq = s.lastIndexOf(" = ");
         String left = s.substring(0, eq).trim();

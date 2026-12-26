@@ -4,6 +4,7 @@
 
 name: "終界的旅人 | Travellers in the End"
 world: end
+icon: end_rod
 weight: 40
 radius: 4
 biomes: [end_highlands, end_midlands, end_barrens]

@@ -4,6 +4,7 @@
 
 name: "終界使者的事 | Ender affairs"
 world: end
+icon: ender_pearl
 weight: 30
 radius: 4
 

@@ -54,12 +54,14 @@ public final class EncountersPlugin extends JavaPlugin {
         // 上次沒清乾淨的
         for (World w : Bukkit.getWorlds()) for (Entity e : w.getEntities()) if (stray(e)) e.remove();
         getServer().getPluginManager().registerEvents(new Touching(this), this);
+        getServer().getPluginManager().registerEvents(new Chest.Guard(), this);
         Bukkit.getScheduler().runTaskTimer(this, this::often, 200, 200);
         Bukkit.getScheduler().runTaskTimer(this, auto::check, 1200, 20L * 60 * 60 * 12);
     }
 
     @Override
     public void onDisable() {
+        Chest.closeAll();
         clear();
         if (finds != null) finds.save(true);
     }
@@ -222,7 +224,7 @@ public final class EncountersPlugin extends JavaPlugin {
 
     // ==================== 指令 ====================
 
-    private static final List<String> EVERYONE = List.of("help", "list"), ADMIN = List.of("come", "clear", "status", "reload", "update");
+    private static final List<String> EVERYONE = List.of("help", "list"), ADMIN = List.of("menu", "come", "clear", "status", "reload", "update");
 
     @Override
     public boolean onCommand(CommandSender s, Command c, String label, String[] a) {
@@ -234,6 +236,12 @@ public final class EncountersPlugin extends JavaPlugin {
         }
         switch (what) {
             case "list" -> list(s);
+            case "menu", "items" -> {
+                if (!admin) Text.send(s, "no-permission");
+                else if (!(s instanceof Player p)) Text.send(s, "players-only");
+                else if (a.length > 1) new Menu(this).search(p, String.join(" ", java.util.Arrays.copyOfRange(a, 1, a.length)));
+                else new Menu(this).open(p);
+            }
             case "come" -> come(s, a);
             case "clear" -> {
                 int n = scenes.size();
@@ -245,6 +253,7 @@ public final class EncountersPlugin extends JavaPlugin {
                 for (Scene x : scenes) s.sendMessage("§7- " + Text.pick(x.kind.name()) + " · " + Text.pick(x.story.name()) + " §8" + x.center.getWorld().getName() + " " + x.center.getBlockX() + " " + x.center.getBlockY() + " " + x.center.getBlockZ() + " (" + x.size() + ")");
             }
             case "reload" -> {
+                Chest.closeAll();
                 clear();
                 read();
                 Text.send(s, "reloaded", library.encounters.size(), total());
@@ -292,7 +301,7 @@ public final class EncountersPlugin extends JavaPlugin {
         }
     }
 
-    private void come(CommandSender s, String[] a) {
+    void come(CommandSender s, String[] a) {
         if (!(s instanceof Player p)) {
             Text.send(s, "players-only");
             return;

@@ -2,7 +2,7 @@
 
 [繁體中文](CHANGELOG.md) | **English**
 
-## 1.3.0
+## 1.4.0
 
 - Encounters in the Nether and the End: 36 new stories, each only in its own world
 - Nether: an ice bar, a half-mended portal, a grave keeper, a strider stop, a magma hot spring... Piglins only take gold ingots, and one bar settles the toll
@@ -12,6 +12,14 @@
 - Not for you? Set `nether` or `end` to `false` in `config.yml`
 - Encounters no longer appear by themselves near rails, redstone, torches, carpets or portals, and never sit on top of them
 - Mobs in encounters no longer count towards the vanilla mob cap
+
+## 1.3.0
+
+- New test chest for admins: type `/encounter menu`, left-click an encounter to place it nearby, right-click to see each of its stories
+- Books, bottled air and other things found only here can be taken directly
+- `/encounter menu drowned` searches
+- Everything in it is read from the settings files. Whatever you add shows up after a `reload`, with an icon picked for you. Write `icon` in the file to choose one
+- Admins only. Things come out but never go in, you take copies, and it closes by itself on a reload or shutdown
 
 ## 1.2.1
 
