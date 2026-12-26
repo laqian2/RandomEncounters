@@ -34,7 +34,7 @@ final class Library {
     record Story(String id, String name, double weight, boolean absurd, boolean danger, String when, List<Pattern> biomes, List<Slot> slots, List<Scatter> scatters, List<Npc> npcs,
                  List<String> see, Map<String, List<String>> lines, String gift) {}
 
-    record Encounter(String id, String name, double weight, List<Pattern> biomes, List<Pattern> notIn, boolean ice, int radius, Map<String, Story> stories) {}
+    record Encounter(String id, String name, double weight, List<Pattern> biomes, List<Pattern> notIn, boolean ice, int radius, Map<String, Story> stories, Material icon) {}
 
     record Style(List<Pattern> biomes, Map<String, List<String>> blocks) {}
 
@@ -232,7 +232,7 @@ final class Library {
                     c.contains("scatter") ? scatters(c.getMapList("scatter")) : scatter, npcs, c.getStringList("see"), lines, c.getString("gift")));
         });
         return new Encounter(id, y.getString("name", id), Math.max(0, y.getDouble("weight", 10)), patterns(y.getStringList("biomes")), patterns(y.getStringList("not-in")), "ice".equals(y.getString("ground")),
-                Math.max(1, Math.min(8, y.getInt("radius", 5))), stories);
+                Math.max(1, Math.min(8, y.getInt("radius", 5))), stories, Material.matchMaterial(y.getString("icon", "")));
     }
 
     private List<String> known(String names) {
