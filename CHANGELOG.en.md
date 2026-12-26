@@ -2,6 +2,12 @@
 
 [繁體中文](CHANGELOG.md) | **English**
 
+## 1.2.1
+
+- Fixed: near your own base, `/encounter come` kept saying there was no flat spot, however flat it was. It now ignores how long you have lived there and only avoids builds
+- `/encounter come` with no kind given now tries another kind when the first does not fit
+- When builds are the real reason, it says so
+
 ## 1.2.0
 
 - `/encounter update` now checks and downloads every installed Random plugin at once. `/encounter update only` does just this one

@@ -33,14 +33,18 @@ final class Ground {
 
     private final EncountersPlugin plugin;
     private final World world;
-    private final boolean ice;
+    private final boolean ice, asked;
+    /** 有地方是因為旁邊有人蓋東西才不能擺。 */
+    boolean builds;
     private final Map<Long, Col> cols = new HashMap<>();
     private final Set<Long> chunks = new HashSet<>();
 
-    Ground(EncountersPlugin plugin, World world, boolean ice) {
+    /** asked 是有人用指令叫的：在自己家旁邊也可以，只要不壓到蓋好的東西。 */
+    Ground(EncountersPlugin plugin, World world, boolean ice, boolean asked) {
         this.plugin = plugin;
         this.world = world;
         this.ice = ice;
+        this.asked = asked;
     }
 
     private boolean loaded(int x, int z) {
@@ -76,10 +80,14 @@ final class Ground {
 
     /** 附近有人蓋的東西，或有人長期待著，就不去。 */
     private boolean untouched(int x, int z, int radius) {
-        long lived = plugin.advanced().getLong("place.lived-in-minutes", 60) * 1200;
-        int far = radius + plugin.advanced().getInt("place.away-from-builds", 8);
+        long lived = asked ? 0 : plugin.advanced().getLong("place.lived-in-minutes", 60) * 1200;
+        int far = radius + (asked ? 0 : plugin.advanced().getInt("place.away-from-builds", 8));
         for (int dx = -far; dx <= far; dx += 2) for (int dz = -far; dz <= far; dz += 2) {
-            if (!loaded(x + dx, z + dz) || !col(x + dx, z + dz).wild) return false;
+            if (!loaded(x + dx, z + dz)) return false;
+            if (!col(x + dx, z + dz).wild) {
+                builds = true;
+                return false;
+            }
         }
         return lived <= 0 || world.getChunkAt(x >> 4, z >> 4).getInhabitedTime() <= lived;
     }

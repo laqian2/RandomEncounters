@@ -294,17 +294,15 @@ public final class EncountersPlugin extends JavaPlugin {
             Text.send(s, "no-such", String.join(" ", library.encounters.keySet()));
             return;
         }
-        if (only == null) {
+        Scene x = null;
+        if (only != null) x = summon(p, only, which);
+        // 沒指定種類時，抽到難擺的就換一種再試
+        else for (int i = 0; i < 4 && x == null; i++) {
             Object[] c = roam.choose(p, biome(p.getLocation()), null, null);
-            if (c == null) {
-                Text.send(s, "no-place");
-                return;
-            }
-            only = ((Library.Encounter) c[0]).id();
-            which = ((Library.Story) c[1]).id();
+            if (c == null) break;
+            x = summon(p, ((Library.Encounter) c[0]).id(), ((Library.Story) c[1]).id());
         }
-        Scene x = summon(p, only, which);
-        if (x == null) Text.send(s, "no-place");
+        if (x == null) Text.send(s, roam.builds ? "near-builds" : "no-place");
         else Text.send(s, "come", Text.pick(x.kind.name()), Text.pick(x.story.name()), x.center.getBlockX(), x.center.getBlockY(), x.center.getBlockZ());
     }
 

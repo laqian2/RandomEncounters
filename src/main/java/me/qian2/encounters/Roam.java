@@ -32,6 +32,8 @@ final class Roam {
     }
 
     private final EncountersPlugin plugin;
+    /** 上一次找不到地方，是不是因為旁邊有人蓋東西。 */
+    boolean builds;
     private final Map<UUID, Walker> walkers = new HashMap<>();
 
     Roam(EncountersPlugin plugin) { this.plugin = plugin; }
@@ -100,7 +102,7 @@ final class Roam {
                 if (c == null) continue;
                 kind = (Library.Encounter) c[0];
                 story = (Library.Story) c[1];
-                g = new Ground(plugin, world, kind.ice());
+                g = new Ground(plugin, world, kind.ice(), only != null);
             }
             Ground.Plan t = g.plan(x, z, kind, story, plugin.rng, me);
             if (t == null || only == null && !fits(kind, story, EncountersPlugin.biome(t.center()), world)) continue;
@@ -109,6 +111,7 @@ final class Roam {
             good++;
             if (best == null || t.score() < best.score()) best = t;
         }
+        builds = best == null && g != null && g.builds;
         return best;
     }
 

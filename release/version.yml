@@ -1,7 +1,7 @@
 # 插件靠這個檔案知道有沒有新版｜The plugin reads this to find new versions
-version: '1.2.0'
+version: '1.2.1'
 needs: '26.3'
-sha256: fc09a1556e61ee6681332b9c922c0a12738f6d251313868f59ff2d66c92c44f8
+sha256: a33ff5c5f0cc4c9b4529873486d6bb4d0f65e24e66442f1a716d683c70dd291b
 notes:
-  zh: ["/encounter update 一次更新所有已安裝的 Random 系列", "不會下載這台伺服器跑不動的版本"]
-  en: ["/encounter update now covers every installed Random plugin", "Never downloads a version this server cannot run"]
+  zh: ["修正在自己家附近用 /encounter come 一直說找不到平地"]
+  en: ["Fixed /encounter come finding no flat spot near your own base"]

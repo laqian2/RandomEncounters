@@ -2,6 +2,12 @@
 
 **繁體中文** | [English](CHANGELOG.en.md)
 
+## 1.2.1
+
+- 修正：在自己家附近用 `/encounter come`，地再平也一直說找不到平地。用指令叫的現在不管你在那裡待多久，只避開蓋好的東西
+- `/encounter come` 沒指定種類時，抽到擺不下的會自動換一種
+- 真的是因為旁邊有建築才放不下時，會直接說
+
 ## 1.2.0
 
 - `/encounter update` 會連同其他已安裝的 Random 系列插件一起檢查、下載，不用一個一個打。只想更新這一個就打 `/encounter update only`
