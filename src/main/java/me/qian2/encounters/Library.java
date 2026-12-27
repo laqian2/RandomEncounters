@@ -111,7 +111,7 @@ final class Library {
         each(l, "offerings", (id, c) -> offerings.put(id, taste(id, c)));
         each(l, "needs", (id, c) -> needs.put(id, taste(id, c)));
         rumors = new Rumors(plugin, YamlConfiguration.loadConfiguration(new File(dir, "rumors.yml")));
-        market = new Market(plugin, YamlConfiguration.loadConfiguration(new File(dir, "market.yml")));
+        market = new Market(plugin, YamlConfiguration.loadConfiguration(new File(dir, "market.yml")), plugin.packs.read("shops", EncountersPlugin.SHOPS, null));
         ConfigurationSection bs = l.getConfigurationSection("books");
         if (bs != null) for (String id : bs.getKeys(false)) {
             List<List<String>> all = new ArrayList<>();
@@ -130,10 +130,8 @@ final class Library {
             }
             people.put(pool, all);
         }
-        File[] files = new File(dir, "encounters").listFiles((d, n) -> n.endsWith(".yml"));
-        if (files == null) return;
-        Arrays.sort(files);
-        for (File f : files) {
+        for (String n : plugin.packs.files("encounters", EncountersPlugin.STORIES)) {
+            File f = new File(plugin.getDataFolder(), n);
             String id = f.getName().replace(".yml", "").toLowerCase(Locale.ROOT);
             try {
                 YamlConfiguration y = new YamlConfiguration();
@@ -142,7 +140,7 @@ final class Library {
                 Encounter e = encounter(id, y);
                 if (!e.stories.isEmpty()) encounters.put(id, e);
             } catch (Exception e) {
-                warn("encounters/" + f.getName(), String.valueOf(e.getMessage()));
+                warn(n, String.valueOf(e.getMessage()));
             }
         }
     }

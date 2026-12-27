@@ -111,7 +111,8 @@ Minecraft 伺服器插件，支援 Paper、Spigot 26.3
 | `config.yml` | 多常出現、離譜的機率、各種類的比重。看這個就夠了 |
 | `encounters/` | 每一種奇遇一個檔案，複製一份就能做自己的 |
 | `people.yml` | 會遇到的人和動物 |
-| `market.yml` | 小攤子賣什麼、缺什麼、多少錢 |
+| `shops/` | 小攤子賣什麼、多少錢，可以自己加 |
+| `market.yml` | 擺攤的人缺什麼 |
 | `rumors.yml` | 八卦的內容 |
 | `loot.yml` | 獎品、湯、供品、日記 |
 | `parts.yml` | 每件擺設的樣子 |

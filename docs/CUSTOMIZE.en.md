@@ -19,7 +19,7 @@ people:
 | `lines` | One is said at random on right-click |
 | `gossip: true` | Tells what is really nearby |
 | `trades` | `cost > result xTimes`. Join two costs with `+` |
-| `shop` | A stall in `market.yml`, with goods drawn fresh every time |
+| `shop` | A stall in `shops/`, with goods drawn fresh every time |
 | `hat`, `hand`, `baby`, `scale` | Hat, held item, baby, size |
 | `biomes` | Only in these biomes. `.*` matches anything |
 
@@ -29,27 +29,37 @@ Texts are "Chinese | English". With no `|`, both languages use the same text.
 
 ## Stalls
 
-`market.yml` has two halves. `shops` is what they sell:
+What they sell is in `shops/`. Make a file, such as `mine.yml`:
 
 ```yaml
-shops:
-  honey:
-    offers: 2-3                      # how many goods each time
-    needs: 1                         # how many things they are short of
-    wants: bottle bread              # what they may be short of
-    goods:
-      - 2 honey_bottle = 1 x3 *10    # amount item = emeralds xtimes *how common
-      - 1 caravan:snack = 6 x1 *4    # a RandomCaravan item, skipped without it
-      - 1 encounter:compass = 40 x1 *4    # the encounter compass
-    buys:
-      - 6 honeycomb > 1 emerald x2   # what they pay emeralds for, one line each time
+honey:
+  offers: 2-3                      # how many goods each time
+  needs: 1                         # how many things they are short of
+  wants: bottle bread              # what they may be short of
+  goods:
+    - 2 honey_bottle = 1 x3 *10    # amount item = emeralds xtimes *how common
+    - 1 caravan:snack = 6 x1 *4    # a RandomCaravan item, skipped without it
+    - 1 encounter:compass = 40 x1 *4    # the encounter compass
+  buys:
+    - 6 honeycomb > 1 emerald x2   # what they pay emeralds for, one line each time
 ```
 
-Stalls with `fish: true` also buy the fish players hold. `fish-each` at the top sets how many sales each player gets, and the pay is under the names starting with `fish-` in `loot.yml`.
+Stalls with `fish: true` also buy the fish players hold. `fish-each` in `market.yml` sets how many sales each player gets, and the pay is under the names starting with `fish-` in `loot.yml`.
 
-`needs` is what they are short of. `item: 6 coal` means 6 coal equal one emerald. `near: fire` needs a fire close by, and there are `biomes` and `when: rain` too.
+The names in `wants` come from `needs` in `market.yml`. `item: 6 coal` means 6 coal equal one emerald. `near: fire` needs a fire close by, and there are `biomes` and `when: rain` too.
 
 Then add `shop: honey` to a person. Keep `buys` cheaper than `goods`, or players will resell for profit.
+
+Files in `shops/` work much like MythicMobs:
+
+- The outermost name is the id. No two of the same kind may share one
+- A file can hold one entry or many. Name files as you like
+- Use subfolders if it helps, such as `shops/mine/harbour.yml`
+- Built-in files can be deleted, moved or renamed and will not come back. Delete the whole folder and run `/encounter reload` to get them all back
+- Use the id of a built-in one and yours wins. The console mentions it
+- A mistake only loses that one entry, and the console names the file and the entry
+
+`encounters/` holds one encounter per file, named after the file, and subfolders work too. Stalls from an older `market.yml` move over by themselves with your changes.
 
 ## Add a prop
 

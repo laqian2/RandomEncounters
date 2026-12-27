@@ -27,8 +27,8 @@ people:
   - {mob: wandering_trader, name: "迷路的貨郎 | Lost peddler", gossip: true, shop: peddler, lines: ["我在找市場。你站在這裡，那這裡就是市場。 | I was looking for the market. You are here, so this is the market."]}
   - {mob: villager, job: leatherworker, name: "收舊貨的人 | Junk collector", gossip: true, shop: swapper, lines: ["你的垃圾，我的寶藏。我的寶藏，我太太的垃圾。 | Your junk is my treasure. My treasure is my wife's junk."]}
 
-# 釣魚的人，水邊和魚攤旁會抽到。shop 是 market.yml 的攤子
-# Anglers, met by the water and near fish stalls. shop is a stall in market.yml
+# 釣魚的人，水邊和魚攤旁會抽到。shop 是 shops 資料夾裡的攤子
+# Anglers, met by the water and near fish stalls. shop is a stall in the shops folder
 anglers:
   - {mob: villager, job: fisherman, name: "什麼都沒釣到的人 | Caught nothing", gossip: true, hand: fishing_rod, shop: angler, lines: ["不是沒釣到，是還沒開始釣到。 | It is not that I caught nothing. I have not begun catching yet.", "我在這裡坐了一天。魚也在下面坐了一天。 | I sat here all day. So did the fish, down there."]}
   - {mob: villager, job: fisherman, name: "很會講故事的人 | Teller of tall tales", gossip: true, hand: fishing_rod, shop: angler, lines: ["那條魚有這——麼大。照片也很大，所以沒帶。 | That fish was THIS big. So was the picture, so I left it at home.", "牠咬了餌、吃了船，還跟我說謝謝。 | It took the bait, ate the boat, and said thank you."]}

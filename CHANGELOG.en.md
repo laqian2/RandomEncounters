@@ -2,6 +2,12 @@
 
 [繁體中文](CHANGELOG.md) | **English**
 
+## 1.13.0
+
+- What stalls sell moved to the `shops` folder, a file each for the road, the Nether, the End and the absurd ones, plus an `example.yml`
+- Much like MythicMobs: the outermost name is the id, a file can hold many, name files as you like, and subfolders work. `encounters` takes subfolders too
+- Everything you changed, added or removed moves over by itself. The old file is in `backup/before-split`
+
 ## 1.12.0
 
 - Looking at something you can use, a hint above the hotbar says what a right-click does, such as "Right-click: have a bowl". Look away and it is gone. Turn it off with `hints` in `config.yml`

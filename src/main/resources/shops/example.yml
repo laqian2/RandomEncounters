@@ -1,0 +1,36 @@
+# 自訂的小攤子範例：照抄一段就多一種  Custom stall example: copy a block to add one
+# ==========================================
+# 一個檔案可以寫一個或很多個攤子，檔名隨便取，也可以自己開子資料夾整理。最外層的名字就是代號，不能重複
+# A file can hold one stall or many. Name files as you like, and use subfolders if it helps. The outermost name is the id
+#
+# 新增：複製下面這段到新的檔案，改代號，把 enabled 改成 true
+# 然後在 people.yml 或 encounters 裡的人加上 shop: 代號，再打 /encounter reload，他就會照這裡做生意
+# To add one: copy the block below into a new file, change the id, and set enabled to true
+# Then give anyone in people.yml or encounters shop: <id>, run /encounter reload, and they trade by it
+#
+# 每次遇到都重抽：抽幾樣貨、抽他現在缺什麼。每樣貨都能付綠寶石，有些也能用他缺的東西換
+# Drawn fresh every time: a few goods, and what he is short of. Everything can be paid in emeralds, some also in what he needs
+#
+# goods   數量 東西 = 幾顆綠寶石 x換幾次 *多常見（預設 x1 *10）
+#         amount item = price in emeralds xhow many times *how common (default x1 *10)
+#         caravan:box 是旅行商團的商品，沒裝 RandomCaravan 就不會出現
+#         caravan:box is an item from RandomCaravan, skipped without it
+#         encounter:compass 是奇遇羅盤  encounter:compass is the encounter compass
+# offers  每次擺幾樣  how many goods       needs  每次缺幾種  how many things he is short of
+# wants   他可能缺什麼，代號寫在 market.yml 的 needs  what he may be short of, from needs in market.yml
+# money   他收什麼錢，不寫就是綠寶石  what he takes as money, emeralds by default
+# buys    他用綠寶石收的東西，每次抽一行  things he pays emeralds for, one line per visit
+# fish    true 就收魚：拿在手上按他。給什麼寫在 loot.yml 的 fish-...  true buys fish held in hand. Pay is under fish-... in loot.yml
+
+baker:
+  enabled: false
+  offers: 2-3
+  needs: 1
+  wants: wheat sugar
+  goods:
+    - 3 bread = 1 x4 *12
+    - 1 cake = 5 x1 *6
+    - 6 cookie = 1 x3 *8
+    - '1 bread[custom_name="昨天的麵包 | Yesterday''s bread",lore=["很硬 | Very hard"]] = 1 x2 *5'
+  buys:
+    - 20 wheat > 1 emerald x2

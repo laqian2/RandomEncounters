@@ -1,0 +1,63 @@
+# 地獄的  In the Nether
+# 寫法在 example.yml，改完打 /encounter reload  How to write one is in example.yml. Then /encounter reload
+
+# 地獄的旅人  Nether travellers
+nether_traveller:
+  offers: 3-5
+  needs: 1-2
+  wants: water snowball bread cobble leather apples string logs
+  goods:
+    - '1 potion[potion_contents={potion:"minecraft:fire_resistance"}] = 6 x2 *12'
+    - 1 flint_and_steel = 2 x1 *8
+    - 2 obsidian = 3 x3 *9
+    - 2 magma_cream = 2 x2 *7
+    - 4 nether_wart = 2 x2 *8
+    - 8 quartz = 2 x3 *8
+    - 4 glowstone = 3 x2 *7
+    - 1 lodestone = 24 x1 *2
+    - 2 cooked_porkchop = 1 x3 *8
+    - 1 golden_boots = 8 x1 *5
+    - 3 crying_obsidian = 5 x1 *4
+    - 4 shroomlight = 3 x2 *5
+    - 8 basalt = 1 x3 *5
+    - 1 saddle = 6 x1 *4
+    - 1 warped_fungus_on_a_stick = 4 x1 *5
+    - 1 caravan:snack = 6 x2 *5
+
+# 冰店  The ice bar
+icebar:
+  offers: 3-4
+  needs: 1-2
+  wants: water snowball sugar bread apples
+  goods:
+    - 2 packed_ice = 2 x3 *10
+    - 1 blue_ice = 4 x1 *5
+    - 8 snowball = 1 x3 *8
+    - 1 milk_bucket = 3 x2 *10
+    - 2 honey_bottle = 2 x2 *8
+    - 4 melon_slice = 1 x4 *8
+    - '1 potion[potion_contents={potion:"minecraft:fire_resistance"}] = 6 x2 *9'
+    - '1 snowball[custom_name="地獄冰淇淋 | Nether ice cream",lore=["吃快一點 | Eat quickly"]] = 1 x4 *8'
+    - 1 caravan:snack = 5 x2 *6
+
+# 豬布林只收金錠  Piglins only take gold ingots
+piglin:
+  money: gold_ingot
+  offers: 4-5
+  needs: 0
+  goods:
+    - 1 ender_pearl = 6 x2 *7
+    - 4 string = 1 x3 *7
+    - 4 leather = 3 x2 *8
+    - 8 quartz = 2 x3 *8
+    - 1 crying_obsidian = 3 x2 *8
+    - 2 obsidian = 3 x2 *8
+    - 1 fire_charge = 1 x4 *7
+    - 12 blackstone = 1 x3 *7
+    - 1 gilded_blackstone = 3 x2 *6
+    - 6 nether_brick = 1 x3 *5
+    - 4 soul_sand = 1 x3 *6
+    - '1 potion[potion_contents={potion:"minecraft:fire_resistance"}] = 6 x1 *7'
+    - '1 golden_sword[custom_name="用過一次的寶劍 | Sword, used once",enchantments={looting:1}] = 12 x1 *3'
+    - '1 golden_helmet[custom_name="豬布林皇冠 | Piglin crown",enchantments={fire_protection:2}] = 12 x1 *4'
+    - '1 cobblestone[custom_name="很像金子的石頭 | A stone much like gold",lore=["牠說是真的 | It says it is real"]] = 1 x1 *5'

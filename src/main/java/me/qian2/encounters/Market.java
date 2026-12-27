@@ -15,7 +15,7 @@ import java.util.Random;
 import java.util.function.ToDoubleFunction;
 import java.util.regex.Pattern;
 
-/** 小攤子：貨從 market.yml 隨機抽，每樣可以付綠寶石，有些也能用他現在缺的東西換。 */
+/** 小攤子：貨從 shops 資料夾隨機抽，每樣可以付綠寶石，有些也能用他現在缺的東西換。 */
 final class Market {
     /** 「3 cooked_cod = 1 x3 *8」：數量、東西、幾顆綠寶石、換幾次、多常見。 */
     private record Good(String item, int amount, int price, int times, double weight) {}
@@ -34,10 +34,11 @@ final class Market {
 
     private final EncountersPlugin plugin;
 
-    Market(EncountersPlugin plugin, YamlConfiguration y) {
+    Market(EncountersPlugin plugin, YamlConfiguration y, Map<String, me.qian2.shared.Packs.Entry> stalls) {
         this.plugin = plugin;
         fishEach = Math.max(0, Math.min(64, y.getInt("fish-each", 3)));
-        each(plugin, y, "needs", (id, c) -> {
+        ConfigurationSection lack = y.getConfigurationSection("needs");
+        if (lack != null) for (String id : lack.getKeys(false)) each("market.yml", id, lack.getConfigurationSection(id), c -> {
             String item = c.getString("item", "");
             int gap = item.indexOf(' ');
             Material m = Material.matchMaterial(item.substring(gap + 1).trim());
@@ -45,13 +46,13 @@ final class Market {
             needs.put(id, new Need(item.substring(gap + 1).trim(), Math.max(1, Integer.parseInt(item.substring(0, gap))), c.getString("say", ""), words(c.getString("near", "")),
                     c.getStringList("biomes").stream().map(Pattern::compile).toList(), c.getString("when", "any")));
         });
-        each(plugin, y, "shops", (id, c) -> {
+        for (me.qian2.shared.Packs.Entry e : stalls.values()) each(e.file(), e.id(), e.s(), c -> {
             List<Good> goods = new ArrayList<>();
             for (String s : c.getStringList("goods")) {
                 try {
                     goods.add(good(s));
-                } catch (RuntimeException e) {
-                    bad(plugin, id, s);
+                } catch (RuntimeException x) {
+                    bad(e.file(), e.id(), s);
                 }
             }
             List<String> buys = new ArrayList<>();
@@ -59,13 +60,13 @@ final class Market {
                 try {
                     Doings.trade(s);
                     buys.add(s);
-                } catch (RuntimeException e) {
-                    bad(plugin, id, s);
+                } catch (RuntimeException x) {
+                    bad(e.file(), e.id(), s);
                 }
             }
             List<String> wants = words(c.getString("wants", ""));
-            for (String w : wants) if (!needs.containsKey(w)) bad(plugin, id, "wants " + w);
-            shops.put(id, new Shop(Library.range(c.getString("offers", "3-4")), Library.range(c.getString("needs", "1-2")), wants, goods, buys, c.getBoolean("fish"), money(c.getString("money", "emerald"))));
+            for (String w : wants) if (!needs.containsKey(w)) bad(e.file(), e.id(), "wants " + w);
+            shops.put(e.id(), new Shop(Library.range(c.getString("offers", "3-4")), Library.range(c.getString("needs", "1-2")), wants, goods, buys, c.getBoolean("fish"), money(c.getString("money", "emerald"))));
         });
     }
 
@@ -74,20 +75,15 @@ final class Market {
         return s;
     }
 
-    private interface Reader { void read(String id, ConfigurationSection c); }
-
-    private static void each(EncountersPlugin plugin, YamlConfiguration y, String key, Reader r) {
-        ConfigurationSection s = y.getConfigurationSection(key);
-        if (s != null) for (String id : s.getKeys(false)) {
-            try {
-                r.read(id, s.getConfigurationSection(id));
-            } catch (RuntimeException e) {
-                bad(plugin, id, String.valueOf(e.getMessage()));
-            }
+    private void each(String file, String id, ConfigurationSection c, java.util.function.Consumer<ConfigurationSection> r) {
+        try {
+            r.accept(c);
+        } catch (RuntimeException e) {
+            bad(file, id, String.valueOf(e.getMessage()));
         }
     }
 
-    private static void bad(EncountersPlugin plugin, String id, String what) { plugin.getLogger().warning("market.yml " + id + " 看不懂，先略過｜skipped, not valid: " + what); }
+    private void bad(String file, String id, String what) { plugin.getLogger().warning(file + " > " + id + " 看不懂，先略過｜skipped, not valid: " + what); }
 
     private static List<String> words(String s) { return s.isBlank() ? List.of() : List.of(s.trim().split("\\s+")); }
 

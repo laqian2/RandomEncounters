@@ -1,7 +1,7 @@
 # 插件靠這個檔案知道有沒有新版｜The plugin reads this to find new versions
-version: '1.12.0'
+version: '1.13.0'
 needs: '26.3'
-sha256: 8621e9cb0fca8b17dc08b71fdf13115cd8c5e1f164b8962cba183268dfe739d2
+sha256: 5ef0ac7ac4727e3c2dbc787ee218ce9ae5669f900d389e9f395e5e42182060ff
 notes:
-  zh: ["看著可以按的東西，快捷欄上面會說右鍵做什麼", "拿著魚對魚攤右鍵就是賣"]
-  en: ["Look at something you can use and a hint says what a right-click does", "Right-click a fish stall with a fish to sell it at once"]
+  zh: ["小攤子分成 shops 資料夾，跟 MythicMobs 的習慣一樣", "改過的會自動搬過去"]
+  en: ["Stalls now have a shops folder, much like MythicMobs", "Your changes move over by themselves"]

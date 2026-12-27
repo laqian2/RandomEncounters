@@ -1,5 +1,6 @@
 package me.qian2.encounters;
 
+import me.qian2.shared.Packs;
 import me.qian2.shared.AutoUpdate;
 import me.qian2.shared.Chest;
 import me.qian2.shared.Text;
@@ -33,6 +34,7 @@ public final class EncountersPlugin extends JavaPlugin {
     /** 裝好後自己會生出來的奇遇檔。使用者刪掉的不會再長回來。 */
     private static final String[] BUILT_IN = {"mix", "camp", "wagon", "pot", "shrine", "picnic", "tiny", "door", "ice",
             "sign", "inn", "fortune", "weather", "balloon", "field", "trap", "boat", "buried", "giant", "animals", "fishing", "peddler", "nether", "piglin", "nook", "end", "ender", "small", "small_nether", "small_end"};
+    static final List<String> STORIES = java.util.stream.Stream.of(BUILT_IN).map(f -> "encounters/" + f + ".yml").sorted().toList();
 
     final Random rng = new Random();
     final List<Scene> scenes = new ArrayList<>();
@@ -44,6 +46,9 @@ public final class EncountersPlugin extends JavaPlugin {
     private Compass compass;
     private YamlConfiguration advanced = new YamlConfiguration();
     private Updates updates;
+    Packs packs;
+    /** 內建的小攤子，新的檔案要加在這裡。 */
+    static final List<String> SHOPS = List.of("shops/road.yml", "shops/nether.yml", "shops/end.yml", "shops/absurd.yml", "shops/example.yml");
     private AutoUpdate auto;
     private BukkitTask ticking;
     private final List<double[]> kept = new ArrayList<>();
@@ -53,6 +58,7 @@ public final class EncountersPlugin extends JavaPlugin {
     @Override
     public void onEnable() {
         updates = new Updates(this);
+        packs = new Packs(this, updates);
         auto = new AutoUpdate(this, getFile(), this::getConfig, "encounter.admin", (to, k, a) -> Text.say(k, a));
         read();
         finds = new Finds(this);
@@ -76,12 +82,12 @@ public final class EncountersPlugin extends JavaPlugin {
     }
 
     private void read() {
-        for (String f : List.of("config.yml", "advanced.yml", "parts.yml", "loot.yml", "rumors.yml", "people.yml", "market.yml")) updates.sync(f);
-        for (String f : BUILT_IN) {
-            String name = "encounters/" + f + ".yml";
-            boolean deleted = !new File(getDataFolder(), name).exists() && new File(getDataFolder(), ".defaults/" + name).exists();
-            if (!deleted) updates.sync(name);
-        }
+        for (String f : List.of("config.yml", "advanced.yml", "parts.yml", "loot.yml", "rumors.yml", "people.yml")) updates.sync(f);
+        // 1.12.0 以前攤子也寫在 market.yml
+        packs.move("market.yml", y -> y.getConfigurationSection("shops"), t -> Packs.cut(t, "shops"), SHOPS, "shops/custom.yml", (k, a, b) -> false);
+        updates.sync("market.yml");
+        packs.ship(SHOPS);
+        packs.ship(STORIES);
         updates.report();
         reloadConfig();
         advanced = new YamlConfiguration();

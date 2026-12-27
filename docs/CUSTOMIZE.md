@@ -19,7 +19,7 @@ people:
 | `lines` | 右鍵時隨機說一句 |
 | `gossip: true` | 會講附近真的有什麼 |
 | `trades` | `付的 > 得到的 x次數`，付兩樣用 `+` |
-| `shop` | `market.yml` 裡的攤子，貨每次重抽 |
+| `shop` | `shops/` 裡的攤子，貨每次重抽 |
 | `hat`、`hand`、`baby`、`scale` | 帽子、手上的東西、幼年、大小 |
 | `biomes` | 只在這些生態域出現，`.*` 代表任何字 |
 
@@ -27,27 +27,39 @@ people:
 
 ## 小攤子
 
-`market.yml` 分兩塊。`shops` 是賣什麼：
+賣什麼寫在 `shops/`。開一個檔案，例如 `mine.yml`：
 
 ```yaml
-shops:
-  honey:
-    offers: 2-3                      # 每次擺幾樣
-    needs: 1                         # 每次缺幾種
-    wants: bottle bread              # 可能缺什麼
-    goods:
-      - 2 honey_bottle = 1 x3 *10    # 數量 東西 = 幾顆綠寶石 x次數 *多常見
-      - 1 caravan:snack = 6 x1 *4    # 旅行商團的商品，沒裝就跳過
-      - 1 encounter:compass = 40 x1 *4    # 奇遇羅盤
-    buys:
-      - 6 honeycomb > 1 emerald x2   # 用綠寶石收的，每次抽一行
+honey:
+  offers: 2-3                      # 每次擺幾樣
+  needs: 1                         # 每次缺幾種
+  wants: bottle bread              # 可能缺什麼
+  goods:
+    - 2 honey_bottle = 1 x3 *10    # 數量 東西 = 幾顆綠寶石 x次數 *多常見
+    - 1 caravan:snack = 6 x1 *4    # 旅行商團的商品，沒裝就跳過
+    - 1 encounter:compass = 40 x1 *4    # 奇遇羅盤
+  buys:
+    - 6 honeycomb > 1 emerald x2   # 用綠寶石收的，每次抽一行
 ```
 
-`fish: true` 的攤子還會收玩家手上的魚，每人最多賣幾次看最上面的 `fish-each`，給什麼寫在 `loot.yml` 的 `fish-` 開頭那幾項。
+`fish: true` 的攤子還會收玩家手上的魚，每人最多賣幾次是 `market.yml` 的 `fish-each`，給什麼寫在 `loot.yml` 的 `fish-` 開頭那幾項。
 
-`needs` 是缺什麼，`item: 6 coal` 代表 6 個煤炭抵一顆綠寶石。`near: fire` 是旁邊有火堆才會缺，還有 `biomes` 和 `when: rain`。
+`wants` 用的代號寫在 `market.yml` 的 `needs`：`item: 6 coal` 代表 6 個煤炭抵一顆綠寶石。`near: fire` 是旁邊有火堆才會缺，還有 `biomes` 和 `when: rain`。
 
 然後在人物那行加 `shop: honey`。`buys` 的價錢要比 `goods` 低，不然會被倒賣。
+
+`shops/` 的檔案跟 MythicMobs 的習慣相同：
+
+`shops/` 的規則都一樣，跟 MythicMobs 的習慣相同：
+
+- 最外層的名字就是代號，同一種東西的代號不能重複
+- 一個檔案可以寫一種，也可以寫很多種。檔名隨便取
+- 可以自己開子資料夾整理，例如 `shops/我的/港口.yml`
+- 內建的檔案刪掉、搬走、改名都可以，不會再長回來。整個資料夾刪掉再 `/encounter reload`，內建的會全部回來
+- 代號跟內建的一樣，就用你的。後台會提醒一次
+- 寫錯只會少那一種，後台會說是哪個檔案的哪一個
+
+`encounters/` 是一個檔案一種奇遇，檔名就是代號，也可以開子資料夾。以前寫在 `market.yml` 的攤子會自動搬過來，改過的都保留。
 
 ## 多加一件擺設
 

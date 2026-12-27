@@ -109,7 +109,8 @@ For admins (permission `encounter.admin`, OP by default):
 | `config.yml` | How often, how absurd, how common each kind is. Usually all you need |
 | `encounters/` | One file per kind. Copy one to make your own |
 | `people.yml` | The people and animals you meet |
-| `market.yml` | What stalls sell, need and charge |
+| `shops/` | What stalls sell and charge. Add your own |
+| `market.yml` | What stall keepers are short of |
 | `rumors.yml` | What people gossip about |
 | `loot.yml` | Rewards, soups, offerings, diaries |
 | `parts.yml` | What every prop looks like |

@@ -1,0 +1,45 @@
+# 終界的  In the End
+# 寫法在 example.yml，改完打 /encounter reload  How to write one is in example.yml. Then /encounter reload
+
+# 終界的旅人  End travellers
+end_traveller:
+  offers: 3-5
+  needs: 1-2
+  wants: bread apples flowers cobble paper string leather berries
+  goods:
+    - 4 firework_rocket = 2 x3 *12
+    - 2 phantom_membrane = 6 x1 *8
+    - 1 ender_pearl = 5 x2 *8
+    - 4 chorus_fruit = 1 x3 *9
+    - 16 purpur_block = 3 x3 *7
+    - 16 end_stone_bricks = 2 x3 *6
+    - 2 end_rod = 2 x3 *8
+    - 1 chorus_flower = 5 x1 *5
+    - '1 potion[potion_contents={potion:"minecraft:slow_falling"}] = 6 x2 *10'
+    - 3 bread = 1 x3 *6
+    - 1 dragon_breath = 6 x1 *4
+    - 1 carved_pumpkin = 1 x1 *6
+    - 1 caravan:snack = 6 x2 *5
+    - 1 caravan:toss = 6 x1 *4
+
+# 終界使者收歌萊果，賣的是撿來的方塊  Endermen take chorus fruit and sell blocks they picked up
+enderman:
+  money: chorus_fruit
+  offers: 4-5
+  needs: 0
+  goods:
+    - 4 grass_block = 2 x3 *10
+    - 4 podzol = 3 x2 *7
+    - 4 mycelium = 4 x2 *6
+    - 2 melon = 2 x2 *6
+    - 1 pumpkin = 1 x2 *6
+    - 8 sand = 1 x4 *7
+    - 8 gravel = 1 x4 *6
+    - 4 clay = 2 x3 *7
+    - 4 cactus = 1 x3 *6
+    - 1 tnt = 4 x1 *4
+    - 2 red_mushroom = 1 x3 *6
+    - 2 crimson_nylium = 3 x2 *6
+    - 2 warped_nylium = 3 x2 *6
+    - 1 ender_pearl = 8 x2 *8
+    - '1 grass_block[custom_name="你家院子的一塊 | A piece of your garden",lore=["不好意思 | Sorry"]] = 1 x1 *6'

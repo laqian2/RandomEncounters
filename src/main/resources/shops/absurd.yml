@@ -1,0 +1,39 @@
+# 離譜的  Absurd ones
+# 寫法在 example.yml，改完打 /encounter reload  How to write one is in example.yml. Then /encounter reload
+
+air:
+  offers: 4
+  needs: 1
+  wants: paper bread
+  goods:
+    - '1 glass_bottle[custom_name="山頂的空氣 | Air from a mountain top",lore=["打開就沒有了 | Gone once opened"]] = 1 x2 *10'
+    - '1 glass_bottle[custom_name="昨天的空氣 | Yesterday''s air",lore=["保存期限：昨天 | Best before: yesterday"]] = 1 x2 *10'
+    - '1 glass_bottle[custom_name="苦力怕旁邊的空氣 | Air from beside a creeper",lore=["裝得很匆忙 | Bottled in a hurry"]] = 1 x2 *10'
+    - '1 glass_bottle[custom_name="別人嘆的氣 | Somebody''s sigh",lore=["還有點溫度 | Still a little warm"]] = 1 x2 *10'
+    - '1 glass_bottle[custom_name="空的瓶子 | An empty bottle",lore=["這瓶真的沒有東西 | This one really has nothing in it"]] = 3 x1 *6'
+    - 1 wind_charge = 1 x4 *8
+    - 1 dragon_breath = 6 x1 *3
+
+llama:
+  offers: 3-4
+  needs: 1
+  wants: wheat carrot
+  goods:
+    - 2 brown_wool = 1 x3 *8
+    - 1 lead = 1 x1 *8
+    - '1 snowball[custom_name="羊駝的口水 | Llama spit",lore=["現做的 | Freshly made"]] = 1 x4 *12'
+    - 1 brown_carpet = 1 x4 *7
+    - 1 caravan:snack = 5 x2 *6
+    - 2 leather = 1 x1 *6
+
+worms:
+  offers: 3-4
+  needs: 1
+  wants: bread berries kelp
+  goods:
+    - '1 bread[custom_name="給人用的餌 | Bait for humans",lore=["咬了會被拉走 | One bite and up you go"]] = 1 x4 *12'
+    - '1 emerald[custom_name="會動的綠寶石 | A wriggling emerald",lore=["後面好像有一條線 | There seems to be a line attached"]] = 2 x2 *8'
+    - 1 heart_of_the_sea = 40 x1 *1
+    - 1 nautilus_shell = 5 x2 *8
+    - 3 tropical_fish = 1 x2 *6
+    - 1 fishing_rod = 2 x1 *6

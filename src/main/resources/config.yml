@@ -119,7 +119,7 @@ updates: notify
 
 # 想加自己的奇遇？複製 encounters 資料夾裡的檔案來改     Your own encounters? Copy a file in the encounters folder
 # 想改獎品、湯、供品、日記？看 loot.yml               Rewards, soups, offerings, diaries? See loot.yml
-# 想改小攤子賣什麼、缺什麼？看 market.yml           What small traders sell and need? See market.yml
+# 想改小攤子賣什麼、缺什麼？看 shops 資料夾和 market.yml   What small traders sell and need? See the shops folder and market.yml
 # 想改八卦講什麼？看 rumors.yml                     What people gossip about? See rumors.yml
 # 想改擺設的樣子？看 parts.yml                      How props look? See parts.yml
 # 想調更細？看 advanced.yml（不看也沒關係）             Finer control? See advanced.yml (optional)

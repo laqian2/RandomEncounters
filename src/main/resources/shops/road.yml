@@ -1,0 +1,137 @@
+# 路上的小買賣  Small trades by the road
+# 寫法在 example.yml，改完打 /encounter reload  How to write one is in example.yml. Then /encounter reload
+
+# 魚販  Fishmonger
+fishmonger:
+  offers: 3-5
+  needs: 1-2
+  wants: ice coal logs string bread paper slab kelp torch slime cactus wool
+  fish: true
+  goods:
+    - 4 cooked_cod = 1 x4 *12
+    - 3 cooked_salmon = 1 x4 *12
+    - 1 pufferfish = 2 x2 *6
+    - 1 tropical_fish_bucket = 4 x1 *7
+    - 1 pufferfish_bucket = 3 x1 *4
+    - 1 axolotl_bucket = 14 x1 *2
+    - 8 ink_sac = 2 x2 *7
+    - 3 glow_ink_sac = 3 x2 *6
+    - 1 nautilus_shell = 5 x2 *6
+    - 12 dried_kelp = 1 x3 *7
+    - 2 sea_pickle = 1 x3 *6
+    - 1 sponge = 12 x1 *3
+    - 1 caravan:snack = 6 x2 *6
+    - 1 caravan:food = 8 x2 *6
+  buys:
+    - 24 kelp > 1 emerald x2
+    - 6 clay_ball + 6 paper > 1 emerald x2
+    - 20 snowball > 1 emerald x2
+    - 12 string > 1 emerald x2
+
+# 釣魚的人：賣裝備和路上撈到的怪東西  Anglers: gear, and odd things they pulled up
+angler:
+  offers: 3-4
+  needs: 1-2
+  wants: string coal logs bread slab torch slime berries sugar wool leather
+  fish: true
+  goods:
+    - 1 fishing_rod = 2 x2 *10
+    - '1 fishing_rod[enchantments={lure:1,unbreaking:2}] = 9 x1 *6'
+    - '1 fishing_rod[enchantments={luck_of_the_sea:1,unbreaking:1}] = 9 x1 *6'
+    - '1 enchanted_book[stored_enchantments={lure:2}] = 14 x1 *3'
+    - '1 enchanted_book[stored_enchantments={luck_of_the_sea:2}] = 14 x1 *3'
+    - 1 oak_boat = 1 x2 *8
+    - 1 water_bucket = 3 x1 *5
+    - 3 cooked_salmon = 1 x3 *8
+    - 6 lily_pad = 1 x3 *6
+    - 1 name_tag = 6 x1 *5
+    - 1 saddle = 6 x1 *4
+    - 1 nautilus_shell = 5 x1 *5
+    - 2 prismarine_crystals = 2 x2 *4
+    - '1 leather_boots[custom_name="釣上來的左腳鞋 | A left boot, freshly caught"] = 1 x1 *5'
+    - 1 caravan:toss = 6 x2 *5
+    - 1 caravan:fake = 7 x1 *5
+  buys:
+    - 14 stick + 6 string > 1 emerald x2
+    - 12 string > 1 emerald x2
+    - 3 leather > 1 emerald x2
+
+# 什麼都賣一點的貨郎  Peddlers with a bit of everything
+peddler:
+  offers: 4-5
+  needs: 1-2
+  wants: bread leather paper bottle carrot wheat torch slime cactus wool berries sugar coal
+  goods:
+    - 16 torch = 1 x3 *9
+    - 1 lead = 2 x2 *7
+    - 1 name_tag = 6 x1 *6
+    - 1 bundle = 5 x1 *6
+    - 1 lantern = 1 x3 *8
+    - 1 clock = 4 x1 *5
+    - 1 compass = 3 x1 *5
+    - 1 spyglass = 4 x1 *5
+    - 1 bell = 12 x1 *2
+    - 1 saddle = 6 x1 *4
+    - 4 cookie = 1 x4 *7
+    - 2 pumpkin_pie = 1 x3 *7
+    - 3 firework_rocket = 1 x4 *7
+    - 1 painting = 1 x3 *6
+    - 1 goat_horn = 8 x1 *2
+    - 6 candle = 2 x2 *6
+    - 1 honeycomb = 1 x4 *5
+    - 1 caravan:snack = 6 x2 *6
+    - 1 caravan:sound = 16 x1 *4
+    - 1 caravan:hat = 18 x1 *4
+    - 1 encounter:compass = 40 x1 *4
+    - 1 caravan:compass caravan = 34 x1 *3
+  buys:
+    - 10 leather > 2 emerald x1
+    - 18 paper > 1 emerald x2
+    - 4 rabbit_hide > 1 emerald x2
+    - 12 feather > 1 emerald x2
+
+# 以物易物：價錢低，但缺的東西多  Swappers: low prices, long list of needs
+swapper:
+  offers: 4-6
+  needs: 3-4
+  wants: bread leather paper bottle string coal logs torch slime cactus wool berries sugar ice carrot wheat
+  goods:
+    - 1 flower_pot = 1 x2 *6
+    - 1 clock = 3 x1 *6
+    - 1 music_disc_13 = 10 x1 *2
+    - 1 music_disc_cat = 10 x1 *2
+    - 2 amethyst_shard = 1 x3 *7
+    - 2 honey_bottle = 1 x2 *6
+    - 1 armor_stand = 2 x1 *6
+    - 1 item_frame = 1 x4 *7
+    - 3 scaffolding = 1 x4 *5
+    - 1 brush = 2 x1 *6
+    - 1 turtle_scute = 5 x1 *3
+    - 1 shears = 2 x1 *5
+    - 3 glow_berries = 1 x3 *6
+    - 1 cobweb = 2 x2 *4
+    - '1 leather_boots[custom_name="只有右腳的鞋 | A right boot, no left"] = 1 x1 *5'
+    - 1 caravan:fake = 6 x1 *7
+    - 1 caravan:toss = 5 x2 *6
+
+# 商團派出來探路的人，沒裝 RandomCaravan 就賣普通的旅行用品  A caravan scout. Plain travel goods without RandomCaravan
+scout:
+  offers: 4-5
+  needs: 1-2
+  wants: carrot wheat leather bread paper torch slime cactus wool
+  goods:
+    - 1 caravan:box = 20 x1 *14
+    - 1 caravan:snack = 6 x3 *10
+    - 1 caravan:food = 7 x2 *10
+    - 1 caravan:toss = 6 x2 *9
+    - 1 caravan:hat = 18 x1 *8
+    - 1 caravan:sound = 16 x1 *7
+    - 1 caravan:fake = 7 x1 *8
+    - 1 caravan:brew = 36 x1 *3
+    - 1 caravan:compass caravan = 34 x1 *8
+    - 1 lead = 2 x2 *4
+    - 1 compass = 3 x1 *4
+    - 16 torch = 1 x2 *4
+  buys:
+    - 14 carrot > 1 emerald x2
+    - 1 hay_block > 1 emerald x2

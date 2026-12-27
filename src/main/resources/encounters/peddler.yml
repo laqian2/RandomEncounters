@@ -1,5 +1,5 @@
 # 路邊的小買賣：貨郎、以物易物、商團探路的人  Small trades by the road: peddlers, swappers and caravan scouts
-# 賣什麼、缺什麼在 market.yml｜What they sell and need is in market.yml
+# 賣什麼在 shops 資料夾，缺什麼在 market.yml｜What they sell is in the shops folder, what they need in market.yml
 # 寫法和其他檔案一樣，說明在 camp.yml 的開頭｜Written like the others. The notes are at the top of camp.yml
 # plugin: 名字 代表裝了那個插件才會出現｜plugin: name means the story only exists with that plugin
 
