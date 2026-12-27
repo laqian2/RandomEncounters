@@ -2,6 +2,12 @@
 
 [繁體中文](CHANGELOG.md) | **English**
 
+## 1.9.0
+
+- Much more gossip: 5 lines for every structure, 4 for every kind of land, and new ones about your bed, where you died and passing caravans
+- Small talk for when there is no news: 30 lines in the overworld, 20 in the Nether, 20 in the End
+- Lines just used are skipped, so you do not hear the same one twice in a row
+
 ## 1.8.0
 
 - New: little things by the road. A shoe, a nest, a sandcastle, a fish in a block of ice... Nobody is around. Hit or right-click them and something falls out. 43 in the overworld, 10 in the Nether, 7 in the End

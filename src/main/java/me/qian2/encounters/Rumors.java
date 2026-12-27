@@ -60,6 +60,20 @@ final class Rumors {
         island = y.getStringList("island");
     }
 
+    /** 最近講過的句子，免得一直聽到同一句。 */
+    private final java.util.ArrayDeque<String> told = new java.util.ArrayDeque<>();
+
+    /** 挑一句最近沒講過的。全部都講過就挑最久以前的那句。 */
+    private String fresh(List<String> l) {
+        List<String> left = new ArrayList<>(l);
+        left.removeAll(told);
+        String s = left.isEmpty() ? told.stream().filter(l::contains).findFirst().orElse(l.get(0)) : Library.pick(left, plugin.rng);
+        told.remove(s);
+        told.addLast(s);
+        if (told.size() > 80) told.removeFirst();
+        return s;
+    }
+
     private interface Reader { void read(String id, ConfigurationSection c); }
 
     private void each(YamlConfiguration y, String key, Reader r) {
@@ -115,7 +129,7 @@ final class Rumors {
         }
         // 就在腳邊的不用人家講
         if (at == null || flat(at, from) < 90 || say.isEmpty()) return null;
-        return new Hint(name, Library.pick(say, plugin.rng), at);
+        return new Hint(name, fresh(say), at);
     }
 
     private Location nearest(Place p, Location from, double far) {
@@ -178,21 +192,21 @@ final class Rumors {
     List<Hint> personal(Player p, Scene here) {
         List<Hint> out = new ArrayList<>();
         Location me = p.getLocation(), g = p.getLastDeathLocation(), b = p.getRespawnLocation();
-        if (g != null && near(g, me, 3000) && !grave.isEmpty()) out.add(new Hint("", Library.pick(grave, plugin.rng), g));
+        if (g != null && near(g, me, 3000) && !grave.isEmpty()) out.add(new Hint("", fresh(grave), g));
         World.Environment e = Library.realm(me.getWorld());
         // 地獄裡的重生點是重生錨，不能說成床
         List<String> home = e == World.Environment.NETHER ? anchor : bed;
-        if (b != null && near(b, me, 20000) && !home.isEmpty()) out.add(new Hint("", Library.pick(home, plugin.rng), b));
-        else if (e == World.Environment.NORMAL && near(me.getWorld().getSpawnLocation(), me, 20000) && !spawn.isEmpty()) out.add(new Hint("", Library.pick(spawn, plugin.rng), me.getWorld().getSpawnLocation()));
+        if (b != null && near(b, me, 20000) && !home.isEmpty()) out.add(new Hint("", fresh(home), b));
+        else if (e == World.Environment.NORMAL && near(me.getWorld().getSpawnLocation(), me, 20000) && !spawn.isEmpty()) out.add(new Hint("", fresh(spawn), me.getWorld().getSpawnLocation()));
         Location in = plugin.doors.get(p.getUniqueId());
-        if (in != null && near(in, me, 20000) && !door.isEmpty() && Library.realm(me.getWorld()) == World.Environment.NETHER) out.add(new Hint("", Library.pick(door, plugin.rng), in));
+        if (in != null && near(in, me, 20000) && !door.isEmpty() && Library.realm(me.getWorld()) == World.Environment.NETHER) out.add(new Hint("", fresh(door), in));
         Location mid = new Location(me.getWorld(), 0, 64, 0);
-        if (Library.realm(me.getWorld()) == World.Environment.THE_END && near(mid, me, 20000) && !island.isEmpty()) out.add(new Hint("", Library.pick(island, plugin.rng), mid));
-        for (Scene s : plugin.scenes) if (s != here && !s.kind.small() && near(s.center, me, 700) && !other.isEmpty()) out.add(new Hint(s.kind.name(), Library.pick(other, plugin.rng), s.center));
+        if (Library.realm(me.getWorld()) == World.Environment.THE_END && near(mid, me, 20000) && !island.isEmpty()) out.add(new Hint("", fresh(island), mid));
+        for (Scene s : plugin.scenes) if (s != here && !s.kind.small() && near(s.center, me, 700) && !other.isEmpty()) out.add(new Hint(s.kind.name(), fresh(other), s.center));
         // 商團不管多遠都查得到位置，太遠的就不講了
         if (!caravan.isEmpty() || !camped.isEmpty()) for (Friends.Caravan c : Friends.caravans()) {
             List<String> say = c.camped() ? camped : caravan;
-            if (!say.isEmpty() && near(c.at(), me, 1400)) out.add(new Hint(c.goal(), Library.pick(say, plugin.rng), c.at()));
+            if (!say.isEmpty() && near(c.at(), me, 1400)) out.add(new Hint(c.goal(), fresh(say), c.at()));
         }
         return out;
     }
@@ -202,7 +216,7 @@ final class Rumors {
     /** 沒消息時的廢話，只講這個世界的。這個世界沒有寫就不說話。 */
     String joke(World w) {
         List<String> l = nonsense.getOrDefault(Library.realm(w), List.of());
-        return l.isEmpty() ? null : Text.pick(Library.pick(l, plugin.rng));
+        return l.isEmpty() ? null : Text.pick(fresh(l));
     }
 
     /** 距離只講個大概：五十格為單位。 */

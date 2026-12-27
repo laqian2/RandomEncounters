@@ -1,6 +1,6 @@
 # 八卦和路標：附近真的有什麼、在哪個方向  Gossip and signposts: what is really nearby, and which way
 # {dir} 方向  {far} 大約幾格  {name} 名字 ｜ {dir} direction, {far} rough distance, {name} the name
-# 文字寫成「中文 | English」，每次隨機挑一句｜Texts are "Chinese | English", one picked at random
+# 文字寫成「中文 | English」，每次隨機挑一句，剛講過的先不講｜Texts are "Chinese | English", one picked at random, skipping lines just used
 #
 # places 的數字和原版資料包的 structure_set 一樣，插件用它算出位置，不會載入區塊
 # around 表示四周這麼多格內也要是同樣的生態域才算數，不寫是 20｜around: the biome must also match this many blocks around, 20 by default
@@ -19,7 +19,7 @@ places:
     salt: 10387312
     spigot-seed: seed-village
     biomes: [plains, meadow, desert, savanna, snowy_plains, taiga]
-    say: ["{dir}邊大約 {far} 格有個村莊，床借你睡，不要拿走就好。 | There is a village about {far} blocks {dir}. You may use the beds. Do not take them.", "往{dir}走 {far} 格左右會聽到「哼」。那就是村莊。 | Go {dir} for {far} blocks or so until you hear \"hmm\". That is the village.", "我表哥住{dir}邊的村莊，{far} 格。他欠我三顆綠寶石。 | My cousin lives in the village {dir} of here, {far} blocks. He owes me three emeralds."]
+    say: ["{dir}邊大約 {far} 格有個村莊，床借你睡，不要拿走就好。 | There is a village about {far} blocks {dir}. You may use the beds. Do not take them.", "往{dir}走 {far} 格左右會聽到「哼」。那就是村莊。 | Go {dir} for {far} blocks or so until you hear \"hmm\". That is the village.", "我表哥住{dir}邊的村莊，{far} 格。他欠我三顆綠寶石。 | My cousin lives in the village {dir} of here, {far} blocks. He owes me three emeralds.", "{dir}邊 {far} 格有村莊。有個很大的鐵人在送花，花要收，拳頭不要收。 | A village, {far} blocks {dir}. A big iron fellow hands out flowers there. Take the flower, not the fist.", "往{dir} {far} 格，天黑前到的話有人會敲鐘。天黑後到的話，也會敲，敲比較大聲。 | {far} blocks {dir}. Get there before dark and someone rings the bell. Get there after and they ring it harder."]
   portal:
     name: "廢棄傳送門 | Ruined portal"
     spacing: 40
@@ -27,14 +27,14 @@ places:
     salt: 34222645
     spigot-seed: seed-portal
     biomes: [plains, meadow, forest, flower_forest, birch_forest, old_growth_birch_forest, dappled_forest, dark_forest, pale_garden, cherry_grove, savanna, taiga, snowy_taiga, old_growth_pine_taiga, old_growth_spruce_taiga, snowy_plains, sunflower_plains, desert, jungle, sparse_jungle, bamboo_jungle, swamp, mangrove_swamp, badlands, wooded_badlands, eroded_badlands, windswept_hills, windswept_forest, river, beach]
-    say: ["{dir}邊 {far} 格有扇壞掉的紫色大門，旁邊的箱子好像沒人要。 | A broken purple gate stands {far} blocks {dir}. Nobody seems to want the chest beside it.", "晚上往{dir}看會覺得有點熱。大概 {far} 格外，地上有岩漿，小心走。 | It feels warm to the {dir} at night. About {far} blocks off there is lava on the ground. Tread carefully."]
+    say: ["{dir}邊 {far} 格有扇壞掉的紫色大門，旁邊的箱子好像沒人要。 | A broken purple gate stands {far} blocks {dir}. Nobody seems to want the chest beside it.", "晚上往{dir}看會覺得有點熱。大概 {far} 格外，地上有岩漿，小心走。 | It feels warm to the {dir} at night. About {far} blocks off there is lava on the ground. Tread carefully.", "{dir}邊 {far} 格有個只剩一半的門框，黑石頭會掉眼淚。不要問它怎麼了。 | Half a door frame, {far} blocks {dir}. Its black stones weep. Do not ask why.", "{dir}邊 {far} 格的草地上有金塊，就擺在那裡。蓋門的人大概走得很急。 | There is a block of gold just sitting out {far} blocks {dir}. Whoever built that gate left in a hurry.", "我在{dir}邊 {far} 格看過一扇門，走進去，又從另一邊走出來。白走了。 | {far} blocks {dir} there is a gate. I walked in and came out the other side. What a waste."]
   abandoned_camp:
     name: "廢棄營地 | Abandoned camp"
     spacing: 37
     separation: 8
     salt: 91231127
     biomes: [bamboo_jungle, birch_forest, cherry_grove, dappled_forest, flower_forest, forest, meadow, old_growth_pine_taiga, old_growth_birch_forest, old_growth_spruce_taiga, pale_garden, savanna, snowy_taiga, sparse_jungle, swamp, taiga, windswept_forest, wooded_badlands]
-    say: ["{dir}邊 {far} 格有個沒人要的營地。不是我丟的，我發誓。 | There is an abandoned camp {far} blocks {dir}. It was not me, I swear."]
+    say: ["{dir}邊 {far} 格有個沒人要的營地。不是我丟的，我發誓。 | There is an abandoned camp {far} blocks {dir}. It was not me, I swear.", "往{dir} {far} 格有個營地，火早就熄了，人也沒回來。你要是撿到帽子，那是我的。 | A camp {far} blocks {dir}. The fire is long out and nobody came back. If you find a hat, it is mine.", "{dir}邊 {far} 格有人紮過營。位子選得不錯，可惜沒人跟他說會有蜘蛛。 | Someone camped {far} blocks {dir}. A fine spot. Nobody told them about the spiders.", "想找現成的地方過夜？{dir}邊 {far} 格，前一位客人沒有退房。 | Looking for a place to stay? {far} blocks {dir}. The last guest never checked out.", "{dir}邊 {far} 格的營地我去看過，東西都還在，就是人不在。我沒有多待。 | I had a look at the camp {far} blocks {dir}. Everything still there, except the people. I did not stay."]
   trial:
     name: "試煉大廳（地底） | Trial chambers (deep)"
     spacing: 34
@@ -42,7 +42,7 @@ places:
     salt: 94251327
     y: -30
     biomes: [plains, sunflower_plains, meadow, forest, flower_forest, birch_forest, old_growth_birch_forest, dappled_forest, dark_forest, pale_garden, cherry_grove, savanna, savanna_plateau, taiga, snowy_taiga, old_growth_pine_taiga, old_growth_spruce_taiga, snowy_plains, desert, jungle, sparse_jungle, bamboo_jungle, swamp, mangrove_swamp, badlands, wooded_badlands, eroded_badlands, windswept_hills, windswept_forest, windswept_gravelly_hills, stony_shore, beach, river, grove, snowy_slopes, dripstone_caves, lush_caves]
-    say: ["{dir}邊 {far} 格，往下挖很深，有銅做的房間。裡面的東西會一直重來。 | {far} blocks {dir}, deep underground, there are rooms made of copper. The things inside keep coming back.", "耳朵貼在地上聽，{dir}邊 {far} 格底下有人在打鼓。 | Put your ear to the ground. {far} blocks {dir}, something is drumming."]
+    say: ["{dir}邊 {far} 格，往下挖很深，有銅做的房間。裡面的東西會一直重來。 | {far} blocks {dir}, deep underground, there are rooms made of copper. The things inside keep coming back.", "耳朵貼在地上聽，{dir}邊 {far} 格底下有人在打鼓。 | Put your ear to the ground. {far} blocks {dir}, something is drumming.", "{dir}邊 {far} 格的地底有個會跳的東西，吐出來的是風。我的假髮就是這樣沒的。 | Deep under the ground {far} blocks {dir} something hops about and spits wind. That is how I lost my wig.", "往{dir} {far} 格再往下挖。那裡的金庫認人，一個人只開一次，撒嬌也沒用。 | Go {far} blocks {dir}, then down. The vaults there know your face and open once each. Begging does not help.", "{dir}邊 {far} 格的地底下，有人準備了一整排關卡，還有獎品。沒有人知道主辦單位是誰。 | Under the ground {far} blocks {dir} somebody set up a whole row of trials, with prizes. Nobody knows who runs it."]
   ancient_city:
     name: "很安靜的地底 | Somewhere very quiet (deep)"
     spacing: 24
@@ -50,7 +50,7 @@ places:
     salt: 20083232
     y: -27
     biomes: [deep_dark]
-    say: ["（壓低聲音）{dir}邊 {far} 格的地底……不要跑，不要跳，不要打噴嚏。 | (whispering) Under the ground {far} blocks {dir}... do not run, do not jump, do not sneeze."]
+    say: ["（壓低聲音）{dir}邊 {far} 格的地底……不要跑，不要跳，不要打噴嚏。 | (whispering) Under the ground {far} blocks {dir}... do not run, do not jump, do not sneeze.", "（比了一個噓）{dir}，{far} 格，很下面。帶羊毛鋪地板，不是怕冷。 | (finger to lips) {dir}, {far} blocks, far below. Bring wool for the floor. Not for the cold.", "{dir}邊 {far} 格的地底有座沒有人的城。有一位住戶，他看不到你，但他聽得到你在想什麼。……應該是心跳。 | An empty city under the ground {far} blocks {dir}. One resident. He cannot see you, but he can hear you think. ...Your heartbeat, probably.", "{dir}邊 {far} 格的底下很黑。我有個朋友去過，他現在講話都用寫的。 | It is very dark down there, {far} blocks {dir}. A friend of mine went. These days he only writes things down.", "如果你在{dir}邊 {far} 格的地底聽到尖叫，那不是人，是地板。叫三次就該走了。 | If something shrieks under the ground {far} blocks {dir}, that is not a person, it is the floor. Leave before the third one."]
   igloo:
     name: "冰屋 | Igloo"
     spacing: 32
@@ -58,7 +58,7 @@ places:
     salt: 14357618
     spigot-seed: seed-igloo
     biomes: [snowy_taiga, snowy_plains, snowy_slopes]
-    say: ["{dir}邊 {far} 格有間冰屋。地毯下面……算了，當我沒說。 | An igloo, {far} blocks {dir}. Under the carpet... never mind, I said nothing."]
+    say: ["{dir}邊 {far} 格有間冰屋。地毯下面……算了，當我沒說。 | An igloo, {far} blocks {dir}. Under the carpet... never mind, I said nothing.", "{dir}邊 {far} 格的雪地裡有間圓圓的房子，床很軟，地板有點空心。 | A round house in the snow, {far} blocks {dir}. The bed is soft and the floor sounds hollow.", "往{dir} {far} 格有冰屋。要是聽到底下有人咳嗽，他需要的是一顆金蘋果。 | An igloo, {far} blocks {dir}. If you hear coughing from below, what he needs is a golden apple.", "冷的話往{dir}走 {far} 格，有間冰做的屋子，裡面居然是暖的。我想了很久。 | If you are cold, go {far} blocks {dir}. There is a house made of ice, and it is warm inside. I have thought about that a lot.", "{dir}邊 {far} 格的冰屋沒有人住。火爐倒是有人用過。 | Nobody lives in the igloo {far} blocks {dir}. Somebody has used the furnace, though."]
   swamp_hut:
     name: "女巫小屋 | Witch hut"
     spacing: 32
@@ -66,7 +66,7 @@ places:
     salt: 14357620
     spigot-seed: seed-swamp
     biomes: [swamp]
-    say: ["{dir}邊 {far} 格的沼澤有間高腳屋。她的貓很可愛，她不可愛。 | A hut on stilts in the swamp, {far} blocks {dir}. Her cat is lovely. She is not."]
+    say: ["{dir}邊 {far} 格的沼澤有間高腳屋。她的貓很可愛，她不可愛。 | A hut on stilts in the swamp, {far} blocks {dir}. Her cat is lovely. She is not.", "{dir}邊 {far} 格有個女士在煮東西。她請你喝的話，先看她自己喝不喝。 | A lady is brewing something {far} blocks {dir}. If she offers you a cup, see if she drinks first.", "{dir}邊 {far} 格的小屋門口種了一朵蘑菇，很用心。別的地方就沒那麼用心了。 | The hut {far} blocks {dir} has one mushroom in a pot. A thoughtful touch. The only one.", "往{dir} {far} 格，看到黑貓就到了。牠會帶你去見牠的主人，不一定是好事。 | {far} blocks {dir}. When you see a black cat, you are there. It will take you to its owner. That may not be good.", "我去{dir}邊 {far} 格的小屋借過糖。她給了我一瓶，不是糖。 | I went to the hut {far} blocks {dir} to borrow some sugar. She gave me a bottle. It was not sugar."]
   mansion:
     name: "林中府邸 | Woodland mansion"
     spacing: 80
@@ -75,14 +75,14 @@ places:
     spigot-seed: seed-mansion
     triangular: true
     biomes: [dark_forest, pale_garden]
-    say: ["{dir}邊 {far} 格的黑森林裡有棟超大的房子。他們不歡迎客人，而且有斧頭。 | A huge house in the dark forest, {far} blocks {dir}. They do not like guests, and they have axes."]
+    say: ["{dir}邊 {far} 格的黑森林裡有棟超大的房子。他們不歡迎客人，而且有斧頭。 | A huge house in the dark forest, {far} blocks {dir}. They do not like guests, and they have axes.", "{dir}邊 {far} 格的大房子，房間多到連主人都迷路。有幾間根本沒有門。 | That big house {far} blocks {dir} has so many rooms the owners get lost. Some have no door at all.", "{dir}邊 {far} 格有棟大宅，管家會揮手，然後地上會長出牙齒。 | A great house {far} blocks {dir}. The butler waves, and then teeth come out of the floor.", "傳說{dir}邊 {far} 格的大宅裡，有個小金人能讓你死掉一次不算。我沒有試過第二次。 | They say in the great house {far} blocks {dir} there is a little gold figure that lets you die once for free. I have not tried twice.", "{dir}邊 {far} 格，窗戶一直亮著燈。他們不是在等你，但你去了他們會很興奮。 | {far} blocks {dir}, the windows are always lit. They are not expecting you, but they will be very excited."]
   trail_ruins:
     name: "埋在土裡的遺跡 | Trail ruins (buried)"
     spacing: 34
     separation: 8
     salt: 83469867
     biomes: [taiga, snowy_taiga, old_growth_pine_taiga, old_growth_spruce_taiga, old_growth_birch_forest, jungle]
-    say: ["{dir}邊 {far} 格的地下埋著老房子，記得帶刷子。 | Old houses lie buried {far} blocks {dir}. Bring a brush."]
+    say: ["{dir}邊 {far} 格的地下埋著老房子，記得帶刷子。 | Old houses lie buried {far} blocks {dir}. Bring a brush.", "往{dir} {far} 格，泥土裡露出一塊彩色的磚。底下是一整條街。 | {far} blocks {dir}, a coloured brick sticks out of the dirt. There is a whole street under it.", "{dir}邊 {far} 格的地底下有人住過，很久以前。他們的盤子破了，花樣還很清楚。 | People lived under the ground {far} blocks {dir}, long ago. Their plates are broken, but you can still see the patterns.", "{dir}邊 {far} 格不要用鏟子，要用刷的。我用過鏟子，現在考古的人看到我會繞路。 | No shovels {far} blocks {dir}. Use a brush. I used a shovel once, and now archaeologists cross the road when they see me.", "{dir}邊 {far} 格埋著以前的人用的東西。挖出來先說聲不好意思。 | Things people used to use are buried {far} blocks {dir}. Say sorry before you dig them up."]
   monument:
     name: "海底神殿 | Ocean monument"
     spacing: 32
@@ -92,7 +92,7 @@ places:
     around: 32
     triangular: true
     biomes: [deep_ocean, deep_cold_ocean, deep_frozen_ocean, deep_lukewarm_ocean]
-    say: ["{dir}邊 {far} 格的海底有座神殿，裡面的魚會瞪人，瞪了會痛。 | A temple under the sea, {far} blocks {dir}. The fish there stare, and the staring hurts."]
+    say: ["{dir}邊 {far} 格的海底有座神殿，裡面的魚會瞪人，瞪了會痛。 | A temple under the sea, {far} blocks {dir}. The fish there stare, and the staring hurts.", "往{dir} {far} 格潛下去，藍綠色的，很漂亮。然後你會突然覺得手很懶，那不是錯覺。 | Dive {far} blocks {dir}. Teal, and very pretty. Then your arms feel lazy all of a sudden. That is not your imagination.", "{dir}邊 {far} 格的海底有塊很大的金子，被一群有刺的魚圍著開會。 | At the bottom of the sea {far} blocks {dir} there is a lot of gold, and a lot of spiky fish holding a meeting around it.", "想要海綿？{dir}邊 {far} 格的海底神殿有一整間。乾的要自己曬。 | Need sponges? The temple under the sea {far} blocks {dir} has a room full. Drying them is up to you.", "{dir}邊 {far} 格的海底，有一隻特別大、特別老的魚。牠出現在你面前的時候，記得呼吸。 | There is a fish down there, {far} blocks {dir}, very big and very old. When its face appears in front of you, keep breathing."]
   shipwreck:
     name: "沉船 | Shipwreck"
     spacing: 24
@@ -100,7 +100,7 @@ places:
     salt: 165745295
     spigot-seed: seed-shipwreck
     biomes: [ocean, cold_ocean, frozen_ocean, lukewarm_ocean, warm_ocean, deep_ocean, deep_cold_ocean, deep_frozen_ocean, deep_lukewarm_ocean, beach, snowy_beach]
-    say: ["{dir}邊 {far} 格有艘沉船。船長說他是故意停在那裡的。 | A ship went down {far} blocks {dir}. The captain says he meant to park there."]
+    say: ["{dir}邊 {far} 格有艘沉船。船長說他是故意停在那裡的。 | A ship went down {far} blocks {dir}. The captain says he meant to park there.", "{dir}邊 {far} 格有艘船，船底朝上。船員說這樣比較通風。 | A ship {far} blocks {dir}, bottom up. The crew say it airs out better that way.", "往{dir} {far} 格的沉船裡有張地圖，畫著一個叉。畫圖的人沒有回來拿，一定很遠。 | There is a map in the wreck {far} blocks {dir}, with a cross on it. Whoever drew it never came back. It must be far.", "{dir}邊 {far} 格的船上還有馬鈴薯，泡過海水，自帶鹹味。 | There are still potatoes aboard the ship {far} blocks {dir}. Soaked in the sea. Salted already.", "{dir}邊 {far} 格沉了一艘船，現在的船長是一條鱈魚。做得比上一個好。 | A ship lies {far} blocks {dir}. A cod is captain now. Better than the last one."]
 
   # 地獄和終界。world 不寫就是主世界。share 是「前面的 自己的 總共的」：要塞和堡壘搶同一個位置，照原版的比重輪流
   # Nether and End. No world means the overworld. share is "before mine total": fortresses and bastions share the same spots, by vanilla weight
@@ -114,7 +114,7 @@ places:
     around: 0
     share: 0 2 5
     biomes: [nether_wastes, soul_sand_valley, crimson_forest, warped_forest, basalt_deltas]
-    say: ["{dir}邊大約 {far} 格有座黑磚的橋，上面有會飛的火。帶牛奶，還有勇氣。 | A bridge of dark brick, about {far} blocks {dir}. Fire flies over it. Bring milk, and courage.", "往{dir} {far} 格聽得到骨頭走路的聲音。那就是要塞。 | Go {dir} for {far} blocks and you hear bones walking. That is the fortress."]
+    say: ["{dir}邊大約 {far} 格有座黑磚的橋，上面有會飛的火。帶牛奶，還有勇氣。 | A bridge of dark brick, about {far} blocks {dir}. Fire flies over it. Bring milk, and courage.", "往{dir} {far} 格聽得到骨頭走路的聲音。那就是要塞。 | Go {dir} for {far} blocks and you hear bones walking. That is the fortress.", "{dir}邊 {far} 格的黑橋上，有一群高高瘦瘦的，全身都是炭。被他們碰一下會枯掉。 | On the dark bridge {far} blocks {dir} there are tall thin ones, black as coal. One touch and you wither.", "想種地獄疙瘩？{dir}邊 {far} 格的要塞，樓梯旁邊有一小塊田。農夫不太友善。 | After nether wart? The fortress {far} blocks {dir} keeps a small patch by the stairs. The farmers are not friendly.", "{dir}邊 {far} 格有座很長的橋，走到一半就沒了。設計的人大概也走到那裡就沒了。 | A very long bridge {far} blocks {dir}, and it stops halfway. So did the architect, I expect."]
   bastion:
     name: "堡壘遺蹟 | Bastion remnant"
     world: nether
@@ -125,7 +125,7 @@ places:
     around: 0
     share: 2 3 5
     biomes: [nether_wastes, soul_sand_valley, crimson_forest, warped_forest]
-    say: ["{dir}邊 {far} 格有座黑色的大房子，裡面全是金子，還有全部的豬布林。 | A big black building {far} blocks {dir}. All the gold is in there, and so are all the piglins.", "穿一雙金靴子再往{dir}走 {far} 格。沒穿的話，用跑的。 | Put on golden boots before you go {far} blocks {dir}. If you have none, run."]
+    say: ["{dir}邊 {far} 格有座黑色的大房子，裡面全是金子，還有全部的豬布林。 | A big black building {far} blocks {dir}. All the gold is in there, and so are all the piglins.", "穿一雙金靴子再往{dir}走 {far} 格。沒穿的話，用跑的。 | Put on golden boots before you go {far} blocks {dir}. If you have none, run.", "{dir}邊 {far} 格的大房子裡，有幾隻拿金斧頭的，不看你穿什麼，直接過來。 | In the big building {far} blocks {dir} a few of them carry golden axes. They do not care what you are wearing. They just come.", "去{dir}邊 {far} 格之前先想好：開箱子的那一下，全部的人都會轉頭。 | Before you go {far} blocks {dir}, remember this: the moment you open a chest, every head turns.", "{dir}邊 {far} 格那棟黑色的，中間有一整塊金子。它在那裡很久了，你可以猜猜為什麼。 | The black building {far} blocks {dir} has a pile of gold right in the middle. It has been there for ages. Guess why."]
   end_city:
     name: "終界城 | End city"
     world: end
@@ -138,80 +138,80 @@ places:
     # Low ground gets no city and that cannot be worked out, so only the middle of an island counts. Right about 4 times in 5
     around: 28
     biomes: [end_highlands]
-    say: ["{dir}邊 {far} 格應該有座紫色的塔。盒子會咬人，咬了會飛起來。 | There should be a purple tower {far} blocks {dir}. The boxes bite, and the bite makes you float.", "往{dir} {far} 格，我好像看到燈。有時候旁邊還停著一艘船。 | I think I saw lights {far} blocks {dir}. Sometimes there is a ship beside them."]
+    say: ["{dir}邊 {far} 格應該有座紫色的塔。盒子會咬人，咬了會飛起來。 | There should be a purple tower {far} blocks {dir}. The boxes bite, and the bite makes you float.", "往{dir} {far} 格，我好像看到燈。有時候旁邊還停著一艘船。 | I think I saw lights {far} blocks {dir}. Sometimes there is a ship beside them.", "{dir}邊 {far} 格應該有座塔，越往上越寬。蓋的人不怕高，或是不怕你掉下來。 | There should be a tower {far} blocks {dir} that gets wider towards the top. The builders did not mind heights, or did not mind you falling.", "往{dir} {far} 格。要是看到船，先去船上，裡面掛著一對翅膀。船沒有水也停得好好的。 | {far} blocks {dir}. If there is a ship, go there first. A pair of wings hangs inside. No water, and yet it is parked perfectly.", "{dir}邊 {far} 格的塔裡，牆上那些盒子不是裝飾。我掛過帽子，帽子飛走了，我也是。 | In the tower {far} blocks {dir}, the boxes on the walls are not decoration. I hung my hat on one. The hat floated off. So did I."]
 
 # 值得去看看的地方  Lands worth a visit
 lands:
   cherry:
     name: "櫻花林 | Cherry grove"
     biomes: [cherry_grove]
-    say: ["{dir}邊 {far} 格的山上全是粉紅色的樹。我在那裡哭了，因為花粉。 | The hills {far} blocks {dir} are covered in pink trees. I cried there. Hay fever."]
+    say: ["{dir}邊 {far} 格的山上全是粉紅色的樹。我在那裡哭了，因為花粉。 | The hills {far} blocks {dir} are covered in pink trees. I cried there. Hay fever.", "往{dir} {far} 格是櫻花林，花瓣一直掉一直掉，掃地的人已經辭職了。 | Cherry trees, {far} blocks {dir}. The petals never stop falling. The man who swept them has quit.", "{dir}邊 {far} 格的山是粉紅色的。帶心儀的人去，不要帶蜜蜂過敏的人去。 | The hills {far} blocks {dir} are pink. Take someone you like. Not someone allergic to bees.", "想睡午覺就往{dir}走 {far} 格，櫻花樹下，醒來會變成一堆花瓣。 | For a nap, go {far} blocks {dir} and lie under the cherry trees. You will wake up as a pile of petals."]
   desert:
     name: "沙漠 | Desert"
     biomes: [desert]
-    say: ["{dir}邊 {far} 格開始就是沙漠，鞋子要倒三次。 | The desert starts {far} blocks {dir}. You will empty your shoes three times."]
+    say: ["{dir}邊 {far} 格開始就是沙漠，鞋子要倒三次。 | The desert starts {far} blocks {dir}. You will empty your shoes three times.", "{dir}邊 {far} 格是沙漠。白天很熱，晚上的人很餓，而且曬不死。 | Desert, {far} blocks {dir}. Hot by day. By night the locals are hungry, and the sun does not bother them.", "往{dir} {far} 格有很多沙。你說你不缺？蓋玻璃的時候就缺了。 | Plenty of sand {far} blocks {dir}. You say you have enough? Wait until you want windows.", "{dir}邊 {far} 格的沙漠裡，兔子跟沙子同一個顏色。我踩到過，我們都嚇了一跳。 | In the desert {far} blocks {dir} the rabbits are the same colour as the sand. I stepped on one. We were both surprised."]
   jungle:
     name: "叢林 | Jungle"
     biomes: [jungle, bamboo_jungle, sparse_jungle]
-    say: ["{dir}邊 {far} 格是叢林，鸚鵡會學你講話，小心講話。 | Jungle, {far} blocks {dir}. The parrots repeat things, so mind what you say."]
+    say: ["{dir}邊 {far} 格是叢林，鸚鵡會學你講話，小心講話。 | Jungle, {far} blocks {dir}. The parrots repeat things, so mind what you say.", "{dir}邊 {far} 格的叢林很密，進去容易，出來的時候會多帶三種樹葉。 | The jungle {far} blocks {dir} is thick. Getting in is easy. You come out wearing three kinds of leaf.", "往{dir} {far} 格有會打滾的熊貓。牠們沒有在做什麼，牠們很認真地沒有在做什麼。 | There are pandas rolling about {far} blocks {dir}. They are not doing anything, and they take it very seriously.", "想要可可豆就去{dir}邊 {far} 格的叢林，長在樹上。沒有人在顧，只有豹貓在評分。 | For cocoa beans, try the jungle {far} blocks {dir}. They grow on the trees. Nobody guards them, but the ocelots are judging."]
   snow:
     name: "雪地 | Snow"
     biomes: [snowy_plains, ice_spikes, snowy_taiga]
-    say: ["往{dir}{far} 格就下雪了，穿暖一點。 | It snows {far} blocks {dir}. Dress warmly."]
+    say: ["往{dir}{far} 格就下雪了，穿暖一點。 | It snows {far} blocks {dir}. Dress warmly.", "{dir}邊 {far} 格全是白的，狐狸也是白的。你會覺得有人在看你，是狐狸。 | All white {far} blocks {dir}, foxes included. You will feel watched. It is the foxes.", "往{dir} {far} 格去看雪。北極熊有小孩的時候，不要說牠小孩可愛，會誤會。 | Go {far} blocks {dir} for snow. If a polar bear has a cub, do not say how cute it is. She will take it wrong.", "{dir}邊 {far} 格的雪地，走路記得不要停。停下來就變成雪人的朋友了。 | On the snow {far} blocks {dir}, keep walking. Stand still and the snowmen think you are one of them."]
   mushroom:
     name: "蘑菇島 | Mushroom island"
     biomes: [mushroom_fields]
-    say: ["{dir}邊 {far} 格有座島，牛是紅的，怪物不敢去。 | There is an island {far} blocks {dir} where the cows are red and monsters will not go."]
+    say: ["{dir}邊 {far} 格有座島，牛是紅的，怪物不敢去。 | There is an island {far} blocks {dir} where the cows are red and monsters will not go.", "{dir}邊 {far} 格的島上晚上最安靜，因為沒有人想咬你。我睡了三天。 | The island {far} blocks {dir} is the quietest place at night, because nothing wants to bite you. I slept for three days.", "往{dir} {far} 格有座島，用碗去擠牛，擠出來是湯。不要想太多，很好喝。 | An island {far} blocks {dir}. Milk the cows with a bowl and you get soup. Do not think about it. It is good.", "{dir}邊 {far} 格那座島，地是灰紫色的，踩起來軟軟的。它好像也不介意。 | That island {far} blocks {dir} has greyish purple ground, soft underfoot. It does not seem to mind."]
   badlands:
     name: "惡地 | Badlands"
     biomes: [badlands, eroded_badlands, wooded_badlands]
-    say: ["{dir}邊 {far} 格的土是彩色的，聽說底下有金子。 | The earth {far} blocks {dir} is striped, and they say there is gold in it."]
+    say: ["{dir}邊 {far} 格的土是彩色的，聽說底下有金子。 | The earth {far} blocks {dir} is striped, and they say there is gold in it.", "{dir}邊 {far} 格的山是一層一層的，像蛋糕。我咬過，不是。 | The hills {far} blocks {dir} come in layers, like cake. I took a bite. They are not.", "往{dir} {far} 格，舊礦坑常常直接開在外面，連門都懶得裝。 | {far} blocks {dir}, the old mines often open straight onto the hillside. They never bothered with a door.", "蓋房子缺顏色嗎？{dir}邊 {far} 格的土，橘的、紅的、白的，都是現成的。 | Short of colour for a house? The earth {far} blocks {dir} comes in orange, red and white, ready to use."]
   swamp:
     name: "沼澤 | Swamp"
     biomes: [swamp, mangrove_swamp]
-    say: ["{dir}邊 {far} 格是沼澤。月圓的晚上會有東西在跳。 | Swamp, {far} blocks {dir}. When the moon is full, things hop."]
+    say: ["{dir}邊 {far} 格是沼澤。月圓的晚上會有東西在跳。 | Swamp, {far} blocks {dir}. When the moon is full, things hop.", "{dir}邊 {far} 格的沼澤有青蛙。牠們吃小史萊姆，一口一個，還會看著你吃。 | There are frogs in the swamp {far} blocks {dir}. They eat small slimes, one gulp each, and look at you while they do it.", "往{dir} {far} 格都是泥巴，走路會啵、啵、啵。我覺得很療癒，我的鞋子不覺得。 | It is all mud {far} blocks {dir}. Every step goes pop. I find it soothing. My shoes do not.", "{dir}邊 {far} 格的水是綠的。不是髒，是有個性。 | The water {far} blocks {dir} is green. Not dirty. It has character."]
   pale:
     name: "蒼白之園 | Pale garden"
     biomes: [pale_garden]
-    say: ["{dir}邊 {far} 格的樹是白的。晚上不要眨眼。 | The trees {far} blocks {dir} are white. Do not blink at night."]
+    say: ["{dir}邊 {far} 格的樹是白的。晚上不要眨眼。 | The trees {far} blocks {dir} are white. Do not blink at night.", "{dir}邊 {far} 格的林子沒有聲音，連鳥都不來。你會開始聽到自己。 | No sound in the woods {far} blocks {dir}. Not even birds. You start to hear yourself.", "晚上在{dir}邊 {far} 格看到樹在走路的話，盯著它，它就會裝成樹。 | If you see a tree walking at night, {far} blocks {dir}, stare at it. It will pretend to be a tree.", "{dir}邊 {far} 格的花晚上會睜開眼睛。白天去，它們在睡。 | The flowers {far} blocks {dir} open their eyes at night. Go by day, while they sleep."]
   flowers:
     name: "花海 | Flower fields"
     biomes: [flower_forest, sunflower_plains]
-    say: ["{dir}邊 {far} 格開滿了花，蜜蜂很兇但很公平。 | Flowers as far as you can see, {far} blocks {dir}. The bees are fierce but fair."]
+    say: ["{dir}邊 {far} 格開滿了花，蜜蜂很兇但很公平。 | Flowers as far as you can see, {far} blocks {dir}. The bees are fierce but fair.", "往{dir} {far} 格有一整片花，你要的顏色都有。染布的人住在那裡不肯走。 | A whole field of flowers {far} blocks {dir}, in every colour you want. The dyers moved in and will not leave.", "{dir}邊 {far} 格的花都朝同一邊看。我也跟著看，什麼都沒有，但看了很舒服。 | {far} blocks {dir} the flowers all face the same way. I looked too. Nothing there, but it was a nice look.", "要送人花的話，{dir}邊 {far} 格。要道歉的話，多摘幾種。 | Flowers for somebody? {far} blocks {dir}. If it is an apology, pick more kinds."]
 
   crimson:
     name: "緋紅森林 | Crimson forest"
     world: nether
     biomes: [crimson_forest]
-    say: ["{dir}邊 {far} 格是紅色的森林，豬布獸在裡面散步。不要陪牠散步。 | Red forest, {far} blocks {dir}. Hoglins go for walks there. Do not join them."]
+    say: ["{dir}邊 {far} 格是紅色的森林，豬布獸在裡面散步。不要陪牠散步。 | Red forest, {far} blocks {dir}. Hoglins go for walks there. Do not join them.", "往{dir} {far} 格，樹是紅的，地是紅的，豬布林也在看你有沒有戴金的。 | {far} blocks {dir} the trees are red, the ground is red, and the piglins are checking you for gold.", "{dir}邊 {far} 格的紅森林裡，木頭燒不起來。在這裡蓋房子，要用這種。 | The wood from the red forest {far} blocks {dir} does not burn. Build with that, around here.", "{dir}邊 {far} 格的紅色森林，藤蔓是往下長的。頭上要看，腳下也要看，豬也要看。 | In the red forest {far} blocks {dir} the vines grow down. Mind your head, mind your feet, mind the hogs."]
   warped:
     name: "扭曲森林 | Warped forest"
     world: nether
     biomes: [warped_forest]
-    say: ["{dir}邊 {far} 格的森林是藍綠色的，很安靜，豬布獸不敢去。眼睛看地上就好。 | The forest {far} blocks {dir} is teal and quiet, and hoglins stay out. Keep your eyes on the ground."]
+    say: ["{dir}邊 {far} 格的森林是藍綠色的，很安靜，豬布獸不敢去。眼睛看地上就好。 | The forest {far} blocks {dir} is teal and quiet, and hoglins stay out. Keep your eyes on the ground.", "{dir}邊 {far} 格是藍綠色的林子。高個子很多，都很有禮貌，前提是你也有禮貌。 | A teal wood, {far} blocks {dir}. A lot of tall ones there, all very polite, as long as you are.", "想喘口氣就往{dir}走 {far} 格，那裡最少東西想吃你。 | If you need a breather, go {far} blocks {dir}. Fewer things there want to eat you than anywhere else.", "{dir}邊 {far} 格的藤蔓是往上長的，可以爬。爬到一半不要問自己為什麼。 | The vines {far} blocks {dir} grow upwards, and you can climb them. Halfway up, do not ask yourself why."]
   soul:
     name: "靈魂砂谷 | Soul sand valley"
     world: nether
     biomes: [soul_sand_valley]
-    say: ["{dir}邊 {far} 格的砂子會抓你的腳。骨頭很多，石英也很多。 | The sand {far} blocks {dir} grabs your feet. Plenty of bones there, and plenty of quartz."]
+    say: ["{dir}邊 {far} 格的砂子會抓你的腳。骨頭很多，石英也很多。 | The sand {far} blocks {dir} grabs your feet. Plenty of bones there, and plenty of quartz.", "{dir}邊 {far} 格的火是藍色的，比較燙，但照起來氣色比較好。 | The fire {far} blocks {dir} is blue. Hotter, but more flattering.", "往{dir} {far} 格有很大的骨頭露在外面。牠們以前也是會走路的。 | Great bones stick out of the ground {far} blocks {dir}. They used to walk, too.", "{dir}邊 {far} 格的地板有臉。走慢一點，反正你也走不快。 | The ground {far} blocks {dir} has faces. Walk slowly. You will not manage anything else."]
   basalt:
     name: "玄武岩三角洲 | Basalt deltas"
     world: nether
     biomes: [basalt_deltas]
-    say: ["{dir}邊 {far} 格全是灰，還有會跳的岩漿。鞋子會壞。 | All ash {far} blocks {dir}, and lava that hops. Bad for your shoes."]
+    say: ["{dir}邊 {far} 格全是灰，還有會跳的岩漿。鞋子會壞。 | All ash {far} blocks {dir}, and lava that hops. Bad for your shoes.", "{dir}邊 {far} 格的地全是柱子和洞，走直線的人都不在了。 | All pillars and holes {far} blocks {dir}. The people who walked in straight lines are no longer with us.", "往{dir} {far} 格，空中飄著灰。我咳了兩天，吐出一塊石頭。 | Ash in the air {far} blocks {dir}. I coughed for two days and brought up a pebble.", "{dir}邊 {far} 格有會跳的岩漿塊。牠們只是想跟你玩，用很燙的方式。 | Lumps of lava hop about {far} blocks {dir}. They only want to play. Hotly."]
 
 # 只跟聽的人有關的  Only about the person listening
-grave: ["你是不是在{dir}邊 {far} 格的地方跌倒過？……很大力地跌倒。 | Did you take a fall {far} blocks {dir} of here? ...A very hard fall.", "有人說{dir}邊 {far} 格的地上掉了一堆東西，跟你的尺寸一樣。 | They say a pile of things was dropped {far} blocks {dir}. Just your size."]
-bed: ["你看起來很想家。你的床在{dir}邊，大約 {far} 格。 | You look homesick. Your bed is {dir}, about {far} blocks.", "{dir}邊 {far} 格，有一張床在想你。 | {far} blocks {dir}, a bed is missing you."]
+grave: ["你是不是在{dir}邊 {far} 格的地方跌倒過？……很大力地跌倒。 | Did you take a fall {far} blocks {dir} of here? ...A very hard fall.", "有人說{dir}邊 {far} 格的地上掉了一堆東西，跟你的尺寸一樣。 | They say a pile of things was dropped {far} blocks {dir}. Just your size.", "{dir}邊 {far} 格有個地方，你上次去的時候帶了很多東西，回來的時候沒有。 | There is a place {far} blocks {dir}. You went there with a lot of things and came back with none.", "我不想提這件事，但{dir}邊 {far} 格的地上有你的腳印，只有去的。 | I hate to bring it up, but your footprints are on the ground {far} blocks {dir}. Only the ones going there."]
+bed: ["你看起來很想家。你的床在{dir}邊，大約 {far} 格。 | You look homesick. Your bed is {dir}, about {far} blocks.", "{dir}邊 {far} 格，有一張床在想你。 | {far} blocks {dir}, a bed is missing you.", "累了就回去吧。{dir}邊，{far} 格，棉被還沒摺。 | Tired? Go home. {dir}, {far} blocks. You left the covers in a heap.", "你的枕頭在{dir}邊 {far} 格的地方。我沒有睡過，我只是聽說。 | Your pillow is {far} blocks {dir}. I have not slept on it. I only heard."]
 # 地獄裡的重生點是重生錨，不是床｜In the Nether you respawn at an anchor, not a bed
-anchor: ["{dir}邊大約 {far} 格有顆會嗡嗡叫的石頭，它認得你。 | A humming stone about {far} blocks {dir}. It knows you.", "你的重生錨在{dir}邊，{far} 格左右。我幫你看過了，還亮著，大概。 | Your respawn anchor is {dir}, some {far} blocks. I checked. Still lit, more or less."]
-spawn: ["世界開始的地方在{dir}邊，大約 {far} 格。 | The place where the world began is {dir}, about {far} blocks."]
-other: ["剛剛在{dir}邊 {far} 格看到「{name}」，不去看看嗎？ | I just passed \"{name}\" {far} blocks {dir}. Not going to look?"]
+anchor: ["{dir}邊大約 {far} 格有顆會嗡嗡叫的石頭，它認得你。 | A humming stone about {far} blocks {dir}. It knows you.", "你的重生錨在{dir}邊，{far} 格左右。我幫你看過了，還亮著，大概。 | Your respawn anchor is {dir}, some {far} blocks. I checked. Still lit, more or less.", "{dir}邊 {far} 格有顆石頭在等你。記得多餵它幾塊亮的。 | A stone is waiting for you, {far} blocks {dir}. Remember to feed it a few more of the glowing ones."]
+spawn: ["世界開始的地方在{dir}邊，大約 {far} 格。 | The place where the world began is {dir}, about {far} blocks.", "大家第一次睜開眼睛的地方，在{dir}邊 {far} 格。那時候你什麼都沒有，只有拳頭。 | The place where everyone first opens their eyes is {far} blocks {dir}. You had nothing back then but your fists.", "{dir}邊 {far} 格，那裡的樹都是被人用手打掉的。很有歷史。 | {far} blocks {dir}, all the trees were knocked down by hand. A lot of history there."]
+other: ["剛剛在{dir}邊 {far} 格看到「{name}」，不去看看嗎？ | I just passed \"{name}\" {far} blocks {dir}. Not going to look?", "你有沒有看到{dir}邊 {far} 格的「{name}」？我以為是我眼花。 | Did you see \"{name}\" {far} blocks {dir}? I thought it was my eyes.", "{dir}邊 {far} 格有「{name}」。要去就快，這種東西不會等人。 | \"{name}\", {far} blocks {dir}. Go soon if you are going. These things do not wait."]
 
 # 在地獄：你是從哪扇門進來的  In the Nether: the portal you came in by
-door: ["你進來的那扇門在{dir}邊，{far} 格左右。我看到你走出來，姿勢不錯。 | The portal you came through is {dir}, about {far} blocks. I saw you step out. Nice form.", "想回去嗎？{dir}邊 {far} 格，紫色的，有雞叫。 | Going home? {far} blocks {dir}. Purple, with chicken noises."]
+door: ["你進來的那扇門在{dir}邊，{far} 格左右。我看到你走出來，姿勢不錯。 | The portal you came through is {dir}, about {far} blocks. I saw you step out. Nice form.", "想回去嗎？{dir}邊 {far} 格，紫色的，有雞叫。 | Going home? {far} blocks {dir}. Purple, with chicken noises.", "紫色的門在{dir}邊 {far} 格。沒有被吹熄，我剛剛聽到它在咕嚕咕嚕。 | The purple door is {far} blocks {dir}. Still lit. I heard it gurgle just now."]
 # 在終界：中間那座島  In the End: the island in the middle
-island: ["中間那座島在{dir}邊，{far} 格。柱子上本來有東西在發光。 | The middle island is {dir}, {far} blocks. Things used to glow on top of the pillars."]
+island: ["中間那座島在{dir}邊，{far} 格。柱子上本來有東西在發光。 | The middle island is {dir}, {far} blocks. Things used to glow on top of the pillars.", "{dir}邊 {far} 格，那座最大的島。大家第一次來都在那裡，也有很多人就留在那裡了。 | The biggest island, {far} blocks {dir}. Everybody starts there. Quite a few stayed.", "往{dir} {far} 格是中間的島，那裡有回去的路。跳進去之前先想清楚有沒有忘了什麼。 | {far} blocks {dir} is the middle island, and the way home. Before you jump in, think about what you forgot."]
 
 # 旅行商團正在附近趕路時（要 RandomCaravan 2.24.0 以上）。{name} 是他們要去的地方
 # When a caravan is on the road nearby, needs RandomCaravan 2.24.0 or newer. {name} is where it is heading
@@ -219,8 +219,11 @@ caravan:
   - "一隊羊駝往{name}去了，現在大約在{dir}邊 {far} 格。跑一下追得上。 | A line of llamas is heading for {name}, about {far} blocks {dir}. You could catch up."
   - "聽到駝鈴了嗎？{dir}邊，{far} 格左右，商團在趕路。 | Hear the bells? {dir}, some {far} blocks. A caravan on the move."
   - "我剛剛被羊駝吐了口水。{dir}邊 {far} 格，你會認得牠們的。 | A llama just spat on me. {far} blocks {dir}. You will know them when you see them."
+  - "往{name}的商團剛走過去，在{dir}邊 {far} 格。他們說沒空，但看到綠寶石就有空了。 | The caravan for {name} just went by, {far} blocks {dir}. They say they have no time. Show an emerald and they do."
 caravan-camped:
   - "商團今晚在{dir}邊 {far} 格的地方紮營，明天要去{name}。 | The caravan is camped {far} blocks {dir} tonight. Tomorrow it goes on to {name}."
+  - "看到{dir}邊的火光嗎？{far} 格，商團在休息，明天往{name}走。現在去還買得到東西。 | See the firelight {dir}? {far} blocks. The caravan is resting, off to {name} tomorrow. They will still sell you something now."
+  - "{dir}邊 {far} 格的營地是商團的，明天往{name}走。羊駝已經睡了，講價請小聲。 | That camp {far} blocks {dir} is the caravan's, bound for {name}. The llamas are asleep, so haggle quietly."
 
 # 沒有消息可講的時候  When there is nothing left to tell
 # 沒消息可講時的廢話，每個世界講自己的：nonsense 主世界、nonsense-nether 地獄、nonsense-end 終界
@@ -232,6 +235,30 @@ nonsense:
   - "我認識一個人，他往下挖了一直線。以前認識。 | I know a man who dug straight down. Knew."
   - "雞從蛋來，蛋從雞來，錢從村民來。 | Chickens come from eggs, eggs from chickens, and money from villagers."
   - "有一扇門站在草原上，敲了會有人回。大家都說我喝多了。 | There is a door in a field, and if you knock, someone answers. Everyone says I drank too much."
+  - "我養過一隻蝙蝠當寵物。後來發現牠只是剛好也住那裡。 | I once kept a bat as a pet. Turned out it just lived there too."
+  - "種樹要等，煮湯要等，等村民降價要等一輩子。 | You wait for trees, you wait for soup, and you wait forever for a villager to drop his price."
+  - "有人說釣魚可以釣到鞍。我釣到的是另一個釣魚的人。 | They say you can fish up a saddle. I fished up another fisherman."
+  - "我的地圖很準，只是我不知道我在哪裡。 | My map is very accurate. I just do not know where I am on it."
+  - "綿羊吃草的時候不要跟牠講話，牠會忘記自己吃到哪裡。 | Do not talk to a sheep while it eats. It loses its place."
+  - "昨天有隻狐狸叼走我的麵包，今天牠還我一根羽毛。我覺得我們算扯平了。 | A fox took my bread yesterday. Today it brought me a feather. I think we are even."
+  - "村民搖頭不是說不要，是說「你認真的嗎」。 | When a villager shakes his head, he does not mean no. He means \"are you serious\"."
+  - "我蓋了一間房子，沒有門。住了三天才發現問題。 | I built a house with no door. It took me three days to find the problem."
+  - "下雨的時候不要站在樹下，也不要站在外面。我現在都站在別人家裡。 | When it storms, do not stand under a tree, and do not stand outside. I stand in other people's houses."
+  - "牛、羊、豬都走同一條路，因為是我先踩出來的。沒有人謝我。 | Cows, sheep and pigs all use the same path. I made that path. Nobody thanked me."
+  - "你有沒有發現，火把插下去就不會熄？我也不敢問。 | Have you noticed that torches never burn out? I am afraid to ask."
+  - "我請工作檯幫我做一張工作檯。它沒有理我。 | I asked a crafting table to make me a crafting table. It ignored me."
+  - "聽說鐵人只跟小孩玩。我蹲了一個下午，他看都不看我。 | I hear iron golems only play with children. I crouched all afternoon. He did not even look."
+  - "河裡那隻章魚跟我對看很久。後來才知道牠是魷魚，我道了歉。 | An octopus in the river stared at me for ages. Then I learned it was a squid. I apologised."
+  - "以前我也是冒險的人，後來我發現坐著也可以。 | I used to be an adventurer too. Then I found out you can also sit down."
+  - "貓在箱子上睡覺的時候，那個箱子就是貓的。這是法律。 | When a cat sleeps on a chest, the chest belongs to the cat. That is the law."
+  - "不要在晚上數羊，羊會跑，骷髏會幫你數。 | Do not count sheep at night. The sheep wander off, and the skeletons finish the count."
+  - "我埋了一箱寶藏，為了保密，我沒有告訴自己。 | I buried a chest of treasure. To keep it secret, I did not tell myself."
+  - "有人花三天做了一台自動收甘蔗的機器，然後發現他不需要甘蔗。 | Somebody spent three days on a machine that harvests sugar cane. Then he realised he had no use for sugar cane."
+  - "蜘蛛白天很和氣。人也是，看時間。 | Spiders are quite pleasant by day. So are people. It is all about timing."
+  - "我跟海龜說借過，牠走了半天。現在是我在讓牠。 | I asked a turtle to let me through. That was half a day ago. Now I am waiting for the turtle."
+  - "豬只要看到胡蘿蔔就會跟你走。我也差不多。 | A pig will follow you anywhere for a carrot. So would I, more or less."
+  - "有人蓋了很高的塔，為了看風景。風景說他的塔擋到了。 | A man built a very tall tower for the view. The view says his tower is in the way."
+  - "我有一個秘密基地。你不要跟我後面那個人說。 | I have a secret base. Do not tell the man behind me."
 
 nonsense-nether:
   - "昨天很熱。今天也很熱。明天的預報出來了，很熱。 | Yesterday was hot. Today is hot. The forecast for tomorrow is in. Hot."
@@ -242,6 +269,18 @@ nonsense-nether:
   - "靈魂砂底下有聲音。它說「你踩到我了」。 | There is a voice under the soul sand. It says: you are standing on me."
   - "上面那個哭聲不是難過，是在瞄準。 | That crying up there is not sadness. It is aiming."
   - "這裡的天花板挖不穿。有人挖了三年，現在他說他喜歡天花板。 | You cannot dig through the ceiling here. A man tried for three years. Now he says he likes it."
+  - "我帶了一桶水進來，現在我有一個桶。 | I brought a bucket of water in. Now I have a bucket."
+  - "在這裡洗衣服很快乾。沒有水洗，但很快乾。 | Laundry dries fast here. There is no water to wash it in, but it dries fast."
+  - "豬布獸不是在追你，牠是在趕路。你剛好在前面。 | The hoglin is not chasing you. It is in a hurry, and you happen to be in front."
+  - "我有個朋友用岩漿泡腳，說很放鬆。後來他就不用買鞋了。 | A friend of mine soaked his feet in the lava. Very relaxing, he said. He saves a lot on shoes now."
+  - "戴金的，不挖金的，不碰箱子。記得這三句就能活到下午。 | Wear gold, do not mine gold, do not touch the chests. Remember those three and you may live until the afternoon."
+  - "這裡沒有天空，所以沒有人抱怨天氣。只抱怨地板。 | No sky here, so nobody complains about the weather. Only about the floor."
+  - "指南針在這裡會一直轉。我看著它轉，覺得它懂我。 | A compass just spins down here. I watch it go round and feel understood."
+  - "那邊有顆蘑菇會發光，我每天跟它說晚安。這裡也沒別的晚安可以說。 | One of the lumps over there glows. I say good night to it. There is no other night to speak of."
+  - "遠遠看以為是骷髏騎熾足獸，走近才知道是豬。牠也以為我是別人。 | From afar I took it for a skeleton riding a strider. Up close it was a piglin. It had mistaken me for someone too."
+  - "我的雞蛋還沒拿出來就熟了。 | My eggs were cooked before I got them out."
+  - "你有聽到「嗚——」嗎？有的話，現在往旁邊站一步。 | Did you just hear a wail? If so, take one step to the side. Now."
+  - "磚頭是紅的，石頭是紅的，我的帳單也是紅的。 | The bricks are red, the stones are red, and so are my accounts."
 
 nonsense-end:
   - "我跟一個很高的人對看了一眼。一眼就夠了。 | I made eye contact with someone very tall. Once was enough."
@@ -252,3 +291,15 @@ nonsense-end:
   - "有人把龍蛋點了一下，它就跑了。跟我養過的每隻寵物一樣。 | Someone poked the dragon egg and it vanished. Like every pet I ever had."
   - "地圖我畫好了：黃色，沒有，黃色，沒有，沒有。 | I finished the map: yellow, nothing, yellow, nothing, nothing."
   - "搭橋的時候不要數還剩幾塊。數了會少。 | Never count your blocks while bridging. Counting makes them fewer."
+  - "我丟了一顆石頭下去，到現在還沒聽到聲音。那是上個月的事。 | I dropped a stone over the edge. Still waiting for the sound. That was last month."
+  - "這裡什麼都是黃的。我的牙齒終於不顯眼了。 | Everything here is yellow. My teeth finally blend in."
+  - "他們搬走了我家門口的一塊土。只搬一塊。我每天都在想為什麼。 | They took one block of dirt from my doorstep. Just one. I think about why every day."
+  - "戴南瓜可以看著他們的眼睛聊天。聊什麼我不知道，我看不到路。 | With a pumpkin on your head you can look them in the eye and chat. About what, I cannot say. I cannot see the path."
+  - "我在這裡學會了一件事：後退之前要先看後面。 | I learned one thing here: look behind you before you step back."
+  - "歌萊果我試過榨汁。杯子還在，果汁在隔壁島。 | I tried juicing chorus fruit. The glass is still here. The juice is on the next island."
+  - "你講話小聲一點，不是怕吵到誰，是回音要很久才回來。 | Keep your voice down. Not that you would wake anyone. The echo just takes a very long time."
+  - "我蓋了一座橋，蓋到一半忘記要去哪裡。現在這裡就是目的地。 | I built a bridge and forgot halfway where it was going. So this is the destination now."
+  - "地上有紫色的花瓣嗎？沒有，那是他剛剛站過的地方。 | Purple petals on the ground? No. That is where one of them just stood."
+  - "有人在這裡開店賣傘。沒有雨，生意很差，但視野很好。 | Someone opened an umbrella shop here. No rain, terrible business, lovely view."
+  - "星星看起來很近，是因為它們其實不是星星。我不想知道是什麼。 | The stars look close because they are not stars. I do not want to know what they are."
+  - "有翅膀的人都說風景很好。沒有翅膀的人沒有回來說。 | People with wings all say the view is lovely. People without them never came back to say."

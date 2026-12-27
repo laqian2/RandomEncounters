@@ -271,7 +271,7 @@ All in `loot.yml`:
 
 ## Gossip and data packs
 
-In `rumors.yml`, `places` are structures and `lands` are biomes. `bed`, `grave`, `spawn`, `anchor`, `door` and `island` are your bed, where you died, world spawn, your respawn anchor, the portal you came through and the main End island. `other` is another encounter, and `caravan` and `caravan-camped` are caravans on the road. Add lines to any `say`, with `{dir}` for the direction, `{far}` for the distance and `{name}` for the name.
+In `rumors.yml`, `places` are structures and `lands` are biomes. `bed`, `grave`, `spawn`, `anchor`, `door` and `island` are your bed, where you died, world spawn, your respawn anchor, the portal you came through and the main End island. `other` is another encounter, and `caravan` and `caravan-camped` are caravans on the road. Add lines to any `say`, with `{dir}` for the direction, `{far}` for the distance and `{name}` for the name. Lines just used are skipped.
 
 Entries under `places` also take `y` for the rough height, `around` for how far the biome must reach, `triangular` for triangular spread, `share` for structures that share spots, and `spigot-seed` for the name of the seed in `spigot.yml`.
 

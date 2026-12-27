@@ -269,7 +269,7 @@ my_gnome:
 
 ## 八卦和資料包
 
-`rumors.yml` 裡：`places` 是結構，`lands` 是生態域，`bed`、`grave`、`spawn`、`anchor`、`door`、`island` 是你的床、死掉的地方、出生點、重生錨、進來的傳送門、終界主島，`other` 是別的奇遇，`caravan`、`caravan-camped` 是趕路的商隊。每一段的 `say` 都可以加句子，`{dir}` 是方向、`{far}` 是幾格、`{name}` 是名字。
+`rumors.yml` 裡：`places` 是結構，`lands` 是生態域，`bed`、`grave`、`spawn`、`anchor`、`door`、`island` 是你的床、死掉的地方、出生點、重生錨、進來的傳送門、終界主島，`other` 是別的奇遇，`caravan`、`caravan-camped` 是趕路的商隊。每一段的 `say` 都可以加句子，剛講過的會先跳過，`{dir}` 是方向、`{far}` 是幾格、`{name}` 是名字。
 
 `places` 還可以寫 `y` 大概多高、`around` 四周幾格內也要是同樣的生態域、`triangular` 用三角分布、`share` 和別的結構共用位置、`spigot-seed` 是 `spigot.yml` 裡種子的名字。
 
