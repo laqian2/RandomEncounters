@@ -17,6 +17,18 @@ scatter:
     places: [-2.6 -0.6 50, 2.6 -0.6 -50, -2.2 1.9 120, 2.3 1.9 -120, 0.2 -2.3 0]
 
 stories:
+  smoke:
+    name: "炊煙底下 | Under the smoke"
+    weight: 16
+    layout: ["smoke_fire @ 0 0 0", "woodpile @ 2.6 -1 -40 60%"]
+    scatter:
+      - pick: 1-2
+        parts: stool_table / rug / veg_crate / lamp_post
+        places: [-2.6 -0.8 50, -2.3 2.1 120, 2.4 2.1 -120]
+    npcs:
+      - {mob: villager, job: farmer, at: 1.8 0.2 -80, name: "煮飯的人 | The cook", gossip: true, hand: bowl, lines: ["馬鈴薯。今天也是馬鈴薯。鍋子按一下就有。 | Potatoes. It is potatoes again. Tap the pot and help yourself.", "聞到煙走過來的？大家都這樣。 | Followed the smoke? Everyone does.", "煙升得直，明天就是好天氣。煙歪掉，就是我又燒焦了。 | Straight smoke means good weather. Crooked smoke means I burnt it again."]}
+      - {mob: villager, job: nitwit, at: -1.8 0.1 80, chance: 60, name: "先來的人 | Got here first", hand: baked_potato, lines: ["我只喝了一碗。這是第一碗的續碗。 | I only had one bowl. This is a refill of the first.", "我也是看到煙來的。那是三天前。 | I followed the smoke too. Three days ago."]}
+    see: ["遠遠看到的煙，底下是一鍋馬鈴薯湯，已經煮好了。 | Under the smoke you saw from afar is a pot of potato soup, ready to eat."]
   alone:
     name: "沒人看的鍋 | Unwatched pot"
     weight: 12

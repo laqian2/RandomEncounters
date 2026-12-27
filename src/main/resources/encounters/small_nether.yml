@@ -1,0 +1,79 @@
+# 地獄的小東西，寫法看 small.yml｜Little things in the Nether, written like small.yml
+
+name: "地獄的小東西 | Little things in the Nether"
+small: true
+world: nether
+icon: gold_nugget
+radius: 1
+weight: 10
+
+stories:
+  # 地獄的小東西  Little things in the Nether
+  bones:
+    name: "一小堆骨頭 | A little pile of bones"
+    hint: "翻一翻 | Look through it"
+    weight: 12
+    biomes: [soul_sand_valley, nether_wastes, basalt_deltas]
+    layout: ["skull_heap @ 0 0 0"]
+    lines: {done: ["它們散開來，好像終於可以躺平了。 | They spread out, as if they can finally lie down."]}
+  gold:
+    name: "塞在角落的金罐 | A crock of gold bits"
+    hint: "趁沒有豬看到 | Quick, before a piglin sees"
+    weight: 9
+    biomes: [crimson_forest, nether_wastes]
+    layout: ["gold_crock @ 0 0 0"]
+    lines: {done: ["罐子底刻著「我的」。字很醜。 | Scratched into the bottom: MINE. Terrible handwriting."]}
+  crimson:
+    name: "一叢紅蕈 | A crimson clump"
+    hint: "採一些 | Pick some"
+    weight: 12
+    biomes: [crimson_forest, nether_wastes]
+    layout: ["crimson_clump @ 0 0 0"]
+    lines: {done: ["聞起來像舊地毯，和一點點豬。 | Smells of old carpet and a little of pig."]}
+  warped:
+    name: "一叢藍蕈 | A warped clump"
+    hint: "採一些 | Pick some"
+    weight: 20
+    biomes: [warped_forest]
+    layout: ["warped_clump @ 0 0 0"]
+    lines: {done: ["豬布獸聞到這個會跑。你聞到這個會餓。 | Hoglins run from this smell. It makes you hungry."]}
+  jar:
+    name: "裝著嘆息的罐子 | A jar with a sigh in it"
+    hint: "打開 | Open it"
+    weight: 12
+    biomes: [soul_sand_valley, warped_forest]
+    layout: ["soul_jar @ 0 0 0"]
+    lines: {done: ["「唉。」然後它就走了。 | \"Haah.\" And off it goes."]}
+  bubble:
+    name: "凝住的岩漿泡 | A bubble of lava, set"
+    hint: "敲開 | Crack it"
+    weight: 13
+    biomes: [basalt_deltas, nether_wastes]
+    layout: ["lava_bubble @ 0 0 0"]
+    lines: {done: ["裡面的空氣很老，而且很燙。 | The air inside is very old and very hot."]}
+  quartz:
+    name: "一簇石英 | A cluster of quartz"
+    hint: "敲下來 | Chip it off"
+    weight: 10
+    biomes: [nether_wastes, soul_sand_valley, crimson_forest, warped_forest]
+    layout: ["quartz_lump @ 0 0 0"]
+    lines: {done: ["清脆的一聲。遠處有人把耳朵豎起來。 | A clean, clear note. Somewhere, an ear pricks up."]}
+  wart:
+    name: "有人種的地獄疙瘩 | Somebody's nether wart"
+    hint: "收成 | Harvest it"
+    weight: 9
+    biomes: [nether_wastes, soul_sand_valley]
+    layout: ["wart_pot @ 0 0 0"]
+    lines: {done: ["牌子上寫著「有澆水」。澆什麼沒有說。 | The sign says WATERED. It does not say with what."]}
+  shard:
+    name: "一塊門的碎片 | A shard of a portal"
+    hint: "敲下來 | Chip it off"
+    weight: 6
+    layout: ["portal_shard @ 0 0 0"]
+    lines: {done: ["它還想通往某個地方。可惜只剩這麼大。 | It still wants to lead somewhere. There is just not enough of it left."]}
+  shoe:
+    name: "還在冒煙的鞋 | A smoking shoe"
+    hint: "翻過來倒一倒 | Tip it out"
+    weight: 8
+    layout: ["hot_shoe @ 0 0 0"]
+    lines: {done: ["小心燙。鞋帶已經放棄了。 | Careful, hot. The laces have given up."]}

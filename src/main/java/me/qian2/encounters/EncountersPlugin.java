@@ -31,7 +31,7 @@ import java.util.logging.Level;
 public final class EncountersPlugin extends JavaPlugin {
     /** 裝好後自己會生出來的奇遇檔。使用者刪掉的不會再長回來。 */
     private static final String[] BUILT_IN = {"mix", "camp", "wagon", "pot", "shrine", "picnic", "tiny", "door", "ice",
-            "sign", "inn", "fortune", "weather", "balloon", "field", "trap", "boat", "buried", "giant", "animals", "fishing", "peddler", "nether", "piglin", "nook", "end", "ender"};
+            "sign", "inn", "fortune", "weather", "balloon", "field", "trap", "boat", "buried", "giant", "animals", "fishing", "peddler", "nether", "piglin", "nook", "end", "ender", "small", "small_nether", "small_end"};
 
     final Random rng = new Random();
     final List<Scene> scenes = new ArrayList<>();
@@ -165,8 +165,16 @@ public final class EncountersPlugin extends JavaPlugin {
 
     /** 場上還有沒有位子，附近是不是已經有一個。 */
     boolean room(Location at) {
-        if (scenes.size() >= Math.max(1, Math.min(12, getConfig().getInt("most-at-once", 3)))) return false;
+        if (scenes.stream().filter(s -> !s.kind.small()).count() >= Math.max(1, Math.min(12, getConfig().getInt("most-at-once", 3)))) return false;
         double far = Math.max(48, advanced.getDouble("place.apart", 160));
+        for (Scene s : scenes) if (!s.kind.small() && s.center.getWorld().equals(at.getWorld()) && s.center.distanceSquared(at) < far * far) return false;
+        return true;
+    }
+
+    /** 小東西還有沒有位子，會不會跟別的擠在一起。 */
+    boolean spare(Location at) {
+        if (scenes.stream().filter(s -> s.kind.small()).count() >= Math.max(0, Math.min(40, getConfig().getInt("small.most-at-once", 12)))) return false;
+        double far = Math.max(8, advanced.getDouble("small.apart", 24));
         for (Scene s : scenes) if (s.center.getWorld().equals(at.getWorld()) && s.center.distanceSquared(at) < far * far) return false;
         return true;
     }

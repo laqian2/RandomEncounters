@@ -82,7 +82,16 @@ chance:
   giant: 10
   animals: 10
 
-# 整個伺服器同時最多幾個  The most at once on the whole server
+# 路邊的小東西：一隻鞋、鳥巢、貝殼……沒有人，敲一下或右鍵就掉東西
+# Little things by the road: a shoe, a nest, shells... nobody around, hit or right-click them and something falls out
+small:
+  # 平均走多少格會看到一個，和上面的奇遇分開算。0 就是不要
+  # How many blocks, on average, between them. Counted apart from encounters. 0 for none
+  distance: 220
+  # 整個伺服器同時最多幾個  The most at once on the whole server
+  most-at-once: 12
+
+# 奇遇整個伺服器同時最多幾個  The most encounters at once on the whole server
 most-at-once: 3
 
 # 地獄和終界要不要有  Whether the Nether and the End have them

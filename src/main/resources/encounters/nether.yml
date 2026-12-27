@@ -14,6 +14,13 @@ scatter:
     places: [-3 0.4 35, 3 0.4 -35, -2.6 -2.2 70, 2.6 -2.2 -70, -2 2.6 150, 2 2.6 -150]
 
 stories:
+  ribs:
+    name: "很大的骨頭 | Very large bones"
+    weight: 14
+    biomes: [soul_sand_valley, nether_wastes, basalt_deltas]
+    layout: ["bone_ribs @ 0 -0.2 0", "bone_head @ 0.3 2.7 12 90%", "bone_tail @ 0.2 -2.8 -8 80%"]
+    scatter: []
+    see: ["一副肋骨從地底伸出來，大到可以走進去。敲得下來。 | Ribs rise out of the ground, big enough to walk into. You could knock pieces off.", "不知道是什麼的骨頭。那麼大，牠生前是怎麼轉彎的？敲敲看吧。 | Bones of something. A thing that size, how did it ever turn round? Try giving them a knock."]
   camp:
     name: "千萬不要睡在這裡 | Do not sleep here"
     weight: 14

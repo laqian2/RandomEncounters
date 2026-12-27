@@ -43,6 +43,8 @@ final class Ground {
     private final Set<Material> ground, wilds;
     /** 地獄有天花板，所以從這個高度附近找地面。 */
     private int level;
+    /** 小東西：不擺在草叢裡（會被蓋住），也不管有沒有人住，只避開蓋好的東西。 */
+    boolean small;
     /** 有地方是因為旁邊有人蓋東西才不能擺。 */
     boolean builds;
     private final Map<Long, Col> cols = new HashMap<>();
@@ -156,8 +158,8 @@ final class Ground {
 
     /** 附近有人蓋的東西，或有人長期待著，就不去。 */
     private boolean untouched(int x, int z, int radius) {
-        long lived = asked ? 0 : plugin.advanced().getLong("place.lived-in-minutes", 60) * 1200;
-        int far = radius + (asked ? 0 : plugin.advanced().getInt("place.away-from-builds", 8));
+        long lived = asked || small ? 0 : plugin.advanced().getLong("place.lived-in-minutes", 60) * 1200;
+        int far = radius + (asked ? 0 : small ? Math.max(1, plugin.advanced().getInt("small.away-from-builds", 4)) : plugin.advanced().getInt("place.away-from-builds", 8));
         for (int dx = -far; dx <= far; dx += 2) for (int dz = -far; dz <= far; dz += 2) {
             if (!loaded(x + dx, z + dz)) return false;
             if (!col(x + dx, z + dz).wild) {
@@ -206,6 +208,7 @@ final class Ground {
         // 地獄的地形常常擺不下，先擺擺看，最後才看附近有沒有人蓋東西，比較省
         boolean later = cave && !asked;
         if (!mid.ok || !later && !untouched(x, z, kind.radius())) return null;
+        if (small && !asked && !belongs(x, z, mid, story)) return null;
         Location center = new Location(world, x + 0.5, mid.y, z + 0.5);
         if (plugin.keptOut(center) || !world.getNearbyEntities(center, 40, 24, 40, e -> e.getScoreboardTags().contains("random_caravan")).isEmpty()) return null;
         // 正面大致朝著玩家來的方向，左右偏一點才不會每次一樣
@@ -353,7 +356,7 @@ final class Ground {
             if (taken.contains(cell)) return Double.NaN;
             cells.add(cell);
             Col c = col(l.getBlockX(), l.getBlockZ());
-            if (!c.ok || Math.abs(c.y - near) > (cave ? 2.01 : 1.01)) return Double.NaN;
+            if (!c.ok || small && c.plant || Math.abs(c.y - near) > (cave ? 2.01 : 1.01)) return Double.NaN;
             // 高的東西上面不能有樹葉
             if (cave) {
                 if (tall > c.room) return Double.NaN;
@@ -364,6 +367,20 @@ final class Ground {
             else y = Math.min(y, c.y);
         }
         return y;
+    }
+
+    /** 貝殼要在水邊、鳥巢要在樹下：故事寫了 on、near 就要符合。 */
+    private boolean belongs(int x, int z, Col mid, Library.Story s) {
+        if (!s.on().isEmpty() && !s.on().contains(world.getBlockAt(x, (int) Math.ceil(mid.y - 0.001) - 1, z).getType())) return false;
+        if (s.near().isEmpty()) return true;
+        boolean water = s.near().equals("water");
+        for (int r = 1; r <= 5; r += 2) for (int i = 0; i < 8; i++) {
+            int bx = x + (int) Math.round(Math.cos(i * Math.PI / 4) * r), bz = z + (int) Math.round(Math.sin(i * Math.PI / 4) * r);
+            if (!loaded(bx, bz)) continue;
+            Block b = world.getHighestBlockAt(bx, bz, HeightMap.MOTION_BLOCKING);
+            if (water ? b.getType() == Material.WATER && Math.abs(b.getY() + 1 - mid.y) < 3 : (Tag.LEAVES.isTagged(b.getType()) || Tag.LOGS.isTagged(b.getType())) && b.getY() > mid.y + 1) return true;
+        }
+        return false;
     }
 
     static boolean clear(Location at, double far) {

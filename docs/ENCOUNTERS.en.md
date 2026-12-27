@@ -2,7 +2,7 @@
 
 [繁體中文](ENCOUNTERS.md) | **English**
 
-27 kinds and 193 stories. **Spoilers below.**
+30 kinds and 255 entries, little things included. **Spoilers below.**
 
 Marks: ★ absurd and rare, ⚔ dangerous and skipped on Peaceful, ◈ only in certain places, ⛺ needs RandomCaravan
 
@@ -62,6 +62,7 @@ Add three ingredients for soups with different effects
 
 Name | Command | Marks
 --- | --- | ---
+Under the smoke | `/encounter come pot smoke` | -
 Unwatched pot | `/encounter come pot alone` | -
 Wandering cook | `/encounter come pot cook` | -
 Soup stall | `/encounter come pot stall` | -
@@ -255,6 +256,7 @@ An ice bar, a portal mender, blue fires, and people who remember your portal
 
 Name | Command | Marks
 --- | --- | ---
+Very large bones | `/encounter come nether ribs` | ◈
 Do not sleep here | `/encounter come nether camp` | -
 Signposts, even here | `/encounter come nether signs` | -
 The only ice bar in the Nether | `/encounter come nether icebar` | -
@@ -387,3 +389,84 @@ A pig wedding | `/encounter come animals wedding` | ★
 Sheep in concert | `/encounter come animals concert` | ★
 The thieves' den | `/encounter come animals thieves` | ★
 Cows on strike | `/encounter come animals picket` | ★
+
+## Little things by the road
+
+Nobody around. Hit or right-click and something falls out. Each keeps to the places it belongs
+
+Name | Command | Marks
+--- | --- | ---
+One shoe | `/encounter come small shoe` | -
+A dropped bundle | `/encounter come small bundle` | -
+A cold campfire | `/encounter come small campfire` | -
+A straw hat the wind took | `/encounter come small hat` | ◈
+A kite that came down | `/encounter come small kite` | ◈
+A practice dummy | `/encounter come small dummy` | ◈
+A pumpkin left too long | `/encounter come small lantern` | ◈
+A stump with an axe in it | `/encounter come small stump` | ◈
+A fallen log | `/encounter come small log` | ◈
+A nest that fell | `/encounter come small nest` | ◈
+Somebody's snack stash | `/encounter come small stash` | ◈
+A ring of mushrooms | `/encounter come small mushrooms` | ◈
+A fallen beehive | `/encounter come small hive` | ◈
+Flowers nobody was given | `/encounter come small bouquet` | ◈
+A drift of petals | `/encounter come small petals` | ◈
+A lump of resin | `/encounter come small resin` | ◈
+A melon that fell | `/encounter come small melon` | ◈
+A heap of cocoa pods | `/encounter come small cocoa` | ◈
+A stone face under the vines | `/encounter come small mask` | ◈
+Chewed bamboo | `/encounter come small bamboo` | ◈
+Washed-up shells | `/encounter come small shells` | ◈
+A sandcastle | `/encounter come small castle` | ◈
+Driftwood | `/encounter come small driftwood` | ◈
+A bottle on the shore | `/encounter come small bottle` | ◈
+A forgotten gold pan | `/encounter come small pan` | ◈
+A boot stuck in the mud | `/encounter come small mudboot` | ◈
+Dumped bottles | `/encounter come small potions` | ◈
+A jar left glowing | `/encounter come small fireflies` | ◈
+A sun-bleached skull | `/encounter come small skull` | ◈
+A half-buried jar | `/encounter come small jar` | ◈
+A tumbleweed | `/encounter come small tumbleweed` | ◈
+A termite mound | `/encounter come small termites` | ◈
+A half-melted snowman | `/encounter come small snowman` | ◈
+A fish in a block of ice | `/encounter come small icefish` | ◈
+A frozen mitten | `/encounter come small mitten` | ◈
+Stacked stones | `/encounter come small stones` | ◈
+A horn stuck in the rocks | `/encounter come small horn` | ◈
+Amethyst in the rock | `/encounter come small amethyst` | ◈
+Mushroom stools | `/encounter come small stools` | ◈
+A button marked DO NOT | `/encounter come small button` | ★
+A rock with opinions | `/encounter come small rock` | ★
+A very large tooth | `/encounter come small tooth` | ★
+The other shoe | `/encounter come small othershoe` | ★
+
+## Little things in the Nether (Nether)
+
+Little things found in the Nether
+
+Name | Command | Marks
+--- | --- | ---
+A little pile of bones | `/encounter come small_nether bones` | ◈
+A crock of gold bits | `/encounter come small_nether gold` | ◈
+A crimson clump | `/encounter come small_nether crimson` | ◈
+A warped clump | `/encounter come small_nether warped` | ◈
+A jar with a sigh in it | `/encounter come small_nether jar` | ◈
+A bubble of lava, set | `/encounter come small_nether bubble` | ◈
+A cluster of quartz | `/encounter come small_nether quartz` | ◈
+Somebody's nether wart | `/encounter come small_nether wart` | ◈
+A shard of a portal | `/encounter come small_nether shard` | -
+A smoking shoe | `/encounter come small_nether shoe` | -
+
+## Little things in the End (End)
+
+Little things found in the End
+
+Name | Command | Marks
+--- | --- | ---
+A snapped chorus branch | `/encounter come small_end branch` | ◈
+An empty box, probably | `/encounter come small_end box` | ◈
+A crooked end rod | `/encounter come small_end rod` | -
+Something they were moving | `/encounter come small_end block` | -
+Fallen black scales | `/encounter come small_end scales` | -
+A glider that did not make it | `/encounter come small_end glider` | -
+The shoe that went furthest | `/encounter come small_end shoe` | -

@@ -29,6 +29,9 @@ final class Roam {
         double walked, goal;
         long ready;
         final Set<Long> cells = new LinkedHashSet<>();
+        /** 小東西另外算：哪一格什麼時候來過，過一陣子又算新的路。 */
+        final Map<Long, Long> seen = new java.util.LinkedHashMap<>();
+        double strolled, next;
         final Deque<String> recent = new ArrayDeque<>();
     }
 
@@ -59,6 +62,7 @@ final class Roam {
             // 太快就是傳送
             if (d < 4 || d > 250) continue;
             long cell = ((long) Math.floorDiv(now.getBlockX(), CELL) << 32) ^ (Math.floorDiv(now.getBlockZ(), CELL) & 0xffffffffL);
+            little(p, w, before, now, d, cell);
             if (!w.cells.add(cell)) continue;
             if (w.cells.size() > 400) w.cells.remove(w.cells.iterator().next());
             w.walked += d;
@@ -73,6 +77,59 @@ final class Roam {
             w.recent.addFirst(plan.kind().id() + "." + plan.story().id());
             if (w.recent.size() > 10) w.recent.removeLast();
         }
+    }
+
+    private double next() { return Math.max(40, plugin.getConfig().getDouble("small.distance", 220)) * plugin.rng.nextDouble(0.6, 1.4); }
+
+    /** 路邊的小東西。比奇遇常見很多，和奇遇各走各的。 */
+    private void little(Player p, Walker w, Location before, Location now, double d, long cell) {
+        if (plugin.getConfig().getDouble("small.distance", 220) <= 0) return;
+        long time = System.currentTimeMillis(), again = Math.max(5, plugin.advanced().getLong("small.again-minutes", 40)) * 60_000;
+        Long last = w.seen.remove(cell);
+        w.seen.put(cell, last != null && time - last < again ? last : time);
+        if (w.seen.size() > 600) w.seen.remove(w.seen.keySet().iterator().next());
+        if (last != null && time - last < again) return;
+        if (w.next == 0) w.next = next();
+        w.strolled += d;
+        if (w.strolled < w.next || !plugin.spare(now)) return;
+        Ground.Plan t = stray(p, Math.atan2(now.getZ() - before.getZ(), now.getX() - before.getX()));
+        if (t == null) {
+            // 這一帶擺不下，走遠一點再找，不要每次都白找
+            w.strolled -= Math.min(w.strolled, 40);
+            return;
+        }
+        if (plugin.start(t) == null) return;
+        w.strolled = 0;
+        w.next = next();
+        w.recent.addFirst(t.kind().id() + "." + t.story().id());
+        if (w.recent.size() > 10) w.recent.removeLast();
+    }
+
+    /** 替小東西找地方：每試一個點就照那裡的生態域重新抽。 */
+    Ground.Plan stray(Player p, double way) {
+        World world = p.getWorld();
+        Location me = p.getLocation();
+        double near = Math.max(12, plugin.advanced().getDouble("small.nearest", 26)), far = Math.max(near + 4, plugin.advanced().getDouble("small.farthest", 46)), view = plugin.view();
+        boolean cave = world.getEnvironment() == World.Environment.NETHER;
+        List<int[]> spots = cave ? Ground.walk(me, 14, far) : List.of();
+        Ground g = new Ground(plugin, world, false, false);
+        g.small = true;
+        for (int i = 0; i < 40; i++) {
+            double a = way + plugin.rng.nextDouble(-0.6, 0.6), d = plugin.rng.nextDouble(near, far);
+            int x = (int) Math.floor(me.getX() + Math.cos(a) * d), z = (int) Math.floor(me.getZ() + Math.sin(a) * d), y = me.getBlockY();
+            if (spots.size() >= 30) {
+                int[] s = spots.get(plugin.rng.nextInt(spots.size()));
+                x = s[0];
+                y = s[1];
+                z = s[2];
+            }
+            if (!world.isChunkLoaded(x >> 4, z >> 4)) continue;
+            Object[] c = choose(p, EncountersPlugin.biome(new Location(world, x, y, z)), null, null, false, true);
+            if (c == null) continue;
+            Ground.Plan t = g.plan(x, y, z, (Library.Encounter) c[0], (Library.Story) c[1], plugin.rng, me);
+            if (t != null && Ground.clear(t.center(), 12) && plugin.spare(t.center()) && Ground.hidden(t, view)) return t;
+        }
+        return null;
     }
 
     private boolean counts(Player p) {
@@ -119,11 +176,12 @@ final class Roam {
             if (!world.isChunkLoaded(x >> 4, z >> 4)) continue;
             // 抽一次就固定，不會因為某一種難擺就老是換成別種；走到一半都擺不下才重抽
             if (kind == null || i % 7 == 0 && best == null || cave && only == null && i == tries * 2 / 3) {
-                Object[] c = choose(p, EncountersPlugin.biome(new Location(world, x, y, z)), only, which, cave && only == null && i >= tries * 2 / 3);
+                Object[] c = choose(p, EncountersPlugin.biome(new Location(world, x, y, z)), only, which, cave && only == null && i >= tries * 2 / 3, false);
                 if (c == null) continue;
                 kind = (Library.Encounter) c[0];
                 story = (Library.Story) c[1];
                 g = new Ground(plugin, world, kind.ice(), only != null);
+                g.small = kind.small();
             }
             // 先看這一帶有沒有人看得到，省得白擺
             if (only == null && !Ground.hidden(new Location(world, x + 0.5, world.getEnvironment() == World.Environment.NETHER ? y : world.getHighestBlockYAt(x, z) + 1, z + 0.5), 1.8, view * 64 + 4)) continue;
@@ -146,10 +204,10 @@ final class Roam {
     }
 
     /** 先決定離不離譜，再抽種類，最後抽故事。最近遇過的機會很小，沒遇過的機會加倍。 */
-    Object[] choose(Player p, String biome, String only, String which) { return choose(p, biome, only, which, false); }
+    Object[] choose(Player p, String biome, String only, String which) { return choose(p, biome, only, which, false, false); }
 
-    /** tight 是地方太小，只抽小的那種。 */
-    private Object[] choose(Player p, String biome, String only, String which, boolean tight) {
+    /** tight 是地方太小，只抽小的那種。small 是只抽路邊的小東西。 */
+    Object[] choose(Player p, String biome, String only, String which, boolean tight, boolean small) {
         World world = p.getWorld();
         boolean absurd = plugin.rng.nextDouble() * 100 < plugin.getConfig().getDouble("absurd", 4);
         Walker w = walkers.get(p.getUniqueId());
@@ -160,7 +218,7 @@ final class Roam {
             List<Double> weights = new ArrayList<>();
             for (Library.Encounter e : plugin.library.encounters.values()) {
                 if (only != null ? !e.id().equals(only) : plugin.getConfig().getDouble("chance." + e.id(), e.weight()) <= 0) continue;
-                if (tight && !e.tight()) continue;
+                if (tight && !e.tight() || only == null && e.small() != small) continue;
                 boolean any = false;
                 for (Library.Story s : e.stories().values()) any |= suits(e, s, biome, world, absurd, which, only != null);
                 if (!any) continue;
@@ -193,7 +251,7 @@ final class Roam {
     private static boolean suits(Library.Encounter e, Library.Story s, String biome, World w, boolean absurd, String which, boolean forced) {
         if (e.world() != Library.realm(w)) return false;
         if (which != null) return s.id().equals(which);
-        return s.absurd() == absurd && s.weight() > 0 && (forced ? !s.danger() || w.getDifficulty() != Difficulty.PEACEFUL : fits(e, s, biome, w));
+        return s.absurd() == absurd && s.weight() > 0 && (forced && !e.small() ? !s.danger() || w.getDifficulty() != Difficulty.PEACEFUL : fits(e, s, biome, w));
     }
 
     private int draw(List<Double> w) {

@@ -188,7 +188,7 @@ final class Rumors {
         if (in != null && near(in, me, 20000) && !door.isEmpty() && Library.realm(me.getWorld()) == World.Environment.NETHER) out.add(new Hint("", Library.pick(door, plugin.rng), in));
         Location mid = new Location(me.getWorld(), 0, 64, 0);
         if (Library.realm(me.getWorld()) == World.Environment.THE_END && near(mid, me, 20000) && !island.isEmpty()) out.add(new Hint("", Library.pick(island, plugin.rng), mid));
-        for (Scene s : plugin.scenes) if (s != here && near(s.center, me, 700) && !other.isEmpty()) out.add(new Hint(s.kind.name(), Library.pick(other, plugin.rng), s.center));
+        for (Scene s : plugin.scenes) if (s != here && !s.kind.small() && near(s.center, me, 700) && !other.isEmpty()) out.add(new Hint(s.kind.name(), Library.pick(other, plugin.rng), s.center));
         // 商團不管多遠都查得到位置，太遠的就不講了
         if (!caravan.isEmpty() || !camped.isEmpty()) for (Friends.Caravan c : Friends.caravans()) {
             List<String> say = c.camped() ? camped : caravan;

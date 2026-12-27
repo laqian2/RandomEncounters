@@ -2,6 +2,15 @@
 
 [繁體中文](CHANGELOG.md) | **English**
 
+## 1.8.0
+
+- New: little things by the road. A shoe, a nest, a sandcastle, a fish in a block of ice... Nobody is around. Hit or right-click them and something falls out. 43 in the overworld, 10 in the Nether, 7 in the End
+- Much more common than encounters, about one every 220 blocks, and counted apart from them. Set how common, or turn them off, under `small` in `config.yml`
+- They turn up where they belong: shells and sandcastles by the water, nests near trees, beehives among flowers, skulls in the desert, resin in the pale garden
+- Very large bones in the Nether. Knock pieces off for bones and bone blocks
+- Smoke you can see from afar, with somebody cooking soup under it. Have a bowl
+- Make your own: `small: true` in an encounter file and `chip` on a prop, see the customizing guide
+
 ## 1.7.0
 
 - Encounters and stories can be turned off with `enabled: false`

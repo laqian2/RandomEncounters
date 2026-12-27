@@ -34,12 +34,12 @@ final class Library {
     record Npc(EntityType type, double x, double z, double yaw, double up, String name, List<String> lines, List<String> trades, String hat, String hand, String job, double scale, boolean baby, boolean hostile, boolean gossip, boolean caged, String pool, double chance, List<Pattern> biomes, String shop) {}
 
     record Story(String id, String name, double weight, boolean absurd, boolean danger, String when, List<Pattern> biomes, List<Slot> slots, List<Scatter> scatters, List<Npc> npcs,
-                 List<String> see, Map<String, List<String>> lines, String gift, List<Heard> hear) {}
+                 List<String> see, Map<String, List<String>> lines, String gift, List<Heard> hear, String near, Set<Material> on, String hint) {}
 
     /** 遠遠就聽得到的聲音：一次響 least~most 下，中間停 from~to 秒。 */
     record Heard(String sound, double low, double high, int least, int most, int from, int to) {}
 
-    record Encounter(String id, String name, double weight, List<Pattern> biomes, List<Pattern> notIn, boolean ice, int radius, Map<String, Story> stories, World.Environment world, Material icon, boolean tight) {}
+    record Encounter(String id, String name, double weight, List<Pattern> biomes, List<Pattern> notIn, boolean ice, int radius, Map<String, Story> stories, World.Environment world, Material icon, boolean tight, boolean small) {}
 
     record Style(List<Pattern> biomes, Map<String, List<String>> blocks) {}
 
@@ -260,11 +260,15 @@ final class Library {
             Map<String, List<String>> lines = new HashMap<>();
             ConfigurationSection ls = c.getConfigurationSection("lines");
             if (ls != null) for (String q : ls.getKeys(false)) lines.put(q, ls.getStringList(q));
+            String near = c.getString("near", "").trim().toLowerCase(Locale.ROOT);
+            if (!near.isEmpty() && !near.equals("water") && !near.equals("tree")) throw new IllegalArgumentException("near: " + near);
+            Set<Material> on = new HashSet<>();
+            materials(c.getStringList("on"), on);
             stories.put(k, new Story(k, c.getString("name", k), Math.max(0, c.getDouble("weight", 10)), c.getBoolean("absurd"), c.getBoolean("danger"), c.getString("when", "any"), patterns(c.getStringList("biomes")), s,
-                    c.contains("scatter") ? scatters(c.getMapList("scatter")) : scatter, npcs, c.getStringList("see"), lines, c.getString("gift"), heard(id + "." + k, c.getStringList("hear"))));
+                    c.contains("scatter") ? scatters(c.getMapList("scatter")) : scatter, npcs, c.getStringList("see"), lines, c.getString("gift"), heard(id + "." + k, c.getStringList("hear")), near, on, c.getString("hint")));
         });
         return new Encounter(id, y.getString("name", id), Math.max(0, y.getDouble("weight", 10)), patterns(y.getStringList("biomes")), patterns(y.getStringList("not-in")), "ice".equals(y.getString("ground")),
-                Math.max(1, Math.min(8, y.getInt("radius", 5))), stories, realm(y.getString("world", "overworld")), Material.matchMaterial(y.getString("icon", "")), y.getBoolean("tight"));
+                Math.max(1, Math.min(8, y.getInt("radius", 5))), stories, realm(y.getString("world", "overworld")), Material.matchMaterial(y.getString("icon", "")), y.getBoolean("tight"), y.getBoolean("small"));
     }
 
     /** 奇遇檔的 world：overworld、nether、end。 */

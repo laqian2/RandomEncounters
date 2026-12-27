@@ -1,0 +1,55 @@
+# 終界的小東西，寫法看 small.yml｜Little things in the End, written like small.yml
+
+name: "終界的小東西 | Little things in the End"
+small: true
+world: end
+icon: chorus_fruit
+radius: 1
+weight: 10
+
+stories:
+  # 終界的小東西  Little things in the End
+  branch:
+    name: "折斷的歌萊枝 | A snapped chorus branch"
+    hint: "拿果子 | Take the fruit"
+    weight: 13
+    biomes: [end_highlands, end_midlands]
+    layout: ["chorus_stub @ 0 0 0"]
+    lines: {done: ["斷掉的那一頭還在找天空。 | The broken end is still reaching for the sky."]}
+  box:
+    name: "空的盒子，大概 | An empty box, probably"
+    hint: "敲敲看有沒有人 | Knock and see if anyone is in"
+    weight: 8
+    biomes: [end_highlands, end_midlands]
+    layout: ["empty_box @ 0 0 0"]
+    lines: {done: ["沒有人在家。你鬆了一口氣。 | Nobody home. You breathe out."]}
+  rod:
+    name: "歪掉的終界燭 | A crooked end rod"
+    hint: "扶正 | Straighten it"
+    weight: 10
+    layout: ["bent_rod @ 0 0 0"]
+    lines: {done: ["扶正的瞬間，它就倒了。 | The moment it stands straight, it falls over."]}
+  block:
+    name: "牠搬到一半的東西 | Something they were moving"
+    hint: "拿走 | Take it"
+    weight: 12
+    layout: ["moved_block @ 0 0 0"]
+    lines: {done: ["遠處有個很高的人停下來，覺得忘了什麼。 | Far away, someone very tall stops. They have forgotten something."]}
+  scales:
+    name: "掉下來的黑色鱗片 | Fallen black scales"
+    hint: "撿起來 | Pick them up"
+    weight: 8
+    layout: ["dark_scale @ 0 0 0"]
+    lines: {done: ["還是溫的。你決定不要抬頭。 | Still warm. You decide not to look up."]}
+  glider:
+    name: "摔下來的滑翔翼 | A glider that did not make it"
+    hint: "拆一拆 | Take it apart"
+    weight: 9
+    layout: ["lost_glider @ 0 0 0"]
+    lines: {done: ["說明書第一頁：「先確定下面有地板。」 | Page one of the manual: \"First, make sure there is a floor.\""]}
+  shoe:
+    name: "走最遠的鞋 | The shoe that went furthest"
+    hint: "翻過來倒一倒 | Tip it out"
+    weight: 6
+    layout: ["far_shoe @ 0 0 0"]
+    lines: {done: ["鞋底磨平了。它應該是自己走來的。 | The sole is worn flat. It must have walked here by itself."]}

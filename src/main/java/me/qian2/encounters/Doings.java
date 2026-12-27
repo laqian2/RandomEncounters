@@ -73,8 +73,30 @@ final class Doings {
     }
 
     static boolean loot(EncountersPlugin plugin, Player p, String table) {
+        List<ItemStack> l = draw(plugin, table);
+        for (ItemStack i : l) give(p, i);
+        if (l.isEmpty()) return false;
+        sound(p.getLocation(), "entity.item.pickup", 0.6f, 1);
+        return true;
+    }
+
+    /** 從東西身上蹦出來，掉在地上。 */
+    static void spill(EncountersPlugin plugin, Location at, String table) {
+        for (ItemStack i : draw(plugin, table)) pop(plugin, at, i);
+    }
+
+    static void pop(EncountersPlugin plugin, Location at, ItemStack i) {
+        at.getWorld().dropItem(at, i, e -> {
+            e.setVelocity(new org.bukkit.util.Vector(plugin.rng.nextDouble(-0.09, 0.09), 0.22, plugin.rng.nextDouble(-0.09, 0.09)));
+            e.setPickupDelay(12);
+        });
+    }
+
+    /** 照獎品表抽一次。沒有這張表就是空的。 */
+    static List<ItemStack> draw(EncountersPlugin plugin, String table) {
+        List<ItemStack> out = new ArrayList<>();
         Library.Table t = plugin.library.loot.get(table);
-        if (t == null || t.drops().isEmpty()) return false;
+        if (t == null || t.drops().isEmpty()) return out;
         double sum = 0;
         for (Library.Drop d : t.drops()) sum += d.weight();
         for (int n = plugin.rng.nextInt(t.least(), t.most() + 1), miss = 0; n > 0; n--) {
@@ -82,7 +104,7 @@ final class Doings {
             for (Library.Drop d : t.drops()) if ((at -= d.weight()) < 0) {
                 if (d.item().startsWith("caravan:")) {
                     ItemStack i = Friends.goods(d.item().substring(8));
-                    if (i != null) give(p, i);
+                    if (i != null) out.add(i);
                     // 沒裝商團就重抽
                     else if (miss++ < 50) n++;
                     break;
@@ -91,13 +113,12 @@ final class Doings {
                 while (amount > 0) {
                     ItemStack i = Library.stack(d.item(), amount);
                     amount -= i.getAmount();
-                    give(p, i);
+                    out.add(i);
                 }
                 break;
             }
         }
-        sound(p.getLocation(), "entity.item.pickup", 0.6f, 1);
-        return true;
+        return out;
     }
 
     /** 書是原版的書，拔掉插件也能看。每一篇：書名、作者、內文…… */

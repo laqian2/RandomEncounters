@@ -18,7 +18,7 @@ Everything is made with vanilla mechanics, so players install nothing. **It neve
 
 **Never the same twice**
 
-- 27 kinds of encounter, 193 stories and 178 props
+- 27 kinds of encounter with 195 stories, plus 60 little things by the road, from 243 props
 - Free mix: shelters, fires, workbenches, small props, landmarks and people are drawn separately and put together on the spot
 - Cloth and wood follow the biome: orange tents in the desert, snow-covered ones in the cold
 - Recent ones show up less, ones you have not seen show up more
@@ -26,6 +26,14 @@ Everything is made with vanilla mechanics, so players install nothing. **It neve
 ![Encounters](docs/encounters.png)
 
 ![Free mix](docs/mix.png)
+
+**Little things by the road**
+
+- Nobody is around. Hit or right-click them and something falls out: a shoe, a cold campfire, a stump with an axe in it, a half-buried jar
+- Much more common than encounters, about one every 220 blocks
+- Only where they belong: shells by the water, nests near trees, snowmen in the snow, set lava bubbles in the Nether
+
+![Little things](docs/small.png)
 
 **Useful on the road**
 
@@ -112,6 +120,7 @@ The ones people change most:
 | --- | --- | --- |
 | `distance` | Blocks of new ground per encounter, on average | 900 |
 | `rest-minutes` | Least minutes between two | 4 |
+| `small.distance` | Blocks, on average, between little things. 0 for none | 220 |
 | `absurd` | Chance (%) of an absurd one | 4 |
 | `most-at-once` | The most at once | 3 |
 | `keep-out` | Areas to stay out of | none |
@@ -124,7 +133,7 @@ More: [all encounters (spoilers)](docs/ENCOUNTERS.en.md), [customizing](docs/CUS
 Only ground you have not covered recently counts. Standing still, running in circles, flying, gliding and teleporting do not. Encounters also need fairly flat, open ground away from builds.
 
 **Will one appear on my house?**
-No. They keep 8 blocks away from anything man-made and avoid areas where players have spent over an hour, and they never place blocks anyway.
+No. They keep 8 blocks away from anything man-made and avoid areas where players have spent over an hour, and they never place blocks anyway. Little things by the road do appear near homes, but at least 4 blocks from any build.
 
 **Why can I walk through the tents?**
 They are built from display entities. That is how they get sloping cloth without touching your terrain. The price is that they are not solid and the beds are not real beds, but you can right-click to rest and heal.
@@ -133,7 +142,7 @@ They are built from display entities. That is how they get sloping cloth without
 Positions are worked out from the vanilla rules. If a data pack changes where structures go, change `rumors.yml` to match. Ruined portals are occasionally missing.
 
 **Is it heavy?**
-With nothing active it looks at player positions once every 10 seconds. There are 3 at most, each with roughly 30 to 100 entities, and nothing is left behind after a restart or crash.
+With nothing active it looks at player positions once every 10 seconds. There are 3 encounters at most, each with roughly 30 to 100 entities, and 12 little things with about 10 each. Nothing is left behind after a restart or crash.
 
 **Does it work with the caravan and fishing plugins?**
 Yes, and it runs fine without them.

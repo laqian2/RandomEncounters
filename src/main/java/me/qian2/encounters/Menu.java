@@ -74,6 +74,22 @@ final class Menu {
         return Chest.material(Material.CAMPFIRE, ICONS.get(e.id()), most);
     }
 
+    /** 小東西每一個長得都不一樣，用它自己的樣子當圖示。 */
+    private Material look(Library.Encounter e, Library.Story s) {
+        if (!e.small() || s.slots().isEmpty()) return look(e);
+        Parts.Part part = plugin.library.parts.all.get(s.slots().get(0).parts().get(0));
+        if (part == null) return look(e);
+        String most = null;
+        double size = 0;
+        for (Parts.Piece i : part.pieces()) {
+            double v = (double) i.size().x * i.size().y * i.size().z * (i.item() ? 40 : 1);
+            if (i.block().startsWith("$") || v <= size) continue;
+            size = v;
+            most = i.block();
+        }
+        return Chest.material(look(e), most);
+    }
+
     /** 要到別的世界才叫得出來的，先寫在上面。 */
     private static String away(Player p, Library.Encounter e) { return e.world() == Library.realm(p.getWorld()) ? "" : "§c" + Text.say("wrong-world-" + e.world().name().toLowerCase(Locale.ROOT)); }
 
@@ -88,7 +104,7 @@ final class Menu {
 
     private Chest.Slot story(Player p, Library.Encounter e, Library.Story s) {
         return Chest.act(owner, () -> {
-            ItemStack i = Chest.icon(look(e), (s.absurd() ? "§d" : "") + Text.pick(s.name()), s.absurd() ? Text.say("menu-absurd") : "", s.danger() ? Text.say("menu-danger") : "", away(p, e), "§8" + e.id() + " " + s.id());
+            ItemStack i = Chest.icon(look(e, s), (s.absurd() ? "§d" : "") + Text.pick(s.name()), s.absurd() ? Text.say("menu-absurd") : "", s.danger() ? Text.say("menu-danger") : "", away(p, e), "§8" + e.id() + " " + s.id());
             if (s.absurd()) {
                 ItemMeta m = i.getItemMeta();
                 m.setEnchantmentGlintOverride(true);

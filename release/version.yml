@@ -1,7 +1,7 @@
 # 插件靠這個檔案知道有沒有新版｜The plugin reads this to find new versions
-version: '1.7.0'
+version: '1.8.0'
 needs: '26.3'
-sha256: 8dc29a2bb5df5b6274d2e73bf891cd3bcb89b7ddafc2852d63214b63b8ad18c3
+sha256: 3ca978e78496a8f5441226072f53e66f0d1f9ec0b79f887e0d74b86538f3957e
 notes:
-  zh: ["不想要的奇遇或故事可以寫 enabled: false"]
-  en: ["Turn an encounter or a story off with enabled: false"]
+  zh: ["60 種路邊的小東西，敲一下或右鍵就掉東西，大約 220 格一個", "地獄有敲得下來的大骨頭，炊煙底下有人在煮湯"]
+  en: ["60 little things by the road. Hit or right-click them and something falls out", "Very large bones in the Nether, and a cook under the smoke you see from afar"]

@@ -2,7 +2,7 @@
 
 **繁體中文** | [English](ENCOUNTERS.en.md)
 
-共 27 種、193 個故事。**會劇透**，想自己遇到的話不要往下看。
+共 30 種、255 個（含路邊的小東西）。**會劇透**，想自己遇到的話不要往下看。
 
 標記：★ 離譜的，很少見　⚔ 有危險，和平難度不會出現　◈ 只在某些地方才有　⛺ 要裝 RandomCaravan
 
@@ -62,6 +62,7 @@
 
 名字 | 指令 | 標記
 --- | --- | ---
+炊煙底下 | `/encounter come pot smoke` | -
 沒人看的鍋 | `/encounter come pot alone` | -
 流浪廚師 | `/encounter come pot cook` | -
 湯攤子 | `/encounter come pot stall` | -
@@ -255,6 +256,7 @@
 
 名字 | 指令 | 標記
 --- | --- | ---
+很大的骨頭 | `/encounter come nether ribs` | ◈
 千萬不要睡在這裡 | `/encounter come nether camp` | -
 地獄也有路標 | `/encounter come nether signs` | -
 地獄唯一的冰店 | `/encounter come nether icebar` | -
@@ -387,3 +389,84 @@
 羊的演唱會 | `/encounter come animals concert` | ★
 賊窩 | `/encounter come animals thieves` | ★
 乳牛罷工 | `/encounter come animals picket` | ★
+
+## 路邊的小東西
+
+沒有人，敲一下或右鍵就掉東西。每種只在適合的地方出現
+
+名字 | 指令 | 標記
+--- | --- | ---
+一隻鞋 | `/encounter come small shoe` | -
+掉在路上的布包 | `/encounter come small bundle` | -
+熄掉的營火 | `/encounter come small campfire` | -
+被風吹走的草帽 | `/encounter come small hat` | ◈
+掉下來的風筝 | `/encounter come small kite` | ◈
+練習用的草人靶 | `/encounter come small dummy` | ◈
+放太久的南瓜燈 | `/encounter come small lantern` | ◈
+插著斧頭的樹樁 | `/encounter come small stump` | ◈
+倒下的枯木 | `/encounter come small log` | ◈
+掉下來的鳥巢 | `/encounter come small nest` | ◈
+誰藏的零食 | `/encounter come small stash` | ◈
+蘑菇圈 | `/encounter come small mushrooms` | ◈
+掉下來的蜂巢 | `/encounter come small hive` | ◈
+沒送出去的花 | `/encounter come small bouquet` | ◈
+花瓣堆 | `/encounter come small petals` | ◈
+流出來的樹脂 | `/encounter come small resin` | ◈
+摔破的西瓜 | `/encounter come small melon` | ◈
+一堆可可果 | `/encounter come small cocoa` | ◈
+藤蔓蓋住的石臉 | `/encounter come small mask` | ◈
+啃剩的竹子 | `/encounter come small bamboo` | ◈
+沖上來的貝殼 | `/encounter come small shells` | ◈
+沙堡 | `/encounter come small castle` | ◈
+漂流木 | `/encounter come small driftwood` | ◈
+沖上岸的瓶子 | `/encounter come small bottle` | ◈
+有人忘了的淘金盤 | `/encounter come small pan` | ◈
+拔不出來的靴子 | `/encounter come small mudboot` | ◈
+亂丟的藥瓶 | `/encounter come small potions` | ◈
+忘了帶走的蟲罐 | `/encounter come small fireflies` | ◈
+牛頭骨 | `/encounter come small skull` | ◈
+半埋的陶罐 | `/encounter come small jar` | ◈
+風滾草 | `/encounter come small tumbleweed` | ◈
+白蟻丘 | `/encounter come small termites` | ◈
+融了一半的小雪人 | `/encounter come small snowman` | ◈
+凍在冰裡的魚 | `/encounter come small icefish` | ◈
+凍硬的手套 | `/encounter come small mitten` | ◈
+疊起來的石頭 | `/encounter come small stones` | ◈
+卡在石縫裡的羊角 | `/encounter come small horn` | ◈
+石頭裡長出來的紫水晶 | `/encounter come small amethyst` | ◈
+蘑菇凳 | `/encounter come small stools` | ◈
+寫著不要按的按鈕 | `/encounter come small button` | ★
+有意見的石頭 | `/encounter come small rock` | ★
+很大的一顆牙 | `/encounter come small tooth` | ★
+另一隻鞋 | `/encounter come small othershoe` | ★
+
+## 地獄的小東西（地獄）
+
+地獄版的小東西
+
+名字 | 指令 | 標記
+--- | --- | ---
+一小堆骨頭 | `/encounter come small_nether bones` | ◈
+塞在角落的金罐 | `/encounter come small_nether gold` | ◈
+一叢紅蕈 | `/encounter come small_nether crimson` | ◈
+一叢藍蕈 | `/encounter come small_nether warped` | ◈
+裝著嘆息的罐子 | `/encounter come small_nether jar` | ◈
+凝住的岩漿泡 | `/encounter come small_nether bubble` | ◈
+一簇石英 | `/encounter come small_nether quartz` | ◈
+有人種的地獄疙瘩 | `/encounter come small_nether wart` | ◈
+一塊門的碎片 | `/encounter come small_nether shard` | -
+還在冒煙的鞋 | `/encounter come small_nether shoe` | -
+
+## 終界的小東西（終界）
+
+終界版的小東西
+
+名字 | 指令 | 標記
+--- | --- | ---
+折斷的歌萊枝 | `/encounter come small_end branch` | ◈
+空的盒子，大概 | `/encounter come small_end box` | ◈
+歪掉的終界燭 | `/encounter come small_end rod` | -
+牠搬到一半的東西 | `/encounter come small_end block` | -
+掉下來的黑色鱗片 | `/encounter come small_end scales` | -
+摔下來的滑翔翼 | `/encounter come small_end glider` | -
+走最遠的鞋 | `/encounter come small_end shoe` | -

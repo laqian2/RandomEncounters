@@ -77,6 +77,7 @@ my_chair:
 | `sound` | 靠近時一直有的聲音 | 無 |
 | `tall` | 上面要多高的空間，超過 3 就要露天 | 3 |
 | `view` | 多遠看得到，是一般的幾倍 | 1 |
+| `beacon` | `true` 的煙升得很高，遠遠看得到 | 否 |
 | `watch` | `true` 會趁人沒看時轉過來 | 否 |
 | `arms` | 路標指標的高度，幾個數字就有幾支 | 無 |
 | `axle` | 風車的轉軸：x y z | 無 |
@@ -112,6 +113,7 @@ stories:
 | `biomes`、`not-in` | 只在、不在哪些生態域，`.*` 代表任何字 | 都可以 |
 | `ground` | 寫 `ice` 就擺在冰上 | 天然地面 |
 | `tight` | `true` 是窄的地方專用 | 否 |
+| `small` | `true` 整個檔案都是[路邊的小東西](#路邊的小東西) | 否 |
 | `layout` | 固定要擺的 | 無 |
 | `scatter` | 隨機撒的：`pick` 挑幾件、`parts` 從哪些挑、`places` 可以放的位置 `[x z 朝向]` | 無 |
 | `icon` | 測試箱子裡的圖示，寫物品代號 | 自動挑 |
@@ -132,6 +134,9 @@ stories:
 | `absurd`、`danger` | `true` 算離譜的、有危險（和平難度不出現） | 否 |
 | `when` | `day`、`night` | 都可以 |
 | `biomes` | 只在這些生態域 | 都可以 |
+| `near` | 小東西用：`water` 水邊、`tree` 樹旁 | 都可以 |
+| `on` | 小東西用：腳下要是哪些方塊，例如 `[sand, red_sand]` | 都可以 |
+| `hint` | 小東西用：走近時寫在名字後面，告訴人家可以幹嘛 | 敲一下看看 |
 | `plugin` | 裝了這個插件才會出現 | 都可以 |
 | `enabled` | `false` 就不會出現 | `true` |
 
@@ -166,6 +171,47 @@ stories:
 | `asleep` | 睡著的，不會轉頭看你 |
 | `tiny` | 按小村莊的房子時說的 |
 
+## 路邊的小東西
+
+沒有人，敲一下或右鍵就掉東西。主世界在 `encounters/small.yml`，地獄 `small_nether.yml`，終界 `small_end.yml`。多加一種要三步：
+
+`parts.yml` 加造型，`do` 的第一行寫 `chip 敲幾下 獎品 聲音`：
+
+```yaml
+my_gnome:
+  foot: 0.4 0.4
+  view: 0.55
+  pieces:
+    - "red_terracotta 0 0.2 0 | 0.3 0.4 0.3"
+  spots:
+    - {at: "0 0 0 0.8 0.7", do: ["chip 2 my_gnome block.stone.break"]}
+```
+
+`loot.yml` 加掉什麼，每敲一下抽一次：
+
+```yaml
+  my_gnome:
+    rolls: 1
+    items: [1 brick *5, 1 red_dye *3]
+```
+
+`encounters/small.yml` 的 `stories` 加在哪裡出現：
+
+```yaml
+  gnome:
+    name: "花園小矮人 | A garden gnome"
+    hint: "敲敲看 | Give it a knock"
+    weight: 10
+    biomes: [plains, flower_forest]
+    near: tree
+    layout: ["my_gnome @ 0 0 0"]
+    lines: {done: ["它好像早就想休息了。 | It had been wanting a rest."]}
+```
+
+`done` 是敲完說的話，寫在快捷欄上面，不會洗聊天欄。`chip` 也可以用在一般奇遇的擺設上。`pieces` 有寫 `take` 的話，敲完只有那幾塊不見，其他留著；都沒寫就整件消失。
+
+多常見在 `config.yml` 的 `small`，出現在幾格外、放多久在 `advanced.yml` 的 `small`。
+
 ## 可以右鍵的地方
 
 `parts.yml` 的 `spots` 裡，`do` 可以寫：
@@ -182,6 +228,10 @@ stories:
 | `say 文字` | 說一句，用 `//` 隔開就隨機挑 |
 | `loot 名字` | 給 `loot.yml` 的獎品 |
 | `dig 名字` | 挖三下才給，拿刷子比較快 |
+| `chip 幾下 名字 聲音` | 要寫在第一行。每敲一下掉一次獎品在地上，左鍵右鍵都行，1～12 下 |
+| `spill 名字` | 獎品掉在地上，不直接進背包 |
+| `letter 代號` | 掉一本 `books` 裡的書在地上 |
+| `bowl` | 喝一碗煮好的湯，一人一碗 |
 | `rest` | 坐下休息回血，每分鐘一次 |
 | `cook` | 放食材煮湯，三樣煮好 |
 | `offer` | 供奉，供對東西有祝福 |
@@ -235,6 +285,7 @@ stories:
 | `max-pieces`、`view-range` | 一個奇遇最多幾塊、多遠看得到。調小比較省 |
 | `place` | 出現在幾格外、兩個隔多遠、離建築多遠、待多久算有人住 |
 | `leave` | 走多遠、過多久收掉 |
+| `small` | 小東西的：出現在幾格外、隔多遠、離建築多遠、走過的路幾分鐘後又算新的、放多久 |
 | `ground` 開頭和 `-ground`、`wild-blocks` 結尾的 | 可以擺的地面、不算有人蓋的方塊 |
 | `styles` | 每種生態域的布料和木頭 |
 | `rumors.farthest` | 八卦最遠講到幾格外 |

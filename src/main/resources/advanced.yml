@@ -26,6 +26,24 @@ leave:
   # 沒人靠近的話，最久留幾分鐘  With nobody close by, stays at most this many minutes
   longest-minutes: 20
 
+# 路邊的小東西  Little things by the road
+small:
+  # 出現在前方幾格到幾格  How far ahead they appear
+  nearest: 26
+  farthest: 46
+  # 離別的小東西和奇遇至少幾格  Least distance from each other and from encounters
+  apart: 24
+  # 離人造方塊至少幾格。有人住的地方也會有，只是不會貼著房子
+  # Least distance from builds. They do appear near homes, just not right up against them
+  away-from-builds: 4
+  # 走過的路隔幾分鐘才又算新的  Minutes until ground you have walked counts as new again
+  again-minutes: 40
+  # 所有人離這麼遠、過這麼多秒就收掉  Gone once everyone is this far away for this many seconds
+  leave-distance: 72
+  leave-seconds: 30
+  # 沒人理的話最久留幾分鐘  Stays at most this many minutes if nobody touches it
+  longest-minutes: 15
+
 # 可以擺東西的地面，* 代表任何字  Ground things can stand on, * matches anything
 ground: [grass_block, dirt, coarse_dirt, podzol, rooted_dirt, mycelium, moss_block, pale_moss_block, sand, red_sand, gravel, sandstone, red_sandstone, stone, andesite, diorite, granite, tuff, calcite, deepslate, snow_block, mud, clay, terracotta, white_terracotta, orange_terracotta, yellow_terracotta, brown_terracotta, red_terracotta, light_gray_terracotta]
 # 冰釣可以擺的地面  Ground for ice fishing
@@ -172,6 +190,7 @@ rumors:
   farthest: 1400
 
 messages:
+  small-hint: "敲一下看看 | Give it a knock"
   found: "新的奇遇！（%s/%s）打 /encounter list 看遇過哪些 | A new encounter! (%s/%s) Type /encounter list to see them all"
   empty: "已經空了 | Nothing left here"
   rest: "你坐下來歇了一會 | You sit down for a while"

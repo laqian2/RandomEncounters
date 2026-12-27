@@ -45,7 +45,12 @@ final class Touching implements Listener {
         Scene s = plugin.of(e.getEntity());
         if (s == null) return;
         Entity by = e.getDamager() instanceof Projectile q && q.getShooter() instanceof Entity x ? x : e.getDamager();
-        if (by instanceof Player p) s.anger(p);
+        if (!(by instanceof Player p)) return;
+        // 敲一下和右鍵一樣；拿箭射也算
+        if (s.brittle(e.getEntity())) {
+            e.setCancelled(true);
+            s.click(p, e.getEntity());
+        } else s.anger(p);
     }
 
     /** 奇遇裡的東西爆炸不能炸壞地形。 */

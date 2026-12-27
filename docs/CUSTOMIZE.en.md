@@ -79,6 +79,7 @@ my_chair:
 | `sound` | A sound it keeps making up close | None |
 | `tall` | Room it needs above. Over 3 needs open sky | 3 |
 | `view` | How far it shows, compared to normal | 1 |
+| `beacon` | `true` for tall smoke that shows from afar | No |
 | `watch` | `true` to turn while nobody looks | No |
 | `arms` | Heights of signpost arms, one number per arm | None |
 | `axle` | What a windmill turns around: x y z | None |
@@ -114,6 +115,7 @@ At the top of the file:
 | `biomes`, `not-in` | Only in, or never in, these biomes. `.*` matches anything | Anywhere |
 | `ground` | `ice` to stand on ice | Natural ground |
 | `tight` | `true` for ones meant for narrow places | No |
+| `small` | `true` if the whole file is [little things](#little-things-by-the-road) | No |
 | `layout` | What is always there | None |
 | `scatter` | Extras at random: `pick` how many, `parts` to pick from, `places` they can go `[x z turn]` | None |
 | `icon` | Item shown in the test chest | Picked for you |
@@ -134,6 +136,9 @@ Each story under `stories`:
 | `absurd`, `danger` | `true` for absurd ones, and dangerous ones (skipped on Peaceful) | No |
 | `when` | `day` or `night` | Any time |
 | `biomes` | Only in these biomes | Anywhere |
+| `near` | Little things only: `water` or `tree` close by | Anywhere |
+| `on` | Little things only: blocks it must stand on, such as `[sand, red_sand]` | Any ground |
+| `hint` | Little things only: shown after the name, to say what it does | Give it a knock |
 | `plugin` | Only with this plugin installed | Always |
 | `enabled` | `false` turns it off | `true` |
 
@@ -168,6 +173,47 @@ Special names under `lines`:
 | `asleep` | They are asleep and will not look at you |
 | `tiny` | Said when a house in a tiny village is used |
 
+## Little things by the road
+
+Nobody is around. Hit or right-click them and something falls out. They live in `encounters/small.yml`, `small_nether.yml` and `small_end.yml`. Adding one takes three steps.
+
+A shape in `parts.yml`, with `chip hits loot sound` as the first line of `do`:
+
+```yaml
+my_gnome:
+  foot: 0.4 0.4
+  view: 0.55
+  pieces:
+    - "red_terracotta 0 0.2 0 | 0.3 0.4 0.3"
+  spots:
+    - {at: "0 0 0 0.8 0.7", do: ["chip 2 my_gnome block.stone.break"]}
+```
+
+What falls out, in `loot.yml`, drawn once per hit:
+
+```yaml
+  my_gnome:
+    rolls: 1
+    items: [1 brick *5, 1 red_dye *3]
+```
+
+Where it appears, under `stories` in `encounters/small.yml`:
+
+```yaml
+  gnome:
+    name: "花園小矮人 | A garden gnome"
+    hint: "敲敲看 | Give it a knock"
+    weight: 10
+    biomes: [plains, flower_forest]
+    near: tree
+    layout: ["my_gnome @ 0 0 0"]
+    lines: {done: ["它好像早就想休息了。 | It had been wanting a rest."]}
+```
+
+`done` is said above the hotbar at the end, so chat stays clean. `chip` works on props in normal encounters too. If any `pieces` have `take`, only those vanish at the end. Otherwise the whole prop goes.
+
+How common they are is under `small` in `config.yml`. How far ahead they appear and how long they stay is under `small` in `advanced.yml`.
+
 ## Places to right-click
 
 Under `spots` in `parts.yml`, `do` can be:
@@ -184,6 +230,10 @@ Under `spots` in `parts.yml`, `do` can be:
 | `say text` | Says a line. Separate several with `//` to pick one |
 | `loot name` | Gives a reward from `loot.yml` |
 | `dig name` | The same after three digs, faster with a brush |
+| `chip hits name sound` | Must come first. Each hit drops a reward on the ground, left or right click, 1 to 12 hits |
+| `spill name` | Drops a reward on the ground instead of giving it |
+| `letter id` | Drops a book from `books` on the ground |
+| `bowl` | A bowl of ready-made soup, one each |
 | `rest` | Sit down and heal, once a minute |
 | `cook` | Add an ingredient. Three make a soup |
 | `offer` | Make an offering. The right one brings a blessing |
@@ -236,6 +286,7 @@ The numbers in `rumors.yml` match `structure_set` in the vanilla data pack. If a
 | --- | --- |
 | `max-pieces`, `view-range` | Most pieces in one encounter, how far it shows. Smaller is cheaper |
 | `place` | How far away they appear, how far apart, how far from builds, when a place counts as lived in |
+| `small` | Little things: how far ahead, how far apart and from builds, when walked ground counts as new, how long they stay |
 | `leave` | How far and how long before they go |
 | `ground` and those ending in `-ground` or `wild-blocks` | Ground to stand on, and blocks that do not count as builds |
 | `styles` | Cloth and wood for each biome |

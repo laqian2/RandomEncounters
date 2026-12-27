@@ -27,7 +27,7 @@ final class Parts {
     record Spot(double x, double y, double z, float w, float h, boolean once, List<String> acts) {}
 
     /** arms 是路牌指標的高度，axle 是風車轉軸，tall 超過 3 表示上面要露天，watch 會趁人不注意時轉過來。 */
-    record Part(String id, double fx, double fz, List<Piece> pieces, List<Spot> spots, double[] smoke, String sound, double[] arms, double[] axle, double tall, double view, boolean watch, List<String> kinds) {}
+    record Part(String id, double fx, double fz, List<Piece> pieces, List<Spot> spots, double[] smoke, String sound, double[] arms, double[] axle, double tall, double view, boolean watch, List<String> kinds, boolean beacon) {}
 
     final Map<String, Part> all = new HashMap<>();
 
@@ -66,7 +66,7 @@ final class Parts {
         }
         String smoke = c.getString("smoke");
         return new Part(id, foot[0], foot[1], pieces, spots, smoke == null ? null : numbers(smoke, 3), c.getString("sound"),
-                c.contains("arms") ? numbers(c.getString("arms"), 1) : null, c.contains("axle") ? numbers(c.getString("axle"), 3) : null, c.getDouble("tall", 3), Math.max(0.2, Math.min(3, c.getDouble("view", 1))), c.getBoolean("watch"), List.of(c.getString("kinds", "").trim().split("\\s+")));
+                c.contains("arms") ? numbers(c.getString("arms"), 1) : null, c.contains("axle") ? numbers(c.getString("axle"), 3) : null, c.getDouble("tall", 3), Math.max(0.2, Math.min(3, c.getDouble("view", 1))), c.getBoolean("watch"), List.of(c.getString("kinds", "").trim().split("\\s+")), c.getBoolean("beacon"));
     }
 
     static Piece piece(String line) {

@@ -67,6 +67,8 @@ final class Scene {
         final Parts.Spot spot;
         final int part;
         boolean used;
+        /** 敲過幾下。 */
+        int chips;
         Touch(Parts.Spot spot, int part) {
             this.spot = spot;
             this.part = part;
@@ -98,7 +100,7 @@ final class Scene {
         }
     }
 
-    private record Air(Location at, boolean smoke, String sound) {}
+    private record Air(Location at, boolean smoke, String sound, boolean beacon) {}
 
     final Library.Encounter kind;
     final Library.Story story;
@@ -229,7 +231,7 @@ final class Scene {
             double[] s = p.part().smoke() == null ? new double[3] : p.part().smoke();
             Location at = Ground.local(p.at(), p.at().getYaw(), s[0], s[2]);
             at.setY(p.at().getY() + s[1]);
-            airs.add(new Air(at, p.part().smoke() != null, p.part().sound()));
+            airs.add(new Air(at, p.part().smoke() != null, p.part().sound(), p.part().beacon()));
         }
     }
 
@@ -405,6 +407,7 @@ final class Scene {
     boolean tick() {
         if (ended || !center.getWorld().isChunkLoaded(center.getBlockX() >> 4, center.getBlockZ() >> 4)) return false;
         age++;
+        if (kind.small()) return little();
         wonder();
         List<Player> near = new ArrayList<>();
         boolean around = false;
@@ -416,6 +419,8 @@ final class Scene {
             if (d < 32 * 32) near.add(p);
         }
         if (around && !story.hear().isEmpty()) call();
+        // 炊煙：很遠就看得到，才知道那裡有人
+        if (around && age % 3 == 0) for (Air a : airs) if (a.beacon) a.at.getWorld().spawnParticle(Particle.CAMPFIRE_SIGNAL_SMOKE, a.at, 0, 0, 0.08, 0, 1, null, true);
         alone = around ? 0 : alone + 1;
         if (alone > plugin.advanced().getInt("leave.after-seconds", 120) * 2) return false;
         // 一直沒人發現，或待太久沒人理，也收掉
@@ -435,7 +440,7 @@ final class Scene {
         if (age % 2 != 0) return true;
         if (!watchers.isEmpty()) watch(near);
         for (Air a : airs) {
-            if (a.smoke) a.at.getWorld().spawnParticle(Particle.CAMPFIRE_COSY_SMOKE, a.at, 0, 0, 0.05, 0, 1);
+            if (a.smoke && !a.beacon) a.at.getWorld().spawnParticle(Particle.CAMPFIRE_COSY_SMOKE, a.at, 0, 0, 0.05, 0, 1);
             if (a.sound != null && age % 6 == 0) Doings.sound(a.at, a.sound, 0.7f, 1);
         }
         for (Player p : near) {
@@ -456,6 +461,103 @@ final class Scene {
             l.setRotation(look.getYaw(), look.getPitch());
         }
         return true;
+    }
+
+    /** 小東西：兩秒看一次就夠了。拿光了、沒人在附近、放太久都會收掉。 */
+    private boolean little() {
+        if (all.isEmpty()) return false;
+        if (age % 4 != 0) return true;
+        double keep = Math.max(32, plugin.advanced().getDouble("small.leave-distance", 72));
+        boolean around = false;
+        for (Player p : center.getWorld().getPlayers()) {
+            if (p.getGameMode() == GameMode.SPECTATOR) continue;
+            double d = p.getLocation().distanceSquared(center);
+            around |= d < keep * keep;
+            if (d > 14 * 14 || touches.values().stream().allMatch(t -> t.used)) continue;
+            // 偶爾閃一下，讓人知道這個可以碰
+            if (age % 8 == 0) p.spawnParticle(Particle.ELECTRIC_SPARK, center.clone().add(0, 0.6, 0), 2, 0.3, 0.2, 0.3, 0);
+            if (d < 4.5 * 4.5 && found.add(p.getUniqueId())) Doings.bar(p, "§f" + Text.pick(story.name()) + " §7· " + (story.hint() == null ? Text.say("small-hint") : Text.pick(story.hint())));
+        }
+        alone = around ? 0 : alone + 1;
+        if (alone > Math.max(1, plugin.advanced().getInt("small.leave-seconds", 30) / 2)) return false;
+        return age < Math.max(1, plugin.advanced().getInt("small.longest-minutes", 15)) * 120 || !unseen();
+    }
+
+    /** 敲一下也算按的：小東西，和寫了 chip 的擺設。 */
+    boolean brittle(Entity e) {
+        Touch t = touches.get(e.getUniqueId());
+        return t != null && (kind.small() || !t.spot.acts().isEmpty() && t.spot.acts().get(0).startsWith("chip "));
+    }
+
+    /** 「chip 幾下 獎品 [聲音]」：每敲一下掉一次東西、少一點，敲完就沒了。標了 take 的先掉，其他的留著。 */
+    private void chip(Player p, Touch t, Entity e) {
+        String[] w = t.spot.acts().get(0).split("\\s+");
+        // 數字寫錯就當作敲一下
+        int need = w.length > 1 && w[1].matches("\\d{1,2}") ? Math.max(1, Math.min(12, Integer.parseInt(w[1]))) : 1;
+        Location at = e.getLocation().add(0, t.spot.h() / 2, 0);
+        t.chips++;
+        List<Entity> body = goods.getOrDefault(t.part, byPart.getOrDefault(t.part, List.of()));
+        Doings.sound(at, w.length > 3 ? w[3] : "block.wood.hit", 1, 0.9f + t.chips * 0.08f);
+        crumbs(at, body, t.spot.w() / 4);
+        if (w.length > 2) Doings.spill(plugin, at, w[2]);
+        if (kind.small() && plugin.finds.add(p.getUniqueId(), kind.id() + "." + story.id())) p.playSound(p.getLocation(), "block.amethyst_block.chime", 0.6f, 1.3f);
+        if (t.chips < need) {
+            // 每敲一下少一點，剩下的抖一下
+            List<Entity> loose = new ArrayList<>();
+            if (goods.containsKey(t.part)) for (int i = 0, n = Math.max(1, body.size() / (need - t.chips + 1)); i < n && i < body.size() - 1; i++) loose.add(body.get(body.size() - 1 - i));
+            if (!loose.isEmpty()) {
+                goods.get(t.part).removeAll(loose);
+                byPart.getOrDefault(t.part, new ArrayList<>()).removeAll(loose);
+                gone(loose);
+            }
+            shake(t.part);
+            return;
+        }
+        t.used = true;
+        for (String a : t.spot.acts().subList(1, t.spot.acts().size())) act(p, t.part, a);
+        if (kind.small() && !story.lines().getOrDefault("done", List.of()).isEmpty()) Doings.bar(p, "§7" + Doings.line(plugin, Library.pick(story.lines().get("done"), plugin.rng)));
+        if (goods.containsKey(t.part)) taken(t.part, at);
+        else drop(t.part);
+    }
+
+    private void crumbs(Location at, List<Entity> body, double wide) {
+        BlockData b = null;
+        for (Entity e : body) if (e instanceof BlockDisplay d && (b == null || plugin.rng.nextInt(3) == 0)) b = d.getBlock();
+        if (b == null || b.getMaterial().isAir()) at.getWorld().spawnParticle(Particle.POOF, at, 4, wide, 0.1, wide, 0.01);
+        else at.getWorld().spawnParticle(Particle.BLOCK, at, 14, wide, 0.15, wide, 0, b);
+    }
+
+    private void shake(int part) {
+        List<Display> l = new ArrayList<>();
+        for (Entity e : byPart.getOrDefault(part, List.of())) if (e instanceof Display d) l.add(d);
+        float s = plugin.rng.nextBoolean() ? 0.09f : -0.09f;
+        for (int i = 0; i < 2; i++) {
+            Quaternionf lean = new Quaternionf().rotationZ(i == 0 ? s : -s);
+            Bukkit.getScheduler().runTaskLater(plugin, () -> {
+                for (Display d : l) if (d.isValid()) {
+                    Transformation t = d.getTransformation();
+                    d.setInterpolationDelay(0);
+                    d.setInterpolationDuration(2);
+                    d.setTransformation(new Transformation(lean.transform(new Vector3f(t.getTranslation())), new Quaternionf(lean).mul(t.getLeftRotation()), t.getScale(), t.getRightRotation()));
+                }
+            }, 1 + i * 3L);
+        }
+    }
+
+    /** 鍋裡煮好的，一人一碗。 */
+    private void bowl(Player p) {
+        if (!served.add(p.getUniqueId())) {
+            Text.send(p, "soup-once");
+            return;
+        }
+        List<Library.Taste> l = new ArrayList<>(plugin.library.soups.values());
+        p.setFoodLevel(Math.min(20, p.getFoodLevel() + 6));
+        Doings.sound(p.getLocation(), "entity.generic.drink", 1, 1);
+        if (l.isEmpty()) return;
+        Library.Taste t = Library.pick(l, plugin.rng);
+        for (String e : t.effects()) p.addPotionEffect(Doings.effect(e));
+        Text.send(p, "soup-drink", Text.pick(t.name()));
+        if (!t.say().isEmpty()) p.sendMessage("§7" + Doings.line(plugin, t.say()));
     }
 
     /** 遠遠就聽得到：打鐵、說笑。每個人聽到的大小照距離調，遠的小聲、近的也不吵。 */
@@ -514,6 +616,10 @@ final class Scene {
         if (t == null) return;
         if (t.used) {
             Doings.bar(p, "§7" + Text.say("empty"));
+            return;
+        }
+        if (!t.spot.acts().isEmpty() && t.spot.acts().get(0).startsWith("chip ")) {
+            chip(p, t, e);
             return;
         }
         if (!t.spot.acts().isEmpty() && t.spot.acts().get(0).startsWith("dig ")) {
@@ -626,7 +732,17 @@ final class Scene {
         int gap = line.indexOf(' ');
         String verb = gap < 0 ? line : line.substring(0, gap), rest = gap < 0 ? "" : line.substring(gap + 1);
         switch (verb) {
-            case "say" -> p.sendMessage("§7" + Doings.line(plugin, rest));
+            case "say" -> {
+                // 小東西很常遇到，話寫在快捷欄上面，不洗聊天欄
+                if (kind.small()) Doings.bar(p, "§7" + Doings.line(plugin, rest));
+                else p.sendMessage("§7" + Doings.line(plugin, rest));
+            }
+            case "bowl" -> bowl(p);
+            case "spill" -> Doings.spill(plugin, center.clone().add(0, 0.5, 0), rest);
+            case "letter" -> {
+                ItemStack b = Doings.book(plugin, rest, center.getWorld());
+                if (b != null) Doings.pop(plugin, center.clone().add(0, 0.5, 0), b);
+            }
             case "loot" -> Doings.loot(plugin, p, rest);
             case "sound" -> Doings.sound(p.getLocation(), rest, 1, 1);
             case "effect" -> {

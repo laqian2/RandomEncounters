@@ -1,0 +1,333 @@
+# 路邊的小東西：沒有人，敲一下或右鍵就掉東西。比奇遇常見很多，多常見看 config.yml 的 small
+# Little things by the road: nobody around, hit or right-click them and something falls out. Much more common than encounters, see small in config.yml
+#
+# small: true 整個檔案都是小東西，和奇遇分開算｜marks the whole file as small things, counted apart from encounters
+# hint 走近時寫在名字後面，告訴人家可以幹嘛｜shown after the name when you walk up, to say what it does
+# biomes 哪些生態域才有；near: water 水邊、near: tree 樹旁；on 腳下要是哪些方塊｜biomes, near: water or tree, and on limit where it appears
+# lines 的 done 是敲完說的話，寫在快捷欄上面｜done is said above the hotbar when it is finished
+# 敲幾下、掉什麼寫在 parts.yml 的 do：'chip 幾下 獎品 聲音'，獎品在 loot.yml｜How many hits and what drops is 'chip hits loot sound' in parts.yml, with the loot in loot.yml
+
+name: "路邊的小東西 | Little things by the road"
+small: true
+icon: rabbit_foot
+radius: 1
+weight: 10
+
+stories:
+  # 路上掉的，哪裡都可能有  Dropped by travellers, almost anywhere
+  shoe:
+    name: "一隻鞋 | One shoe"
+    hint: "翻過來倒一倒 | Tip it out"
+    weight: 6
+    layout: ["lone_shoe/lone_boot @ 0 0 0"]
+    lines: {done: ["倒出一堆東西，還有那個人今天走過的路。 | Out falls everything they walked through today.", "裡面還有一點溫度。……不要想太多。 | Still a little warm inside. ...Do not think about it."]}
+  bundle:
+    name: "掉在路上的布包 | A dropped bundle"
+    hint: "拆開 | Open it"
+    weight: 6
+    layout: ["lost_pouch @ 0 0 0"]
+    lines: {done: ["蝴蝶結打得很漂亮，看得出來捨不得吃。 | Tied with such a neat bow. They were saving this."]}
+  campfire:
+    name: "熄掉的營火 | A cold campfire"
+    hint: "撥一撥灰 | Poke the ashes"
+    weight: 5
+    layout: ["cold_fire @ 0 0 0"]
+    lines: {done: ["灰底下還埋著東西。昨晚的人走得很急。 | Something was left under the ashes. They went in a hurry."]}
+  hat:
+    name: "被風吹走的草帽 | A straw hat the wind took"
+    hint: "撿起來 | Pick it up"
+    weight: 6
+    biomes: [plains, sunflower_plains, meadow, forest, birch_forest, dappled_forest, taiga, savanna, savanna_plateau, windswept_hills]
+    layout: ["blown_hat @ 0 0 0"]
+    lines: {done: ["你往風來的方向看，沒有人在追帽子。 | You look upwind. Nobody is chasing a hat."]}
+  kite:
+    name: "掉下來的風筝 | A kite that came down"
+    hint: "解開線 | Untangle it"
+    weight: 8
+    biomes: [plains, sunflower_plains, meadow, savanna, "windswept_.*", beach, cherry_grove]
+    layout: ["kite @ 0 0 0"]
+    lines: {done: ["線的另一頭斷了。它應該飛得很高過。 | The string is snapped. It must have flown very high."]}
+  dummy:
+    name: "練習用的草人靶 | A practice dummy"
+    hint: "打它，它就是給人打的 | Hit it. That is what it is for"
+    weight: 6
+    biomes: [plains, sunflower_plains, dark_forest, taiga, savanna, meadow]
+    layout: ["straw_dummy @ 0 0 0"]
+    lines: {done: ["它倒下的樣子很有尊嚴。 | It goes down with dignity."]}
+  lantern:
+    name: "放太久的南瓜燈 | A pumpkin left too long"
+    hint: "敲開 | Crack it open"
+    weight: 6
+    biomes: [plains, taiga, "old_growth_.*", dark_forest, forest, snowy_taiga, swamp]
+    layout: ["old_lantern @ 0 0 0"]
+    lines: {done: ["它撐了好幾個秋天，終於可以不用笑了。 | It has smiled through several autumns. Now it can stop."]}
+  # 樹林  Woods
+  stump:
+    name: "插著斧頭的樹樁 | A stump with an axe in it"
+    hint: "拔拔看 | Give it a tug"
+    weight: 9
+    biomes: [forest, birch_forest, dark_forest, dappled_forest, flower_forest, "old_growth_.*", taiga, snowy_taiga, windswept_forest]
+    near: tree
+    layout: ["axe_stump @ 0 0 0"]
+    lines: {done: ["斧頭斷了。你不是被選中的人，但木柴是你的。 | The handle snaps. You are not the chosen one, but the firewood is yours."]}
+  log:
+    name: "倒下的枯木 | A fallen log"
+    hint: "踢一踢 | Give it a kick"
+    weight: 12
+    biomes: [forest, birch_forest, dark_forest, dappled_forest, "old_growth_.*", taiga, swamp, ".*jungle"]
+    near: tree
+    layout: ["rotten_log @ 0 0 0"]
+    lines: {done: ["樹皮底下住了半個森林。現在搬家了。 | Half the forest lived under that bark. They have moved."]}
+  nest:
+    name: "掉下來的鳥巢 | A nest that fell"
+    hint: "看看裡面 | Look inside"
+    weight: 12
+    biomes: [forest, birch_forest, dappled_forest, flower_forest, cherry_grove, taiga, sparse_jungle, savanna]
+    near: tree
+    layout: ["fallen_nest @ 0 0 0"]
+    lines: {done: ["巢是空的，蛋是涼的，樹上有人在瞪你。 | The nest is empty, the eggs are cold, and something up there is staring at you."]}
+  stash:
+    name: "誰藏的零食 | Somebody's snack stash"
+    hint: "挖出來 | Dig it out"
+    weight: 10
+    biomes: [forest, birch_forest, dark_forest, dappled_forest, flower_forest, "old_growth_.*", taiga, snowy_taiga, windswept_forest]
+    near: tree
+    layout: ["squirrel_stash @ 0 0 0"]
+    lines: {done: ["某隻松鼠今年冬天會懷疑自己的記性。 | A squirrel is going to doubt its memory this winter."]}
+  mushrooms:
+    name: "蘑菇圈 | A ring of mushrooms"
+    hint: "採蘑菇 | Pick them"
+    weight: 10
+    biomes: [dark_forest, "old_growth_.*", taiga, swamp, forest, dappled_forest, pale_garden]
+    layout: ["shroom_ring @ 0 0 0"]
+    lines: {done: ["站在圈圈中間許願了嗎？來不及了。 | Did you make a wish in the middle? Too late now."]}
+  hive:
+    name: "掉下來的蜂巢 | A fallen beehive"
+    hint: "撬開。蜜蜂都搬走了 | Pry it open. The bees have moved out"
+    weight: 9
+    biomes: [flower_forest, meadow, cherry_grove, birch_forest, sunflower_plains, plains, mangrove_swamp]
+    layout: ["drop_hive @ 0 0 0"]
+    lines: {done: ["裡面有一張很小的字條，寫著很小的字。大概是新地址。 | A very small note in very small writing. Their new address, perhaps."]}
+  bouquet:
+    name: "沒送出去的花 | Flowers nobody was given"
+    hint: "撿起來 | Pick them up"
+    weight: 9
+    biomes: [flower_forest, meadow, plains, sunflower_plains, cherry_grove, birch_forest]
+    layout: ["bouquet @ 0 0 0"]
+    lines: {done: ["卡片上寫著「給」，後面就沒有了。 | The card says \"To\". Nothing after that."]}
+  petals:
+    name: "花瓣堆 | A drift of petals"
+    hint: "翻一翻 | Rummage"
+    weight: 30
+    biomes: [cherry_grove]
+    layout: ["petal_pile @ 0 0 0"]
+    lines: {done: ["花瓣飛起來一點點，又落回去。 | The petals lift a little, then settle again."]}
+  resin:
+    name: "流出來的樹脂 | A lump of resin"
+    hint: "敲一塊 | Knock a piece off"
+    weight: 26
+    biomes: [pale_garden]
+    layout: ["resin_lump @ 0 0 0"]
+    lines: {done: ["它黏在你手上。你覺得樹在看。 | It sticks to your hand. You feel the trees looking."]}
+  # 叢林  Jungle
+  melon:
+    name: "摔破的西瓜 | A melon that fell"
+    hint: "拿來吃 | Help yourself"
+    weight: 14
+    biomes: [".*jungle"]
+    layout: ["split_melon @ 0 0 0"]
+    lines: {done: ["很甜。籽記得吐。 | Sweet. Mind the seeds."]}
+  cocoa:
+    name: "一堆可可果 | A heap of cocoa pods"
+    hint: "拿一些 | Take some"
+    weight: 14
+    biomes: [".*jungle"]
+    layout: ["cocoa_heap @ 0 0 0"]
+    lines: {done: ["旁邊有鸚鵡在數，發現少了。 | A parrot nearby was counting these. It has noticed."]}
+  mask:
+    name: "藤蔓蓋住的石臉 | A stone face under the vines"
+    hint: "敲敲看 | Knock on it"
+    weight: 12
+    biomes: [".*jungle"]
+    layout: ["vine_mask @ 0 0 0"]
+    lines: {done: ["它碎掉以前，好像鬆了一口氣。 | Just before it broke, it seemed relieved."]}
+  bamboo:
+    name: "啃剩的竹子 | Chewed bamboo"
+    hint: "收走 | Clear it up"
+    weight: 14
+    biomes: [bamboo_jungle, jungle]
+    layout: ["bamboo_bits @ 0 0 0"]
+    lines: {done: ["齒痕很圓。吃的人很滿意。 | Round tooth marks. Whoever ate this was happy."]}
+  # 水邊  By the water
+  shells:
+    name: "沖上來的貝殼 | Washed-up shells"
+    hint: "翻翻看 | Look through them"
+    weight: 16
+    biomes: [beach, snowy_beach, stony_shore, ".*ocean"]
+    near: water
+    layout: ["shell_heap @ 0 0 0"]
+    lines: {done: ["拿一個放在耳邊：海說它現在很忙。 | You hold one to your ear. The sea says it is busy."]}
+  castle:
+    name: "沙堡 | A sandcastle"
+    hint: "推倒它 | Knock it down"
+    weight: 12
+    biomes: [beach, ".*ocean"]
+    near: water
+    on: [sand, red_sand]
+    layout: ["sand_castle @ 0 0 0"]
+    lines: {done: ["一個王國結束了。你從廢墟裡撿到稅金。 | A kingdom falls. You collect the taxes from the ruins."]}
+  driftwood:
+    name: "漂流木 | Driftwood"
+    hint: "拆開 | Break it up"
+    weight: 12
+    biomes: [beach, snowy_beach, stony_shore, river, frozen_river, ".*ocean", mangrove_swamp]
+    near: water
+    layout: ["driftwood @ 0 0 0"]
+    lines: {done: ["它漂了很遠，就為了給你燒。 | It drifted a very long way to end up as your firewood."]}
+  bottle:
+    name: "沖上岸的瓶子 | A bottle on the shore"
+    hint: "打破它，裡面有信 | Break it. There is a letter inside"
+    weight: 9
+    biomes: [beach, snowy_beach, stony_shore, ".*ocean", river]
+    near: water
+    layout: ["beach_bottle @ 0 0 0"]
+  pan:
+    name: "有人忘了的淘金盤 | A forgotten gold pan"
+    hint: "搖一搖 | Give it a shake"
+    weight: 14
+    biomes: [river, ".*badlands"]
+    layout: ["gold_pan @ 0 0 0"]
+    lines: {done: ["亮晶晶的有一半是石頭，另一半你收下了。 | Half of the glitter was only stones. You keep the other half."]}
+  # 沼澤  Swamps
+  mudboot:
+    name: "拔不出來的靴子 | A boot stuck in the mud"
+    hint: "用力拔 | Pull"
+    weight: 16
+    biomes: [swamp, mangrove_swamp]
+    layout: ["stuck_boot @ 0 0 0"]
+    lines: {done: ["啵。泥巴有點捨不得。 | Pop. The mud was rather attached to it."]}
+  potions:
+    name: "亂丟的藥瓶 | Dumped bottles"
+    hint: "撿一撿 | Pick through them"
+    weight: 14
+    biomes: [swamp, dark_forest, mangrove_swamp]
+    layout: ["witch_bottles @ 0 0 0"]
+    lines: {done: ["標籤上寫著「失敗」「還是失敗」「好像會動」。 | The labels say FAILED, FAILED AGAIN and I THINK IT MOVED."]}
+  fireflies:
+    name: "忘了帶走的蟲罐 | A jar left glowing"
+    hint: "放牠們走 | Let them out"
+    weight: 12
+    when: night
+    biomes: [swamp, mangrove_swamp, river, dappled_forest]
+    layout: ["firefly_jar @ 0 0 0"]
+    lines: {done: ["牠們繞了你一圈才走，算是說謝謝。 | They circle you once before they go. That was a thank you."]}
+  # 又乾又熱  Hot and dry
+  skull:
+    name: "牛頭骨 | A sun-bleached skull"
+    hint: "敲敲看 | Give it a knock"
+    weight: 12
+    biomes: [desert, ".*badlands", ".*savanna.*"]
+    layout: ["steer_skull @ 0 0 0"]
+    lines: {done: ["它看起來早就看開了。 | It looks like it made its peace a long time ago."]}
+  jar:
+    name: "半埋的陶罐 | A half-buried jar"
+    hint: "打破它 | Smash it"
+    weight: 12
+    biomes: [desert, ".*badlands", savanna, savanna_plateau, beach, warm_ocean]
+    layout: ["buried_jar @ 0 0 0"]
+    lines: {done: ["考古學家在很遠的地方打了個冷顫。 | Somewhere far away, an archaeologist shudders."]}
+  tumbleweed:
+    name: "風滾草 | A tumbleweed"
+    hint: "抓住它 | Grab it"
+    weight: 12
+    biomes: [desert, ".*badlands", ".*savanna.*"]
+    layout: ["tumbleweed @ 0 0 0"]
+    lines: {done: ["它一路上撿了不少東西，現在換你撿。 | It picked up all sorts on the way. Your turn."]}
+  termites:
+    name: "白蟻丘 | A termite mound"
+    hint: "敲開 | Break it open"
+    weight: 14
+    biomes: [".*savanna.*"]
+    layout: ["termite_hill @ 0 0 0"]
+    lines: {done: ["裡面有走廊、育嬰室和一間很小的會議室。 | Corridors, a nursery, and one very small meeting room."]}
+  # 冷的地方  The cold
+  snowman:
+    name: "融了一半的小雪人 | A half-melted snowman"
+    hint: "抱歉了 | Sorry, little one"
+    weight: 14
+    biomes: ["snowy_.*", grove, ice_spikes, frozen_peaks, jagged_peaks]
+    layout: ["small_snowman @ 0 0 0"]
+    lines: {done: ["他的胡蘿蔔現在是你的胡蘿蔔。 | His carrot is now your carrot."]}
+  icefish:
+    name: "凍在冰裡的魚 | A fish in a block of ice"
+    hint: "敲碎 | Break the ice"
+    weight: 13
+    biomes: ["snowy_.*", ice_spikes, "frozen_.*", ".*frozen_ocean"]
+    layout: ["ice_fish @ 0 0 0"]
+    lines: {done: ["牠的表情停在「咦」。 | Its expression is still stuck on \"huh?\""]}
+  mitten:
+    name: "凍硬的手套 | A frozen mitten"
+    hint: "撿起來 | Pick it up"
+    weight: 11
+    biomes: ["snowy_.*", grove, ice_spikes, frozen_peaks, jagged_peaks]
+    layout: ["frozen_mitten @ 0 0 0"]
+    lines: {done: ["另一隻一定也在想它。 | The other one must be missing it too."]}
+  # 山上  Mountains
+  stones:
+    name: "疊起來的石頭 | Stacked stones"
+    hint: "推一下 | Give it a push"
+    weight: 12
+    biomes: [stony_peaks, jagged_peaks, "windswept_.*", meadow, stony_shore]
+    layout: ["stone_stack @ 0 0 0"]
+    lines: {done: ["疊了一下午，倒了一秒鐘。 | An afternoon to build, a second to fall."]}
+  horn:
+    name: "卡在石縫裡的羊角 | A horn stuck in the rocks"
+    hint: "撬出來 | Prise it out"
+    weight: 11
+    biomes: [stony_peaks, jagged_peaks, snowy_slopes, frozen_peaks, grove, "windswept_.*"]
+    layout: ["stuck_horn @ 0 0 0"]
+    lines: {done: ["羊撞輸了。石頭也不算贏。 | The goat lost. The rock did not exactly win."]}
+  amethyst:
+    name: "石頭裡長出來的紫水晶 | Amethyst in the rock"
+    hint: "敲下來 | Chip it off"
+    weight: 10
+    biomes: [stony_peaks, "windswept_.*", stony_shore, jagged_peaks]
+    layout: ["crystal_bud @ 0 0 0"]
+    lines: {done: ["最後一塊掉下來時，響了很久。 | The last piece rings for a long time as it falls."]}
+  # 蘑菇島  Mushroom islands
+  stools:
+    name: "蘑菇凳 | Mushroom stools"
+    hint: "收起來 | Pack them up"
+    weight: 30
+    biomes: [mushroom_fields]
+    layout: ["shroom_stool @ 0 0 0"]
+    lines: {done: ["客人剛走，凳子還是軟的。 | The guests have only just left. The stools are still springy."]}
+  # 離譜的，很少見  Absurd and rare
+  button:
+    name: "寫著不要按的按鈕 | A button marked DO NOT"
+    hint: "…… | ..."
+    weight: 10
+    absurd: true
+    layout: ["dont_press @ 0 0 0"]
+    lines: {done: ["什麼事都沒有發生。至少這裡沒有。 | Nothing happens. Not here, anyway.", "遠處好像有什麼打開了。跟你無關。 | Somewhere far off, something opens. Not your problem."]}
+  rock:
+    name: "有意見的石頭 | A rock with opinions"
+    hint: "敲敲看 | Knock on it"
+    weight: 10
+    absurd: true
+    layout: ["talking_rock @ 0 0 0"]
+    lines: {done: ["「你敲三下，我就要給你東西嗎？……好吧。」 | \"Three knocks and I have to give you something? ...Fine.\""]}
+  tooth:
+    name: "很大的一顆牙 | A very large tooth"
+    hint: "搖一搖 | Wiggle it"
+    weight: 8
+    absurd: true
+    layout: ["tooth @ 0 0 0"]
+    lines: {done: ["蛀牙。你開始擔心牙齒的主人在哪裡。 | A cavity. You start to wonder where the owner is."]}
+  othershoe:
+    name: "另一隻鞋 | The other shoe"
+    hint: "翻過來倒一倒 | Tip them out"
+    weight: 8
+    absurd: true
+    layout: ["sock_line @ 0 0 0"]
+    lines: {done: ["牌子上寫著：「撿到請歸還，左腳很冷。」 | The sign says: \"Please return. Left foot is cold.\""]}
