@@ -29,7 +29,7 @@ stories:
     weight: 11
     layout: ["wind_chimes @ 0 0 0", "wind_chimes @ -2.4 -0.6 30 70%", "wind_chimes @ 2.4 -0.6 -30 70%", "stone_path @ 0 2.2 0"]
     scatter: [{pick: 0-1, parts: bench / incense, places: [0 -2 180, 1.8 2 -40]}]
-    see: ["沒有風，但風鈴響了。 | There is no wind, but the chimes ring."]
+    see: ["風很小，風鈴卻搖得很認真。 | Hardly any wind, yet the chimes swing as if they mean it."]
   station:
     name: "氣象站 | Weather station"
     weight: 12

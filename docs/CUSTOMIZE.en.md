@@ -67,7 +67,7 @@ my_chair:
 - One line per piece: `block x y z | width height depth | turn X Y Z | extras`. Positions are the centre, y 0 is the ground, +z is the front
 - `$cloth`, `$trim`, `$post`, `$plank`, `$dark` and `$log` change with the biome
 - `item:apple` shows an item
-- The last field takes `glow` for full light, `spin` to turn in place, `mill` to turn around `axle`, `door` to open, `soup` to change colour and `take` to vanish once emptied
+- The last field takes `glow` for full light, `spin` to turn in place, `mill` to turn around `axle`, `sway` to swing from `hang`, `door` to open, `soup` to change colour and `take` to vanish once emptied
 - Kinds: `shelter` `fire` `pot` `seat` `work` `stash` `small` `landmark` `cart` `field` `fishing` `stall`, in the Nether `nshelter` `nfire` `nsmall`, in the End `eshelter` `esmall`
 
 | Option | Meaning | If left out |
@@ -84,6 +84,7 @@ my_chair:
 | `watch` | `true` to turn while nobody looks | No |
 | `arms` | Heights of signpost arms, one number per arm | None |
 | `axle` | What a windmill turns around: x y z | None |
+| `hang` | Height that `sway` pieces hang from | 2 |
 
 Avoid chests, beds, signs, banners and heads. How they show up has not been tested.
 
@@ -250,7 +251,7 @@ Under `spots` in `parts.yml`, `do` can be:
 | `book id` | Gives a book from `books` |
 | `effect name seconds level` | A potion effect |
 | `sound name` | Plays a sound |
-| `whirl`, `chime` | Speeds up a windmill, rings the chimes |
+| `whirl`, `chime` | Speeds up a windmill, rings the chimes and swings the `sway` pieces |
 | `remove` | The whole prop vanishes |
 | `anger` | Makes the monsters here attack |
 

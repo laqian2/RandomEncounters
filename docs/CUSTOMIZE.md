@@ -65,7 +65,7 @@ my_chair:
 - 一行是一塊：`方塊 x y z | 寬 高 深 | 轉 X Y Z | 特別的`。位置是中心，y 0 是地面，+z 是正面
 - `$cloth`、`$trim`、`$post`、`$plank`、`$dark`、`$log` 會照生態域換材料
 - `item:apple` 可以放物品
-- 最後一欄可以寫 `glow` 發亮、`spin` 原地轉、`mill` 繞著 `axle` 轉、`door` 會打開、`soup` 會換顏色、`take` 被拿走就不見
+- 最後一欄可以寫 `glow` 發亮、`spin` 原地轉、`mill` 繞著 `axle` 轉、`sway` 掛著前後搖、`door` 會打開、`soup` 會換顏色、`take` 被拿走就不見
 - 分類有：`shelter` `fire` `pot` `seat` `work` `stash` `small` `landmark` `cart` `field` `fishing` `stall`，地獄的 `nshelter` `nfire` `nsmall`，終界的 `eshelter` `esmall`
 
 | 參數 | 意思 | 沒寫的話 |
@@ -82,6 +82,7 @@ my_chair:
 | `watch` | `true` 會趁人沒看時轉過來 | 否 |
 | `arms` | 路標指標的高度，幾個數字就有幾支 | 無 |
 | `axle` | 風車的轉軸：x y z | 無 |
+| `hang` | `sway` 的東西掛在多高 | 2 |
 
 不要用箱子、床、告示牌、旗幟、頭顱這類特殊方塊，沒有測過它們顯示出來的樣子。
 
@@ -248,7 +249,7 @@ my_gnome:
 | `book 代號` | 給一本 `books` 裡的書 |
 | `effect 效果 秒數 等級` | 藥水效果 |
 | `sound 聲音` | 播一個聲音 |
-| `whirl`、`chime` | 風車轉快、風鈴響 |
+| `whirl`、`chime` | 風車轉快、風鈴響，掛著 `sway` 的會大力搖幾下 |
 | `remove` | 整件擺設消失 |
 | `anger` | 讓裡面的怪生氣 |
 

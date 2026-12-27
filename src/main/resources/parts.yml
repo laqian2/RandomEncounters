@@ -7,10 +7,10 @@
 #   Positions are the centre of the piece, y 0 is the ground, +z is the front. item: shows an item
 #   $cloth $trim $post $plank $dark $log $leaf $stone $stone2 $soil 會照生態域換材料，見 advanced.yml 的 styles
 #   Those change with the biome, see styles in advanced.yml
-#   特別的 extras: glow 發亮 full light, spin 原地轉 turns, mill 繞著軸轉 turns around the axle, door 會開 opens, soup 會換顏色 changes colour, take 東西被拿走就不見 goes once the prop is emptied
+#   特別的 extras: glow 發亮 full light, spin 原地轉 turns, mill 繞著軸轉 turns around the axle, sway 掛著搖 swings from hang, door 會開 opens, soup 會換顏色 changes colour, take 東西被拿走就不見 goes once the prop is emptied
 # kinds 分類：奇遇裡寫 #shelter 就是「隨便一件住的」。自己加的積木貼上分類就會自動出現｜kinds: #shelter in an encounter means any shelter. Tag your own part and it joins in
 # foot 是佔地的一半：x z｜half the ground it needs
-# arms 路標指標的高度 arm heights   axle 風車轉軸 what mill pieces turn around   tall 上面要多高露天 needs open sky   view 看得多遠 how far it shows   watch 趁你不注意轉過來 turns when unseen   beacon 炊煙升得很高，遠遠看得到 tall smoke seen from afar
+# arms 路標指標的高度 arm heights   axle 風車轉軸 what mill pieces turn around   hang 會搖的掛在多高 height sway pieces hang from   tall 上面要多高露天 needs open sky   view 看得多遠 how far it shows   watch 趁你不注意轉過來 turns when unseen   beacon 炊煙升得很高，遠遠看得到 tall smoke seen from afar
 
 # A 字帳  Ridge tent
 tent_a:
@@ -2303,26 +2303,27 @@ wind_chimes:
   foot: 0.9 0.4
   kinds: small esmall
   sound: block.amethyst_block.chime
+  hang: 1.97
   pieces:
     - "$post[axis=y] -0.8 1 0 | 0.1 2 0.1"
     - "$post[axis=y] 0.8 1 0 | 0.1 2 0.1"
     - "$post[axis=x] 0 2.02 0 | 1.9 0.1 0.14"
     - "$dark 0 2.1 0 | 2.1 0.06 0.3"
-    - "white_wool -0.55 1.86 0 | 0.02 0.02 0.22 | 90 0 0"
-    - "gold_block -0.55 1.5 0 | 0.08 0.5 0.08"
-    - "$cloth -0.55 1.09 0 | 0.13 0.2 0.02 | 6 0 0"
-    - "white_wool -0.28 1.86 0 | 0.02 0.02 0.22 | 90 0 0"
-    - "amethyst_block -0.28 1.4 0 | 0.08 0.7 0.08"
-    - "$cloth -0.28 0.89 0 | 0.13 0.2 0.02 | 3 0 0"
-    - "white_wool 0 1.86 0 | 0.02 0.02 0.22 | 90 0 0"
-    - "copper_block 0 1.3 0 | 0.08 0.9 0.08"
-    - "$cloth 0 0.69 0 | 0.13 0.2 0.02"
-    - "white_wool 0.28 1.86 0 | 0.02 0.02 0.22 | 90 0 0"
-    - "amethyst_block 0.28 1.425 0 | 0.08 0.65 0.08"
-    - "$cloth 0.28 0.94 0 | 0.13 0.2 0.02 | -3 0 0"
-    - "white_wool 0.55 1.86 0 | 0.02 0.02 0.22 | 90 0 0"
-    - "gold_block 0.55 1.525 0 | 0.08 0.45 0.08"
-    - "$cloth 0.55 1.14 0 | 0.13 0.2 0.02 | -6 0 0"
+    - "white_wool -0.55 1.86 0 | 0.02 0.02 0.22 | 90 0 0 | sway"
+    - "gold_block -0.55 1.5 0 | 0.08 0.5 0.08 | 0 0 0 | sway"
+    - "$cloth -0.55 1.09 0 | 0.13 0.2 0.02 | 6 0 0 | sway"
+    - "white_wool -0.28 1.86 0 | 0.02 0.02 0.22 | 90 0 0 | sway"
+    - "amethyst_block -0.28 1.4 0 | 0.08 0.7 0.08 | 0 0 0 | sway"
+    - "$cloth -0.28 0.89 0 | 0.13 0.2 0.02 | 3 0 0 | sway"
+    - "white_wool 0 1.86 0 | 0.02 0.02 0.22 | 90 0 0 | sway"
+    - "copper_block 0 1.3 0 | 0.08 0.9 0.08 | 0 0 0 | sway"
+    - "$cloth 0 0.69 0 | 0.13 0.2 0.02 | 0 0 0 | sway"
+    - "white_wool 0.28 1.86 0 | 0.02 0.02 0.22 | 90 0 0 | sway"
+    - "amethyst_block 0.28 1.425 0 | 0.08 0.65 0.08 | 0 0 0 | sway"
+    - "$cloth 0.28 0.94 0 | 0.13 0.2 0.02 | -3 0 0 | sway"
+    - "white_wool 0.55 1.86 0 | 0.02 0.02 0.22 | 90 0 0 | sway"
+    - "gold_block 0.55 1.525 0 | 0.08 0.45 0.08 | 0 0 0 | sway"
+    - "$cloth 0.55 1.14 0 | 0.13 0.2 0.02 | -6 0 0 | sway"
   # 可以右鍵的地方：x y z 寬 高  Places to right-click: x y z width height
   spots:
     - at: 0 0.8 0 1.5 1.2

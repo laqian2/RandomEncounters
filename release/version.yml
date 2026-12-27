@@ -1,7 +1,7 @@
 # 插件靠這個檔案知道有沒有新版｜The plugin reads this to find new versions
-version: '1.10.0'
+version: '1.11.0'
 needs: '26.3'
-sha256: dbab1e35312ecc46655acfcec9ec8f7f2aeb63e682186ba0adabcf5639b2247a
+sha256: 033012f65d5b5f8665946f7dd0cfd124e4e68805fdd428536d80fea2c589f613
 notes:
-  zh: ["新東西：奇遇羅盤，拿著就會帶你去下一個奇遇", "管理員點座標就能傳送過去"]
-  en: ["New encounter compass that leads you to the next encounter", "Admins can click coordinates to teleport"]
+  zh: ["風鈴會搖了，碰一下會大力盪出去"]
+  en: ["Wind chimes sway now, and swing hard when you touch them"]

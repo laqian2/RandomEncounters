@@ -581,10 +581,10 @@ for i in range(4):
     a = i*math.pi/2+0.4; c, s_ = math.cos(a), math.sin(a); d = math.degrees(a)
     p.box('$dark', c*0.85, 2.75+s_*0.85, 0.84, 1.7, 0.07, 0.05, 0, 0, d, 'mill'); p.box('$trim', c*1.0-s_*0.17, 2.75+s_*1.0+c*0.17, 0.83, 1.25, 0.32, 0.03, 0, 0, d, 'mill')
 p.spot(0, 0, 0, 1.7, 2.2, 'whirl')
-p = Part('wind_chimes', (0.9, 0.4), '風鈴架  Wind chimes', sound='block.amethyst_block.chime')
+p = Part('wind_chimes', (0.9, 0.4), '風鈴架  Wind chimes', sound='block.amethyst_block.chime', hang=1.97)
 for x in (-0.8, 0.8): p.box('$post[axis=y]', x, 1.0, 0, 0.1, 2.0, 0.1)
 p.box('$post[axis=x]', 0, 2.02, 0, 1.9, 0.1, 0.14); p.box('$dark', 0, 2.1, 0, 2.1, 0.06, 0.3)
-for i, x in enumerate((-0.55, -0.28, 0, 0.28, 0.55)): L = (0.5, 0.7, 0.9, 0.65, 0.45)[i]; p.pole((x, 1.97, 0), (x, 1.75, 0), 0.02, 'white_wool'); p.box(('gold_block', 'amethyst_block', 'copper_block', 'amethyst_block', 'gold_block')[i], x, 1.75-L/2, 0, 0.08, L, 0.08); p.box('$cloth', x, 1.75-L-0.16, 0, 0.13, 0.2, 0.02, 6-3*i)
+for i, x in enumerate((-0.55, -0.28, 0, 0.28, 0.55)): L = (0.5, 0.7, 0.9, 0.65, 0.45)[i]; p.pole((x, 1.97, 0), (x, 1.75, 0), 0.02, 'white_wool', 'sway'); p.box(('gold_block', 'amethyst_block', 'copper_block', 'amethyst_block', 'gold_block')[i], x, 1.75-L/2, 0, 0.08, L, 0.08, f='sway'); p.box('$cloth', x, 1.75-L-0.16, 0, 0.13, 0.2, 0.02, 6-3*i, f='sway')
 p.spot(0, 0.8, 0, 1.5, 1.2, 'chime')
 p = Part('weather_vane', (0.6, 0.6), '風向雞  Weathercock', axle=(0, 1.9, 0))
 p.box('cobblestone', 0, 0.12, 0, 0.6, 0.24, 0.6, 0, 20); p.box('$post[axis=y]', 0, 1.0, 0, 0.09, 1.7, 0.09); p.box('iron_block', 0, 1.7, 0, 0.9, 0.04, 0.04); p.box('iron_block', 0, 1.7, 0, 0.04, 0.04, 0.9)
@@ -1136,8 +1136,8 @@ seen = set(); L = ['# 積木庫：每一件擺設長什麼樣子。encounters �
  '# 一行是一塊｜One line per piece:', '#   方塊 x y z | 寬 高 深 | 轉 X Y Z（度）| 特別的   ·   block x y z | width height depth | turn X Y Z (degrees) | extras',
  '#   位置是這塊的中心，原點在地面，+z 是正面。item: 開頭是物品', '#   Positions are the centre of the piece, y 0 is the ground, +z is the front. item: shows an item',
  '#   $cloth $trim $post $plank $dark $log $leaf $stone $stone2 $soil 會照生態域換材料，見 advanced.yml 的 styles', '#   Those change with the biome, see styles in advanced.yml',
- '#   特別的 extras: glow 發亮 full light, spin 原地轉 turns, mill 繞著軸轉 turns around the axle, door 會開 opens, soup 會換顏色 changes colour, take 東西被拿走就不見 goes once the prop is emptied', '# kinds 分類：奇遇裡寫 #shelter 就是「隨便一件住的」。自己加的積木貼上分類就會自動出現｜kinds: #shelter in an encounter means any shelter. Tag your own part and it joins in', '# foot 是佔地的一半：x z｜half the ground it needs',
- '# arms 路標指標的高度 arm heights   axle 風車轉軸 what mill pieces turn around   tall 上面要多高露天 needs open sky   view 看得多遠 how far it shows   watch 趁你不注意轉過來 turns when unseen   beacon 炊煙升得很高，遠遠看得到 tall smoke seen from afar', '']
+ '#   特別的 extras: glow 發亮 full light, spin 原地轉 turns, mill 繞著軸轉 turns around the axle, sway 掛著搖 swings from hang, door 會開 opens, soup 會換顏色 changes colour, take 東西被拿走就不見 goes once the prop is emptied', '# kinds 分類：奇遇裡寫 #shelter 就是「隨便一件住的」。自己加的積木貼上分類就會自動出現｜kinds: #shelter in an encounter means any shelter. Tag your own part and it joins in', '# foot 是佔地的一半：x z｜half the ground it needs',
+ '# arms 路標指標的高度 arm heights   axle 風車轉軸 what mill pieces turn around   hang 會搖的掛在多高 height sway pieces hang from   tall 上面要多高露天 needs open sky   view 看得多遠 how far it shows   watch 趁你不注意轉過來 turns when unseen   beacon 炊煙升得很高，遠遠看得到 tall smoke seen from afar', '']
 for p in OUT:
     assert p.id not in seen, p.id; seen.add(p.id)
     L += [f'# {p.note}', f'{p.id}:', f'  foot: {n(p.foot[0])} {n(p.foot[1])}']
@@ -1151,6 +1151,7 @@ for p in OUT:
         if k in p.k: L.append(f'  {k}: ' + n(p.k[k]))
     if p.k.get('watch'): L.append('  watch: true')
     if p.k.get('beacon'): L.append('  beacon: true')
+    if p.k.get('hang'): L.append(f"  hang: {n(p.k['hang'])}")
     L.append('  pieces:'); L += [f'    - "{q}"' for q in p.p]
     if p.spots:
         L.append('  # 可以右鍵的地方：x y z 寬 高  Places to right-click: x y z width height'); L.append('  spots:')

@@ -62,6 +62,9 @@ final class Scene {
         }
     }
 
+    /** 掛著會搖的一塊，phase 讓每一串搖得不一樣。 */
+    private record Hung(Moving m, int part, float phase) {}
+
     /** 一個可以右鍵的點，和它屬於哪一件。 */
     private static final class Touch {
         final Parts.Spot spot;
@@ -120,6 +123,9 @@ final class Scene {
     private final Map<UUID, ItemStack> asked = new HashMap<>();
     private final Set<String> around = new HashSet<>();
     private final List<Moving> spins = new ArrayList<>();
+    private final List<Hung> hung = new ArrayList<>();
+    /** 剛被碰過、正在大力搖的那幾件，到什麼時候為止。 */
+    private final Map<Integer, Integer> rung = new HashMap<>();
     private final List<BlockDisplay> doors = new ArrayList<>(), soups = new ArrayList<>();
     private final List<Air> airs = new ArrayList<>();
     private final Map<UUID, Long> rested = new HashMap<>();
@@ -215,6 +221,7 @@ final class Scene {
             if (q.take()) goods.computeIfAbsent(n, k -> new ArrayList<>()).add(d);
             if (q.flag().equals("spin")) spins.add(new Moving(d, mid, q.size(), turn, null));
             if (q.flag().equals("mill") && p.part().axle() != null) spins.add(new Moving(d, mid, q.size(), turn, new Vector3f((float) p.part().axle()[0], (float) p.part().axle()[1], (float) p.part().axle()[2])));
+            if (q.flag().equals("sway")) hung.add(new Hung(new Moving(d, mid, q.size(), turn, p.tilt().transform(new Vector3f(q.at().x, (float) p.part().hang(), q.at().z)).add(p.shift())), n, q.at().x * 5));
         }
         for (Parts.Spot s : p.part().spots()) {
             Location at = Ground.local(p.at(), p.at().getYaw(), s.x(), s.z());
@@ -438,6 +445,11 @@ final class Scene {
             }
         }
         if (age % 2 != 0) return true;
+        // 微風裡慢慢搖，一秒才動一次；風雨越大搖得越開
+        if (!hung.isEmpty()) {
+            float wide = center.getWorld().isThundering() ? 0.42f : center.getWorld().hasStorm() ? 0.24f : 0.1f;
+            for (Hung h : hung) if (rung.getOrDefault(h.part, 0) <= age) lean(h, wide * (float) Math.sin(age * Math.PI / 4 + h.phase), 20);
+        }
         if (!watchers.isEmpty()) watch(near);
         for (Air a : airs) {
             if (a.smoke && !a.beacon) a.at.getWorld().spawnParticle(Particle.CAMPFIRE_COSY_SMOKE, a.at, 0, 0, 0.05, 0, 1);
@@ -778,7 +790,7 @@ final class Scene {
                 gust = age + 12;
                 Doings.sound(center, "block.wooden_trapdoor.open", 0.8f, 0.6f);
             }
-            case "chime" -> chime();
+            case "chime" -> chime(part);
             case "need" -> need(p, rest);
             case "free" -> free(p, part);
             case "tiny" -> {
@@ -813,6 +825,7 @@ final class Scene {
         }
         all.removeAll(l);
         spins.removeIf(m -> l.contains(m.it));
+        hung.removeIf(h -> l.contains(h.m.it));
     }
 
     private void rest(Player p) {
@@ -1071,11 +1084,41 @@ final class Scene {
     }
 
     /** 風鈴響一聲。腳下是史萊姆區塊時，聲音會黏黏的。 */
-    private void chime() {
-        if (center.getChunk().isSlimeChunk()) {
-            Doings.sound(center, "block.amethyst_block.chime", 1, 0.5f);
-            Doings.sound(center, "entity.slime.squish", 0.6f, 0.7f);
-        } else Doings.sound(center, "block.amethyst_block.chime", 1, 1.2f);
+    private void chime(int part) {
+        boolean slime = center.getChunk().isSlimeChunk();
+        if (slime) Doings.sound(center, "entity.slime.squish", 0.6f, 0.7f);
+        Doings.sound(center, "block.amethyst_block.chime", 1, slime ? 0.5f : 1.2f);
+        List<Hung> l = hung.stream().filter(h -> h.part == part).toList();
+        // 還在搖就只響一聲，不要疊上去
+        if (l.isEmpty() || rung.getOrDefault(part, 0) > age) return;
+        rung.put(part, age + 7);
+        new org.bukkit.scheduler.BukkitRunnable() {
+            int n;
+
+            @Override
+            public void run() {
+                if (ended || n >= 14) {
+                    cancel();
+                    return;
+                }
+                // 盪出去再盪回來，一次比一次小；長的那幾串慢半拍
+                for (Hung h : l) lean(h, (float) (0.75 * Math.exp(-n * 0.2) * Math.sin((n + 1) * Math.PI / 3 - Math.abs(h.phase) * 0.15)), 5);
+                if (n == 1 || n == 3) Doings.sound(center, "block.amethyst_block.chime", 0.7f, (slime ? 0.5f : 1.2f) * (n == 1 ? 1.26f : 0.84f));
+                n++;
+            }
+        }.runTaskTimer(plugin, 1, 5);
+    }
+
+    /** 從掛的地方前後搖。 */
+    private static void lean(Hung h, float angle, int ticks) {
+        Moving m = h.m;
+        if (!m.it.isValid()) return;
+        // 以這件擺設自己的左右當軸，擺設轉了方向也對
+        Quaternionf r = new Quaternionf().rotateX(angle), t = new Quaternionf(r).mul(m.turn);
+        Vector3f mid = r.transform(new Vector3f(m.center).sub(m.pivot)).add(m.pivot);
+        m.it.setInterpolationDelay(0);
+        m.it.setInterpolationDuration(ticks);
+        m.it.setTransformation(new Transformation(corner(mid, t, m.size), t, new Vector3f(m.size), new Quaternionf()));
     }
 
     /** 有人缺一樣東西，拿給他就有謝禮，整個場景一次。 */

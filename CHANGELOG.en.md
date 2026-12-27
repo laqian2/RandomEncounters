@@ -2,6 +2,11 @@
 
 [繁體中文](CHANGELOG.md) | **English**
 
+## 1.11.0
+
+- Wind chimes move now. They sway gently, swing wider in rain and storms, and swing hard when you right-click them, with three notes instead of one
+- Works for your own props too: put `sway` on `pieces` and set `hang` for the height, see the customizing guide
+
 ## 1.10.0
 
 - New: the encounter compass. Hold it and the needle leads to the next encounter. It finds 3, then turns back into an ordinary compass. Peddlers sell it, and so do antique and curio dealers with RandomCaravan 2.28.0
