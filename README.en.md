@@ -37,6 +37,7 @@ Everything is made with vanilla mechanics, so players install nothing. **It neve
 
 **Useful on the road**
 
+- Hold an encounter compass and the needle leads to the next encounter. Peddlers sell it
 - Signpost arms point to real villages, shipwrecks and ruined portals nearby, with distances
 - Travellers gossip about what lies where, which way your bed is, and where you last died
 - Waystations offer tea, repairs and feed for your mount
@@ -96,7 +97,7 @@ For admins (permission `encounter.admin`, OP by default):
 | --- | --- |
 | `/encounter menu [word]` | Open the test chest and click one to place it nearby |
 | `/encounter come [kind] [story]` | Place one nearby. Tab lists them |
-| `/encounter status` | See what is active and where |
+| `/encounter status` | See what is active and where. Click the coordinates to teleport |
 | `/encounter clear` | Remove all of them |
 | `/encounter reload` | Reload the settings |
 | `/encounter update` | Check for and download new versions of every Random plugin. Add `only` for just this one |

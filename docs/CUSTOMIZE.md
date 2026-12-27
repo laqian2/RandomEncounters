@@ -38,6 +38,7 @@ shops:
     goods:
       - 2 honey_bottle = 1 x3 *10    # 數量 東西 = 幾顆綠寶石 x次數 *多常見
       - 1 caravan:snack = 6 x1 *4    # 旅行商團的商品，沒裝就跳過
+      - 1 encounter:compass = 40 x1 *4    # 奇遇羅盤
     buys:
       - 6 honeycomb > 1 emerald x2   # 用綠寶石收的，每次抽一行
 ```

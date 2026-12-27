@@ -79,6 +79,21 @@ final class Roam {
         }
     }
 
+    /** 羅盤帶的路：照平常的規則在前面擺一個。擺不下、在飛、場上滿了就是 null。 */
+    Scene lead(Player p, double way) {
+        Location now = p.getLocation();
+        if (!counts(p) || !plugin.room(now)) return null;
+        Ground.Plan plan = find(p, way, null, null, 0, 0);
+        Scene s = plan == null ? null : plugin.start(plan);
+        if (s == null) return null;
+        Walker w = walkers.computeIfAbsent(p.getUniqueId(), k -> new Walker());
+        w.walked = 0;
+        w.goal = goal();
+        w.recent.addFirst(plan.kind().id() + "." + plan.story().id());
+        if (w.recent.size() > 10) w.recent.removeLast();
+        return s;
+    }
+
     private double next() { return Math.max(40, plugin.getConfig().getDouble("small.distance", 220)) * plugin.rng.nextDouble(0.6, 1.4); }
 
     /** 路邊的小東西。比奇遇常見很多，和奇遇各走各的。 */

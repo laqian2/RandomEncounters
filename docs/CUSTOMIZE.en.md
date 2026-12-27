@@ -40,6 +40,7 @@ shops:
     goods:
       - 2 honey_bottle = 1 x3 *10    # amount item = emeralds xtimes *how common
       - 1 caravan:snack = 6 x1 *4    # a RandomCaravan item, skipped without it
+      - 1 encounter:compass = 40 x1 *4    # the encounter compass
     buys:
       - 6 honeycomb > 1 emerald x2   # what they pay emeralds for, one line each time
 ```

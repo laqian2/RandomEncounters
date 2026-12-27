@@ -205,7 +205,7 @@ final class Library {
         int gap = t.indexOf(' ');
         int[] n = range(t.substring(0, gap));
         String item = t.substring(gap + 1).trim();
-        if (!item.startsWith("caravan:")) stack(item, 1);
+        if (!Doings.special(item)) stack(item, 1);
         return new Drop(item, n[0], n[1], w);
     }
 

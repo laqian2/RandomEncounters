@@ -1,7 +1,7 @@
 # 插件靠這個檔案知道有沒有新版｜The plugin reads this to find new versions
-version: '1.9.0'
+version: '1.10.0'
 needs: '26.3'
-sha256: 751802bf915f3899f345687f53e148fc74b2610fdb8e95b6a631fde72fa71f9e
+sha256: dbab1e35312ecc46655acfcec9ec8f7f2aeb63e682186ba0adabcf5639b2247a
 notes:
-  zh: ["八卦和廢話多了一百多句，剛講過的先不講"]
-  en: ["Well over a hundred new lines of gossip and small talk, and no repeating what was just said"]
+  zh: ["新東西：奇遇羅盤，拿著就會帶你去下一個奇遇", "管理員點座標就能傳送過去"]
+  en: ["New encounter compass that leads you to the next encounter", "Admins can click coordinates to teleport"]

@@ -120,6 +120,7 @@ final class Menu {
         for (Library.Table t : new TreeMap<>(plugin.library.loot).values()) for (Library.Drop d : t.drops()) all.add(d.item());
         all.addAll(plugin.library.market.goods());
         List<Chest.Slot> l = new ArrayList<>();
+        if (plugin.item("compass") != null) l.add(Chest.goods(owner, () -> plugin.item("compass")));
         for (String b : new TreeMap<>(plugin.library.books).keySet()) if (!plugin.library.books.get(b).isEmpty()) l.add(Chest.goods(owner, () -> Doings.book(plugin, b)));
         for (String s : all) if (s.contains("custom_name") || s.contains("item_name")) l.add(Chest.goods(owner, () -> Library.stack(s, 1)));
         list(p, Text.say("menu-goods"), l, List.of(Text.say("menu-take"), Text.say("menu-stack")), this::open);

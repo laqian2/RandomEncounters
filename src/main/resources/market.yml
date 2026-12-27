@@ -11,6 +11,7 @@
 #         amount item = price in emeralds xhow many times *how common (default x1 *10)
 #         caravan:box 是旅行商團的商品，沒裝 RandomCaravan 就不會出現
 #         caravan:box is an item from RandomCaravan, skipped without it
+#         encounter:compass 是奇遇羅盤  encounter:compass is the encounter compass
 # offers  每次擺幾樣  how many goods       needs  每次缺幾種  how many things he is short of
 # wants   他可能缺什麼，代號寫在下面的 needs  what he may be short of, from the needs list below
 # money   他收什麼錢，不寫就是綠寶石  what he takes as money, emeralds by default
@@ -228,6 +229,8 @@ shops:
       - 1 caravan:snack = 6 x2 *6
       - 1 caravan:sound = 16 x1 *4
       - 1 caravan:hat = 18 x1 *4
+      - 1 encounter:compass = 40 x1 *4
+      - 1 caravan:compass caravan = 34 x1 *3
     buys:
       - 10 leather > 2 emerald x1
       - 18 paper > 1 emerald x2
@@ -270,6 +273,7 @@ shops:
       - 1 caravan:sound = 16 x1 *7
       - 1 caravan:fake = 7 x1 *8
       - 1 caravan:brew = 36 x1 *3
+      - 1 caravan:compass caravan = 34 x1 *8
       - 1 lead = 2 x2 *4
       - 1 compass = 3 x1 *4
       - 16 torch = 1 x2 *4

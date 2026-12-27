@@ -2,6 +2,14 @@
 
 [繁體中文](CHANGELOG.md) | **English**
 
+## 1.10.0
+
+- New: the encounter compass. Hold it and the needle leads to the next encounter. It finds 3, then turns back into an ordinary compass. Peddlers sell it, and so do antique and curio dealers with RandomCaravan 2.28.0
+- Peddlers and caravan scouts sell the caravan compass (needs RandomCaravan 2.28.0)
+- Uses and distances are under `compass` in `advanced.yml`. Set `enabled` to `false` to turn it off
+- For other plugins: `EncountersApi.item("compass")`
+- Coordinates in `/encounter come` and `/encounter status` are clickable and teleport you next to the encounter. Admins only (`encounter.admin`). Encounters placed from the test chest work too
+
 ## 1.9.0
 
 - Much more gossip: 5 lines for every structure, 4 for every kind of land, and new ones about your bed, where you died and passing caravans

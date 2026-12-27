@@ -26,6 +26,14 @@ leave:
   # 沒人靠近的話，最久留幾分鐘  With nobody close by, stays at most this many minutes
   longest-minutes: 20
 
+# 奇遇羅盤：拿在手上，指針帶你去下一個奇遇。貨郎會賣，裝了旅行商團的話古物商和珍奇商也會賣
+# Encounter compass: hold it and the needle leads to the next encounter. Sold by peddlers, and by RandomCaravan merchants if installed
+compass:
+  enabled: true
+  uses: 3                 # 一個能找幾次，用完變回普通指南針  encounters per compass, then it is an ordinary compass again
+  nearest: 180            # 目標最近幾格，地獄和終界減半  nearest target in blocks, halved in the Nether and the End
+  farthest: 320           # 最遠幾格  farthest
+
 # 路邊的小東西  Little things by the road
 small:
   # 出現在前方幾格到幾格  How far ahead they appear
@@ -259,6 +267,15 @@ messages:
   dir-7: "西北 | north-west"
   list: "遇過 %s/%s 種 | Found %s of %s"
   come: "%s・%s 在 %s %s %s | %s: %s at %s %s %s"
+  compass-name: "奇遇羅盤 | Encounter Compass"
+  compass-lore: "拿在手上，指針會帶你去下一個奇遇 | Hold it and the needle leads to the next encounter"
+  compass-left: "還能找 %s 個 | Finds %s more"
+  compass-far: "前面有事，約 %s 格・還能找 %s 個 | Something ahead, about %s blocks. Finds %s more"
+  compass-here: "就是這裡・還能找 %s 個 | This is the place. Finds %s more"
+  compass-lost: "指針一直轉，這裡沒有東西可找 | The needle just spins. Nothing to find here"
+  compass-done: "找完了，變回普通的指南針 | All used up. It is an ordinary compass again"
+  go-hint: "點一下傳送過去 | Click to teleport there"
+  go-gone: "這個已經收掉了 | That one is gone"
   near-builds: "這附近有蓋好的東西，怕壓到所以沒放。往外走個 30 格再試 | There are builds here and it would sit on them. Walk about 30 blocks out and try again"
   no-place: "附近找不到擺得下的平地，換個空曠的地方試試 | No flat spot nearby. Try somewhere more open"
   no-such: "沒有這個奇遇。有這些：%s | No such encounter. There are: %s"

@@ -37,6 +37,7 @@ Minecraft 伺服器插件，支援 Paper、Spigot 26.3
 
 **對旅途有幫助**
 
+- 奇遇羅盤拿在手上，指針會帶你去下一個奇遇，貨郎會賣
 - 路標的指標真的指向附近的村莊、沉船、廢棄傳送門，還寫著距離
 - 旅人會講八卦：哪邊有什麼、你的床在哪、你上次死在哪
 - 驛站可以喝茶、修裝備、餵坐騎
@@ -98,7 +99,7 @@ Minecraft 伺服器插件，支援 Paper、Spigot 26.3
 | --- | --- |
 | `/encounter menu [關鍵字]` | 打開測試箱子，點一種就在附近出現 |
 | `/encounter come [種類] [故事]` | 在附近放一個，按 Tab 有清單 |
-| `/encounter status` | 看場上有哪些、在哪裡 |
+| `/encounter status` | 看場上有哪些、在哪裡，點座標就傳送過去 |
 | `/encounter clear` | 收掉場上全部 |
 | `/encounter reload` | 重新讀設定 |
 | `/encounter update` | 檢查並下載新版，其他 Random 系列一起。只更新這個就加 `only` |

@@ -32,7 +32,10 @@ final class Market {
     private final Map<String, Shop> shops = new HashMap<>();
     final int fishEach;
 
+    private final EncountersPlugin plugin;
+
     Market(EncountersPlugin plugin, YamlConfiguration y) {
+        this.plugin = plugin;
         fishEach = Math.max(0, Math.min(64, y.getInt("fish-each", 3)));
         each(plugin, y, "needs", (id, c) -> {
             String item = c.getString("item", "");
@@ -104,7 +107,7 @@ final class Market {
         }
         Good g = new Good(left.substring(gap + 1).trim(), Integer.parseInt(left.substring(0, gap)), Integer.parseInt(right[0]), times, weight);
         if (g.price < 1 || g.price > 64 || g.amount < 1) throw new IllegalArgumentException(s);
-        if (!g.item.startsWith("caravan:")) Library.stack(g.item, 1);
+        if (!Doings.special(g.item)) Library.stack(g.item, 1);
         return g;
     }
 
@@ -128,7 +131,7 @@ final class Market {
             Good g = draw(shelf, 1, Good::weight, rng).stream().findFirst().orElse(null);
             if (g == null) break;
             shelf.remove(g);
-            ItemStack it = g.item.startsWith("caravan:") ? Friends.goods(g.item.substring(8)) : Library.stack(g.item, g.amount);
+            ItemStack it = Doings.special(g.item) ? Doings.special(plugin, g.item) : Library.stack(g.item, g.amount);
             if (it == null) continue;
             out.add(recipe(it, g.times, Library.stack(s.money, g.price), null));
             // 每一種缺的東西至少用得到一次，其他的看運氣

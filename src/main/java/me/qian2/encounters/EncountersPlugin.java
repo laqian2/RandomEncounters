@@ -6,6 +6,7 @@ import me.qian2.shared.Text;
 import me.qian2.shared.Updates;
 import me.qian2.encounters.api.EncounterStartEvent;
 import net.md_5.bungee.api.chat.ClickEvent;
+import net.md_5.bungee.api.chat.HoverEvent;
 import net.md_5.bungee.api.chat.TextComponent;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
@@ -40,6 +41,7 @@ public final class EncountersPlugin extends JavaPlugin {
     Library library;
     Finds finds;
     Roam roam;
+    private Compass compass;
     private YamlConfiguration advanced = new YamlConfiguration();
     private Updates updates;
     private AutoUpdate auto;
@@ -55,6 +57,9 @@ public final class EncountersPlugin extends JavaPlugin {
         read();
         finds = new Finds(this);
         roam = new Roam(this);
+        compass = new Compass(this);
+        getServer().getPluginManager().registerEvents(compass, this);
+        Bukkit.getScheduler().runTaskTimer(this, compass::tick, 60, 60);
         // 上次沒清乾淨的
         for (World w : Bukkit.getWorlds()) for (Entity e : w.getEntities()) if (stray(e)) e.remove();
         getServer().getPluginManager().registerEvents(new Touching(this), this);
@@ -110,6 +115,9 @@ public final class EncountersPlugin extends JavaPlugin {
     }
 
     YamlConfiguration advanced() { return advanced; }
+
+    /** 這個插件自己的東西，沒有或關掉就是 null。 */
+    public org.bukkit.inventory.ItemStack item(String what) { return what != null && what.trim().equalsIgnoreCase("compass") && advanced.getBoolean("compass.enabled", true) ? compass.make() : null; }
 
     org.bukkit.configuration.file.FileConfiguration settings() { return getConfig(); }
 
@@ -240,7 +248,7 @@ public final class EncountersPlugin extends JavaPlugin {
     public boolean onCommand(CommandSender s, Command c, String label, String[] a) {
         String what = a.length == 0 ? "help" : a[0].toLowerCase(Locale.ROOT);
         boolean admin = s.hasPermission("encounter.admin");
-        if (ADMIN.contains(what) && !admin) {
+        if ((ADMIN.contains(what) || what.equals("go")) && !admin) {
             Text.send(s, "no-permission");
             return true;
         }
@@ -253,6 +261,7 @@ public final class EncountersPlugin extends JavaPlugin {
                 else new Menu(this).open(p);
             }
             case "come" -> come(s, a);
+            case "go" -> go(s, a);
             case "clear" -> {
                 int n = scenes.size();
                 clear();
@@ -260,7 +269,7 @@ public final class EncountersPlugin extends JavaPlugin {
             }
             case "status" -> {
                 Text.send(s, "status", scenes.size());
-                for (Scene x : scenes) s.sendMessage("§7- " + Text.pick(x.kind.name()) + " · " + Text.pick(x.story.name()) + " §8" + x.center.getWorld().getName() + " " + x.center.getBlockX() + " " + x.center.getBlockY() + " " + x.center.getBlockZ() + " (" + x.size() + ")");
+                for (Scene x : scenes) place(s, "§7- " + Text.pick(x.kind.name()) + " · " + Text.pick(x.story.name()) + " §8" + x.center.getWorld().getName() + " " + at(x) + " (" + x.size() + ")", x);
             }
             case "reload" -> {
                 Chest.closeAll();
@@ -334,7 +343,46 @@ public final class EncountersPlugin extends JavaPlugin {
             x = summon(p, ((Library.Encounter) c[0]).id(), ((Library.Story) c[1]).id());
         }
         if (x == null) Text.send(s, roam.builds ? "near-builds" : "no-place");
-        else Text.send(s, "come", Text.pick(x.kind.name()), Text.pick(x.story.name()), x.center.getBlockX(), x.center.getBlockY(), x.center.getBlockZ());
+        else place(s, "§7" + Text.say("come", Text.pick(x.kind.name()), Text.pick(x.story.name()), x.center.getBlockX(), x.center.getBlockY(), x.center.getBlockZ()), x);
+    }
+
+    private static String at(Scene x) { return x.center.getBlockX() + " " + x.center.getBlockY() + " " + x.center.getBlockZ(); }
+
+    /** 帶座標的一行。管理員點座標就傳送過去，其他人和後台只看到字。 */
+    private static void place(CommandSender s, String line, Scene x) {
+        String at = at(x);
+        int i = line.indexOf(at);
+        if (i < 0 || !(s instanceof Player p) || !p.hasPermission("encounter.admin")) {
+            s.sendMessage(line);
+            return;
+        }
+        TextComponent spot = new TextComponent(TextComponent.fromLegacyText("§f§n" + at));
+        spot.setClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/encounter go " + at));
+        spot.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT, new net.md_5.bungee.api.chat.hover.content.Text(Text.say("go-hint"))));
+        TextComponent out = new TextComponent(TextComponent.fromLegacyText(line.substring(0, i)));
+        out.addExtra(spot);
+        // 座標後面的字接回原本的顏色
+        String rest = line.substring(i + at.length());
+        if (!rest.isEmpty()) out.addExtra(new TextComponent(TextComponent.fromLegacyText(org.bukkit.ChatColor.getLastColors(line.substring(0, i)) + rest)));
+        p.spigot().sendMessage(out);
+    }
+
+    /** 點座標用的：只去得了還在場上的奇遇，停在旁邊站得住的地方，面向它。 */
+    private void go(CommandSender s, String[] a) {
+        if (!(s instanceof Player p)) {
+            Text.send(s, "players-only");
+            return;
+        }
+        String to = a.length < 4 ? "" : a[1] + " " + a[2] + " " + a[3];
+        Scene x = null;
+        for (Scene one : scenes) if (at(one).equals(to) && (x == null || one.center.getWorld().equals(p.getWorld()))) x = one;
+        if (x == null) {
+            Text.send(s, "go-gone");
+            return;
+        }
+        Location l = Ground.beside(x.center);
+        l.setDirection(x.center.toVector().subtract(l.toVector()).setY(0));
+        p.teleport(l);
     }
 
     /** 擺設的顯示距離倍數。 */

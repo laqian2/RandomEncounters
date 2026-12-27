@@ -51,6 +51,12 @@ final class Doings {
         return r;
     }
 
+    /** 「caravan:」是旅行商團的商品，「encounter:」是這個插件自己的。 */
+    static boolean special(String item) { return item.startsWith("caravan:") || item.startsWith("encounter:"); }
+
+    /** 沒有就是 null。 */
+    static ItemStack special(EncountersPlugin plugin, String item) { return item.startsWith("caravan:") ? Friends.goods(item.substring(8)) : plugin.item(item.substring(10)); }
+
     private static ItemStack goods(String s) {
         String t = s.trim();
         int gap = t.indexOf(' ');
@@ -102,10 +108,10 @@ final class Doings {
         for (int n = plugin.rng.nextInt(t.least(), t.most() + 1), miss = 0; n > 0; n--) {
             double at = plugin.rng.nextDouble() * sum;
             for (Library.Drop d : t.drops()) if ((at -= d.weight()) < 0) {
-                if (d.item().startsWith("caravan:")) {
-                    ItemStack i = Friends.goods(d.item().substring(8));
+                if (special(d.item())) {
+                    ItemStack i = special(plugin, d.item());
                     if (i != null) out.add(i);
-                    // 沒裝商團就重抽
+                    // 沒裝商團或關掉了就重抽
                     else if (miss++ < 50) n++;
                     break;
                 }

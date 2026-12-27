@@ -150,6 +150,20 @@ final class Ground {
         return !a.isSolid() && a != Material.LAVA && a != Material.WATER && !w.getBlockAt(x, y + 1, z).getType().isSolid();
     }
 
+    /** 旁邊站得住的地方，由近到遠找；都沒有就是中間。 */
+    static Location beside(Location center) {
+        World w = center.getWorld();
+        for (int r = 4; r <= 9; r++) for (int i = 0; i < 16; i++) {
+            double a = Math.PI * i / 8;
+            int x = (int) Math.floor(center.getX() + Math.cos(a) * r), z = (int) Math.floor(center.getZ() + Math.sin(a) * r);
+            for (int d = 0; d < 7; d++) {
+                int y = center.getBlockY() + (d % 2 == 0 ? -d / 2 : d / 2 + 1);
+                if (stand(w, x, y, z)) return new Location(w, x + 0.5, y, z + 0.5);
+            }
+        }
+        return center.clone();
+    }
+
     private static Set<Material> laid() {
         Set<Material> s = java.util.EnumSet.of(Material.REDSTONE_WIRE, Material.REPEATER, Material.COMPARATOR, Material.LEVER, Material.TORCH, Material.SOUL_TORCH, Material.REDSTONE_TORCH, Material.TRIPWIRE);
         for (Tag<Material> t : List.of(Tag.RAILS, Tag.WOOL_CARPETS, Tag.PRESSURE_PLATES, Tag.BUTTONS, Tag.PORTALS)) s.addAll(t.getValues());
