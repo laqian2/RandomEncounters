@@ -1,6 +1,6 @@
 package me.qian2.encounters;
 
-import org.bukkit.HeightMap;
+import me.qian2.shared.Sky;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.Tag;
@@ -41,7 +41,7 @@ final class Ground {
     private final World world;
     private final boolean ice, asked, cave;
     private final Set<Material> ground, wilds;
-    /** 地獄有天花板，所以從這個高度附近找地面。 */
+    /** 玩家在的高度。地獄有天花板，主世界可能有空島，所以從這附近找地面。 */
     private int level;
     /** 小東西：不擺在草叢裡（會被蓋住），也不管有沒有人住，只避開蓋好的東西。 */
     boolean small;
@@ -76,7 +76,7 @@ final class Ground {
     private Col col(int x, int z) {
         return cols.computeIfAbsent(key(x, z), k -> {
             if (!loaded(x, z)) return new Col(0, false, true, false, 0);
-            Block top = cave ? floor(x, z) : world.getHighestBlockAt(x, z, HeightMap.MOTION_BLOCKING_NO_LEAVES);
+            Block top = cave ? floor(x, z) : world.getBlockAt(x, Sky.top(world, x, z, level, false), z);
             if (top == null) return new Col(0, false, true, false, 0);
             Material m = top.getType();
             boolean wild = wilds.contains(m) || top.isLiquid() || Tag.LOGS.isTagged(m) || Tag.LEAVES.isTagged(m);
@@ -213,12 +213,14 @@ final class Ground {
 
     /** 在 x z 擺看看；擺不下就回傳 null。 */
     Plan plan(int x, int y, int z, Library.Encounter kind, Library.Story story, Random rng, Location viewer) {
-        if (cave && level != y) {
+        if (level != y) {
             // 每個高度看到的地面不同，換高度就要重看
             cols.clear();
             level = y;
         }
         Col mid = col(x, z);
+        // 人在空島上，不要放到底下的地面去
+        if (!cave && !asked && Math.abs(mid.y - y) > 40) return null;
         // 地獄的地形常常擺不下，先擺擺看，最後才看附近有沒有人蓋東西，比較省
         boolean later = cave && !asked;
         if (!mid.ok || !later && !untouched(x, z, kind.radius())) return null;
@@ -374,7 +376,7 @@ final class Ground {
             // 高的東西上面不能有樹葉
             if (cave) {
                 if (tall > c.room) return Double.NaN;
-            } else if (tall > 3 && world.getHighestBlockYAt(l.getBlockX(), l.getBlockZ(), HeightMap.MOTION_BLOCKING) + 1 > c.y + 0.01) return Double.NaN;
+            } else if (tall > 3 && Sky.top(world, l.getBlockX(), l.getBlockZ(), c.y, true) + 1 > c.y + 0.01) return Double.NaN;
             if (Double.isNaN(y)) y = c.y;
             // 積雪厚度差一點點沒關係，取低的，才不會浮起來
             else if (Math.abs(c.y - y) > 0.26) return Double.NaN;
@@ -391,7 +393,7 @@ final class Ground {
         for (int r = 1; r <= 5; r += 2) for (int i = 0; i < 8; i++) {
             int bx = x + (int) Math.round(Math.cos(i * Math.PI / 4) * r), bz = z + (int) Math.round(Math.sin(i * Math.PI / 4) * r);
             if (!loaded(bx, bz)) continue;
-            Block b = world.getHighestBlockAt(bx, bz, HeightMap.MOTION_BLOCKING);
+            Block b = world.getBlockAt(bx, Sky.top(world, bx, bz, mid.y, true), bz);
             if (water ? b.getType() == Material.WATER && Math.abs(b.getY() + 1 - mid.y) < 3 : (Tag.LEAVES.isTagged(b.getType()) || Tag.LOGS.isTagged(b.getType())) && b.getY() > mid.y + 1) return true;
         }
         return false;

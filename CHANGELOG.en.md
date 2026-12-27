@@ -2,6 +2,11 @@
 
 [繁體中文](CHANGELOG.md) | **English**
 
+## 1.13.1
+
+- Tells floating islands from the ground. Under an island, encounters appear on the ground below it. On an island, they appear on that island and not far beneath it
+- The `encounters` folder now has an `example.yml` to copy for your own encounters. It is off by default and safe to delete
+
 ## 1.13.0
 
 - What stalls sell moved to the `shops` folder, a file each for the road, the Nether, the End and the absurd ones, plus an `example.yml`

@@ -100,7 +100,7 @@ Avoid chests, beds, signs, banners and heads. How they show up has not been test
 
 ## Make your own encounter
 
-Copy `encounters/camp.yml` and rename it. The file name is its id. To set how common it is, add a line under `chance` in `config.yml`.
+Copy `encounters/example.yml`, rename it, set `enabled` to `true` and run `/encounter reload`. The file name is its id. To set how common it is, add a line under `chance` in `config.yml`.
 
 ```yaml
 name: "我的茶會 | My tea party"

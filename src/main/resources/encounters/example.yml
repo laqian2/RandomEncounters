@@ -1,0 +1,42 @@
+# 自訂的奇遇範例：複製這個檔案就多一種  Custom encounter example: copy this file to add one
+# ==========================================
+# 這裡是一個檔案一種奇遇，檔名就是代號，可以自己開子資料夾整理
+# Here each file is one encounter and the file name is its id. Subfolders are fine
+#
+# 新增：複製這個檔案，改檔名，把 enabled 改成 true，再打 /encounter reload
+# To add one: copy this file, rename it, set enabled to true, then /encounter reload
+# 馬上看：/encounter come 檔名  See it right away: /encounter come <file name>
+# 不要某一種：刪掉它的檔案，或寫 enabled: false  To drop one: delete its file, or write enabled: false
+#
+# 擺設叫什麼名字，看 parts.yml；路人和攤子看 people.yml 和 shops  Pieces are in parts.yml, people in people.yml, stalls in shops
+# 每一種參數都在 docs/CUSTOMIZE.md  Every option is in docs/CUSTOMIZE.md
+
+enabled: false
+name: "我的茶會 | My tea party"
+# 多常出現，跟其他奇遇比  How often, next to the others
+weight: 10
+# 佔多大，1～8  How big, 1 to 8
+radius: 4
+# 只在這些地方，不寫就都可以  Only in these biomes. Leave it out for anywhere
+# biomes: [plains, meadow]
+
+# 固定要擺的：積木 @ x z 朝向，後面可以寫機率。# 開頭是隨便一件同類的，/ 是幾件裡挑一件
+# Always placed: piece @ x z facing, then a chance if you like. # takes any piece of that kind, / picks one of several
+layout:
+  - "picnic_tea @ 0 0 0"
+  - "#seat @ -2 1 30 60%"
+
+# 每次抽一個故事，想寫幾個都行  One story is drawn each time. Write as many as you like
+stories:
+  first:
+    name: "有人先到了 | Someone is early"
+    # pool 是從 people.yml 隨機抽一位  pool draws someone from people.yml
+    npcs: [{pool: people, at: 1.8 0 90}]
+    # 走近時看到的字  What you read when you come close
+    see: ["茶還是熱的。 | The tea is still hot."]
+  second:
+    name: "自己做生意 | A stall of its own"
+    # shop 是 shops 資料夾裡的代號  shop is an id from the shops folder
+    npcs:
+      - {mob: villager, job: farmer, at: 0 -1.4 0, name: "泡茶的人 | Tea maker", shop: peddler, lines: ["先喝再說。 | Drink first, talk later."]}
+    see: ["杯子比客人多。 | More cups than guests."]

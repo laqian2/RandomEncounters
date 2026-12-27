@@ -1,5 +1,6 @@
 package me.qian2.encounters;
 
+import me.qian2.shared.Sky;
 import org.bukkit.Difficulty;
 import org.bukkit.GameMode;
 import org.bukkit.Location;
@@ -199,7 +200,7 @@ final class Roam {
                 g.small = kind.small();
             }
             // 先看這一帶有沒有人看得到，省得白擺
-            if (only == null && !Ground.hidden(new Location(world, x + 0.5, world.getEnvironment() == World.Environment.NETHER ? y : world.getHighestBlockYAt(x, z) + 1, z + 0.5), 1.8, view * 64 + 4)) continue;
+            if (only == null && !Ground.hidden(new Location(world, x + 0.5, world.getEnvironment() == World.Environment.NETHER ? y : Sky.top(world, x, z, y, true) + 1, z + 0.5), 1.8, view * 64 + 4)) continue;
             Ground.Plan t = g.plan(x, y, z, kind, story, plugin.rng, me);
             if (t == null || only == null && !fits(kind, story, EncountersPlugin.biome(t.center()), world)) continue;
             // 不要突然冒在別人眼前

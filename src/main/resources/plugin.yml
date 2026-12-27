@@ -1,5 +1,5 @@
 name: RandomEncounters
-version: '1.13.0'
+version: '1.13.1'
 author: qian2
 main: me.qian2.encounters.EncountersPlugin
 api-version: '1.21'

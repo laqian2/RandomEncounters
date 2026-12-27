@@ -100,7 +100,7 @@ my_chair:
 
 ## 做自己的奇遇
 
-複製 `encounters/camp.yml`，改個檔名。檔名就是代號，想調比重就在 `config.yml` 的 `chance` 加一行。
+複製 `encounters/example.yml`，改個檔名，把 `enabled` 改成 `true`，再打 `/encounter reload`。檔名就是代號，想調比重就在 `config.yml` 的 `chance` 加一行。
 
 ```yaml
 name: "我的茶會 | My tea party"

@@ -1,7 +1,7 @@
 # 插件靠這個檔案知道有沒有新版｜The plugin reads this to find new versions
-version: '1.13.0'
+version: '1.13.1'
 needs: '26.3'
-sha256: 5ef0ac7ac4727e3c2dbc787ee218ce9ae5669f900d389e9f395e5e42182060ff
+sha256: 81ff947f77b15a4ef68773f8b71a1e0b6aa61983c3c50601474dfd4be8baf68b
 notes:
-  zh: ["小攤子分成 shops 資料夾，跟 MythicMobs 的習慣一樣", "改過的會自動搬過去"]
-  en: ["Stalls now have a shops folder, much like MythicMobs", "Your changes move over by themselves"]
+  zh: ["有空島的地方分得出島和地面，奇遇在你站的那一層出現", "encounters 資料夾附 example.yml，照抄就能寫自己的"]
+  en: ["Tells floating islands from the ground, so encounters appear on the level you are standing on", "The encounters folder has an example.yml to copy"]

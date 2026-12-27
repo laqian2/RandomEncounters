@@ -33,7 +33,7 @@ import java.util.logging.Level;
 public final class EncountersPlugin extends JavaPlugin {
     /** 裝好後自己會生出來的奇遇檔。使用者刪掉的不會再長回來。 */
     private static final String[] BUILT_IN = {"mix", "camp", "wagon", "pot", "shrine", "picnic", "tiny", "door", "ice",
-            "sign", "inn", "fortune", "weather", "balloon", "field", "trap", "boat", "buried", "giant", "animals", "fishing", "peddler", "nether", "piglin", "nook", "end", "ender", "small", "small_nether", "small_end"};
+            "sign", "inn", "fortune", "weather", "balloon", "field", "trap", "boat", "buried", "giant", "animals", "fishing", "peddler", "nether", "piglin", "nook", "end", "ender", "small", "small_nether", "small_end", "example"};
     static final List<String> STORIES = java.util.stream.Stream.of(BUILT_IN).map(f -> "encounters/" + f + ".yml").sorted().toList();
 
     final Random rng = new Random();
