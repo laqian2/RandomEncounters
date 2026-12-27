@@ -1,7 +1,7 @@
 # 插件靠這個檔案知道有沒有新版｜The plugin reads this to find new versions
-version: '1.11.0'
+version: '1.12.0'
 needs: '26.3'
-sha256: 033012f65d5b5f8665946f7dd0cfd124e4e68805fdd428536d80fea2c589f613
+sha256: 8621e9cb0fca8b17dc08b71fdf13115cd8c5e1f164b8962cba183268dfe739d2
 notes:
-  zh: ["風鈴會搖了，碰一下會大力盪出去"]
-  en: ["Wind chimes sway now, and swing hard when you touch them"]
+  zh: ["看著可以按的東西，快捷欄上面會說右鍵做什麼", "拿著魚對魚攤右鍵就是賣"]
+  en: ["Look at something you can use and a hint says what a right-click does", "Right-click a fish stall with a fish to sell it at once"]

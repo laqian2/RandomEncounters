@@ -24,7 +24,7 @@ final class Parts {
     }
 
     /** 可以右鍵的地方。 */
-    record Spot(double x, double y, double z, float w, float h, boolean once, List<String> acts) {}
+    record Spot(double x, double y, double z, float w, float h, boolean once, List<String> acts, String hint) {}
 
     /** arms 是路牌指標的高度，axle 是風車轉軸，hang 是會搖的東西掛在多高，tall 超過 3 表示上面要露天，watch 會趁人不注意時轉過來。 */
     record Part(String id, double fx, double fz, List<Piece> pieces, List<Spot> spots, double[] smoke, String sound, double[] arms, double[] axle, double tall, double view, boolean watch, List<String> kinds, boolean beacon, double hang) {}
@@ -62,7 +62,7 @@ final class Parts {
             double[] a = numbers(String.valueOf(m.get("at")), 5);
             List<String> acts = new ArrayList<>();
             if (m.get("do") instanceof List<?> l) for (Object o : l) acts.add(String.valueOf(o));
-            spots.add(new Spot(a[0], a[1], a[2], (float) a[3], (float) a[4], Boolean.TRUE.equals(m.get("once")), acts));
+            spots.add(new Spot(a[0], a[1], a[2], (float) a[3], (float) a[4], Boolean.TRUE.equals(m.get("once")), acts, m.get("hint") == null ? null : String.valueOf(m.get("hint"))));
         }
         String smoke = c.getString("smoke");
         return new Part(id, foot[0], foot[1], pieces, spots, smoke == null ? null : numbers(smoke, 3), c.getString("sound"),

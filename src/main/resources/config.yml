@@ -94,6 +94,10 @@ small:
 # 奇遇整個伺服器同時最多幾個  The most encounters at once on the whole server
 most-at-once: 3
 
+# 準心對到可以按的東西時，快捷欄上面說右鍵會做什麼。覺得太明白就改成 false
+# Say above the hotbar what a right-click does while looking at something you can use. false to find out for yourself
+hints: true
+
 # 地獄和終界要不要有  Whether the Nether and the End have them
 nether: true
 end: true

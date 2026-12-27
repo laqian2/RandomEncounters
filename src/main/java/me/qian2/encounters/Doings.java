@@ -18,6 +18,9 @@ import org.bukkit.potion.PotionEffectType;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
+import java.util.Map;
+import java.util.HashMap;
 import java.util.Locale;
 
 /** 共用的小動作：說話、給東西、效果、交易的寫法。 */
@@ -155,7 +158,16 @@ final class Doings {
         return i;
     }
 
-    static void bar(Player p, String text) { p.spigot().sendMessage(ChatMessageType.ACTION_BAR, TextComponent.fromLegacyText(text)); }
+    /** 快捷欄上面剛說過話的人，說到什麼時候。提示要讓給它。 */
+    static final Map<UUID, Long> talking = new HashMap<>();
+
+    static void bar(Player p, String text) {
+        talking.put(p.getUniqueId(), System.currentTimeMillis() + 2500);
+        hint(p, text);
+    }
+
+    /** 不占位子的提示，馬上會被別的話蓋掉。 */
+    static void hint(Player p, String text) { p.spigot().sendMessage(ChatMessageType.ACTION_BAR, TextComponent.fromLegacyText(text)); }
 
     /** 多句用 // 隔開，隨機挑一句。 */
     static String line(EncountersPlugin plugin, String s) {

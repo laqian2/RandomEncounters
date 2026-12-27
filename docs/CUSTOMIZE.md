@@ -223,7 +223,7 @@ my_gnome:
     - {at: "0 0 0 0.9 0.9", once: true, do: ["loot camp", "sound block.barrel.open", "remove"]}
 ```
 
-`at` 是 x y z 寬 高，`do` 照順序做：
+`at` 是 x y z 寬 高。準心對到時會照 `do` 說右鍵做什麼，想自己寫就加 `hint: "右鍵：… | Right-click: …"`。`do` 照順序做：
 
 | 寫法 | 做什麼 |
 | --- | --- |

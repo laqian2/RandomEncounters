@@ -119,8 +119,6 @@ final class Scene {
     private final Map<UUID, Merchant> shops = new HashMap<>();
     private final Map<UUID, Market.Stock> stocks = new HashMap<>();
     private final Map<UUID, Integer> fishSold = new HashMap<>();
-    /** 剛剛問過要不要賣的那條魚。 */
-    private final Map<UUID, ItemStack> asked = new HashMap<>();
     private final Set<String> around = new HashSet<>();
     private final List<Moving> spins = new ArrayList<>();
     private final List<Hung> hung = new ArrayList<>();
@@ -414,6 +412,7 @@ final class Scene {
     boolean tick() {
         if (ended || !center.getWorld().isChunkLoaded(center.getBlockX() >> 4, center.getBlockZ() >> 4)) return false;
         age++;
+        if (!touches.isEmpty() || !npcs.isEmpty()) point();
         if (kind.small()) return little();
         wonder();
         List<Player> near = new ArrayList<>();
@@ -612,6 +611,90 @@ final class Scene {
     /** 可以被打的玩家。 */
     private static boolean fair(Player p) { return p.getGameMode() == GameMode.SURVIVAL || p.getGameMode() == GameMode.ADVENTURE; }
 
+    // ==================== 提示 ====================
+
+    /** 每個人正看著哪一個，和那句話下次什麼時候要再送，不然會自己淡掉。 */
+    private final Map<UUID, UUID> eyeing = new HashMap<>();
+
+    /** 準心對到可以按的東西，就在快捷欄上面說右鍵會做什麼；移開就收掉。只算走到旁邊的人。 */
+    private void point() {
+        if (!plugin.settings().getBoolean("hints", true)) return;
+        double reach = Math.max(12, reach());
+        for (Player p : center.getWorld().getPlayers()) {
+            UUID id = p.getUniqueId();
+            boolean had = eyeing.containsKey(id);
+            if (p.getGameMode() == GameMode.SPECTATOR || p.getLocation().distanceSquared(center) > reach * reach) {
+                if (had) eyeing.remove(id);
+                continue;
+            }
+            boolean busy = Doings.talking.getOrDefault(id, 0L) > System.currentTimeMillis();
+            Entity e = facing(p);
+            String s = e == null ? null : purpose(p, e);
+            if (s == null) {
+                if (had && !busy) Doings.hint(p, "");
+                eyeing.remove(id);
+                continue;
+            }
+            if (busy || e.getUniqueId().equals(eyeing.get(id)) && age % 4 != 0) continue;
+            eyeing.put(id, e.getUniqueId());
+            Doings.hint(p, "§7" + s);
+        }
+    }
+
+    private double wide;
+
+    /** 最遠的那個可以按的東西離中心多遠，再加上手的長度。 */
+    private double reach() {
+        if (wide == 0) for (Entity e : all) if (has(e)) wide = Math.max(wide, e.getLocation().distance(center) + 6);
+        return wide;
+    }
+
+    /** 手碰得到的東西裡，準心先對到的那一個。中間隔著方塊就不算。 */
+    private Entity facing(Player p) {
+        Location eye = p.getEyeLocation();
+        org.bukkit.util.Vector from = eye.toVector(), look = eye.getDirection();
+        Entity best = null;
+        double least = 3.5;
+        for (Entity e : all) {
+            if (!has(e) || !e.isValid() || e.getLocation().distanceSquared(eye) > 49) continue;
+            org.bukkit.util.RayTraceResult r = e.getBoundingBox().rayTrace(from, look, least);
+            double d = e.getBoundingBox().contains(from) ? 0 : r == null ? -1 : r.getHitPosition().distance(from);
+            if (d < 0 || d >= least) continue;
+            least = d;
+            best = e;
+        }
+        return best == null || least > 0.05 && center.getWorld().rayTraceBlocks(eye, look, least, org.bukkit.FluidCollisionMode.NEVER, true) != null ? null : best;
+    }
+
+    /** 右鍵會做什麼，寫成一句話。沒有事可做就是 null。 */
+    private String purpose(Player p, Entity e) {
+        Library.Npc n = npcs.get(e.getUniqueId());
+        if (n != null) {
+            if (angry && n.hostile()) return null;
+            Market.Stock s = stocks.get(e.getUniqueId());
+            if (s != null && s.fish() && buys(p.getInventory().getItemInMainHand()) != null) return Text.say("hint-sell");
+            return Text.say(shops.containsKey(e.getUniqueId()) ? "hint-shop" : "hint-talk");
+        }
+        Touch t = touches.get(e.getUniqueId());
+        if (t == null || t.used) return null;
+        if (t.spot.hint() != null) return Text.pick(t.spot.hint());
+        // 小東西走近時已經說過要敲一下了
+        if (kind.small()) return null;
+        String what = "say";
+        for (String a : t.spot.acts()) {
+            String verb = a.split(" ", 2)[0];
+            if (List.of("sound", "effect", "remove", "say").contains(verb)) {
+                if (verb.equals("effect") && what.equals("say")) what = "effect";
+                continue;
+            }
+            what = verb;
+            break;
+        }
+        if (what.equals("cook") && stew.size() >= 3) what = "bowl";
+        String s = Text.say("hint-" + what);
+        return s.equals("hint-" + what) ? Text.say("hint-say") : s;
+    }
+
     // ==================== 互動 ====================
 
     boolean owns(Entity e) { return all.contains(e); }
@@ -667,7 +750,7 @@ final class Scene {
             return;
         }
         Market.Stock s = stocks.get(e.getUniqueId());
-        if (s != null && s.fish() && sellFish(p, name, hand)) return;
+        if (s != null && s.fish() && sellFish(p, hand)) return;
         if (n.caged()) say(p, name, n.lines());
         else if (!n.gossip() || !gossip(p, name)) say(p, name, n.lines());
         Merchant m = shops.get(e.getUniqueId());
@@ -686,20 +769,23 @@ final class Scene {
         p.openMerchant(m, true);
     }
 
-    /** 手上是釣魚插件的特殊魚：先問，同一條再按一次才賣。不是特殊魚就是 false。 */
-    private boolean sellFish(Player p, String who, ItemStack hand) {
+    /** 手上的魚他收不收：特殊魚一條一條收，普通的魚八條一次。不是魚就是 null。 */
+    private static Friends.Fish buys(ItemStack hand) {
         Friends.Fish f = Friends.fish(hand);
-        int each = 1;
-        if (f == null) {
-            // 普通的魚八條一次。不放進交易視窗，不然自動放料會把特殊魚也放進去
-            boolean raw = switch (hand.getType()) {
-                case COD, SALMON, TROPICAL_FISH, PUFFERFISH -> !hand.hasItemMeta();
-                default -> false;
-            };
-            if (!raw || hand.getAmount() < 8) return false;
-            f = new Friends.Fish("plain", false);
-            each = 8;
-        }
+        if (f != null) return f;
+        // 不放進交易視窗，不然自動放料會把特殊魚也放進去
+        boolean raw = switch (hand.getType()) {
+            case COD, SALMON, TROPICAL_FISH, PUFFERFISH -> !hand.hasItemMeta();
+            default -> false;
+        };
+        return raw && hand.getAmount() >= 8 ? new Friends.Fish("plain", false) : null;
+    }
+
+    /** 拿著魚右鍵就是賣，跟商團的魚販一樣。不是魚就是 false，照常打開攤子。 */
+    private boolean sellFish(Player p, ItemStack hand) {
+        Friends.Fish f = buys(hand);
+        if (f == null) return false;
+        int each = f.rarity().equals("plain") ? 8 : 1;
         UUID id = p.getUniqueId();
         int sold = fishSold.getOrDefault(id, 0), most = plugin.library.market.fishEach;
         Library.Table prize = plugin.library.loot.get("fish-" + f.rarity());
@@ -712,20 +798,13 @@ final class Scene {
             Text.send(p, "fish-enough", most);
             return true;
         }
-        if (!hand.isSimilar(asked.get(id))) {
-            asked.put(id, hand.clone());
-            Text.send(p, each > 1 ? "fish-ask-plain" : f.big() ? "fish-ask-big" : "fish-ask", most - sold);
-            Doings.sound(p.getLocation(), "entity.villager.ambient", 0.7f, 1.1f);
-            return true;
-        }
-        asked.remove(id);
         fishSold.put(id, sold + 1);
         // 創造模式也真的收走，不然可以一直賣
         hand.setAmount(hand.getAmount() - each);
         Doings.loot(plugin, p, "fish-" + f.rarity());
         if (f.big()) Doings.loot(plugin, p, "fish-big");
         Doings.sound(p.getLocation(), "entity.villager.yes", 0.8f, 1);
-        Text.send(p, "fish-sold");
+        Text.send(p, "fish-sold", most - sold - 1);
         return true;
     }
 

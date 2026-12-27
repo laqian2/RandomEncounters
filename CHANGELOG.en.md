@@ -2,6 +2,12 @@
 
 [繁體中文](CHANGELOG.md) | **English**
 
+## 1.12.0
+
+- Looking at something you can use, a hint above the hotbar says what a right-click does, such as "Right-click: have a bowl". Look away and it is gone. Turn it off with `hints` in `config.yml`
+- Right-click a fish stall with a fish in hand to sell it at once, just like the caravan fishmonger
+- `spots` in `parts.yml` can have their own `hint`
+
 ## 1.11.0
 
 - Wind chimes move now. They sway gently, swing wider in rain and storms, and swing hard when you right-click them, with three notes instead of one

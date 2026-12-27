@@ -225,7 +225,7 @@ Under `spots` in `parts.yml`, `do` can be:
     - {at: "0 0 0 0.9 0.9", once: true, do: ["loot camp", "sound block.barrel.open", "remove"]}
 ```
 
-`at` is x y z width height. `do` runs in order:
+`at` is x y z width height. The hint shown while looking at it follows `do`. For your own words add `hint: "右鍵：… | Right-click: …"`. `do` runs in order:
 
 | Write | What it does |
 | --- | --- |

@@ -238,7 +238,10 @@ public final class EncountersPlugin extends JavaPlugin {
 
     void greet(Player p) { if (p.hasPermission("encounter.admin")) Bukkit.getScheduler().runTaskLater(this, () -> { if (p.isOnline()) auto.greet(p); }, 60); }
 
-    void left(Player p) { roam.forget(p.getUniqueId()); }
+    void left(Player p) {
+        roam.forget(p.getUniqueId());
+        Doings.talking.remove(p.getUniqueId());
+    }
 
     // ==================== 指令 ====================
 
