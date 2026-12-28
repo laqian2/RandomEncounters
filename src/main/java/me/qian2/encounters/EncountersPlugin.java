@@ -48,6 +48,10 @@ public final class EncountersPlugin extends JavaPlugin {
     private Updates updates;
     Packs packs;
     /** 內建的小攤子，新的檔案要加在這裡。 */
+    static final List<String> PARTS = java.util.stream.Stream.of("shelters", "fires", "camp", "stalls", "landmarks", "scenes", "small", "nether", "end", "example").map(f -> "parts/" + f + ".yml").toList();
+    static final List<String> LOOT = java.util.stream.Stream.of("stories", "fish", "small", "nether", "end", "example").map(f -> "loot/" + f + ".yml").toList();
+    /** 後面的蓋過前面的，所以順序有差。 */
+    static final List<String> STYLES = java.util.stream.Stream.of("overworld", "nether", "end", "example").map(f -> "styles/" + f + ".yml").toList();
     static final List<String> SHOPS = List.of("shops/road.yml", "shops/nether.yml", "shops/end.yml", "shops/absurd.yml", "shops/example.yml");
     private AutoUpdate auto;
     private BukkitTask ticking;
@@ -82,10 +86,17 @@ public final class EncountersPlugin extends JavaPlugin {
     }
 
     private void read() {
-        for (String f : List.of("config.yml", "advanced.yml", "parts.yml", "loot.yml", "rumors.yml", "people.yml")) updates.sync(f);
+        // 1.13 以前擺設、獎品、材料各擠在一個檔案裡
+        packs.move("parts.yml", y -> y, t -> "", PARTS, "parts/custom.yml", (k, a, b) -> false);
+        packs.move("loot.yml", y -> y.getConfigurationSection("loot"), t -> Packs.cut(t, "loot"), LOOT, "loot/custom.yml", (k, a, b) -> false);
+        packs.move("advanced.yml", y -> y.getConfigurationSection("styles"), t -> Packs.cut(t, "styles"), STYLES, "styles/custom.yml", (k, a, b) -> false);
+        for (String f : List.of("config.yml", "advanced.yml", "loot.yml", "rumors.yml", "people.yml")) updates.sync(f);
         // 1.12.0 以前攤子也寫在 market.yml
         packs.move("market.yml", y -> y.getConfigurationSection("shops"), t -> Packs.cut(t, "shops"), SHOPS, "shops/custom.yml", (k, a, b) -> false);
         updates.sync("market.yml");
+        packs.ship(PARTS);
+        packs.ship(LOOT);
+        packs.ship(STYLES);
         packs.ship(SHOPS);
         packs.ship(STORIES);
         updates.report();

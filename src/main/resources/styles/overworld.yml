@@ -1,0 +1,107 @@
+# 主世界的布料和木頭  Cloth and wood in the Overworld
+# 寫法和範例看 example.yml  How to write one: see example.yml
+
+base:
+  biomes: []
+  cloth: [green_terracotta, brown_terracotta, cyan_terracotta, red_terracotta, light_blue_terracotta, gray_wool]
+  trim: [white_terracotta, light_gray_terracotta, bone_block]
+  post: [stripped_spruce_log, stripped_oak_log]
+  plank: [spruce_planks, oak_planks]
+  dark: [dark_oak_planks]
+  log: [spruce_log, oak_log]
+  leaf: [oak_leaves]
+  stone: [stone, andesite, stone_bricks]
+  stone2: [cobblestone, mossy_cobblestone, mossy_stone_bricks]
+  soil: [coarse_dirt]
+
+birch:
+  biomes: [".*birch.*"]
+  cloth: [yellow_terracotta, light_gray_terracotta, green_terracotta]
+  plank: [birch_planks]
+  post: [stripped_birch_log]
+  dark: [spruce_planks]
+  log: [birch_log]
+  leaf: [birch_leaves]
+
+hot:
+  biomes: [desert, ".*badlands"]
+  cloth: [orange_terracotta, red_terracotta, yellow_terracotta, brown_terracotta]
+  trim: [white_terracotta, smooth_sandstone]
+  post: [stripped_acacia_log, stripped_jungle_log]
+  plank: [jungle_planks, acacia_planks]
+  dark: [spruce_planks]
+  log: [acacia_log]
+  stone: [smooth_sandstone, cut_sandstone]
+  stone2: [chiseled_sandstone, sandstone]
+  soil: [sand]
+
+badlands:
+  biomes: [".*badlands"]
+  stone: [smooth_red_sandstone, cut_red_sandstone]
+  stone2: [chiseled_red_sandstone, red_sandstone]
+  soil: [red_sand]
+
+beach:
+  biomes: [".*beach", ".*ocean", ".*river"]
+  soil: [sand]
+
+savanna:
+  biomes: [".*savanna.*"]
+  cloth: [orange_terracotta, brown_terracotta, green_terracotta]
+  post: [stripped_acacia_log]
+  plank: [acacia_planks]
+  log: [acacia_log]
+  leaf: [acacia_leaves]
+
+jungle:
+  biomes: [".*jungle"]
+  cloth: [green_terracotta, lime_terracotta, cyan_terracotta]
+  post: [stripped_jungle_log]
+  plank: [jungle_planks]
+  dark: [mangrove_planks]
+  log: [jungle_log]
+  leaf: [jungle_leaves]
+
+swamp:
+  biomes: [".*swamp"]
+  cloth: [purple_terracotta, green_terracotta, gray_terracotta]
+  post: [stripped_mangrove_log]
+  plank: [mangrove_planks, spruce_planks]
+  log: [mangrove_log]
+  leaf: [mangrove_leaves]
+
+cherry:
+  biomes: [cherry_grove]
+  cloth: [pink_terracotta, magenta_terracotta, light_blue_terracotta]
+  trim: [white_terracotta, white_wool]
+  post: [stripped_cherry_log]
+  plank: [cherry_planks]
+  log: [cherry_log]
+  leaf: [cherry_leaves]
+
+dark:
+  biomes: [dark_forest, pale_garden]
+  cloth: [purple_terracotta, gray_terracotta, red_terracotta]
+  post: [stripped_dark_oak_log]
+  plank: [dark_oak_planks]
+  dark: [spruce_planks]
+  log: [dark_oak_log]
+  leaf: [dark_oak_leaves]
+
+pale:
+  biomes: [pale_garden]
+  cloth: [light_gray_terracotta, gray_terracotta, cyan_terracotta]
+  plank: [pale_oak_planks]
+  post: [stripped_pale_oak_log]
+  log: [pale_oak_log]
+  leaf: [pale_oak_leaves]
+
+snow:
+  biomes: ["snowy_.*", "frozen_.*", ice_spikes, grove, jagged_peaks]
+  cloth: [red_terracotta, blue_terracotta, brown_terracotta, light_blue_terracotta]
+  trim: [white_wool, light_gray_wool]
+  post: [stripped_spruce_log]
+  plank: [spruce_planks]
+  log: [spruce_log]
+  leaf: [spruce_leaves]
+  soil: [snow_block]

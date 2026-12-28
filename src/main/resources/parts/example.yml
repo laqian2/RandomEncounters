@@ -1,0 +1,32 @@
+# 積木庫：每一件擺設長什麼樣子。encounters 資料夾裡的奇遇用這裡的名字來擺
+# The parts box: what every prop looks like. Files in the encounters folder place these by name
+#
+# 一行是一塊｜One line per piece:
+#   方塊 x y z | 寬 高 深 | 轉 X Y Z（度）| 特別的   ·   block x y z | width height depth | turn X Y Z (degrees) | extras
+#   位置是這塊的中心，原點在地面，+z 是正面。item: 開頭是物品
+#   Positions are the centre of the piece, y 0 is the ground, +z is the front. item: shows an item
+#   $cloth $trim $post $plank $dark $log $leaf $stone $stone2 $soil 會照生態域換材料，見 styles 資料夾
+#   Those change with the biome, see the styles folder
+#   特別的 extras: glow 發亮 full light, spin 原地轉 turns, mill 繞著軸轉 turns around the axle, sway 掛著搖 swings from hang, door 會開 opens, soup 會換顏色 changes colour, take 東西被拿走就不見 goes once the prop is emptied
+# kinds 分類：奇遇裡寫 #shelter 就是「隨便一件住的」。自己加的積木貼上分類就會自動出現｜kinds: #shelter in an encounter means any shelter. Tag your own part and it joins in
+# foot 是佔地的一半：x z｜half the ground it needs
+# arms 路標指標的高度 arm heights   axle 風車轉軸 what mill pieces turn around   hang 會搖的掛在多高 height sway pieces hang from   tall 上面要多高露天 needs open sky   view 看得多遠 how far it shows   watch 趁你不注意轉過來 turns when unseen   beacon 炊煙升得很高，遠遠看得到 tall smoke seen from afar
+#
+# 一個檔案可以寫一種或很多種，檔名隨便取，也可以自己開子資料夾。最外層的名字就是代號
+# A file can hold one or many. Name files as you like, use subfolders if it helps. The outermost name is the id
+# 改壞了：把整個 parts 資料夾刪掉再打 /encounter reload，內建的會全部回來
+# Broke something? Delete the whole parts folder and type /encounter reload to get the built-in ones back
+# 新增：複製下面這段到新的檔案，改代號，把 enabled 改成 true，再打 /encounter reload
+# To add one: copy the block below into a new file, change the id, set enabled to true, then /encounter reload
+
+my_stool:
+  enabled: false
+  foot: 0.5 0.5
+  kinds: small
+  pieces:
+    - "$plank 0 0.45 0 | 0.6 0.1 0.6"
+    - "$log 0 0.2 0 | 0.15 0.4 0.15"
+  spots:
+    - at: 0 0 0 0.7 0.6
+      do:
+        - 'say 坐起來很舒服。 | A comfy seat.'

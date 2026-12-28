@@ -20,7 +20,7 @@
 # wants   他可能缺什麼，代號寫在 market.yml 的 needs  what he may be short of, from needs in market.yml
 # money   他收什麼錢，不寫就是綠寶石  what he takes as money, emeralds by default
 # buys    他用綠寶石收的東西，每次抽一行  things he pays emeralds for, one line per visit
-# fish    true 就收魚：拿在手上按他。給什麼寫在 loot.yml 的 fish-...  true buys fish held in hand. Pay is under fish-... in loot.yml
+# fish    true 就收魚：拿在手上按他。給什麼寫在 loot 的 fish-...  true buys fish held in hand. Pay is under fish-... in loot
 
 baker:
   enabled: false

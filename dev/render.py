@@ -86,5 +86,5 @@ def sheet(items, file, cols=4, W=400, H=330):
     for i, (label, im) in enumerate(items): out.paste(im, (i % cols*W, i//cols*H)); d.text((i % cols*W+8, i//cols*H+6), label, fill=(25, 30, 35), font=ft)
     out.save(file)
 if __name__ == '__main__':
-    P = yaml.safe_load(open(HERE+'/../src/main/resources/parts.yml')); ids = sys.argv[2:] or list(P); page = 16
+    P = {k: v for f in sorted(__import__('glob').glob(HERE+'/../src/main/resources/parts/*.yml')) for k, v in yaml.safe_load(open(f)).items()}; ids = sys.argv[2:] or list(P); page = 16
     for k in range(0, len(ids), page): sheet([(i, smooth([mat(l, VAR if j % 3 else VAR2) for l in P[i]['pieces']], 400, 330)) for j, i in enumerate(ids[k:k+page])], f'{sys.argv[1]}{k//page}.png')

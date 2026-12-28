@@ -1,0 +1,875 @@
+# 路邊的小東西  Small things by the road
+# 寫法和範例看 example.yml  How to write one: see example.yml
+
+# 雪人  Snowman
+snowman:
+  foot: 0.5 0.5
+  pieces:
+    - "snow_block 0 0.32 0 | 0.7 0.64 0.7"
+    - "snow_block 0 0.85 0 | 0.52 0.5 0.52"
+    - "snow_block 0 1.25 0 | 0.4 0.38 0.4"
+    - "$dark 0 1.46 0 | 0.54 0.05 0.54"
+    - "$dark 0 1.6 0 | 0.32 0.26 0.32"
+    - "orange_terracotta 0 1.23 0.28 | 0.07 0.07 0.22"
+    - "black_concrete -0.09 1.32 0.2 | 0.05 0.05 0.03"
+    - "black_concrete 0.09 1.32 0.2 | 0.05 0.05 0.03"
+    - "$post[axis=z] -0.485 1.05 0.025 | 0.05 0.05 0.56 | -32.404 -83.928 0"
+    - "$post[axis=z] 0.485 1 0.06 | 0.05 0.05 0.525 | -22.407 75.677 0"
+    - "$cloth 0 1.06 0 | 0.5 0.1 0.5"
+    - "$cloth 0.13 0.92 0.27 | 0.12 0.3 0.05"
+  # 可以右鍵的地方：x y z 寬 高  Places to right-click: x y z width height
+  spots:
+    - at: 0 0 0 0.8 1.7
+      do:
+        - 'say 雪人不說話，但看起來很冷。 | The snowman says nothing, but looks cold. // 你跟它握手，它的手掉了。你趕快插回去。 | You shake its hand. It comes off. You quickly put it back.'
+
+# 一隻鞋  One shoe
+lone_shoe:
+  foot: 0.42 0.42
+  view: 0.55
+  pieces:
+    - "black_terracotta 0 0.03 0 | 0.24 0.06 0.54 | 0 -20 0"
+    - "brown_terracotta 0 0.13 0 | 0.22 0.16 0.5 | 0 -20 0"
+    - "brown_terracotta 0.048 0.32 -0.132 | 0.22 0.24 0.22 | 0 -20 0"
+    - "black_terracotta 0.048 0.44 -0.132 | 0.16 0.03 0.16 | 0 -20 0"
+    - "white_wool -0.034 0.215 0.094 | 0.16 0.02 0.05 | 0 -20 0"
+    - "white_wool -0.007 0.225 0.019 | 0.16 0.02 0.05 | 0 -20 0"
+    - "white_wool 0.23 0.11 0.34 | 0.03 0.02 0.309 | 35.689 61.39 0"
+  # 可以右鍵的地方：x y z 寬 高  Places to right-click: x y z width height
+  spots:
+    - at: 0 0 0 0.8 0.7
+      do:
+        - 'chip 2 bit_shoe block.wool.break'
+
+# 一隻靴子  One boot
+lone_boot:
+  foot: 0.42 0.42
+  view: 0.55
+  pieces:
+    - "black_terracotta 0 0.03 0 | 0.24 0.06 0.54 | 0 -20 0"
+    - "red_terracotta 0 0.13 0 | 0.22 0.16 0.5 | 0 -20 0"
+    - "red_terracotta 0.048 0.41 -0.132 | 0.22 0.42 0.22 | 0 -20 0"
+    - "black_terracotta 0.048 0.62 -0.132 | 0.16 0.03 0.16 | 0 -20 0"
+    - "white_wool -0.034 0.215 0.094 | 0.16 0.02 0.05 | 0 -20 0"
+    - "white_wool -0.007 0.225 0.019 | 0.16 0.02 0.05 | 0 -20 0"
+    - "white_wool 0.23 0.11 0.34 | 0.03 0.02 0.309 | 35.689 61.39 0"
+  # 可以右鍵的地方：x y z 寬 高  Places to right-click: x y z width height
+  spots:
+    - at: 0 0 0 0.8 0.7
+      do:
+        - 'chip 2 bit_shoe block.wool.break'
+
+# 拔不出來的靴子  A boot stuck in the mud
+stuck_boot:
+  foot: 0.42 0.42
+  view: 0.55
+  pieces:
+    - "mud 0 0.03 0 | 0.95 0.07 0.393"
+    - "mud 0 0.03 0 | 0.95 0.068 0.393 | 0 45 0"
+    - "mud 0 0.03 0 | 0.95 0.066 0.393 | 0 90 0"
+    - "mud 0 0.03 0 | 0.95 0.064 0.393 | 0 135 0"
+    - "green_terracotta 0.02 0.36 0 | 0.26 0.68 0.28 | 14 25 8"
+    - "black_terracotta 0.06 0.7 0.08 | 0.2 0.03 0.22 | 14 25 8"
+    - "green_terracotta 0.07 0.62 0.06 | 0.3 0.07 0.32 | 14 25 8"
+    - "mud -0.3 0.07 0.22 | 0.2 0.1 0.18 | 0 30 0"
+    - "mud 0.34 0.06 -0.2 | 0.16 0.08 0.2 | 0 10 0"
+  # 可以右鍵的地方：x y z 寬 高  Places to right-click: x y z width height
+  spots:
+    - at: 0 0 0 0.8 0.8
+      do:
+        - 'chip 3 bit_mud block.mud.break'
+
+# 另一隻鞋  The other shoe
+sock_line:
+  foot: 0.42 0.42
+  view: 0.55
+  pieces:
+    - "black_terracotta -0.2 0.03 0 | 0.24 0.06 0.54 | 0 -10 0"
+    - "brown_terracotta -0.2 0.13 0 | 0.22 0.16 0.5 | 0 -10 0"
+    - "brown_terracotta -0.176 0.32 -0.138 | 0.22 0.24 0.22 | 0 -10 0"
+    - "black_terracotta -0.176 0.44 -0.138 | 0.16 0.03 0.16 | 0 -10 0"
+    - "white_wool -0.217 0.215 0.098 | 0.16 0.02 0.05 | 0 -10 0"
+    - "white_wool -0.203 0.225 0.02 | 0.16 0.02 0.05 | 0 -10 0"
+    - "black_terracotta 0.24 0.03 0 | 0.24 0.06 0.54 | 0 12 0"
+    - "red_terracotta 0.24 0.13 0 | 0.22 0.16 0.5 | 0 12 0"
+    - "red_terracotta 0.211 0.41 -0.137 | 0.22 0.42 0.22 | 0 12 0"
+    - "black_terracotta 0.211 0.62 -0.137 | 0.16 0.03 0.16 | 0 12 0"
+    - "white_wool 0.261 0.215 0.098 | 0.16 0.02 0.05 | 0 12 0"
+    - "white_wool 0.244 0.225 0.02 | 0.16 0.02 0.05 | 0 12 0"
+    - "$trim 0 0.72 -0.22 | 0.62 0.34 0.04 | -8 0 0"
+    - "$post[axis=z] 0 0.375 -0.25 | 0.06 0.06 0.75 | -88.472 0 0"
+    - "black_terracotta -0.1 0.76 -0.19 | 0.28 0.03 0.02 | -8 0 0"
+    - "black_terracotta -0.04 0.67 -0.18 | 0.4 0.03 0.02 | -8 0 0"
+  # 可以右鍵的地方：x y z 寬 高  Places to right-click: x y z width height
+  spots:
+    - at: 0 0 0 1.1 0.9
+      do:
+        - 'chip 2 bit_shoe block.wool.break'
+
+# 掉在路上的布包  A dropped bundle
+lost_pouch:
+  foot: 0.42 0.42
+  view: 0.55
+  pieces:
+    - "$cloth 0 0.2 0 | 0.5 0.38 0.46 | 0 20 0"
+    - "$cloth 0 0.42 0 | 0.3 0.12 0.28 | 0 20 0"
+    - "$trim 0 0.49 0 | 0.2 0.05 0.2 | 0 20 0"
+    - "$cloth 0.12 0.56 0.02 | 0.22 0.06 0.1 | 0 30 28"
+    - "$cloth -0.12 0.56 0 | 0.22 0.06 0.1 | 0 -10 -28"
+    - "$post[axis=z] 0.01 0.08 0.32 | 0.05 0.05 1.022 | -2.244 92.246 0"
+  # 可以右鍵的地方：x y z 寬 高  Places to right-click: x y z width height
+  spots:
+    - at: 0 0 0 0.8 0.7
+      do:
+        - 'chip 1 bit_lost_pouch block.wool.break'
+
+# 被風吹走的草帽  A straw hat the wind took
+blown_hat:
+  foot: 0.42 0.42
+  view: 0.55
+  pieces:
+    - "hay_block 0 0.05 0 | 0.86 0.05 0.356"
+    - "hay_block 0 0.05 0 | 0.86 0.048 0.356 | 0 45 0"
+    - "hay_block 0 0.05 0 | 0.86 0.046 0.356 | 0 90 0"
+    - "hay_block 0 0.05 0 | 0.86 0.044 0.356 | 0 135 0"
+    - "hay_block 0 0.17 0 | 0.42 0.22 0.42 | 0 22 0"
+    - "$cloth 0 0.11 0 | 0.45 0.07 0.45 | 0 22 0"
+    - "poppy 0.24 0.24 0.1 | 0.34 0.34 0.34 | 0 0 -24"
+  # 可以右鍵的地方：x y z 寬 高  Places to right-click: x y z width height
+  spots:
+    - at: 0 0 0 0.9 0.5
+      do:
+        - 'chip 1 bit_blown_hat block.grass.break'
+
+# 卡住的風箏  A kite that came down
+kite:
+  foot: 0.55 0.55
+  view: 0.55
+  pieces:
+    - "$cloth 0 0.34 0 | 0.62 0.62 0.03 | -52 0 45"
+    - "$trim 0 0.36 0.012 | 0.3 0.3 0.035 | -52 0 45"
+    - "$dark 0 0.35 0.01 | 0.04 0.04 0.909 | -39.644 180 0"
+    - "$cloth 0.1 0.03 0.5 | 0.14 0.03 0.07"
+    - "$trim 0.179 0.03 0.66 | 0.14 0.03 0.07 | 0 30 0"
+    - "$cloth 0.08 0.03 0.82 | 0.14 0.03 0.07 | 0 60 0"
+    - "$trim 0.026 0.03 0.98 | 0.14 0.03 0.07 | 0 90 0"
+  # 可以右鍵的地方：x y z 寬 高  Places to right-click: x y z width height
+  spots:
+    - at: 0 0 0 1.1 0.8
+      do:
+        - 'chip 1 bit_kite block.wool.break'
+
+# 熄掉的營火  A cold campfire
+cold_fire:
+  foot: 0.5 0.5
+  view: 0.55
+  pieces:
+    - "campfire[lit=false] 0 0.32 0 | 0.66 0.66 0.66 | 0 20 0"
+    - "cobblestone 0.452 0.07 0.083 | 0.236 0.236 0.236 | 0 5.09 0"
+    - "$stone 0.342 0.07 0.307 | 0.227 0.227 0.227 | 0 66.237 0"
+    - "cobblestone -0.133 0.07 0.44 | 0.185 0.185 0.185 | 0 54.535 0"
+    - "$stone -0.423 0.07 0.182 | 0.206 0.206 0.206 | 0 14.254 0"
+    - "cobblestone -0.42 0.07 -0.188 | 0.191 0.191 0.191 | 0 65.071 0"
+    - "$stone -0.012 0.07 -0.46 | 0.236 0.236 0.236 | 0 48.976 0"
+    - "cobblestone 0.279 0.07 -0.366 | 0.181 0.181 0.181 | 0 3.233 0"
+    - "$plank 0.3 0.3 0.05 | 0.2 0.08 0.2 | 0 15 0"
+    - "coal_block -0.08 0.12 0.1 | 0.16 0.08 0.14 | 0 40 0"
+  # 可以右鍵的地方：x y z 寬 高  Places to right-click: x y z width height
+  spots:
+    - at: 0 0 0 1 0.5
+      do:
+        - 'chip 2 bit_cold_fire block.wood.hit'
+
+# 練習用的稻草人靶  A practice dummy
+straw_dummy:
+  foot: 0.42 0.42
+  view: 0.55
+  pieces:
+    - "$post[axis=z] 0 0.75 0 | 0.12 0.12 1.5 | -90 0 0"
+    - "hay_block[axis=y] 0 0.95 0.02 | 0.52 0.62 0.34"
+    - "$post[axis=z] 0 1.12 0 | 0.09 0.09 1.1 | 0 90 0"
+    - "hay_block 0 1.46 0 | 0.34 0.34 0.32 | 0 0 8"
+    - "calcite 0 0.98 0.195 | 0.32 0.32 0.02"
+    - "red_terracotta 0 0.98 0.205 | 0.14 0.14 0.02"
+    - "item:arrow 0.08 1.04 0.4 | 0.55 0.55 0.55 | 0 90 45"
+    - "black_terracotta -0.07 1.5 0.165 | 0.05 0.05 0.01"
+    - "black_terracotta 0.08 1.5 0.165 | 0.05 0.05 0.01"
+  # 可以右鍵的地方：x y z 寬 高  Places to right-click: x y z width height
+  spots:
+    - at: 0 0 0 0.9 1.7
+      do:
+        - 'chip 3 bit_straw_dummy block.grass.break'
+
+# 插著斧頭的樹樁  A stump with an axe in it
+axe_stump:
+  foot: 0.46 0.46
+  view: 0.55
+  pieces:
+    - "$log[axis=y] 0 0.22 0 | 0.72 0.46 0.72 | 0 15 0"
+    - "$log[axis=y] 0.3 0.09 0.26 | 0.3 0.2 0.3 | 0 40 0"
+    - "$log[axis=y] -0.34 0.08 0.16 | 0.26 0.18 0.3 | 0 10 0"
+    - "item:iron_axe 0.02 0.74 0 | 0.85 0.85 0.85 | 0 20 195"
+    - "$plank 0.4 0.04 -0.3 | 0.14 0.05 0.26 | 0 50 0"
+    - "$plank -0.3 0.03 0.48 | 0.12 0.05 0.2 | 0 110 0"
+  # 可以右鍵的地方：x y z 寬 高  Places to right-click: x y z width height
+  spots:
+    - at: 0 0 0 1 1.1
+      do:
+        - 'chip 2 bit_axe_stump block.wood.hit'
+
+# 放太久的南瓜燈  A jack-o'-lantern left too long
+old_lantern:
+  foot: 0.42 0.42
+  view: 0.55
+  pieces:
+    - "jack_o_lantern[facing=south] 0 0.27 0 | 0.56 0.52 0.56 | 6 12 6 | glow"
+    - "green_terracotta 0.02 0.57 0 | 0.08 0.12 0.08 | 0 20 14"
+    - "orange_terracotta 0.34 0.05 0.2 | 0.2 0.08 0.16 | 0 35 0"
+    - "brown_mushroom -0.34 0.19 0.16 | 0.4 0.4 0.4"
+  # 可以右鍵的地方：x y z 寬 高  Places to right-click: x y z width height
+  spots:
+    - at: 0 0 0 0.8 0.7
+      do:
+        - 'chip 2 bit_old_lantern block.wood.break'
+
+# 寫著不要按的按鈕  A button marked DO NOT
+dont_press:
+  foot: 0.42 0.42
+  view: 0.55
+  pieces:
+    - "polished_andesite 0 0.3 0 | 0.46 0.6 0.46"
+    - "smooth_stone 0 0.62 0 | 0.54 0.06 0.54"
+    - "red_terracotta 0 0.7 0.06 | 0.24 0.11 0.24 | 0 0 0 | glow"
+    - "$trim 0 0.36 0.24 | 0.4 0.26 0.02"
+    - "red_terracotta 0 0.36 0.252 | 0.3 0.05 0.02 | 0 0 40"
+    - "red_terracotta 0 0.36 0.254 | 0.3 0.05 0.02 | 0 0 -40"
+  # 可以右鍵的地方：x y z 寬 高  Places to right-click: x y z width height
+  spots:
+    - at: 0 0 0 0.8 1
+      do:
+        - 'chip 1 bit_dont_press block.lever.click'
+
+# 會說話的石頭  A rock with opinions
+talking_rock:
+  foot: 0.46 0.46
+  view: 0.55
+  pieces:
+    - "stone 0 0.28 0 | 0.8 0.6 0.66 | 0 8 5"
+    - "andesite 0.26 0.1 -0.12 | 0.6 0.24 0.54 | 0 30 0"
+    - "white_wool -0.11 0.4 0.355 | 0.15 0.15 0.03 | 0 8 0"
+    - "white_wool 0.205 0.4 0.311 | 0.15 0.15 0.03 | 0 8 0"
+    - "black_terracotta -0.1 0.39 0.372 | 0.07 0.08 0.03 | 0 8 0"
+    - "black_terracotta 0.215 0.39 0.328 | 0.07 0.08 0.03 | 0 8 0"
+    - "black_terracotta 0.047 0.2 0.34 | 0.24 0.04 0.03 | 0 8 -6"
+    - "moss_block 0 0.6 -0.04 | 0.5 0.07 0.42 | 0 20 5"
+  # 可以右鍵的地方：x y z 寬 高  Places to right-click: x y z width height
+  spots:
+    - at: 0 0 0 1 0.8
+      do:
+        - 'chip 3 bit_talking_rock block.stone.break'
+
+# 很大的一顆牙  A very large tooth
+tooth:
+  foot: 0.42 0.42
+  view: 0.55
+  pieces:
+    - "bone_block 0 0.62 0 | 0.58 0.44 0.5 | 0 15 8"
+    - "calcite -0.17 0.24 0 | 0.2 0.46 0.36 | 0 15 12"
+    - "calcite 0.16 0.24 0 | 0.2 0.46 0.36 | 0 15 -4"
+    - "smooth_quartz -0.12 0.87 0.1 | 0.2 0.1 0.2 | 0 15 8"
+    - "smooth_quartz 0.14 0.9 -0.06 | 0.2 0.1 0.2 | 0 15 8"
+    - "brown_terracotta 0.2 0.72 0.25 | 0.12 0.12 0.03 | 0 15 8"
+  # 可以右鍵的地方：x y z 寬 高  Places to right-click: x y z width height
+  spots:
+    - at: 0 0 0 0.8 1
+      do:
+        - 'chip 2 bit_tooth block.bone_block.break'
+
+# 倒下的枯木  A fallen log
+rotten_log:
+  foot: 0.78 0.34
+  view: 0.55
+  pieces:
+    - "$log[axis=x] 0 0.22 0 | 1.5 0.42 0.42 | 8 4 0"
+    - "$dark -0.76 0.23 0.05 | 0.02 0.3 0.3 | 8 4 0"
+    - "$dark 0.76 0.23 -0.05 | 0.02 0.3 0.3 | 8 4 0"
+    - "moss_block -0.2 0.44 0 | 0.7 0.05 0.36 | 8 4 0"
+    - "$log[axis=z] 0.38 0.54 0.115 | 0.1 0.1 0.415 | -60.202 50.906 0"
+    - "brown_mushroom 0.12 0.22 0.28 | 0.42 0.42 0.42"
+    - "red_mushroom -0.52 0.17 0.3 | 0.36 0.36 0.36 | 0 30 0"
+    - "brown_terracotta 0.34 0.26 0.24 | 0.2 0.05 0.12 | 0 4 0"
+    - "brown_terracotta 0.2 0.36 0.22 | 0.15 0.04 0.1 | 0 4 0"
+  # 可以右鍵的地方：x y z 寬 高  Places to right-click: x y z width height
+  spots:
+    - at: 0 0 0 1.5 0.7
+      do:
+        - 'chip 3 bit_rotten_log block.wood.hit'
+
+# 蘑菇圈  A ring of mushrooms
+shroom_ring:
+  foot: 0.5 0.5
+  view: 0.55
+  pieces:
+    - "red_mushroom 0.5 0.16 0 | 0.34 0.34 0.34"
+    - "brown_mushroom 0.311 0.195 0.392 | 0.41 0.41 0.41 | 0 30 0"
+    - "brown_mushroom -0.114 0.23 0.487 | 0.48 0.48 0.48 | 0 60 0"
+    - "red_mushroom -0.452 0.16 0.214 | 0.34 0.34 0.34 | 0 90 0"
+    - "brown_mushroom -0.448 0.195 -0.221 | 0.41 0.41 0.41 | 0 120 0"
+    - "brown_mushroom -0.105 0.23 -0.489 | 0.48 0.48 0.48 | 0 150 0"
+    - "red_mushroom 0.317 0.16 -0.386 | 0.34 0.34 0.34 | 0 180 0"
+    - "moss_block 0 0.02 0 | 0.5 0.05 0.46 | 0 30 0"
+  # 可以右鍵的地方：x y z 寬 高  Places to right-click: x y z width height
+  spots:
+    - at: 0 0 0 1.2 0.5
+      do:
+        - 'chip 2 bit_shroom_ring block.fungus.break'
+
+# 掉下來的鳥巢  A nest that fell
+fallen_nest:
+  foot: 0.42 0.42
+  view: 0.55
+  pieces:
+    - "$plank 0.27 0.1 0 | 0.13 0.15 0.3 | 8 0 0"
+    - "$log[axis=z] 0.191 0.12 0.191 | 0.13 0.15 0.3 | 8 -45 12"
+    - "$log[axis=z] 0 0.1 0.27 | 0.13 0.15 0.3 | 8 -90 0"
+    - "$plank -0.191 0.12 0.191 | 0.13 0.15 0.3 | 8 -135 12"
+    - "$log[axis=z] -0.27 0.1 0 | 0.13 0.15 0.3 | 8 -180 0"
+    - "$log[axis=z] -0.191 0.12 -0.191 | 0.13 0.15 0.3 | 8 -225 12"
+    - "$plank 0 0.1 -0.27 | 0.13 0.15 0.3 | 8 -270 0"
+    - "$log[axis=z] 0.191 0.12 -0.191 | 0.13 0.15 0.3 | 8 -315 12"
+    - "hay_block 0 0.06 0 | 0.46 0.08 0.46 | 0 20 0"
+    - "calcite -0.07 0.16 0.04 | 0.12 0.15 0.12 | 14 0 8"
+    - "calcite 0.09 0.15 0.06 | 0.12 0.15 0.12 | 10 30 -14"
+    - "calcite 0.02 0.16 -0.1 | 0.12 0.15 0.12 | 0 10 0"
+    - "item:feather 0.44 0.04 0.2 | 0.3 0.3 0.3 | 90 30 0"
+    - "$log[axis=z] -0.35 0.075 0.26 | 0.05 0.05 0.441 | -6.503 43.152 0"
+  # 可以右鍵的地方：x y z 寬 高  Places to right-click: x y z width height
+  spots:
+    - at: 0 0 0 0.9 0.5
+      do:
+        - 'chip 1 bit_fallen_nest block.grass.break'
+
+# 誰藏的零食  Somebody's snack stash
+squirrel_stash:
+  foot: 0.42 0.42
+  view: 0.55
+  pieces:
+    - "$soil 0 0.04 0 | 0.8 0.09 0.331"
+    - "$soil 0 0.04 0 | 0.8 0.088 0.331 | 0 45 0"
+    - "$soil 0 0.04 0 | 0.8 0.086 0.331 | 0 90 0"
+    - "$soil 0 0.04 0 | 0.8 0.084 0.331 | 0 135 0"
+    - "brown_terracotta 0.17 0.13 0 | 0.13 0.15 0.13 | 0 0 12"
+    - "brown_terracotta -0.086 0.16 0.147 | 0.13 0.15 0.13 | 0 30 12"
+    - "brown_terracotta -0.083 0.13 -0.148 | 0.13 0.15 0.13 | 0 60 12"
+    - "brown_terracotta 0.17 0.16 0.003 | 0.13 0.15 0.13 | 0 90 12"
+    - "brown_terracotta -0.088 0.13 0.145 | 0.13 0.15 0.13 | 0 120 12"
+    - "$dark 0.17 0.21 0 | 0.15 0.05 0.15 | 0 0 12"
+    - "$dark -0.086 0.24 0.147 | 0.15 0.05 0.15 | 0 30 12"
+    - "$dark -0.083 0.21 -0.148 | 0.15 0.05 0.15 | 0 60 12"
+    - "$dark 0.17 0.24 0.003 | 0.15 0.05 0.15 | 0 90 12"
+    - "$dark -0.088 0.21 0.145 | 0.15 0.05 0.15 | 0 120 12"
+    - "item:sweet_berries 0.3 0.13 0.22 | 0.28 0.28 0.28 | 80 20 0"
+    - "item:cookie -0.3 0.11 0.16 | 0.26 0.26 0.26 | 80 -30 0"
+  # 可以右鍵的地方：x y z 寬 高  Places to right-click: x y z width height
+  spots:
+    - at: 0 0 0 0.9 0.5
+      do:
+        - 'chip 2 bit_squirrel_stash block.grass.break'
+
+# 掉下來的蜂巢  A fallen beehive
+drop_hive:
+  foot: 0.42 0.42
+  view: 0.55
+  pieces:
+    - "bee_nest[facing=south,honey_level=5] 0 0.3 0 | 0.62 0.6 0.62 | 0 18 12"
+    - "honeycomb_block 0.42 0.07 0.2 | 0.24 0.12 0.2 | 0 40 0"
+    - "honey_block 0.2 0.03 0.42 | 0.42 0.05 0.26 | 0 20 0"
+    - "$log[axis=z] -0.2 0.71 -0.025 | 0.09 0.09 0.274 | -41.125 -104.036 0"
+  # 可以右鍵的地方：x y z 寬 高  Places to right-click: x y z width height
+  spots:
+    - at: 0 0 0 0.9 0.8
+      do:
+        - 'chip 2 bit_drop_hive block.beehive.shear'
+
+# 沒送出去的花  Flowers nobody was given
+bouquet:
+  foot: 0.42 0.42
+  view: 0.55
+  pieces:
+    - "$trim 0 0.1 0.08 | 0.28 0.14 0.5 | 10 24 0"
+    - "$cloth 0 0.13 -0.02 | 0.32 0.1 0.08 | 10 24 0"
+    - "poppy -0.2 0.28 -0.26 | 0.42 0.42 0.42"
+    - "oxeye_daisy -0.06 0.28 -0.34 | 0.42 0.42 0.42 | 0 30 0"
+    - "cornflower -0.28 0.28 -0.12 | 0.42 0.42 0.42 | 0 60 0"
+    - "dandelion -0.02 0.28 -0.2 | 0.42 0.42 0.42 | 0 15 0"
+    - "allium -0.16 0.28 -0.4 | 0.42 0.42 0.42 | 0 45 0"
+    - "calcite 0.22 0.2 0.26 | 0.2 0.02 0.14 | 20 10 0"
+  # 可以右鍵的地方：x y z 寬 高  Places to right-click: x y z width height
+  spots:
+    - at: 0 0 0 0.9 0.6
+      do:
+        - 'chip 1 bit_bouquet block.grass.break'
+
+# 花瓣堆  A drift of petals
+petal_pile:
+  foot: 0.42 0.42
+  view: 0.55
+  pieces:
+    - "pink_terracotta 0 0.158 0 | 0.405 0.182 0.405 | -2.91 13.948 -12.138"
+    - "cherry_leaves -0.132 0.15 0.047 | 0.493 0.222 0.493 | 8.413 68.865 -7.786"
+    - "pink_wool 0.116 0.118 -0.161 | 0.388 0.174 0.388 | -9.165 9.556 -7.997"
+    - "cherry_leaves -0.065 0.119 0.233 | 0.432 0.194 0.432 | 8.586 72.04 -8.584"
+    - "pink_terracotta -0.248 0.103 -0.131 | 0.385 0.173 0.385 | 6.493 76.918 10.641"
+    - "cherry_leaves 0.278 0.092 -0.144 | 0.36 0.162 0.36 | 4.808 45.536 -9.022"
+    - "pink_wool -0.23 0.072 0.254 | 0.286 0.129 0.286 | 12.168 77.894 1.334"
+    - "cherry_leaves -0.066 0.078 -0.365 | 0.342 0.154 0.342 | 2.026 79.409 9.745"
+    - "pink_terracotta 0.259 0.06 0.3 | 0.275 0.124 0.275 | 2.77 38.794 -9.483"
+    - "cherry_log[axis=z] 0.03 0.24 0.18 | 0.05 0.05 0.742 | -18.868 109.983 0"
+    - "pink_petals[flower_amount=4,facing=north] 0.1 0.25 0.36 | 0.5 0.5 0.5"
+    - "pink_petals[flower_amount=3,facing=east] -0.42 0.25 -0.1 | 0.5 0.5 0.5"
+  # 可以右鍵的地方：x y z 寬 高  Places to right-click: x y z width height
+  spots:
+    - at: 0 0 0 1 0.5
+      do:
+        - 'chip 1 bit_petal_pile block.cherry_leaves.break'
+
+# 摔破的西瓜  A melon that fell
+split_melon:
+  foot: 0.42 0.42
+  view: 0.55
+  pieces:
+    - "melon -0.2 0.13 0 | 0.52 0.28 0.52 | 0 14 0"
+    - "red_terracotta -0.2 0.275 0 | 0.44 0.03 0.44 | 0 14 0"
+    - "black_terracotta -0.32 0.29 0.1 | 0.04 0.02 0.05 | 0 14 0"
+    - "black_terracotta -0.1 0.29 0.12 | 0.04 0.02 0.05 | 0 14 0"
+    - "black_terracotta -0.2 0.29 -0.02 | 0.04 0.02 0.05 | 0 14 0"
+    - "black_terracotta -0.3 0.29 -0.13 | 0.04 0.02 0.05 | 0 14 0"
+    - "black_terracotta -0.07 0.29 -0.1 | 0.04 0.02 0.05 | 0 14 0"
+    - "melon 0.34 0.12 0.16 | 0.2 0.24 0.46 | 0 -30 -30"
+    - "red_terracotta 0.26 0.19 0.11 | 0.14 0.14 0.4 | 0 -30 -30"
+    - "red_terracotta 0.16 0.02 0.44 | 0.16 0.04 0.12 | 0 30 0"
+  # 可以右鍵的地方：x y z 寬 高  Places to right-click: x y z width height
+  spots:
+    - at: 0 0 0 1 0.5
+      do:
+        - 'chip 1 bit_split_melon block.wood.break'
+
+# 一堆可可果  A heap of cocoa pods
+cocoa_heap:
+  foot: 0.42 0.42
+  view: 0.55
+  pieces:
+    - "orange_terracotta 0.24 0.1 0 | 0.18 0.18 0.3 | 0 0 6"
+    - "brown_terracotta 0.064 0.1 0.231 | 0.18 0.18 0.3 | 0 47 6"
+    - "brown_terracotta -0.206 0.1 0.124 | 0.18 0.18 0.3 | 0 94 6"
+    - "orange_terracotta -0.174 0.1 -0.165 | 0.18 0.18 0.3 | 0 141 6"
+    - "brown_terracotta 0.112 0.1 -0.212 | 0.18 0.18 0.3 | 0 188 6"
+    - "brown_terracotta 0.234 0.23 0.052 | 0.18 0.18 0.3 | 0 235 6"
+    - "orange_terracotta 0.013 0.23 0.24 | 0.18 0.18 0.3 | 0 282 6"
+    - "jungle_leaves 0.26 0.04 0.28 | 0.4 0.05 0.3 | 0 25 0"
+    - "jungle_leaves -0.34 0.04 -0.14 | 0.36 0.05 0.28 | 0 70 0"
+  # 可以右鍵的地方：x y z 寬 高  Places to right-click: x y z width height
+  spots:
+    - at: 0 0 0 0.9 0.5
+      do:
+        - 'chip 1 bit_cocoa_heap block.wood.break'
+
+# 藤蔓蓋住的石臉  A stone face under the vines
+vine_mask:
+  foot: 0.42 0.42
+  view: 0.55
+  pieces:
+    - "mossy_cobblestone 0 0.44 0 | 0.66 0.88 0.3 | -8 0 0"
+    - "mossy_stone_bricks 0 0.9 -0.04 | 0.74 0.14 0.34 | -8 0 0"
+    - "black_terracotta -0.16 0.56 0.15 | 0.15 0.1 0.04 | -8 0 0"
+    - "black_terracotta 0.16 0.56 0.15 | 0.15 0.1 0.04 | -8 0 0"
+    - "cobblestone 0 0.44 0.19 | 0.12 0.24 0.1 | -8 0 0"
+    - "black_terracotta 0 0.2 0.2 | 0.36 0.1 0.04 | -8 0 0"
+    - "gold_block 0 0.72 0.14 | 0.14 0.09 0.05 | -8 0 0"
+    - "vine[south=true] 0.24 0.72 -0.04 | 0.28 0.5 0.5 | -8 0 0"
+    - "vine[south=true] -0.29 0.3 -0.04 | 0.18 0.5 0.5 | -8 0 0"
+    - "moss_block -0.2 0.96 -0.02 | 0.34 0.05 0.3 | -8 0 0"
+  # 可以右鍵的地方：x y z 寬 高  Places to right-click: x y z width height
+  spots:
+    - at: 0 0 0 0.9 1
+      do:
+        - 'chip 3 bit_vine_mask block.stone.break'
+
+# 啃剩的竹子  Chewed bamboo
+bamboo_bits:
+  foot: 0.42 0.42
+  view: 0.55
+  pieces:
+    - "bamboo_block[axis=z] 0 0.06 0.14 | 0.1 0.1 0.66"
+    - "bamboo_block[axis=z] 0.182 0.06 -0.139 | 0.1 0.1 0.58 | 0 52 0"
+    - "bamboo_block[axis=z] -0.151 0.06 0.134 | 0.1 0.1 0.5 | 0 104 0"
+    - "bamboo_block[axis=z] -0.056 0.14 -0.128 | 0.1 0.1 0.42 | 0 156 0"
+    - "bamboo_block[axis=z] 0.198 0.14 0.118 | 0.1 0.1 0.34 | 0 208 0"
+    - "jungle_leaves 0.3 0.03 0.26 | 0.3 0.04 0.12 | 0 30 0"
+    - "jungle_leaves -0.3 0.03 -0.2 | 0.3 0.04 0.12 | 0 80 0"
+  # 可以右鍵的地方：x y z 寬 高  Places to right-click: x y z width height
+  spots:
+    - at: 0 0 0 0.9 0.4
+      do:
+        - 'chip 1 bit_bamboo_bits block.bamboo.break'
+
+# 沖上來的貝殼  Washed-up shells
+shell_heap:
+  foot: 0.42 0.42
+  view: 0.55
+  pieces:
+    - "pink_terracotta -0.18 0.055 0.1 | 0.46 0.074 0.353 | -16 20 0"
+    - "calcite -0.18 0.115 0.054 | 0.368 0.074 0.309 | -16 20 0"
+    - "pink_terracotta -0.18 0.175 0.008 | 0.239 0.074 0.265 | -16 20 0"
+    - "orange_terracotta 0.24 0.041 0.2 | 0.34 0.054 0.261 | -16 -30 0"
+    - "calcite 0.24 0.085 0.166 | 0.272 0.054 0.228 | -16 -30 0"
+    - "orange_terracotta 0.24 0.129 0.132 | 0.177 0.054 0.196 | -16 -30 0"
+    - "light_gray_terracotta 0.1 0.036 -0.24 | 0.3 0.048 0.23 | -16 60 0"
+    - "calcite 0.1 0.075 -0.27 | 0.24 0.048 0.202 | -16 60 0"
+    - "light_gray_terracotta 0.1 0.114 -0.3 | 0.156 0.048 0.173 | -16 60 0"
+    - "item:nautilus_shell -0.32 0.1 -0.22 | 0.32 0.32 0.32 | 62 20 0"
+    - "sand 0 0.02 0 | 0.8 0.05 0.7 | 0 20 0"
+  # 可以右鍵的地方：x y z 寬 高  Places to right-click: x y z width height
+  spots:
+    - at: 0 0 0 0.9 0.4
+      do:
+        - 'chip 1 bit_shell_heap block.bone_block.hit'
+
+# 沙堡  A sandcastle
+sand_castle:
+  foot: 0.5 0.5
+  view: 0.55
+  pieces:
+    - "sand 0 0.1 0 | 0.9 0.2 0.9 | 0 10 0"
+    - "smooth_sandstone -0.32 0.34 -0.3 | 0.24 0.32 0.24 | 0 10 0"
+    - "cut_sandstone -0.32 0.52 -0.3 | 0.28 0.06 0.28 | 0 10 0"
+    - "smooth_sandstone 0.32 0.34 -0.32 | 0.24 0.32 0.24 | 0 10 0"
+    - "cut_sandstone 0.32 0.52 -0.32 | 0.28 0.06 0.28 | 0 10 0"
+    - "smooth_sandstone -0.34 0.34 0.3 | 0.24 0.32 0.24 | 0 10 0"
+    - "cut_sandstone -0.34 0.52 0.3 | 0.28 0.06 0.28 | 0 10 0"
+    - "smooth_sandstone 0.32 0.34 0.32 | 0.24 0.32 0.24 | 0 10 0"
+    - "cut_sandstone 0.32 0.52 0.32 | 0.28 0.06 0.28 | 0 10 0"
+    - "smooth_sandstone 0 0.42 0 | 0.36 0.5 0.36 | 0 10 0"
+    - "chiseled_sandstone 0 0.7 0 | 0.4 0.08 0.4 | 0 10 0"
+    - "brown_terracotta 0 0.28 0.47 | 0.16 0.2 0.02 | 0 10 0"
+    - "$plank 0 0.87 0 | 0.03 0.03 0.34 | -90 0 0"
+    - "red_terracotta 0.1 0.96 0 | 0.18 0.11 0.02"
+  # 可以右鍵的地方：x y z 寬 高  Places to right-click: x y z width height
+  spots:
+    - at: 0 0 0 1 0.9
+      do:
+        - 'chip 3 bit_sand_castle block.sand.break'
+
+# 漂流木  Driftwood
+driftwood:
+  foot: 0.66 0.32
+  view: 0.55
+  pieces:
+    - "stripped_pale_oak_log[axis=z] -0.02 0.16 0 | 0.24 0.22 1.377 | -3.331 98.366 0"
+    - "stripped_birch_log[axis=z] 0.25 0.4 0.11 | 0.11 0.11 0.546 | -47.076 53.746 0"
+    - "stripped_pale_oak_log[axis=z] -0.51 0.35 -0.05 | 0.1 0.1 0.432 | -43.957 -135 0"
+    - "green_terracotta -0.05 0.28 0.04 | 0.3 0.05 0.28 | 0 6 4"
+    - "green_terracotta -0.015 0.155 0.23 | 0.1 0.03 0.295 | 57.949 26.565 0"
+    - "pink_terracotta 0.42 0.026 0.34 | 0.22 0.035 0.169 | -16 30 0"
+    - "calcite 0.42 0.055 0.318 | 0.176 0.035 0.148 | -16 30 0"
+    - "pink_terracotta 0.42 0.084 0.296 | 0.114 0.035 0.127 | -16 30 0"
+  # 可以右鍵的地方：x y z 寬 高  Places to right-click: x y z width height
+  spots:
+    - at: 0 0 0 1.3 0.6
+      do:
+        - 'chip 2 bit_driftwood block.wood.hit'
+
+# 沖上岸的瓶子  A bottle on the shore
+beach_bottle:
+  foot: 0.35 0.35
+  view: 0.55
+  pieces:
+    - "light_blue_stained_glass 0 0.14 0 | 0.24 0.24 0.44 | -8 35 0"
+    - "light_blue_stained_glass 0.2 0.17 0.28 | 0.11 0.11 0.2 | -8 35 0"
+    - "$plank 0.27 0.19 0.38 | 0.09 0.09 0.09 | -8 35 0"
+    - "calcite 0 0.15 0 | 0.1 0.1 0.32 | -8 35 0"
+    - "$soil -0.1 0.02 -0.06 | 0.5 0.06 0.44 | 0 20 0"
+  # 可以右鍵的地方：x y z 寬 高  Places to right-click: x y z width height
+  spots:
+    - at: 0 0 0 0.8 0.5
+      do:
+        - 'chip 1 bit_beach_bottle block.glass.break'
+        - 'letter bottle'
+
+# 有人忘了的淘金盤  A forgotten gold pan
+gold_pan:
+  foot: 0.42 0.42
+  view: 0.55
+  pieces:
+    - "iron_block 0 0.08 0 | 0.72 0.08 0.298"
+    - "iron_block 0 0.08 0 | 0.72 0.078 0.298 | 0 45 0"
+    - "iron_block 0 0.08 0 | 0.72 0.076 0.298 | 0 90 0"
+    - "iron_block 0 0.08 0 | 0.72 0.074 0.298 | 0 135 0"
+    - "gravel 0 0.125 0 | 0.56 0.05 0.232"
+    - "gravel 0 0.125 0 | 0.56 0.048 0.232 | 0 45 0"
+    - "gravel 0 0.125 0 | 0.56 0.046 0.232 | 0 90 0"
+    - "gravel 0 0.125 0 | 0.56 0.044 0.232 | 0 135 0"
+    - "gold_block 0.08 0.16 0.1 | 0.06 0.04 0.06 | 0 20 0"
+    - "gold_block -0.12 0.16 0.05 | 0.06 0.04 0.06 | 0 20 0"
+    - "gold_block 0.02 0.16 -0.14 | 0.06 0.04 0.06 | 0 20 0"
+    - "$post[axis=z] 0.46 0.27 -0.05 | 0.05 0.05 0.841 | -33.14 6.52 0"
+    - "gravel -0.42 0.05 0.28 | 0.22 0.1 0.2 | 0 30 0"
+  # 可以右鍵的地方：x y z 寬 高  Places to right-click: x y z width height
+  spots:
+    - at: 0 0 0 0.9 0.4
+      do:
+        - 'chip 2 bit_gold_pan block.gravel.break'
+
+# 亂丟的藥瓶  Bottles somebody dumped
+witch_bottles:
+  foot: 0.42 0.42
+  view: 0.55
+  pieces:
+    - "lime_stained_glass -0.2 0.13 0.1 | 0.22 0.24 0.22 | 0 15 0"
+    - "lime_stained_glass -0.2 0.3 0.1 | 0.09 0.12 0.09 | 0 15 0"
+    - "$plank -0.2 0.38 0.1 | 0.07 0.06 0.07 | 0 15 0"
+    - "purple_stained_glass 0.16 0.1 0.2 | 0.2 0.2 0.22 | 0 40 0"
+    - "purple_stained_glass 0.29 0.1 0.35 | 0.09 0.09 0.14 | 0 40 0"
+    - "$plank 0.35 0.1 0.42 | 0.07 0.07 0.06 | 0 40 0"
+    - "light_blue_stained_glass 0.06 0.13 -0.2 | 0.22 0.24 0.22 | 0 15 0"
+    - "light_blue_stained_glass 0.06 0.3 -0.2 | 0.09 0.12 0.09 | 0 15 0"
+    - "$plank 0.06 0.38 -0.2 | 0.07 0.06 0.07 | 0 15 0"
+    - "mud 0 0.01 0 | 0.8 0.04 0.7 | 0 25 0"
+    - "lime_terracotta 0.32 0.03 0.4 | 0.24 0.03 0.16 | 0 40 0"
+  # 可以右鍵的地方：x y z 寬 高  Places to right-click: x y z width height
+  spots:
+    - at: 0 0 0 0.9 0.5
+      do:
+        - 'chip 1 bit_witch_bottles block.glass.break'
+
+# 忘了帶走的蟲罐  A jar left glowing
+firefly_jar:
+  foot: 0.42 0.42
+  view: 0.55
+  pieces:
+    - "glass 0 0.23 0 | 0.4 0.44 0.4 | 0 20 0"
+    - "$plank 0 0.48 0 | 0.3 0.08 0.3 | 0 20 0"
+    - "moss_block 0 0.06 0 | 0.3 0.08 0.3 | 0 20 0"
+    - "ochre_froglight -0.08 0.2 0.06 | 0.045 0.045 0.045 | 0 0 0 | glow"
+    - "ochre_froglight 0.07 0.32 -0.05 | 0.045 0.045 0.045 | 0 0 0 | glow"
+    - "ochre_froglight 0.1 0.18 0.09 | 0.045 0.045 0.045 | 0 0 0 | glow"
+    - "ochre_froglight -0.05 0.36 -0.08 | 0.045 0.045 0.045 | 0 0 0 | glow"
+    - "$dark -0.1 0.56 0 | 0.03 0.03 0.283 | -45 90 0"
+    - "$dark 0.1 0.56 0 | 0.03 0.03 0.283 | 45 90 0"
+  # 可以右鍵的地方：x y z 寬 高  Places to right-click: x y z width height
+  spots:
+    - at: 0 0 0 0.7 0.7
+      do:
+        - 'chip 1 bit_firefly_jar block.glass.break'
+
+# 牛頭骨  A sun-bleached skull
+steer_skull:
+  foot: 0.45 0.45
+  view: 0.55
+  pieces:
+    - "bone_block 0 0.32 -0.08 | 0.4 0.36 0.34 | 24 0 6"
+    - "calcite 0 0.18 0.2 | 0.24 0.22 0.36 | 24 0 6"
+    - "black_terracotta -0.12 0.34 0.1 | 0.1 0.1 0.03 | 24 0 6"
+    - "black_terracotta 0.13 0.36 0.1 | 0.1 0.1 0.03 | 24 0 6"
+    - "smooth_sandstone -0.32 0.47 -0.08 | 0.11 0.11 0.289 | -11.977 -81.87 0"
+    - "calcite -0.51 0.62 -0.01 | 0.08 0.08 0.329 | -58.431 -54.462 0"
+    - "smooth_sandstone 0.32 0.47 -0.08 | 0.11 0.11 0.289 | -11.977 81.87 0"
+    - "calcite 0.51 0.62 -0.01 | 0.08 0.08 0.329 | -58.431 54.462 0"
+  # 可以右鍵的地方：x y z 寬 高  Places to right-click: x y z width height
+  spots:
+    - at: 0 0 0 1.1 0.7
+      do:
+        - 'chip 2 bit_steer_skull block.bone_block.break'
+
+# 半埋的陶罐  A half-buried jar
+buried_jar:
+  foot: 0.42 0.42
+  view: 0.55
+  pieces:
+    - "terracotta 0 0.18 0 | 0.56 0.44 0.56 | 14 20 16"
+    - "orange_terracotta 0.05 0.32 0.03 | 0.58 0.08 0.58 | 14 20 16"
+    - "terracotta 0.1 0.46 0.07 | 0.34 0.14 0.34 | 14 20 16"
+    - "black_terracotta 0.13 0.535 0.09 | 0.22 0.02 0.22 | 14 20 16"
+    - "$soil -0.2 0.06 -0.1 | 0.7 0.16 0.66 | 0 30 0"
+    - "terracotta 0.42 0.05 0.3 | 0.16 0.05 0.2 | 0 50 10"
+  # 可以右鍵的地方：x y z 寬 高  Places to right-click: x y z width height
+  spots:
+    - at: 0 0 0 0.9 0.7
+      do:
+        - 'chip 2 bit_buried_jar block.decorated_pot.shatter'
+
+# 風滾草  A tumbleweed
+tumbleweed:
+  foot: 0.42 0.42
+  view: 0.55
+  pieces:
+    - "dead_bush 0 0.38 0 | 0.75 0.75 0.75"
+    - "$log[axis=z] 0 0.38 0 | 0.035 0.035 0.74 | 41 67 23"
+    - "$log[axis=z] 0 0.38 0 | 0.035 0.035 0.74 | 82 134 46"
+    - "dead_bush 0 0.38 0 | 0.75 0.75 0.75 | 123 201 69"
+    - "$log[axis=z] 0 0.38 0 | 0.035 0.035 0.74 | 164 268 92"
+    - "$log[axis=z] 0 0.38 0 | 0.035 0.035 0.74 | 205 335 115"
+    - "dead_bush 0 0.38 0 | 0.75 0.75 0.75 | 246 402 138"
+    - "$log[axis=z] 0 0.38 0 | 0.035 0.035 0.74 | 287 469 161"
+    - "$log[axis=z] 0 0.38 0 | 0.035 0.035 0.74 | 328 536 184"
+  # 可以右鍵的地方：x y z 寬 高  Places to right-click: x y z width height
+  spots:
+    - at: 0 0 0 0.9 0.8
+      do:
+        - 'chip 1 bit_tumbleweed block.azalea.break'
+
+# 白蟻丘  A termite mound
+termite_hill:
+  foot: 0.45 0.45
+  view: 0.55
+  pieces:
+    - "packed_mud 0 0.605 0 | 0.56 1.25 0.56 | 0 10 0"
+    - "orange_terracotta 0.24 0.4 0.1 | 0.36 0.84 0.36 | 0 40 0"
+    - "packed_mud -0.24 0.31 0.12 | 0.34 0.66 0.34 | 0 65 0"
+    - "terracotta 0.02 0.44 -0.26 | 0.36 0.92 0.36 | 0 25 0"
+    - "orange_terracotta -0.02 0.16 0.34 | 0.32 0.36 0.32 | 0 20 0"
+    - "black_terracotta 0.02 0.3 0.285 | 0.1 0.1 0.02 | 0 10 0"
+    - "black_terracotta -0.1 0.7 0.28 | 0.08 0.08 0.02 | 0 10 0"
+  # 可以右鍵的地方：x y z 寬 高  Places to right-click: x y z width height
+  spots:
+    - at: 0 0 0 1 1.4
+      do:
+        - 'chip 3 bit_termite_hill block.packed_mud.break'
+
+# 融了一半的小雪人  A half-melted snowman
+small_snowman:
+  foot: 0.42 0.42
+  view: 0.55
+  pieces:
+    - "snow_block 0 0.04 0 | 0.8 0.1 0.74 | 0 20 0"
+    - "snow_block 0 0.28 0 | 0.5 0.42 0.5 | 0 15 4"
+    - "snow_block 0.05 0.62 0 | 0.34 0.32 0.34 | 0 25 10"
+    - "orange_terracotta 0.15 0.6 0.24 | 0.06 0.06 0.18 | 12 25 10"
+    - "black_terracotta 0.035 0.67 0.196 | 0.06 0.06 0.03 | 0 25 10"
+    - "black_terracotta 0.19 0.7 0.128 | 0.06 0.06 0.03 | 0 25 10"
+    - "$dark -0.36 0.43 0.03 | 0.04 0.04 0.338 | -32.153 -77.905 0"
+    - "$dark 0.35 0.21 0.05 | 0.04 0.04 0.327 | 42.314 65.556 0"
+    - "$cloth 0.02 0.47 0 | 0.4 0.07 0.4 | 0 20 6"
+  # 可以右鍵的地方：x y z 寬 高  Places to right-click: x y z width height
+  spots:
+    - at: 0 0 0 0.8 0.9
+      do:
+        - 'chip 3 bit_small_snowman block.snow.break'
+
+# 凍在冰裡的魚  A fish in a block of ice
+ice_fish:
+  foot: 0.42 0.42
+  view: 0.55
+  pieces:
+    - "item:cod 0 0.32 0 | 0.5 0.5 0.5 | 0 20 10"
+    - "ice 0 0.3 0 | 0.68 0.6 0.44 | 0 20 4"
+    - "packed_ice 0.34 0.1 0.22 | 0.24 0.2 0.22 | 0 40 10"
+    - "snow_block -0.1 0.03 0.1 | 0.9 0.07 0.7 | 0 15 0"
+  # 可以右鍵的地方：x y z 寬 高  Places to right-click: x y z width height
+  spots:
+    - at: 0 0 0 0.9 0.7
+      do:
+        - 'chip 3 bit_ice_fish block.glass.break'
+
+# 凍硬的手套  A frozen mitten
+frozen_mitten:
+  foot: 0.42 0.42
+  view: 0.55
+  pieces:
+    - "red_wool 0 0.2 0 | 0.26 0.36 0.13 | -20 20 6"
+    - "red_wool 0.18 0.2 0 | 0.1 0.18 0.11 | -20 20 -30"
+    - "white_wool -0.02 0.04 0.06 | 0.3 0.1 0.17 | -20 20 6"
+    - "snow_block 0 0.02 0 | 0.5 0.05 0.46 | 0 40 0"
+    - "ice -0.08 0.38 -0.08 | 0.1 0.08 0.1 | 10 30 10"
+  # 可以右鍵的地方：x y z 寬 高  Places to right-click: x y z width height
+  spots:
+    - at: 0 0 0 0.7 0.5
+      do:
+        - 'chip 1 bit_frozen_mitten block.wool.break'
+
+# 疊起來的石頭  Stacked stones
+stone_stack:
+  foot: 0.42 0.42
+  view: 0.55
+  pieces:
+    - "$stone 0.03 0.11 -0.02 | 0.62 0.22 0.496 | 0 0 3"
+    - "andesite -0.03 0.305 0 | 0.5 0.18 0.4 | 0 37 -3"
+    - "cobblestone 0.03 0.49 0.02 | 0.42 0.2 0.336 | 0 74 3"
+    - "diorite -0.03 0.655 -0.02 | 0.32 0.14 0.256 | 0 111 -3"
+    - "$stone 0.03 0.795 0 | 0.22 0.15 0.176 | 0 148 3"
+    - "andesite -0.03 0.915 0.02 | 0.13 0.1 0.104 | 0 185 -3"
+  # 可以右鍵的地方：x y z 寬 高  Places to right-click: x y z width height
+  spots:
+    - at: 0 0 0 0.8 1
+      do:
+        - 'chip 3 bit_stone_stack block.stone.break'
+
+# 卡在石縫裡的羊角  A horn stuck in the rocks
+stuck_horn:
+  foot: 0.42 0.42
+  view: 0.55
+  pieces:
+    - "cobblestone -0.24 0.18 0 | 0.4 0.38 0.5 | 0 20 10"
+    - "stone 0.28 0.15 -0.04 | 0.36 0.3 0.46 | 0 -14 -8"
+    - "bone_block 0.04 0.3 0.02 | 0.17 0.17 0.404 | -81.951 45 0"
+    - "calcite 0.145 0.58 0.07 | 0.13 0.13 0.312 | -50.3 72.474 0"
+    - "light_gray_terracotta 0.32 0.68 0.13 | 0.08 0.08 0.209 | 0 73.301 0"
+    - "item:string -0.1 0.4 0.2 | 0.28 0.28 0.28 | 20 10 0"
+  # 可以右鍵的地方：x y z 寬 高  Places to right-click: x y z width height
+  spots:
+    - at: 0 0 0 0.9 0.7
+      do:
+        - 'chip 2 bit_stuck_horn block.bone_block.break'
+
+# 石頭裡長出來的紫水晶  Amethyst in the rock
+crystal_bud:
+  foot: 0.42 0.42
+  view: 0.55
+  pieces:
+    - "stone 0 0.13 0 | 0.7 0.3 0.6 | 0 20 4"
+    - "calcite 0.06 0.24 0.04 | 0.44 0.14 0.4 | 0 40 4"
+    - "amethyst_block 0 0.5 0 | 0.12 0.46 0.12 | 0 30 4 | glow"
+    - "amethyst_block 0.15 0.42 0.06 | 0.1 0.32 0.1 | 10 30 -26 | glow"
+    - "amethyst_block -0.15 0.42 0.05 | 0.1 0.32 0.1 | 8 30 24 | glow"
+    - "amethyst_block 0.03 0.4 0.16 | 0.09 0.26 0.09 | 28 30 0 | glow"
+  # 可以右鍵的地方：x y z 寬 高  Places to right-click: x y z width height
+  spots:
+    - at: 0 0 0 0.9 0.8
+      do:
+        - 'chip 2 bit_crystal_bud block.amethyst_cluster.break'
+
+# 流出來的樹脂  A lump of resin
+resin_lump:
+  foot: 0.42 0.42
+  view: 0.55
+  pieces:
+    - "stripped_pale_oak_log[axis=y] 0 0.22 -0.06 | 0.44 0.46 0.4 | 0 12 6"
+    - "resin_block 0.06 0.24 0.14 | 0.28 0.36 0.16 | 0 12 10"
+    - "resin_block 0.12 0.06 0.26 | 0.34 0.12 0.24 | 0 30 0"
+    - "resin_block -0.12 0.44 0.02 | 0.2 0.1 0.26 | 0 12 6"
+    - "pale_moss_block -0.26 0.06 0.14 | 0.34 0.1 0.34 | 0 20 0"
+  # 可以右鍵的地方：x y z 寬 高  Places to right-click: x y z width height
+  spots:
+    - at: 0 0 0 0.8 0.6
+      do:
+        - 'chip 2 bit_resin_lump block.resin.break'
+
+# 蘑菇凳  Mushroom stools
+shroom_stool:
+  foot: 0.5 0.5
+  view: 0.55
+  pieces:
+    - "mushroom_stem -0.2 0.2 0 | 0.2 0.42 0.2 | 0 20 0"
+    - "red_mushroom_block -0.2 0.48 0 | 0.56 0.2 0.56 | 0 20 0"
+    - "red_mushroom_block -0.2 0.61 0 | 0.38 0.1 0.38 | 0 20 0"
+    - "mushroom_stem 0.32 0.132 0.2 | 0.132 0.277 0.132 | 0 20 0"
+    - "brown_mushroom_block 0.32 0.317 0.2 | 0.37 0.132 0.37 | 0 20 0"
+    - "brown_mushroom_block 0.32 0.403 0.2 | 0.251 0.066 0.251 | 0 20 0"
+    - "mushroom_stem 0.2 0.1 -0.32 | 0.1 0.21 0.1 | 0 20 0"
+    - "red_mushroom_block 0.2 0.24 -0.32 | 0.28 0.1 0.28 | 0 20 0"
+    - "red_mushroom_block 0.2 0.305 -0.32 | 0.19 0.05 0.19 | 0 20 0"
+  # 可以右鍵的地方：x y z 寬 高  Places to right-click: x y z width height
+  spots:
+    - at: 0 0 0 1.1 0.8
+      do:
+        - 'chip 2 bit_shroom_stool block.fungus.break'

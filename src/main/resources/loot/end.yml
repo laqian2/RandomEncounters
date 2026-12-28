@@ -1,0 +1,16 @@
+# 終界的獎品  Rewards in the End
+# 寫法和範例看 example.yml  How to write one: see example.yml
+
+end:
+  rolls: 2
+  items: [2-4 chorus_fruit *6, 1-2 ender_pearl *4, 2-4 firework_rocket *4, 1 phantom_membrane *3, 4-8 purpur_block *3, 1-2 end_rod *4, 3-6 experience_bottle *2]
+
+chorus:
+  rolls: 1
+  items: [2-4 chorus_fruit *6, 1 chorus_flower *3, 2-4 popped_chorus_fruit *3]
+
+void:
+  rolls: 1
+  items: [1 ender_pearl *4, 1-2 chorus_fruit *4, 1 string *3, 1 bone *3, 1 glass_bottle *3, '1 leather_boots[custom_name="還是熱的鞋 | A shoe, still warm"] *2', 1 name_tag *1, 1 music_disc_far *0.2, '1 paper[custom_name="別再釣了 | Please stop fishing",lore=["署名：下面 | Signed: down here"]] *2']
+# 路邊的小東西：每敲一下抽一次，所以量都很小，換個地方就換一種
+# Little things by the road: one draw per hit, so amounts are small

@@ -2,6 +2,10 @@
 
 [繁體中文](CHANGELOG.md) | **English**
 
+## 1.14.0
+
+- Props, rewards and materials now have the folders `parts`, `loot` and `styles`. Copy `example.yml` to add some. Soups, offerings and diaries stay in `loot.yml`. Your changes, additions and deletions move over by themselves, and the old file is in `backup/before-split`
+
 ## 1.13.1
 
 - Tells floating islands from the ground. Under an island, encounters appear on the ground below it. On an island, they appear on that island and not far beneath it

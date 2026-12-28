@@ -1,0 +1,15 @@
+# 終界的  In the End
+# 寫法和範例看 example.yml  How to write one: see example.yml
+
+end:
+  biomes: [the_end, "end_.*", small_end_islands]
+  cloth: [purple_terracotta, magenta_terracotta, blue_terracotta, black_terracotta]
+  trim: [white_terracotta, pink_terracotta, light_gray_terracotta]
+  post: [purpur_pillar, stripped_birch_log]
+  plank: [birch_planks, purpur_block]
+  dark: [dark_oak_planks, obsidian]
+  log: [purpur_pillar, birch_log]
+  leaf: [purpur_block]
+  stone: [end_stone_bricks]
+  stone2: [end_stone_bricks, end_stone, purpur_block]
+  soil: [end_stone]

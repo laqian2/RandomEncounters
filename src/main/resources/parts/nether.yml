@@ -1,0 +1,619 @@
+# 地獄的  In the Nether
+# 寫法和範例看 example.yml  How to write one: see example.yml
+
+# 燒焦的日記  Scorched diary
+diary_nether:
+  foot: 0.4 0.4
+  kinds: nsmall
+  pieces:
+    - "$stone 0 0.2 0 | 0.5 0.4 0.5 | 0 20 0"
+    - "item:writable_book 0 0.43 0 | 0.42 0.42 0.42 | 90 0 25"
+    - "candle[candles=1,lit=true] 0.15 0.58 -0.14 | 0.36 0.36 0.36 | 0 0 0 | glow"
+  # 可以右鍵的地方：x y z 寬 高  Places to right-click: x y z width height
+  spots:
+    - at: 0 0 0 0.8 0.8
+      once: true
+      do:
+        - 'book nether'
+        - 'remove'
+
+# 靈魂燈柱  Soul lantern post
+soul_lamp:
+  foot: 0.4 0.4
+  kinds: nsmall
+  pieces:
+    - "polished_blackstone 0 0.12 0 | 0.55 0.24 0.55 | 0 12 0"
+    - "basalt[axis=y] 0 1 0 | 0.17 1.7 0.17 | 0 12 0"
+    - "basalt[axis=z] 0.275 1.805 0.05 | 0.08 0.08 0.57 | -11.132 79.695 0"
+    - "soul_lantern[hanging=true] 0.46 1.52 0.08 | 0.6 0.6 0.6 | 0 0 0 | glow"
+
+# 修到一半的傳送門  A portal half mended
+broken_portal:
+  foot: 1.7 0.7
+  sound: block.portal.ambient
+  tall: 5
+  pieces:
+    - "obsidian -1.5 0.35 0 | 0.76 0.72 0.72 | 0 2.55 0"
+    - "obsidian -1.5 1.05 0 | 0.76 0.72 0.72 | 0 1.65 0"
+    - "crying_obsidian -1.5 1.75 0 | 0.76 0.72 0.72 | 0 0.75 0"
+    - "obsidian -1.5 2.45 0 | 0.76 0.72 0.72 | 0 -0.15 0"
+    - "crying_obsidian 1.5 0.35 0 | 0.76 0.72 0.72 | 0 2.55 0"
+    - "obsidian 1.5 1.05 0 | 0.76 0.72 0.72 | 0 1.65 0"
+    - "obsidian -0.75 0.2 0 | 0.76 0.4 0.72 | 0 0.6 0"
+    - "obsidian 0 0.17 0 | 0.76 0.4 0.72 | 0 0.21 0"
+    - "obsidian 0.75 0.2 0 | 0.76 0.4 0.72 | 0 0.6 0"
+    - "obsidian -0.8 3 0 | 0.76 0.72 0.72 | 0 2 0"
+    - "obsidian 1.62 1.72 0.04 | 0.66 0.6 0.62 | 0 14 11"
+    - "purple_stained_glass -0.75 1.25 0 | 0.74 1.75 0.06 | 0 0 0 | glow"
+    - "purple_stained_glass -0.1 0.85 0 | 0.6 0.95 0.06 | 0 0 0 | glow"
+    - "purple_stained_glass 0.35 0.6 0 | 0.36 0.5 0.05 | 0 0 12 | glow"
+    - "$post[axis=z] 0.685 1.35 0.425 | 0.08 0.08 2.715 | -84.042 -152.526 0"
+    - "$post[axis=z] 1.185 1.35 0.465 | 0.08 0.08 2.717 | -83.667 -154.29 0"
+    - "$plank 0.97 0.4 0.55 | 0.52 0.06 0.08"
+    - "$plank 0.948 0.82 0.51 | 0.52 0.06 0.08"
+    - "$plank 0.926 1.24 0.47 | 0.52 0.06 0.08"
+    - "$plank 0.904 1.66 0.43 | 0.52 0.06 0.08"
+    - "$plank 0.882 2.08 0.39 | 0.52 0.06 0.08"
+    - "$plank 0.86 2.5 0.35 | 0.52 0.06 0.08"
+    - "item:flint_and_steel 0.2 0.42 0.4 | 0.36 0.36 0.36 | 80 0 30"
+    - "obsidian -0.4 0.2 0.55 | 0.36 0.34 0.34 | 0 33 0"
+  # 可以右鍵的地方：x y z 寬 高  Places to right-click: x y z width height
+  spots:
+    - at: -0.5 0.2 0 1.4 2.2
+      do:
+        - 'say 紫色的光閃了一下，又縮回去。它還在考慮。 | The purple light flickers and draws back. It is thinking about it. // 門裡傳來雞叫。只有雞。 | A chicken clucks from inside. Only a chicken. // 差兩塊。永遠都是差兩塊。 | Two blocks short. It is always two blocks short.'
+
+# 賣冰的吧檯  Ice bar
+cool_bar:
+  foot: 1.3 0.9
+  pieces:
+    - "$plank -1 0.45 0.2 | 0.96 0.86 0.5"
+    - "$plank 0 0.45 0.2 | 0.96 0.86 0.5"
+    - "$plank 1 0.45 0.2 | 0.96 0.86 0.5"
+    - "$dark 0 0.92 0.24 | 2.897 0.09 0.68"
+    - "$dark 0 0.12 0.47 | 2.9 0.1 0.03"
+    - "$post[axis=z] -1.3 1.075 -0.45 | 0.09 0.09 2.15 | -90 0 0"
+    - "$post[axis=z] 1.3 1.075 -0.45 | 0.09 0.09 2.15 | -90 0 0"
+    - "white_wool -1.16 2.05 -0.025 | 0.575 0.05 1.481 | 11.689 0 0"
+    - "white_wool -1.16 1.8 0.7 | 0.57 0.2 0.04 | 8 0 0"
+    - "light_blue_terracotta -0.58 2.05 -0.025 | 0.575 0.05 1.481 | 11.689 0 0"
+    - "light_blue_terracotta -0.58 1.8 0.7 | 0.57 0.2 0.04 | 8 0 0"
+    - "white_wool 0 2.05 -0.025 | 0.575 0.05 1.481 | 11.689 0 0"
+    - "white_wool 0 1.8 0.7 | 0.57 0.2 0.04 | 8 0 0"
+    - "light_blue_terracotta 0.58 2.05 -0.025 | 0.575 0.05 1.481 | 11.689 0 0"
+    - "light_blue_terracotta 0.58 1.8 0.7 | 0.57 0.2 0.04 | 8 0 0"
+    - "white_wool 1.16 2.05 -0.025 | 0.575 0.05 1.481 | 11.689 0 0"
+    - "white_wool 1.16 1.8 0.7 | 0.57 0.2 0.04 | 8 0 0"
+    - "blue_ice -0.95 1.13 0.2 | 0.36 0.34 0.36 | 0 18 0"
+    - "packed_ice -0.58 1.09 0.3 | 0.26 0.26 0.26 | 0 -20 0"
+    - "packed_ice -0.9 1.38 0.18 | 0.22 0.2 0.22 | 8 40 0"
+    - "item:honey_bottle 0 1.17 0.25 | 0.42 0.42 0.42"
+    - "item:potion 0.35 1.17 0.25 | 0.42 0.42 0.42 | 0 20 0"
+    - "item:milk_bucket 0.7 1.17 0.25 | 0.42 0.42 0.42 | 0 -15 0"
+    - "item:potion 1.05 1.17 0.25 | 0.42 0.42 0.42 | 0 5 0"
+    - "snow_block 0.55 0.14 0.8 | 0.5 0.26 0.4 | 0 25 6"
+  # 可以右鍵的地方：x y z 寬 高  Places to right-click: x y z width height
+  spots:
+    - at: 0 0.5 0.2 2.4 1
+      do:
+        - 'say 一口下去，連影子都涼了。 | One sip and even your shadow cools down. // 冰塊在滴水，滴到一半就變成蒸氣，很努力。 | The ice drips. The drops turn to steam halfway down. They try.'
+        - 'effect fire_resistance 180'
+        - 'sound entity.generic.drink'
+
+# 一箱一箱的蕈菇  Crates of fungus
+fungus_crates:
+  foot: 0.8 0.6
+  kinds: nsmall
+  pieces:
+    - "$plank -0.4 0.17 0.05 | 0.7 0.34 0.55 | 0 8 0"
+    - "$dark -0.4 0.27 0.05 | 0.73 0.06 0.58 | 0 8 0"
+    - "nether_wart_block -0.4 0.34 0.05 | 0.6 0.06 0.45 | 0 8 0"
+    - "item:crimson_fungus -0.59 0.5 0.05 | 0.32 0.32 0.32 | 0 8 0 | take"
+    - "item:crimson_fungus -0.4 0.5 0.11 | 0.32 0.32 0.32 | 0 58 0 | take"
+    - "item:crimson_fungus -0.21 0.5 0.05 | 0.32 0.32 0.32 | 0 108 0 | take"
+    - "$plank 0.42 0.17 -0.02 | 0.7 0.34 0.55 | 0 -12 0"
+    - "$dark 0.42 0.27 -0.02 | 0.73 0.06 0.58 | 0 -12 0"
+    - "warped_wart_block 0.42 0.34 -0.02 | 0.6 0.06 0.45 | 0 -12 0"
+    - "item:warped_fungus 0.23 0.5 -0.02 | 0.32 0.32 0.32 | 0 -12 0 | take"
+    - "item:warped_fungus 0.42 0.5 0.04 | 0.32 0.32 0.32 | 0 38 0 | take"
+    - "item:warped_fungus 0.61 0.5 -0.02 | 0.32 0.32 0.32 | 0 88 0 | take"
+    - "$plank 0.05 0.53 -0.15 | 0.7 0.34 0.55 | 0 5 0"
+    - "$dark 0.05 0.63 -0.15 | 0.73 0.06 0.58 | 0 5 0"
+    - "nether_wart_block 0.05 0.7 -0.15 | 0.6 0.06 0.45 | 0 5 0"
+    - "item:crimson_fungus -0.14 0.86 -0.15 | 0.32 0.32 0.32 | 0 5 0 | take"
+    - "item:crimson_fungus 0.05 0.86 -0.09 | 0.32 0.32 0.32 | 0 55 0 | take"
+    - "item:crimson_fungus 0.24 0.86 -0.15 | 0.32 0.32 0.32 | 0 105 0 | take"
+  # 可以右鍵的地方：x y z 寬 高  Places to right-click: x y z width height
+  spots:
+    - at: 0 0 0 1.4 1
+      once: true
+      do:
+        - 'loot fungus'
+
+# 靈魂砂上的墓碑  Graves in the soul sand
+soul_graves:
+  foot: 1.3 0.8
+  pieces:
+    - "polished_blackstone_bricks -0.85 0.45 -0.3 | 0.52 0.9 0.16 | 0 6 -5"
+    - "polished_blackstone -0.85 0.9 -0.3 | 0.38 0.16 0.17 | 0 6 -5"
+    - "soul_soil -0.85 0.08 0.25 | 0.6 0.18 0.9 | 0 6 0"
+    - "polished_blackstone_bricks 0.05 0.55 -0.3 | 0.52 1.1 0.16 | 0 -4 3"
+    - "polished_blackstone 0.05 1.1 -0.3 | 0.38 0.16 0.17 | 0 -4 3"
+    - "soul_soil 0.05 0.08 0.25 | 0.6 0.18 0.9 | 0 -4 0"
+    - "polished_blackstone_bricks 0.9 0.375 -0.3 | 0.52 0.75 0.16 | 0 9 7"
+    - "polished_blackstone 0.9 0.75 -0.3 | 0.38 0.16 0.17 | 0 9 7"
+    - "soul_soil 0.9 0.08 0.25 | 0.6 0.18 0.9 | 0 9 0"
+    - "item:wither_rose 0.05 0.36 0.35 | 0.46 0.46 0.46 | 0 30 0"
+    - "candle[candles=3,lit=true] -0.45 0.25 -0.1 | 0.5 0.5 0.5 | 0 0 0 | glow"
+    - "item:golden_helmet 0.95 0.82 -0.28 | 0.34 0.34 0.34 | 0 9 8"
+    - "soul_lantern 0.5 0.25 0.3 | 0.5 0.5 0.5 | 0 0 0 | glow"
+  # 可以右鍵的地方：x y z 寬 高  Places to right-click: x y z width height
+  spots:
+    - at: 0 0 0 2.2 1.2
+      do:
+        - 'say 碑上寫著：「他說那是黑曜石。」 | The stone reads: he said it was obsidian. // 碑上寫著：「在地獄睡了一覺。」 | The stone reads: he went to bed in the Nether. // 碑上寫著：「他只是想看看岩漿有多深。」 | The stone reads: he wondered how deep the lava was. // 最右邊那塊還沒刻名字。你退後了一步。 | The one on the right has no name yet. You step back.'
+
+# 豬布林的金子攤  Piglin gold stall
+gold_stall:
+  foot: 1.5 1
+  tall: 4
+  pieces:
+    - "crimson_stem[axis=z] -1.323 1.3 -0.55 | 0.13 0.13 2.602 | -87.497 28.369 0"
+    - "crimson_stem[axis=z] -1.35 1 0.725 | 0.1 0.1 2.001 | -88.568 180 0"
+    - "crimson_stem[axis=z] 1.323 1.3 -0.55 | 0.13 0.13 2.602 | -87.497 -28.369 0"
+    - "crimson_stem[axis=z] 1.35 1 0.725 | 0.1 0.1 2.001 | -88.568 180 0"
+    - "nether_wart_block -1.16 2.265 0.1 | 0.6 0.06 1.793 | 18.536 0 0"
+    - "$cloth -0.58 2.295 0.1 | 0.6 0.06 1.775 | 16.699 0 0"
+    - "nether_wart_block 0 2.265 0.1 | 0.6 0.06 1.793 | 18.536 0 0"
+    - "$cloth 0.58 2.295 0.1 | 0.6 0.06 1.775 | 16.699 0 0"
+    - "nether_wart_block 1.16 2.265 0.1 | 0.6 0.06 1.793 | 18.536 0 0"
+    - "polished_blackstone_bricks 0 0.36 0.2 | 2.5 0.72 0.65"
+    - "gilded_blackstone -0.7 0.36 0.53 | 0.5 0.5 0.03"
+    - "gilded_blackstone 0.65 0.36 0.53 | 0.5 0.5 0.03"
+    - "polished_blackstone 0 0.76 0.2 | 2.65 0.1 0.8"
+    - "gold_block -0.9 0.94 0.15 | 0.26 0.26 0.26 | 0 20 0"
+    - "gold_block -0.62 0.9 0.28 | 0.18 0.18 0.18 | 0 -15 0"
+    - "item:gold_ingot -0.3 0.85 0.25 | 0.36 0.36 0.36 | 90 0 0"
+    - "item:golden_sword 0.02 0.85 0.25 | 0.36 0.36 0.36 | 90 0 41"
+    - "item:golden_boots 0.34 0.85 0.25 | 0.36 0.36 0.36 | 90 0 82"
+    - "item:ender_pearl 0.66 0.85 0.25 | 0.36 0.36 0.36 | 90 0 123"
+    - "item:golden_carrot 0.98 0.85 0.25 | 0.36 0.36 0.36 | 90 0 164"
+    - "item:golden_axe -0.6 1.75 -0.5 | 0.6 0.6 0.6 | 0 0 100"
+    - "item:golden_sword 0.5 1.75 -0.5 | 0.6 0.6 0.6 | 0 0 -45"
+    - "lantern[hanging=true] 0 2 0.1 | 0.5 0.5 0.5 | 0 0 0 | glow"
+  # 可以右鍵的地方：x y z 寬 高  Places to right-click: x y z width height
+  spots:
+    - at: 0 0.3 0.35 2.2 0.8
+      do:
+        - 'say 你伸手摸了摸金塊。攤子後面傳來一聲很長的「哼」。 | You touch the gold. From behind the stall comes a very long snort. // 價錢用爪子刻在石頭上，全都是「很多」。 | Prices are clawed into the stone. They all say: a lot.'
+
+# 一堆金子  Heap of gold
+gold_pile:
+  foot: 0.7 0.6
+  pieces:
+    - "gold_block -0.25 0.14 0 | 0.3 0.27 0.3 | 0 15 0"
+    - "gold_block 0.22 0.12 0.1 | 0.26 0.234 0.26 | 0 -25 0"
+    - "gold_block 0 0.13 -0.25 | 0.28 0.252 0.28 | 0 40 0"
+    - "gold_block 0.02 0.34 -0.03 | 0.22 0.198 0.22 | 0 10 0"
+    - "raw_gold_block -0.45 0.1 0.25 | 0.22 0.2 0.2 | 0 33 0"
+    - "item:gold_ingot 0.45 0.04 0.32 | 0.34 0.34 0.34 | 90 0 20 | take"
+    - "item:gold_nugget -0.1 0.03 0.42 | 0.28 0.28 0.28 | 90 0 0 | take"
+    - "item:golden_helmet 0.05 0.52 -0.02 | 0.34 0.34 0.34 | 0 25 12 | take"
+  # 可以右鍵的地方：x y z 寬 高  Places to right-click: x y z width height
+  spots:
+    - at: 0 0 0 1.1 0.7
+      do:
+        - 'steal'
+
+# 藏起來的金子  Hidden gold
+gold_block_stash:
+  foot: 0.5 0.45
+  pieces:
+    - "$stone2 -0.3 0.16 -0.22 | 0.42 0.34 0.36 | 0 20 0"
+    - "$stone2 0.3 0.12 -0.2 | 0.36 0.26 0.34 | 0 -15 0"
+    - "gold_block 0.02 0.13 0.05 | 0.27 0.24 0.25 | 0 12 0"
+    - "gold_block 0.06 0.32 0.02 | 0.19 0.16 0.18 | 0 38 0"
+    - "item:gold_ingot -0.25 0.04 0.25 | 0.3 0.3 0.3 | 90 0 20"
+    - "item:gold_nugget 0.32 0.03 0.24 | 0.24 0.24 0.24 | 90 0 0"
+    - "$cloth -0.06 0.39 -0.11 | 0.4 0.04 0.723 | -4.762 91.591 0"
+  # 可以右鍵的地方：x y z 寬 高  Places to right-click: x y z width height
+  spots:
+    - at: 0 0 0 0.9 0.6
+      do:
+        - 'say 金子旁邊壓著一張紙：「不是我的」。 | A note under the gold: not mine. // 你一伸手，後面就有人清喉嚨。 | You reach out, and someone behind you clears their throat.'
+
+# 晾豬布獸皮的架子  Hoglin hide rack
+pelt_rack:
+  foot: 1.2 0.5
+  kinds: nsmall
+  pieces:
+    - "crimson_stem[axis=z] -1.034 0.875 -0.125 | 0.1 0.1 1.768 | -81.806 7.181 0"
+    - "crimson_stem[axis=z] -1.034 0.875 0.125 | 0.1 0.1 1.768 | -81.806 172.819 0"
+    - "crimson_stem[axis=z] 1.034 0.875 -0.125 | 0.1 0.1 1.768 | -81.806 -7.181 0"
+    - "crimson_stem[axis=z] 1.034 0.875 0.125 | 0.1 0.1 1.768 | -81.806 -172.819 0"
+    - "crimson_stem[axis=x] 0 1.7 0 | 2.4 0.1 0.1"
+    - "brown_terracotta -0.42 1.12 0 | 0.95 1.05 0.06 | 0 0 2"
+    - "brown_wool -0.42 1.2 0.04 | 0.34 0.95 0.04 | 0 0 2"
+    - "brown_terracotta -0.85 0.72 0 | 0.22 0.42 0.06 | 0 0 16"
+    - "brown_terracotta 0 0.72 0 | 0.22 0.42 0.06 | 0 0 -16"
+    - "item:porkchop 0.35 1.42 0 | 0.42 0.42 0.42 | 0 80 45 | take"
+    - "white_wool 0.35 1.62 0 | 0.02 0.14 0.02"
+    - "item:cooked_porkchop 0.62 1.42 0 | 0.42 0.42 0.42 | 0 92 45 | take"
+    - "white_wool 0.62 1.62 0 | 0.02 0.14 0.02"
+    - "item:porkchop 0.88 1.42 0 | 0.42 0.42 0.42 | 0 104 45 | take"
+    - "white_wool 0.88 1.62 0 | 0.02 0.14 0.02"
+    - "bone_block[axis=x] 0.55 0.12 0.35 | 0.6 0.12 0.12 | 0 25 0"
+  # 可以右鍵的地方：x y z 寬 高  Places to right-click: x y z width height
+  spots:
+    - at: 0 0.2 0 1.8 1.5
+      once: true
+      do:
+        - 'loot hunt'
+
+# 收過路費的柵門  Toll gate
+toll_gate:
+  foot: 1.9 0.7
+  pieces:
+    - "polished_blackstone_bricks -1.6 0.65 0 | 0.6 1.3 0.6"
+    - "gilded_blackstone -1.6 1.38 0 | 0.72 0.2 0.72"
+    - "lantern -1.6 1.76 0 | 0.6 0.6 0.6 | 0 0 0 | glow"
+    - "polished_blackstone_bricks 1.6 0.65 0 | 0.6 1.3 0.6"
+    - "gilded_blackstone 1.6 1.38 0 | 0.72 0.2 0.72"
+    - "lantern 1.6 1.76 0 | 0.6 0.6 0.6 | 0 0 0 | glow"
+    - "$trim -0.5 1.035 0.1 | 0.14 0.14 1.708 | -5.711 90 0"
+    - "red_wool 0.825 1.16 0.1 | 0.14 0.14 0.953 | -4.814 90 0"
+    - "red_wool -0.65 1.02 0.1 | 0.4 0.15 0.15 | 0 0 6"
+    - "$plank 0.25 0.55 0.22 | 0.85 0.5 0.06 | -6 0 0"
+    - "item:gold_ingot 0.05 0.55 0.28 | 0.3 0.3 0.3 | -6 0 0"
+    - "item:gold_ingot 0.42 0.55 0.28 | 0.3 0.3 0.3 | -6 0 0"
+    - "barrel[facing=up] -0.7 0.3 0.35 | 0.5 0.6 0.5 | 0 12 0"
+    - "item:gold_nugget -0.7 0.62 0.35 | 0.3 0.3 0.3 | 90 0 0"
+  # 可以右鍵的地方：x y z 寬 高  Places to right-click: x y z width height
+  spots:
+    - at: 0 0.2 0.1 2 1.1
+      do:
+        - 'say 牌子畫著兩塊金子，和一個躺平的人。選一個。 | The sign shows two gold bars and a person lying flat. Pick one. // 柵門只擋住路的正中間。旁邊完全走得過去。 | The gate only blocks the middle of the road. You could simply walk around.'
+
+# 岩漿溫泉  Magma hot spring
+magma_tub:
+  foot: 1.5 1.5
+  smoke: 0 0.6 0
+  sound: block.lava.pop
+  pieces:
+    - "basalt 1.25 0.22 0 | 0.55 0.4 0.5 | 0 90 0"
+    - "$stone 1.083 0.22 0.625 | 0.55 0.48 0.5 | 0 67 0"
+    - "$stone 0.625 0.22 1.083 | 0.55 0.56 0.5 | 0 44 0"
+    - "basalt 0 0.22 1.25 | 0.55 0.4 0.5"
+    - "$stone -0.625 0.22 1.083 | 0.55 0.48 0.5 | 0 -23 0"
+    - "$stone -1.083 0.22 0.625 | 0.55 0.56 0.5 | 0 -46 0"
+    - "basalt -1.25 0.22 0 | 0.55 0.4 0.5 | 0 -90 0"
+    - "$stone -1.083 0.22 -0.625 | 0.55 0.48 0.5 | 0 -113 0"
+    - "$stone -0.625 0.22 -1.083 | 0.55 0.56 0.5 | 0 -136 0"
+    - "basalt 0 0.22 -1.25 | 0.55 0.4 0.5 | 0 -180 0"
+    - "$stone 0.625 0.22 -1.083 | 0.55 0.48 0.5 | 0 -203 0"
+    - "$stone 1.083 0.22 -0.625 | 0.55 0.56 0.5 | 0 -226 0"
+    - "orange_concrete 0 0.3 0 | 2.1 0.08 0.87 | 0 0 0 | glow"
+    - "orange_concrete 0 0.3 0 | 2.1 0.078 0.87 | 0 45 0 | glow"
+    - "orange_concrete 0 0.3 0 | 2.1 0.076 0.87 | 0 90 0 | glow"
+    - "orange_concrete 0 0.3 0 | 2.1 0.074 0.87 | 0 135 0 | glow"
+    - "yellow_concrete 0.3 0.345 0.25 | 0.4 0.02 0.24 | 0 27 0 | glow"
+    - "yellow_concrete -0.45 0.345 0.1 | 0.32 0.02 0.192 | 0 -40.5 0 | glow"
+    - "yellow_concrete 0.05 0.345 -0.5 | 0.36 0.02 0.216 | 0 4.5 0 | glow"
+    - "white_wool 1.25 0.52 -0.1 | 0.36 0.07 0.4 | 0 12 0"
+    - "$cloth 1.25 0.58 -0.1 | 0.3 0.06 0.34 | 0 20 0"
+    - "$plank -1.2 0.5 0.5 | 0.42 0.05 0.36 | 0 40 0"
+    - "item:honey_bottle -1.2 0.68 0.5 | 0.34 0.34 0.34"
+  # 可以右鍵的地方：x y z 寬 高  Places to right-click: x y z width height
+  spots:
+    - at: 0 0 0 2.4 0.8
+      do:
+        - 'say 你伸了一根手指進去。你現在很暖和。 | You dip a finger in. You are very warm now.'
+        - 'effect fire_resistance 120'
+        - 'sound block.lava.extinguish'
+
+# 豬布林銀行櫃檯  Piglin bank counter
+piglin_bank:
+  foot: 1.3 0.9
+  tall: 4
+  pieces:
+    - "polished_blackstone_bricks 0 0.45 0 | 2.4 0.9 0.6"
+    - "polished_blackstone 0 0.94 0.05 | 2.55 0.1 0.8"
+    - "gold_block 0 0.45 0.31 | 0.5 0.5 0.03 | 0 0 45"
+    - "gold_block -1.05 1.5 0.05 | 0.05 1.05 0.05"
+    - "gold_block -0.7 1.5 0.05 | 0.05 1.05 0.05"
+    - "gold_block -0.35 1.5 0.05 | 0.05 1.05 0.05"
+    - "gold_block 0 1.5 0.05 | 0.05 1.05 0.05"
+    - "gold_block 0.35 1.5 0.05 | 0.05 1.05 0.05"
+    - "gold_block 0.7 1.5 0.05 | 0.05 1.05 0.05"
+    - "gold_block 1.05 1.5 0.05 | 0.05 1.05 0.05"
+    - "$plank 0 2.05 0.05 | 2.55 0.14 0.2"
+    - "gilded_blackstone 0 2.32 0.05 | 1.3 0.42 0.14"
+    - "item:gold_ingot 0 2.32 0.14 | 0.36 0.36 0.36"
+    - "gold_block 0.75 1.03 0.3 | 0.3 0.08 0.2"
+    - "gold_block 0.75 1.12 0.3 | 0.25 0.08 0.2 | 0 12 0"
+    - "gold_block 0.75 1.21 0.3 | 0.2 0.08 0.2 | 0 24 0"
+    - "item:writable_book -0.6 1.02 0.28 | 0.38 0.38 0.38 | 90 0 15"
+    - "item:feather -0.35 1.12 0.28 | 0.3 0.3 0.3 | 0 0 20"
+  # 可以右鍵的地方：x y z 寬 高  Places to right-click: x y z width height
+  spots:
+    - at: 0 0.3 0.1 2.2 1.6
+      do:
+        - 'say 帳本只有兩欄：「我的」和「快要是我的」。 | The ledger has two columns: mine, and soon to be mine. // 櫃檯寫著：「存款永久有效。提款請找別家。」 | The counter reads: deposits last for ever. For withdrawals, try elsewhere.'
+
+# 走秀的伸展台  Fashion runway
+catwalk:
+  foot: 1 1.7
+  pieces:
+    - "polished_blackstone 0 0.12 0 | 1.3 0.24 3.2"
+    - "red_wool 0 0.25 0 | 0.85 0.03 3.2"
+    - "candle[candles=2,lit=true] -0.6 0.46 -1.4 | 0.45 0.45 0.45 | 0 0 0 | glow"
+    - "candle[candles=2,lit=true] 0.6 0.46 -1.4 | 0.45 0.45 0.45 | 0 0 0 | glow"
+    - "candle[candles=2,lit=true] -0.6 0.46 -0.5 | 0.45 0.45 0.45 | 0 0 0 | glow"
+    - "candle[candles=2,lit=true] 0.6 0.46 -0.5 | 0.45 0.45 0.45 | 0 0 0 | glow"
+    - "candle[candles=3,lit=true] -0.6 0.46 0.4 | 0.45 0.45 0.45 | 0 0 0 | glow"
+    - "candle[candles=3,lit=true] 0.6 0.46 0.4 | 0.45 0.45 0.45 | 0 0 0 | glow"
+    - "candle[candles=2,lit=true] -0.6 0.46 1.3 | 0.45 0.45 0.45 | 0 0 0 | glow"
+    - "candle[candles=2,lit=true] 0.6 0.46 1.3 | 0.45 0.45 0.45 | 0 0 0 | glow"
+    - "$post[axis=y] -0.75 1.2 -1.65 | 0.12 2.4 0.12"
+    - "$post[axis=y] 0.75 1.2 -1.65 | 0.12 2.4 0.12"
+    - "$cloth 0 1.25 -1.68 | 1.45 2.1 0.05"
+    - "gold_block 0 2.42 -1.65 | 1.7 0.12 0.16"
+
+# 還在冒煙的鞋  A smoking shoe
+hot_shoe:
+  foot: 0.42 0.42
+  smoke: 0 0.5 0
+  view: 0.55
+  pieces:
+    - "magma_block 0 0.03 0 | 0.24 0.06 0.54 | 0 -20 0"
+    - "black_terracotta 0 0.13 0 | 0.22 0.16 0.5 | 0 -20 0"
+    - "black_terracotta 0.048 0.3 -0.132 | 0.22 0.2 0.22 | 0 -20 0"
+    - "magma_block 0.048 0.4 -0.132 | 0.16 0.03 0.16 | 0 -20 0"
+    - "white_wool -0.034 0.215 0.094 | 0.16 0.02 0.05 | 0 -20 0"
+    - "white_wool -0.007 0.225 0.019 | 0.16 0.02 0.05 | 0 -20 0"
+    - "magma_block 0.02 0.04 0.3 | 0.3 0.05 0.14 | 0 -20 0 | glow"
+  # 可以右鍵的地方：x y z 寬 高  Places to right-click: x y z width height
+  spots:
+    - at: 0 0 0 0.8 0.7
+      do:
+        - 'chip 2 bit_hot_shoe block.wool.break'
+
+# 一小堆骨頭  A little pile of bones
+skull_heap:
+  foot: 0.45 0.45
+  view: 0.55
+  pieces:
+    - "soul_soil 0 0.079 0 | 0.583 0.233 0.583 | -3.641 54.353 3.52"
+    - "soul_sand -0.135 0.018 0.108 | 0.42 0.168 0.42 | 9.449 23.342 -7.439"
+    - "soul_soil 0.216 0.003 -0.115 | 0.405 0.162 0.405 | 9.421 42.872 3.894"
+    - "bone_block 0.111 0.15 -0.084 | 0.08 0.08 0.649 | -8.865 -105.144 0"
+    - "bone_block 0.101 0.17 0.095 | 0.08 0.08 0.644 | -5.346 174.641 0"
+    - "bone_block -0.076 0.15 0.116 | 0.08 0.08 0.649 | -8.865 94.427 0"
+    - "bone_block -0.127 0.17 -0.055 | 0.08 0.08 0.644 | -5.346 14.213 0"
+    - "bone_block 0.04 0.36 0.04 | 0.3 0.28 0.3 | 8 18 6"
+    - "black_terracotta 0.005 0.36 0.216 | 0.09 0.09 0.03 | 8 18 6"
+    - "black_terracotta 0.165 0.375 0.166 | 0.09 0.09 0.03 | 8 18 6"
+  # 可以右鍵的地方：x y z 寬 高  Places to right-click: x y z width height
+  spots:
+    - at: 0 0 0 1 0.6
+      do:
+        - 'chip 2 bit_skull_heap block.bone_block.break'
+
+# 塞在角落的金罐  A crock of gold bits
+gold_crock:
+  foot: 0.42 0.42
+  view: 0.55
+  pieces:
+    - "black_terracotta 0 0.22 0 | 0.52 0.44 0.52 | 0 20 0"
+    - "polished_blackstone 0 0.45 0 | 0.58 0.07 0.58 | 0 20 0"
+    - "gold_block 0 0.47 0 | 0.4 0.08 0.4 | 0 20 0"
+    - "item:gold_nugget 0.1 0.54 0.06 | 0.26 0.26 0.26 | 70 0 0"
+    - "item:gold_ingot -0.1 0.56 0 | 0.3 0.3 0.3 | 50 40 0"
+    - "item:gold_nugget 0.4 0.03 0.3 | 0.24 0.24 0.24 | 90 30 0"
+  # 可以右鍵的地方：x y z 寬 高  Places to right-click: x y z width height
+  spots:
+    - at: 0 0 0 0.8 0.7
+      do:
+        - 'chip 2 bit_gold_crock block.decorated_pot.shatter'
+
+# 一叢紅蕈  Crimson clump
+crimson_clump:
+  foot: 0.45 0.45
+  view: 0.55
+  pieces:
+    - "crimson_fungus -0.16 0.39 0.06 | 0.8 0.8 0.8 | 0 10 0"
+    - "crimson_fungus 0.26 0.265 0.16 | 0.55 0.55 0.55 | 0 40 0"
+    - "crimson_fungus 0.1 0.24 -0.28 | 0.5 0.5 0.5 | 0 70 0"
+    - "crimson_roots 0.1 0.34 0.1 | 0.7 0.7 0.7 | 0 20 0"
+    - "nether_wart_block -0.3 0.1 -0.2 | 0.3 0.24 0.3 | 0 30 0"
+    - "shroomlight -0.28 0.26 -0.18 | 0.14 0.12 0.14 | 0 30 0 | glow"
+  # 可以右鍵的地方：x y z 寬 高  Places to right-click: x y z width height
+  spots:
+    - at: 0 0 0 1 0.8
+      do:
+        - 'chip 2 bit_crimson_clump block.fungus.break'
+
+# 一叢藍蕈  Warped clump
+warped_clump:
+  foot: 0.45 0.45
+  view: 0.55
+  pieces:
+    - "warped_fungus -0.16 0.39 0.06 | 0.8 0.8 0.8 | 0 10 0"
+    - "warped_fungus 0.26 0.265 0.16 | 0.55 0.55 0.55 | 0 40 0"
+    - "warped_fungus 0.1 0.24 -0.28 | 0.5 0.5 0.5 | 0 70 0"
+    - "warped_roots 0.1 0.34 0.1 | 0.7 0.7 0.7 | 0 20 0"
+    - "warped_wart_block -0.3 0.1 -0.2 | 0.3 0.24 0.3 | 0 30 0"
+    - "shroomlight -0.28 0.26 -0.18 | 0.14 0.12 0.14 | 0 30 0 | glow"
+  # 可以右鍵的地方：x y z 寬 高  Places to right-click: x y z width height
+  spots:
+    - at: 0 0 0 1 0.8
+      do:
+        - 'chip 2 bit_warped_clump block.fungus.break'
+
+# 裝著嘆息的罐子  A jar with a sigh in it
+soul_jar:
+  foot: 0.42 0.42
+  view: 0.55
+  pieces:
+    - "light_blue_stained_glass 0 0.24 0 | 0.38 0.46 0.38 | 0 20 0"
+    - "polished_blackstone 0 0.5 0 | 0.28 0.08 0.28 | 0 20 0"
+    - "soul_sand 0 0.08 0 | 0.28 0.12 0.28 | 0 20 0"
+    - "sea_lantern 0 0.3 0 | 0.1 0.16 0.1 | 0 45 0 | glow"
+    - "$dark 0 0.57 0 | 0.1 0.08 0.1"
+  # 可以右鍵的地方：x y z 寬 高  Places to right-click: x y z width height
+  spots:
+    - at: 0 0 0 0.7 0.8
+      do:
+        - 'chip 1 bit_soul_jar block.glass.break'
+
+# 凝住的岩漿泡  A bubble of lava, set
+lava_bubble:
+  foot: 0.45 0.45
+  view: 0.55
+  pieces:
+    - "basalt 0 0.24 0 | 0.66 0.5 0.62 | 0 15 4"
+    - "smooth_basalt 0.06 0.3 0.02 | 0.52 0.5 0.74 | 0 50 0"
+    - "magma_block 0 0.52 0.02 | 0.34 0.1 0.34 | 0 30 0 | glow"
+    - "magma_block 0.2 0.24 0.28 | 0.12 0.3 0.06 | 0 20 14 | glow"
+    - "blackstone -0.34 0.08 0.2 | 0.3 0.18 0.3 | 0 40 0"
+  # 可以右鍵的地方：x y z 寬 高  Places to right-click: x y z width height
+  spots:
+    - at: 0 0 0 0.9 0.7
+      do:
+        - 'chip 3 bit_lava_bubble block.basalt.break'
+
+# 一簇石英  A cluster of quartz
+quartz_lump:
+  foot: 0.42 0.42
+  view: 0.55
+  pieces:
+    - "netherrack 0 0.13 0 | 0.7 0.3 0.62 | 0 20 0"
+    - "quartz_block 0 0.42 0 | 0.16 0.42 0.16 | 0 25 6"
+    - "quartz_block 0.18 0.34 0.06 | 0.13 0.3 0.13 | 12 25 -30"
+    - "quartz_block -0.17 0.34 0.02 | 0.13 0.32 0.13 | 4 25 28"
+    - "quartz_block 0.02 0.32 0.2 | 0.11 0.24 0.11 | 34 25 0"
+  # 可以右鍵的地方：x y z 寬 高  Places to right-click: x y z width height
+  spots:
+    - at: 0 0 0 0.9 0.7
+      do:
+        - 'chip 2 bit_quartz_lump block.nether_ore.break'
+
+# 有人種的地獄疙瘩  Somebody's nether wart
+wart_pot:
+  foot: 0.42 0.42
+  view: 0.55
+  pieces:
+    - "polished_blackstone 0 0.18 0 | 0.54 0.36 0.54 | 0 15 0"
+    - "soul_sand 0 0.37 0 | 0.44 0.04 0.44 | 0 15 0"
+    - "nether_wart[age=3] 0 0.6 0 | 0.46 0.46 0.46 | 0 15 0"
+    - "$trim 0.36 0.3 0.2 | 0.2 0.14 0.02 | 0 20 0"
+    - "$post[axis=z] 0.36 0.15 0.19 | 0.04 0.04 0.3 | -90 0 0"
+  # 可以右鍵的地方：x y z 寬 高  Places to right-click: x y z width height
+  spots:
+    - at: 0 0 0 0.8 0.8
+      do:
+        - 'chip 2 bit_wart_pot block.nether_wart.break'
+
+# 一塊門的碎片  A shard of a portal
+portal_shard:
+  foot: 0.42 0.42
+  view: 0.55
+  pieces:
+    - "obsidian -0.06 0.4 0 | 0.3 0.82 0.3 | 0 20 10"
+    - "crying_obsidian 0.2 0.18 0.06 | 0.32 0.38 0.3 | 0 40 -14"
+    - "purple_stained_glass 0.12 0.56 0.02 | 0.28 0.34 0.05 | 0 20 10 | glow"
+    - "obsidian -0.34 0.08 0.26 | 0.2 0.16 0.2 | 0 60 0"
+  # 可以右鍵的地方：x y z 寬 高  Places to right-click: x y z width height
+  spots:
+    - at: 0 0 0 0.8 1
+      do:
+        - 'chip 3 bit_portal_shard block.stone.break'
+
+# 大骨頭的頭  Skull of something large
+bone_head:
+  foot: 0.8 0.9
+  view: 1.4
+  pieces:
+    - "bone_block[axis=z] 0 0.72 -0.3 | 1.3 1 1.1 | 10 0 5"
+    - "bone_block[axis=z] 0 0.46 0.52 | 0.84 0.6 0.9 | 14 0 5"
+    - "smooth_sandstone 0 1.2 -0.3 | 1 0.12 0.9 | 10 0 5 | take"
+    - "black_terracotta -0.4 0.84 0.24 | 0.34 0.3 0.12 | 10 0 5 | take"
+    - "black_terracotta -0.14 0.62 0.96 | 0.1 0.12 0.1 | 14 0 5 | take"
+    - "bone_block -0.775 1.3 -0.7 | 0.2 0.2 0.723 | -33.599 -131.634 0 | take"
+    - "calcite -1.05 1.68 -0.83 | 0.13 0.13 0.466 | -70.906 -66.801 0 | take"
+    - "black_terracotta 0.4 0.84 0.24 | 0.34 0.3 0.12 | 10 0 5 | take"
+    - "black_terracotta 0.14 0.62 0.96 | 0.1 0.12 0.1 | 14 0 5 | take"
+    - "bone_block 0.775 1.3 -0.7 | 0.2 0.2 0.723 | -33.599 131.634 0 | take"
+    - "calcite 1.05 1.68 -0.83 | 0.13 0.13 0.466 | -70.906 66.801 0 | take"
+    - "calcite -0.3 0.16 0.795 | 0.1 0.22 0.1 | 14 0 5 | take"
+    - "calcite -0.1 0.16 0.825 | 0.1 0.22 0.1 | 14 0 5 | take"
+    - "calcite 0.1 0.16 0.825 | 0.1 0.22 0.1 | 14 0 5 | take"
+    - "calcite 0.3 0.16 0.795 | 0.1 0.22 0.1 | 14 0 5 | take"
+    - "$stone2 0.7 0.1 0.1 | 0.5 0.3 0.6 | 0 30 0"
+    - "$soil -0.7 0.08 -0.2 | 0.6 0.26 0.7 | 0 20 0"
+  # 可以右鍵的地方：x y z 寬 高  Places to right-click: x y z width height
+  spots:
+    - at: 0 0 0 1.6 1.4
+      do:
+        - 'chip 3 bigbone block.bone_block.break'
+        - 'say 頭骨裂開，裡面空空的。原來是真的沒在想事情。 | The skull cracks open. Empty. It really was not thinking about anything.'
+
+# 大肋骨  Great ribs
+bone_ribs:
+  foot: 0.7 1.3
+  tall: 4
+  view: 1.5
+  pieces:
+    - "bone_block[axis=z] 0 0.3 -1 | 0.6 0.5 1.06 | 3 4 0"
+    - "bone_block[axis=z] 0.036 0.35 0 | 0.57 0.5 1.06 | 3 -4 0"
+    - "bone_block[axis=z] -0.03 0.3 1 | 0.54 0.5 1.06 | 3 4 0"
+    - "bone_block[axis=z] -0.629 0.541 -1.05 | 0.28 0.28 0.984 | -29.326 -90 0 | take"
+    - "bone_block[axis=z] -1.159 1.219 -1.05 | 0.25 0.25 1 | -75.069 -90 0 | take"
+    - "bone_block[axis=z] -1.095 2.024 -1.05 | 0.2 0.2 0.831 | -62.301 90 0 | take"
+    - "bone_block[axis=z] -0.644 2.521 -1.05 | 0.15 0.15 0.644 | -30.964 90 0 | take"
+    - "bone_block[axis=z] 0.629 0.541 -1.05 | 0.28 0.28 0.984 | -29.326 90 0 | take"
+    - "bone_block[axis=z] 1.159 1.219 -1.05 | 0.25 0.25 1 | -75.069 90 0 | take"
+    - "bone_block[axis=z] 1.095 2.024 -1.05 | 0.2 0.2 0.831 | -62.301 -90 0 | take"
+    - "bone_block[axis=z] 0.644 2.521 -1.05 | 0.15 0.15 0.644 | -30.964 -90 0 | take"
+    - "bone_block[axis=z] -0.709 0.601 0 | 0.28 0.28 1.183 | -30.532 -90 0 | take"
+    - "bone_block[axis=z] -1.336 1.405 0 | 0.25 0.25 1.152 | -75.069 -90 0 | take"
+    - "bone_block[axis=z] -1.261 2.332 0 | 0.2 0.2 0.958 | -62.301 90 0 | take"
+    - "bone_block[axis=z] -0.742 2.904 0 | 0.15 0.15 0.742 | -30.964 90 0 | take"
+    - "bone_block[axis=z] 0.709 0.601 0 | 0.28 0.28 1.183 | -30.532 90 0 | take"
+    - "bone_block[axis=z] 1.336 1.405 0 | 0.25 0.25 1.152 | -75.069 90 0 | take"
+    - "bone_block[axis=z] 1.261 2.332 0 | 0.2 0.2 0.958 | -62.301 -90 0 | take"
+    - "bone_block[axis=z] 0.742 2.904 0 | 0.15 0.15 0.742 | -30.964 -90 0 | take"
+    - "bone_block[axis=z] -0.652 0.558 1.05 | 0.28 0.28 1.041 | -29.718 -90 0 | take"
+    - "bone_block[axis=z] -1.21 1.272 1.05 | 0.25 0.25 1.043 | -75.069 -90 0 | take"
+    - "bone_block[axis=z] -1.142 2.112 1.05 | 0.2 0.2 0.867 | -62.301 90 0 | take"
+    - "bone_block[axis=z] -0.672 2.63 1.05 | 0.15 0.15 0.672 | -30.964 90 0 | take"
+    - "bone_block[axis=z] 0.6 0.51 1.05 | 0.28 0.28 0.904 | -27.699 90 0 | take"
+    - "$soil 0 0.06 0.2 | 1.3 0.24 2.4 | 0 6 0"
+  # 可以右鍵的地方：x y z 寬 高  Places to right-click: x y z width height
+  spots:
+    - at: 0 0 -0.7 1.7 2.2
+      do:
+        - 'chip 4 bigbone block.bone_block.break'
+        - 'say 肋骨垮了下來。風從中間吹過去，聽起來像鬆了一口氣。 | The ribs come down. The wind goes through where they were, and it sounds like relief.'
+
+# 大尾骨  Tail bones
+bone_tail:
+  foot: 0.5 1.1
+  view: 1.3
+  pieces:
+    - "bone_block[axis=z] 0 0.3 1 | 0.5 0.44 0.46 | 4 0 0 | take"
+    - "smooth_sandstone 0 0.56 1 | 0.12 0.22 0.2 | 4 0 0 | take"
+    - "bone_block[axis=z] 0.129 0.255 0.48 | 0.42 0.37 0.46 | 4 7 0 | take"
+    - "smooth_sandstone 0.129 0.47 0.48 | 0.12 0.19 0.2 | 4 7 0 | take"
+    - "bone_block[axis=z] 0.18 0.21 -0.04 | 0.34 0.3 0.46 | 4 14 0 | take"
+    - "smooth_sandstone 0.18 0.38 -0.04 | 0.12 0.16 0.2 | 4 14 0 | take"
+    - "bone_block[axis=z] 0.122 0.165 -0.56 | 0.26 0.23 0.46 | 4 21 0 | take"
+    - "smooth_sandstone 0.122 0.29 -0.56 | 0.12 0.13 0.2 | 4 21 0 | take"
+    - "bone_block[axis=z] -0.011 0.12 -1.08 | 0.18 0.16 0.46 | 4 28 0 | take"
+    - "smooth_sandstone -0.011 0.2 -1.08 | 0.12 0.1 0.2 | 4 28 0 | take"
+    - "$soil 0.1 0.03 0.1 | 0.9 0.14 1.6 | 0 12 0"
+  # 可以右鍵的地方：x y z 寬 高  Places to right-click: x y z width height
+  spots:
+    - at: 0 0 0 1.2 0.8
+      do:
+        - 'chip 2 bigbone block.bone_block.break'

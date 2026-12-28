@@ -63,7 +63,7 @@ Files in `shops/` work much like MythicMobs:
 
 ## Add a prop
 
-Add a part to `parts.yml` and give it a kind. The free mix picks it up by itself:
+Add a part in a new file under `parts/` and give it a kind. The free mix picks it up by itself:
 
 ```yaml
 my_chair:
@@ -143,7 +143,7 @@ Each story under `stories`:
 | `npcs` | People and animals, see below | None |
 | `see` | Text shown on approach | None |
 | `lines` | Lines for special moments, see below | None |
-| `gift` | Reward at the end, a name from `loot.yml` | None |
+| `gift` | Reward at the end, a name from `loot/` | None |
 | `hear` | Sounds that carry far | None |
 | `absurd`, `danger` | `true` for absurd ones, and dangerous ones (skipped on Peaceful) | No |
 | `when` | `day` or `night` | Any time |
@@ -189,7 +189,7 @@ Special names under `lines`:
 
 Nobody is around. Hit or right-click them and something falls out. They live in `encounters/small.yml`, `small_nether.yml` and `small_end.yml`. Adding one takes three steps.
 
-A shape in `parts.yml`, with `chip hits loot sound` as the first line of `do`:
+A shape under `parts/`, with `chip hits loot sound` as the first line of `do`:
 
 ```yaml
 my_gnome:
@@ -201,12 +201,12 @@ my_gnome:
     - {at: "0 0 0 0.8 0.7", do: ["chip 2 my_gnome block.stone.break"]}
 ```
 
-What falls out, in `loot.yml`, drawn once per hit:
+What falls out, under `loot/`, drawn once per hit:
 
 ```yaml
-  my_gnome:
-    rolls: 1
-    items: [1 brick *5, 1 red_dye *3]
+my_gnome:
+  rolls: 1
+  items: [1 brick *5, 1 red_dye *3]
 ```
 
 Where it appears, under `stories` in `encounters/small.yml`:
@@ -228,7 +228,7 @@ How common they are is under `small` in `config.yml`. How far ahead they appear 
 
 ## Places to right-click
 
-Under `spots` in `parts.yml`, `do` can be:
+Under `spots` in a part, `do` can be:
 
 ```yaml
   spots:
@@ -240,7 +240,7 @@ Under `spots` in `parts.yml`, `do` can be:
 | Write | What it does |
 | --- | --- |
 | `say text` | Says a line. Separate several with `//` to pick one |
-| `loot name` | Gives a reward from `loot.yml` |
+| `loot name` | Gives a reward from `loot/` |
 | `dig name` | The same after three digs, faster with a brush |
 | `chip hits name sound` | Must come first. Each hit drops a reward on the ground, left or right click, 1 to 12 hits |
 | `spill name` | Drops a reward on the ground instead of giving it |
@@ -269,13 +269,26 @@ Under `spots` in `parts.yml`, `do` can be:
 
 Spots with `once: true` can be taken once. Add `remove` to `do` to make the whole prop vanish, or end lines under `pieces` with `take` to lose only what was inside, such as `"item:cod 0 1 0 | 0.5 0.5 0.5 | 0 0 0 | take"`.
 
+## Cloth and wood by biome
+
+`styles/` decides what `$cloth`, `$plank` and the rest become. Later entries win and yours come last:
+
+```yaml
+my_style:
+  biomes: [cherry_grove]
+  cloth: [pink_wool, white_wool]
+  plank: [cherry_planks]
+```
+
+Leave `biomes` empty for everywhere. You can set `cloth` `trim` `post` `plank` `dark` `log` `leaf` `stone` `stone2` `soil`; one of each list is picked.
+
 ## Rewards, soups, offerings, books
 
-All in `loot.yml`:
+Rewards are in the `loot/` folder, the rest in `loot.yml`:
 
 | Section | How to write it |
 | --- | --- |
-| `loot` | `rolls` is how many draws. Each line of `items` is `amount item *how common`, such as `2-4 bread *8` |
+| `loot/` folder, one block each | `rolls` is how many draws. Each line of `items` is `amount item *how common`, such as `2-4 bread *8` |
 | `soups` | `items` that make it, `effects` with seconds, `color` of the soup (a block), `say` after drinking |
 | `offerings` | What shrines want: `items`, `effects`, `say` |
 | `needs` | What somebody is short of: `name`, `items` |
@@ -301,7 +314,6 @@ The numbers in `rumors.yml` match `structure_set` in the vanilla data pack. If a
 | `small` | Little things: how far ahead, how far apart and from builds, when walked ground counts as new, how long they stay |
 | `leave` | How far and how long before they go |
 | `ground` and those ending in `-ground` or `wild-blocks` | Ground to stand on, and blocks that do not count as builds |
-| `styles` | Cloth and wood for each biome |
 | `rumors.farthest` | How far away gossip reaches |
 | `messages` | Every text |
 

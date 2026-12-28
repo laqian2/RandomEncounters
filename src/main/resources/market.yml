@@ -7,7 +7,7 @@
 # 每人在同一個攤子最多賣幾次魚  Fish sales per player at each stall
 fish-each: 3
 
-# 缺的東西：item 是幾個抵一顆綠寶石。near 是旁邊有這種擺設（parts.yml 的 kinds）、biomes 是在這種地方、when 是 day night rain 才會缺
+# 缺的東西：item 是幾個抵一顆綠寶石。near 是旁邊有這種擺設（parts 的 kinds）、biomes 是在這種地方、when 是 day night rain 才會缺
 # Needs: item is how many equal one emerald. Only when a prop of that kind is near, in those biomes, or at that time (day, night, rain)
 needs:
   coal: {item: 6 coal, near: fire pot, say: "火快熄了。有煤炭的話，可以抵錢。 | The fire is dying. I will take coal as payment."}

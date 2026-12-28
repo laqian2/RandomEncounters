@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""產生 src/main/resources/parts.yml。改造型請改這裡，再跑 python3 dev/parts.py"""
-import math, os
+"""產生 src/main/resources/parts/。改造型請改這裡，再跑 python3 dev/parts.py"""
+import re, math, os
 OUT = []
 def n(v):
     s = f"{v:.3f}".rstrip('0').rstrip('.')
@@ -1131,15 +1131,34 @@ for p in OUT:
     if p.id in TAKE:
         assert any(map(TAKE[p.id], p.p)), p.id
         p.p = [take(q) if TAKE[p.id](q) else q for q in p.p]
-seen = set(); L = ['# 積木庫：每一件擺設長什麼樣子。encounters 資料夾裡的奇遇用這裡的名字來擺',
+HEAD = ['# 積木庫：每一件擺設長什麼樣子。encounters 資料夾裡的奇遇用這裡的名字來擺',
  '# The parts box: what every prop looks like. Files in the encounters folder place these by name', '#',
  '# 一行是一塊｜One line per piece:', '#   方塊 x y z | 寬 高 深 | 轉 X Y Z（度）| 特別的   ·   block x y z | width height depth | turn X Y Z (degrees) | extras',
  '#   位置是這塊的中心，原點在地面，+z 是正面。item: 開頭是物品', '#   Positions are the centre of the piece, y 0 is the ground, +z is the front. item: shows an item',
- '#   $cloth $trim $post $plank $dark $log $leaf $stone $stone2 $soil 會照生態域換材料，見 advanced.yml 的 styles', '#   Those change with the biome, see styles in advanced.yml',
+ '#   $cloth $trim $post $plank $dark $log $leaf $stone $stone2 $soil 會照生態域換材料，見 styles 資料夾', '#   Those change with the biome, see the styles folder',
  '#   特別的 extras: glow 發亮 full light, spin 原地轉 turns, mill 繞著軸轉 turns around the axle, sway 掛著搖 swings from hang, door 會開 opens, soup 會換顏色 changes colour, take 東西被拿走就不見 goes once the prop is emptied', '# kinds 分類：奇遇裡寫 #shelter 就是「隨便一件住的」。自己加的積木貼上分類就會自動出現｜kinds: #shelter in an encounter means any shelter. Tag your own part and it joins in', '# foot 是佔地的一半：x z｜half the ground it needs',
  '# arms 路標指標的高度 arm heights   axle 風車轉軸 what mill pieces turn around   hang 會搖的掛在多高 height sway pieces hang from   tall 上面要多高露天 needs open sky   view 看得多遠 how far it shows   watch 趁你不注意轉過來 turns when unseen   beacon 炊煙升得很高，遠遠看得到 tall smoke seen from afar', '']
+# 一類一個檔案：先看分類，沒有分類的看是哪個奇遇在用
+RES = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../src/main/resources/')
+TITLES = dict(shelters='帳篷和遮棚  Tents and shelters', fires='營火和鍋子  Fires and pots', camp='營地裡的東西  Things around a camp', stalls='攤子和釣魚用具  Stalls and fishing gear',
+ landmarks='遠遠看得到的  Landmarks', scenes='特定奇遇的場景  Scenes of particular encounters', small='路邊的小東西  Small things by the road', nether='地獄的  In the Nether', end='終界的  In the End')
+WORDS = {f[:-4]: set(re.findall(r'[\w-]+', open(RES+'encounters/'+f).read())) for f in os.listdir(RES+'encounters')}
+def group(id):
+    kk = {k for k, v in KINDS.items() if id in v.split()}
+    if any(k.endswith('shelter') for k in kk): return 'shelters'
+    if kk & {'fire', 'pot', 'nfire'}: return 'fires'
+    if 'landmark' in kk: return 'landmarks'
+    if kk & {'stall', 'fishing'}: return 'stalls'
+    if kk == {'nsmall'}: return 'nether'
+    if kk == {'esmall'}: return 'end'
+    if kk: return 'camp'
+    w = {f for f, x in WORDS.items() if id in x}
+    if w and w <= {'nether', 'piglin', 'nook', 'small_nether'}: return 'nether'
+    if w and w <= {'end', 'ender', 'small_end'}: return 'end'
+    return 'small' if 'small' in w else 'scenes'
+seen = set(); FILES = {k: [] for k in TITLES}
 for p in OUT:
-    assert p.id not in seen, p.id; seen.add(p.id)
+    assert p.id not in seen, p.id; seen.add(p.id); L = FILES[group(p.id)]
     L += [f'# {p.note}', f'{p.id}:', f'  foot: {n(p.foot[0])} {n(p.foot[1])}']
     kk = [k for k, v in KINDS.items() if p.id in v.split()]
     if kk: L.append('  kinds: ' + ' '.join(kk))
@@ -1160,5 +1179,28 @@ for p in OUT:
             if once: L.append('      once: true')
             L.append('      do:'); L += ["        - '" + d.replace("'", "''") + "'" for d in do]
     L.append('')
-open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../src/main/resources/parts.yml'), 'w').write('\n'.join(L))
+os.makedirs(RES+'parts', exist_ok=True)
+for f, L in FILES.items(): open(f'{RES}parts/{f}.yml', 'w').write(f'# {TITLES[f]}\n# 寫法和範例看 example.yml  How to write one: see example.yml\n\n' + '\n'.join(L))
+HEAD = [l for l in HEAD if l]
+open(RES+'parts/example.yml', 'w').write('\n'.join(HEAD) + '''
+#
+# 一個檔案可以寫一種或很多種，檔名隨便取，也可以自己開子資料夾。最外層的名字就是代號
+# A file can hold one or many. Name files as you like, use subfolders if it helps. The outermost name is the id
+# 改壞了：把整個 parts 資料夾刪掉再打 /encounter reload，內建的會全部回來
+# Broke something? Delete the whole parts folder and type /encounter reload to get the built-in ones back
+# 新增：複製下面這段到新的檔案，改代號，把 enabled 改成 true，再打 /encounter reload
+# To add one: copy the block below into a new file, change the id, set enabled to true, then /encounter reload
+
+my_stool:
+  enabled: false
+  foot: 0.5 0.5
+  kinds: small
+  pieces:
+    - "$plank 0 0.45 0 | 0.6 0.1 0.6"
+    - "$log 0 0.2 0 | 0.15 0.4 0.15"
+  spots:
+    - at: 0 0 0 0.7 0.6
+      do:
+        - 'say 坐起來很舒服。 | A comfy seat.'
+''')
 print(len(OUT), 'parts', sum(len(p.p) for p in OUT), 'pieces'); print({p.id: len(p.p) for p in OUT if len(p.p) > 20})

@@ -8,7 +8,7 @@
 # 馬上看：/encounter come 檔名  See it right away: /encounter come <file name>
 # 不要某一種：刪掉它的檔案，或寫 enabled: false  To drop one: delete its file, or write enabled: false
 #
-# 擺設叫什麼名字，看 parts.yml；路人和攤子看 people.yml 和 shops  Pieces are in parts.yml, people in people.yml, stalls in shops
+# 擺設叫什麼名字，看 parts；路人和攤子看 people.yml 和 shops  Pieces are in parts, people in people.yml, stalls in shops
 # 每一種參數都在 docs/CUSTOMIZE.md  Every option is in docs/CUSTOMIZE.md
 
 enabled: false

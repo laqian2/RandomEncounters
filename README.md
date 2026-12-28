@@ -114,8 +114,9 @@ Minecraft 伺服器插件，支援 Paper、Spigot 26.3
 | `shops/` | 小攤子賣什麼、多少錢，可以自己加 |
 | `market.yml` | 擺攤的人缺什麼 |
 | `rumors.yml` | 八卦的內容 |
-| `loot.yml` | 獎品、湯、供品、日記 |
-| `parts.yml` | 每件擺設的樣子 |
+| `loot/` | 獎品 |
+| `loot.yml` | 湯、供品、缺的東西、日記 |
+| `parts/` | 每件擺設的樣子 |
 | `advanced.yml` | 距離、布色、訊息文字 |
 
 常改的幾項：

@@ -2,7 +2,7 @@
 # Free mix: everything is drawn from kinds, and people come from people.yml, so no two are alike
 # #shelter 住的 shelters   #fire 火堆 fires   #pot 鍋子 pots   #seat 座位 seats   #work 工作檯 work spots
 # #stash 補給 supplies   #small 小擺設 small props   #landmark 地標 landmarks   #cart 車 carts   #fishing 釣魚用的 fishing gear   #stall 攤子 stalls   #field 田 fields
-# 分類寫在 parts.yml 的 kinds｜kinds are set in parts.yml
+# 分類寫在 parts 的 kinds｜kinds are set in parts
 # 其他寫法看 camp.yml 的開頭｜For the rest see the top of camp.yml
 
 name: "路上的人家 | People on the road"

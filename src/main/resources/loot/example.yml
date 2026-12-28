@@ -1,0 +1,17 @@
+# 自訂的獎品範例  Custom reward example
+# ==========================================
+# 獎品：rolls 抽幾次，每行「數量 物品 *多常見」。物品可以寫原版 /give 的寫法
+# Rewards: rolls is how many draws. Each line is "amount item *how common", with items written as in /give
+# 一個檔案可以寫一種或很多種，檔名隨便取，也可以自己開子資料夾。最外層的名字就是代號
+# A file can hold one or many. Name files as you like, use subfolders if it helps. The outermost name is the id
+# 改壞了：把整個 loot 資料夾刪掉再打 /encounter reload，內建的會全部回來
+# Broke something? Delete the whole loot folder and type /encounter reload to get the built-in ones back
+#
+# 新增：複製下面這段到新的檔案，改代號，把 enabled 改成 true，再打 /encounter reload
+# To add one: copy the block below into a new file, change the id, set enabled to true, then /encounter reload
+# 不要某一種：整段刪掉，或寫 enabled: false  To drop one: delete its block, or write enabled: false
+
+my_loot:
+  enabled: false
+  rolls: 1-2
+  items: [2-4 bread *5, 1 emerald *1]

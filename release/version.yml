@@ -1,7 +1,7 @@
 # 插件靠這個檔案知道有沒有新版｜The plugin reads this to find new versions
-version: '1.13.1'
+version: '1.14.0'
 needs: '26.3'
-sha256: 81ff947f77b15a4ef68773f8b71a1e0b6aa61983c3c50601474dfd4be8baf68b
+sha256: b10febae1fd7256145484a0a67584bf1f35b4aeecdb878b35795b93139eb9bea
 notes:
-  zh: ["有空島的地方分得出島和地面，奇遇在你站的那一層出現", "encounters 資料夾附 example.yml，照抄就能寫自己的"]
-  en: ["Tells floating islands from the ground, so encounters appear on the level you are standing on", "The encounters folder has an example.yml to copy"]
+  zh: ["擺設、獎品、材料分成 parts、loot、styles 資料夾，改過的會自動搬"]
+  en: ["Props, rewards and materials have folders of their own, your changes move over"]

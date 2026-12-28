@@ -1,0 +1,340 @@
+# 攤子和釣魚用具  Stalls and fishing gear
+# 寫法和範例看 example.yml  How to write one: see example.yml
+
+# 曬魚架  Drying rack
+fish_rack:
+  foot: 1 0.6
+  kinds: work fishing
+  pieces:
+    - "$post[axis=z] -0.85 0.75 -0.145 | 0.07 0.07 1.555 | -74.713 0 0"
+    - "$post[axis=z] -0.85 0.75 0.145 | 0.07 0.07 1.555 | -74.713 180 0"
+    - "$post[axis=z] 0.85 0.75 -0.145 | 0.07 0.07 1.555 | -74.713 0 0"
+    - "$post[axis=z] 0.85 0.75 0.145 | 0.07 0.07 1.555 | -74.713 180 0"
+    - "$post[axis=z] 0 1.4 0 | 0.06 0.06 2 | 0 90 0"
+    - "item:cod -0.6 1.12 0 | 0.5 0.5 0.5 | 0 90 45 | take"
+    - "item:salmon -0.2 1.12 0 | 0.5 0.5 0.5 | 0 90 45 | take"
+    - "item:tropical_fish 0.2 1.12 0 | 0.5 0.5 0.5 | 0 90 45 | take"
+    - "item:cod 0.6 1.12 0 | 0.5 0.5 0.5 | 0 90 45 | take"
+  # 可以右鍵的地方：x y z 寬 高  Places to right-click: x y z width height
+  spots:
+    - at: 0 0.7 0 1.4 0.9
+      once: true
+      do:
+        - 'loot fish'
+
+# 蟹籠和漁網  Crab pots and a net
+crab_pots:
+  foot: 0.7 0.6
+  kinds: stash fishing
+  pieces:
+    - "$post[axis=x] -0.3 0.05 0 | 0.5 0.06 0.45 | 0 10 0"
+    - "$post[axis=x] -0.3 0.42 0 | 0.5 0.06 0.45 | 0 10 0"
+    - "$post[axis=y] -0.5 0.23 -0.18 | 0.05 0.4 0.05 | 0 10 0"
+    - "$post[axis=y] -0.5 0.23 0.18 | 0.05 0.4 0.05 | 0 10 0"
+    - "$post[axis=y] -0.1 0.23 -0.18 | 0.05 0.4 0.05 | 0 10 0"
+    - "$post[axis=y] -0.1 0.23 0.18 | 0.05 0.4 0.05 | 0 10 0"
+    - "$post[axis=x] 0.35 0.05 0.1 | 0.5 0.06 0.45 | 0 -20 0"
+    - "$post[axis=x] 0.35 0.42 0.1 | 0.5 0.06 0.45 | 0 -20 0"
+    - "$post[axis=y] 0.15 0.23 -0.08 | 0.05 0.4 0.05 | 0 -20 0"
+    - "$post[axis=y] 0.15 0.23 0.28 | 0.05 0.4 0.05 | 0 -20 0"
+    - "$post[axis=y] 0.55 0.23 -0.08 | 0.05 0.4 0.05 | 0 -20 0"
+    - "$post[axis=y] 0.55 0.23 0.28 | 0.05 0.4 0.05 | 0 -20 0"
+    - "item:cod -0.3 0.14 0 | 0.34 0.34 0.34 | 90 0 60 | take"
+    - "item:salmon 0.33 0.14 0.1 | 0.34 0.34 0.34 | 90 0 20 | take"
+    - "cobweb 0 0.2 0.5 | 0.9 0.3 0.5"
+  # 可以右鍵的地方：x y z 寬 高  Places to right-click: x y z width height
+  spots:
+    - at: 0 0 0 1.2 0.7
+      once: true
+      do:
+        - 'loot fish'
+
+# 魚攤  Fish stall
+fish_stall:
+  foot: 1.8 1.3
+  kinds: stall
+  tall: 4
+  pieces:
+    - "$post[axis=z] -1.55 1 0.85 | 0.1 0.1 2 | -90 0 0"
+    - "$post[axis=z] -1.55 1.225 -0.85 | 0.1 0.1 2.45 | -90 0 0"
+    - "$post[axis=z] 1.55 1 0.85 | 0.1 0.1 2 | -90 0 0"
+    - "$post[axis=z] 1.55 1.225 -0.85 | 0.1 0.1 2.45 | -90 0 0"
+    - "$cloth -1.45 2.24 0.075 | 0.585 0.05 2.212 | 13.596 0 0"
+    - "$cloth -1.45 1.87 1.15 | 0.585 0.24 0.04 | 10 0 0"
+    - "$trim -0.87 2.24 0.075 | 0.585 0.05 2.212 | 13.596 0 0"
+    - "$trim -0.87 1.87 1.15 | 0.585 0.24 0.04 | 10 0 0"
+    - "$cloth -0.29 2.24 0.075 | 0.585 0.05 2.212 | 13.596 0 0"
+    - "$cloth -0.29 1.87 1.15 | 0.585 0.24 0.04 | 10 0 0"
+    - "$trim 0.29 2.24 0.075 | 0.585 0.05 2.212 | 13.596 0 0"
+    - "$trim 0.29 1.87 1.15 | 0.585 0.24 0.04 | 10 0 0"
+    - "$cloth 0.87 2.24 0.075 | 0.585 0.05 2.212 | 13.596 0 0"
+    - "$cloth 0.87 1.87 1.15 | 0.585 0.24 0.04 | 10 0 0"
+    - "$trim 1.45 2.24 0.075 | 0.585 0.05 2.212 | 13.596 0 0"
+    - "$trim 1.45 1.87 1.15 | 0.585 0.24 0.04 | 10 0 0"
+    - "$plank 0 0.38 0.3 | 2.7 0.76 0.75"
+    - "$dark 0 0.1 0.69 | 2.74 0.1 0.03"
+    - "$dark 0 0.62 0.69 | 2.74 0.08 0.03"
+    - "snow_block 0 0.86 0.32 | 2.5 0.16 0.8 | 10 0 0"
+    - "packed_ice -0.95 0.93 0.15 | 0.3 0.16 0.3 | 10 25 0"
+    - "packed_ice 0.35 0.94 0.08 | 0.24 0.16 0.26 | 10 -30 0"
+    - "item:cod -1.02 0.95 0.42 | 0.46 0.46 0.46 | 100 0 38"
+    - "item:cod -0.68 0.92 0.42 | 0.46 0.46 0.46 | 100 0 45"
+    - "item:salmon -0.34 0.95 0.42 | 0.46 0.46 0.46 | 100 0 52"
+    - "item:salmon 0 0.92 0.42 | 0.46 0.46 0.46 | 100 0 38"
+    - "item:tropical_fish 0.34 0.95 0.42 | 0.46 0.46 0.46 | 100 0 45"
+    - "$dark 0.98 0.98 0.3 | 0.4 0.08 0.4"
+    - "iron_block 0.98 1.16 0.3 | 0.06 0.3 0.06"
+    - "iron_block 0.98 1.31 0.3 | 0.46 0.05 0.05 | 0 0 9"
+    - "gold_block 0.77 1.2 0.3 | 0.18 0.03 0.18"
+    - "gold_block 1.19 1.26 0.3 | 0.18 0.03 0.18"
+    - "item:cod 0.77 1.26 0.3 | 0.24 0.24 0.24 | 90 40 0"
+    - "$post[axis=z] 0 2.12 -0.55 | 0.05 0.05 3 | 0 90 0"
+    - "item:salmon -1.1 1.86 -0.55 | 0.42 0.42 0.42 | 0 -10 45"
+    - "item:cod -0.65 1.82 -0.55 | 0.42 0.42 0.42 | 0 2 45"
+    - "item:cod 0.15 1.86 -0.55 | 0.42 0.42 0.42 | 0 14 45"
+    - "item:pufferfish 0.7 1.82 -0.55 | 0.42 0.42 0.42 | 0 -10 45"
+    - "item:salmon 1.15 1.86 -0.55 | 0.42 0.42 0.42 | 0 2 45"
+    - "lantern[hanging=true] -0.25 1.86 0.2 | 0.45 0.45 0.45 | 0 0 0 | glow"
+    - "barrel[facing=up] -1.15 0.27 -0.6 | 0.5 0.54 0.5 | 0 12 0"
+  # 可以右鍵的地方：x y z 寬 高  Places to right-click: x y z width height
+  spots:
+    - at: 0 0.3 0.45 2.2 0.9
+      do:
+        - 'say 冰塊上的魚瞪著你。你先眨眼了。 | A fish on the ice stares at you. You blink first. // 秤有點歪，歪的方向對老闆有利。 | The scale is a little off, in the owner''s favour. // 牌子寫：「今天的魚，昨天的價錢，前天的笑話。」 | A sign: today''s fish, yesterday''s prices, last week''s jokes.'
+
+# 冰魚箱  Crates of fish on ice
+fish_crates:
+  foot: 0.8 0.6
+  kinds: stash fishing
+  pieces:
+    - "$plank -0.35 0.17 0.05 | 0.75 0.34 0.5 | 0 8 0"
+    - "$dark -0.35 0.08 0.05 | 0.78 0.06 0.53 | 0 8 0"
+    - "$dark -0.35 0.28 0.05 | 0.78 0.06 0.53 | 0 8 0"
+    - "snow_block -0.35 0.35 0.05 | 0.65 0.05 0.4 | 0 8 0"
+    - "item:cod -0.525 0.4 0.05 | 0.36 0.36 0.36 | 90 0 53 | take"
+    - "item:cod -0.305 0.415 0.05 | 0.36 0.36 0.36 | 90 0 68 | take"
+    - "item:salmon -0.085 0.43 0.05 | 0.36 0.36 0.36 | 90 0 53 | take"
+    - "$plank 0.45 0.17 -0.05 | 0.65 0.34 0.5 | 0 -14 0"
+    - "$dark 0.45 0.08 -0.05 | 0.68 0.06 0.53 | 0 -14 0"
+    - "$dark 0.45 0.28 -0.05 | 0.68 0.06 0.53 | 0 -14 0"
+    - "snow_block 0.45 0.35 -0.05 | 0.55 0.05 0.4 | 0 -14 0"
+    - "item:salmon 0.325 0.4 -0.05 | 0.36 0.36 0.36 | 90 0 31 | take"
+    - "item:salmon 0.545 0.415 -0.05 | 0.36 0.36 0.36 | 90 0 46 | take"
+    - "$plank 0.1 0.53 -0.22 | 0.7 0.34 0.5 | 0 4 0"
+    - "$dark 0.1 0.44 -0.22 | 0.73 0.06 0.53 | 0 4 0"
+    - "$dark 0.1 0.64 -0.22 | 0.73 0.06 0.53 | 0 4 0"
+    - "snow_block 0.1 0.71 -0.22 | 0.6 0.05 0.4 | 0 4 0"
+    - "item:tropical_fish -0.05 0.76 -0.22 | 0.36 0.36 0.36 | 90 0 49 | take"
+    - "item:cod 0.17 0.775 -0.22 | 0.36 0.36 0.36 | 90 0 64 | take"
+    - "item:tropical_fish 0.39 0.79 -0.22 | 0.36 0.36 0.36 | 90 0 49 | take"
+  # 可以右鍵的地方：x y z 寬 高  Places to right-click: x y z width height
+  spots:
+    - at: 0 0 0 1.3 0.9
+      once: true
+      do:
+        - 'loot fish'
+
+# 釣竿架  Rod stand
+rod_stand:
+  foot: 0.9 0.5
+  kinds: fishing small
+  pieces:
+    - "$post[axis=z] -0.75 0.525 -0.125 | 0.07 0.07 1.079 | -76.608 0 0"
+    - "$post[axis=z] -0.75 0.525 0.125 | 0.07 0.07 1.079 | -76.608 180 0"
+    - "$post[axis=z] 0.75 0.525 -0.125 | 0.07 0.07 1.079 | -76.608 0 0"
+    - "$post[axis=z] 0.75 0.525 0.125 | 0.07 0.07 1.079 | -76.608 180 0"
+    - "$post[axis=x] 0 0.95 0 | 1.7 0.07 0.07"
+    - "$dark 0 0.12 0 | 1.6 0.08 0.3"
+    - "$post[axis=z] -0.557 1.08 -0.16 | 0.045 0.045 1.914 | -74.064 -171.793 0"
+    - "$dark -0.52 0.42 0.05 | 0.075 0.4 0.075 | 18 0 0"
+    - "iron_block -0.52 0.66 0.06 | 0.1 0.1 0.12 | 18 0 0"
+    - "white_wool -0.595 1.58 -0.42 | 0.012 0.84 0.012"
+    - "red_wool -0.595 1.13 -0.42 | 0.08 0.09 0.08"
+    - "oak_planks -0.182 1.205 -0.19 | 0.045 0.045 2.169 | -74.476 -177.532 0"
+    - "$dark -0.17 0.42 0.05 | 0.075 0.4 0.075 | 18 0 0"
+    - "iron_block -0.17 0.66 0.06 | 0.1 0.1 0.12 | 18 0 0"
+    - "white_wool -0.195 1.83 -0.48 | 0.012 0.84 0.012"
+    - "white_wool -0.195 1.38 -0.48 | 0.08 0.09 0.08"
+    - "$dark 0.193 1.005 -0.22 | 0.045 0.045 1.807 | -69.244 177.763 0"
+    - "$dark 0.18 0.42 0.05 | 0.075 0.4 0.075 | 18 0 0"
+    - "iron_block 0.18 0.66 0.06 | 0.1 0.1 0.12 | 18 0 0"
+    - "white_wool 0.205 1.43 -0.54 | 0.012 0.84 0.012"
+    - "red_wool 0.205 0.98 -0.54 | 0.08 0.09 0.08"
+    - "birch_planks 0.568 1.155 -0.25 | 0.045 0.045 2.111 | -70.518 173.884 0"
+    - "$dark 0.53 0.42 0.05 | 0.075 0.4 0.075 | 18 0 0"
+    - "iron_block 0.53 0.66 0.06 | 0.1 0.1 0.12 | 18 0 0"
+    - "white_wool 0.605 1.73 -0.6 | 0.012 0.84 0.012"
+    - "yellow_terracotta 0.605 1.28 -0.6 | 0.08 0.09 0.08"
+  # 可以右鍵的地方：x y z 寬 高  Places to right-click: x y z width height
+  spots:
+    - at: 0 0 0 1.5 1.6
+      do:
+        - 'say 四支釣竿，每支都有名字。最左邊那支叫「再一下」。 | Four rods, each with a name. The one on the left is called Just One More. // 線都理得很整齊，看得出來是個有耐心的人。 | Every line is neatly wound. This is a patient person. // 有一支沒有鉤子。旁邊寫著：「想休息的時候用。」 | One has no hook. A note says: for when I want to rest.'
+
+# 活魚缸  Tank of live fish
+fish_tank:
+  foot: 0.9 0.7
+  kinds: work fishing
+  pieces:
+    - "$dark -0.6 0.2 0 | 0.18 0.4 0.8"
+    - "$dark 0.6 0.2 0 | 0.18 0.4 0.8"
+    - "$plank 0 0.44 0 | 1.6 0.09 0.95"
+    - "sand 0 0.53 0 | 1.36 0.08 0.72"
+    - "light_blue_stained_glass 0 0.9 0 | 1.4 0.8 0.76"
+    - "$post[axis=y] -0.7 0.92 -0.38 | 0.07 0.9 0.07"
+    - "$post[axis=y] -0.7 0.92 0.38 | 0.07 0.9 0.07"
+    - "$post[axis=y] 0.7 0.92 -0.38 | 0.07 0.9 0.07"
+    - "$post[axis=y] 0.7 0.92 0.38 | 0.07 0.9 0.07"
+    - "$post[axis=x] 0 1.35 -0.38 | 1.47 0.06 0.07"
+    - "$post[axis=x] 0 1.35 0.38 | 1.47 0.06 0.07"
+    - "$post[axis=z] -0.7 1.35 0 | 0.07 0.06 0.8"
+    - "$post[axis=z] 0.7 1.35 0 | 0.07 0.06 0.8"
+    - "item:tropical_fish -0.36 0.98 0.12 | 0.3 0.3 0.3 | 0 10 -45"
+    - "item:tropical_fish 0.1 0.8 -0.1 | 0.3 0.3 0.3 | 0 160 45"
+    - "item:pufferfish 0.4 1.1 0.1 | 0.3 0.3 0.3 | 0 -20 -45"
+    - "item:cod -0.1 1.15 -0.18 | 0.3 0.3 0.3 | 0 30 -45"
+    - "moss_block -0.5 0.75 -0.22 | 0.06 0.42 0.05 | 6 0 8"
+    - "moss_block 0.55 0.7 -0.15 | 0.05 0.32 0.05 | -5 0 -8"
+    - "cobblestone 0.22 0.61 0.18 | 0.2 0.13 0.17 | 0 30 0"
+  # 可以右鍵的地方：x y z 寬 高  Places to right-click: x y z width height
+  spots:
+    - at: 0 0.4 0 1.5 1
+      do:
+        - 'say 牠們排成一排看著你，像在等公車。 | They line up and look at you, as if waiting for a bus. // 你敲了敲玻璃。河豚敲了回來。 | You tap the glass. The pufferfish taps back. // 其中一條一直往左游，然後驚訝地發現牆。 | One keeps swimming left, then is surprised by the wall.'
+
+# 煙燻魚架  Smoking rack
+smoke_rack:
+  foot: 0.9 0.8
+  kinds: work fishing
+  smoke: 0 1.7 0
+  sound: block.campfire.crackle
+  pieces:
+    - "$post[axis=z] -0.63 0.975 -0.325 | 0.075 0.075 1.986 | -79.059 21.801 0"
+    - "$post[axis=z] -0.63 0.975 0.325 | 0.075 0.075 1.986 | -79.059 158.199 0"
+    - "$post[axis=z] 0.63 0.975 -0.325 | 0.075 0.075 1.986 | -79.059 -21.801 0"
+    - "$post[axis=z] 0.63 0.975 0.325 | 0.075 0.075 1.986 | -79.059 -158.199 0"
+    - "$post[axis=z] 0 1.05 0.28 | 0.045 0.045 1.56 | 0 90 0"
+    - "$post[axis=z] 0 1.05 -0.28 | 0.045 0.045 1.56 | 0 90 0"
+    - "$post[axis=z] 0 1.5 0 | 0.045 0.045 1.56 | 0 90 0"
+    - "item:cooked_cod -0.45 0.86 0.28 | 0.4 0.4 0.4 | 0 80 45 | take"
+    - "item:cooked_salmon -0.39 0.86 -0.28 | 0.4 0.4 0.4 | 0 95 45 | take"
+    - "item:cooked_salmon -0.15 0.86 0.28 | 0.4 0.4 0.4 | 0 88 45 | take"
+    - "item:cooked_cod -0.09 0.86 -0.28 | 0.4 0.4 0.4 | 0 86 45 | take"
+    - "item:cooked_cod 0.15 0.86 0.28 | 0.4 0.4 0.4 | 0 96 45 | take"
+    - "item:cooked_salmon 0.21 0.86 -0.28 | 0.4 0.4 0.4 | 0 77 45 | take"
+    - "item:cooked_salmon 0.45 0.86 0.28 | 0.4 0.4 0.4 | 0 104 45 | take"
+    - "item:cooked_cod 0.51 0.86 -0.28 | 0.4 0.4 0.4 | 0 68 45 | take"
+    - "item:cooked_salmon -0.3 1.31 0 | 0.4 0.4 0.4 | 0 88 45 | take"
+    - "item:cooked_salmon 0.05 1.31 0 | 0.4 0.4 0.4 | 0 88 45 | take"
+    - "item:cooked_salmon 0.38 1.31 0 | 0.4 0.4 0.4 | 0 88 45 | take"
+    - "campfire[lit=true] 0 0.3 0 | 0.62 0.55 0.62 | 0 0 0 | glow"
+    - "$cloth 0 1.785 0.24 | 1.45 0.05 0.701 | 42.109 0 0"
+    - "$cloth 0 1.785 -0.24 | 1.45 0.05 0.701 | 42.109 180 0"
+  # 可以右鍵的地方：x y z 寬 高  Places to right-click: x y z width height
+  spots:
+    - at: 0 0 0 1.4 1.5
+      once: true
+      do:
+        - 'loot smoked'
+
+# 一排水桶  Buckets
+buckets:
+  foot: 0.8 0.5
+  kinds: fishing small
+  pieces:
+    - "$plank -0.5 0.2 0.05 | 0.38 0.4 0.16"
+    - "$plank -0.5 0.2 0.05 | 0.38 0.4 0.16 | 0 45 0"
+    - "$plank -0.5 0.2 0.05 | 0.38 0.4 0.16 | 0 90 0"
+    - "$plank -0.5 0.2 0.05 | 0.38 0.4 0.16 | 0 135 0"
+    - "cyan_concrete -0.5 0.4 0.05 | 0.236 0.02 0.236 | 0 22 0"
+    - "item:salmon -0.48 0.44 0.05 | 0.34 0.34 0.34 | 0 20 10"
+    - "light_gray_wool 0.02 0.23 -0.1 | 0.437 0.46 0.184 | 0 9 0"
+    - "light_gray_wool 0.02 0.23 -0.1 | 0.437 0.46 0.184 | 0 54 0"
+    - "light_gray_wool 0.02 0.23 -0.1 | 0.437 0.46 0.184 | 0 99 0"
+    - "light_gray_wool 0.02 0.23 -0.1 | 0.437 0.46 0.184 | 0 144 0"
+    - "cyan_concrete 0.02 0.46 -0.1 | 0.271 0.02 0.271 | 0 31 0"
+    - "item:tropical_fish 0.04 0.506 -0.1 | 0.34 0.34 0.34 | 0 60 -50"
+    - "$plank 0.5 0.19 0.08 | 0.361 0.38 0.152 | 0 18 0"
+    - "$plank 0.5 0.19 0.08 | 0.361 0.38 0.152 | 0 63 0"
+    - "$plank 0.5 0.19 0.08 | 0.361 0.38 0.152 | 0 108 0"
+    - "$plank 0.5 0.19 0.08 | 0.361 0.38 0.152 | 0 153 0"
+    - "cyan_concrete 0.5 0.38 0.08 | 0.224 0.02 0.224 | 0 40 0"
+    - "item:cod 0.52 0.418 0.08 | 0.34 0.34 0.34 | 0 100 30"
+  # 可以右鍵的地方：x y z 寬 高  Places to right-click: x y z width height
+  spots:
+    - at: 0 0 0 1.3 0.8
+      do:
+        - 'say 水桶裡的魚探出頭，看了看天氣，又縮回去了。 | A fish pokes its head out, checks the weather, and goes back in. // 三桶水，兩條魚，一個不想解釋的人。 | Three buckets, two fish, and someone who will not explain.'
+
+# 掛起來的大魚  The big one
+trophy:
+  foot: 0.8 0.5
+  kinds: fishing small
+  pieces:
+    - "$post[axis=z] -0.724 1.175 -0.15 | 0.09 0.09 2.37 | -82.616 9.926 0"
+    - "$post[axis=z] -0.724 1.175 0.15 | 0.09 0.09 2.37 | -82.616 170.074 0"
+    - "$post[axis=z] 0.724 1.175 -0.15 | 0.09 0.09 2.37 | -82.616 -9.926 0"
+    - "$post[axis=z] 0.724 1.175 0.15 | 0.09 0.09 2.37 | -82.616 -170.074 0"
+    - "$post[axis=x] 0 2.3 0 | 1.75 0.1 0.1"
+    - "white_wool 0 2.12 0 | 0.03 0.3 0.03"
+    - "item:salmon 0 1.35 0 | 1.45 1.45 1.45 | 0 12 45"
+    - "$plank 0 0.32 0.12 | 0.8 0.26 0.05 | -14 0 0"
+    - "item:gold_ingot 0 0.35 0.17 | 0.2 0.2 0.2 | -14 0 0"
+  # 可以右鍵的地方：x y z 寬 高  Places to right-click: x y z width height
+  spots:
+    - at: 0 0.2 0 1.2 1.9
+      do:
+        - 'say 牌子寫著：「本來更大，路上縮水了。」 | The sign says: it was bigger, it shrank on the way. // 尺只畫到牠的一半，後面用寫的：「還有很多」。 | The ruler reaches halfway. After that it just says: and lots more. // 近看，尾巴是縫上去的。 | Up close, the tail has been sewn on.'
+
+# 貨郎的背架  Peddler's pack
+pack_frame:
+  foot: 0.7 0.6
+  kinds: stall
+  pieces:
+    - "$post[axis=z] -0.42 1 0.1 | 0.07 0.07 2.048 | -77.593 180 0"
+    - "$post[axis=z] -0.42 0.675 -0.225 | 0.06 0.06 1.423 | -71.565 0 0"
+    - "$post[axis=z] 0.42 1 0.1 | 0.07 0.07 2.048 | -77.593 180 0"
+    - "$post[axis=z] 0.42 0.675 -0.225 | 0.06 0.06 1.423 | -71.565 0 0"
+    - "$plank 0 0.35 0.224 | 0.98 0.05 0.52"
+    - "$plank 0 0.85 0.144 | 0.98 0.05 0.52"
+    - "$plank 0 1.35 0.064 | 0.98 0.05 0.52"
+    - "barrel[facing=up] -0.2 0.58 0.2 | 0.4 0.42 0.4"
+    - "$cloth 0.24 0.52 0.2 | 0.32 0.3 0.36 | 0 10 0"
+    - "$trim 0.2 1.06 0.12 | 0.42 0.38 0.38 | 0 -8 0"
+    - "bookshelf -0.24 1.03 0.12 | 0.34 0.32 0.32 | 0 6 0"
+    - "$cloth 0 1.62 0.02 | 0.82 0.24 0.42 | 0 0 3"
+    - "$dark -0.25 1.62 0.02 | 0.06 0.26 0.44 | 0 0 3"
+    - "$dark 0.25 1.62 0.02 | 0.06 0.26 0.44 | 0 0 3"
+    - "$trim 0 2.01 0.135 | 1.15 0.04 0.995 | 12.779 0 0"
+    - "lantern[hanging=true] 0.55 1.72 0.35 | 0.4 0.4 0.4 | 0 0 0 | glow"
+    - "item:iron_shovel -0.56 1 0.1 | 0.55 0.55 0.55 | 0 90 135"
+    - "item:spyglass 0.54 0.95 0.3 | 0.4 0.4 0.4 | 0 90 20"
+    - "item:bell -0.5 1.72 0.4 | 0.28 0.28 0.28"
+  # 可以右鍵的地方：x y z 寬 高  Places to right-click: x y z width height
+  spots:
+    - at: 0 0 0.05 1.1 2
+      do:
+        - 'say 這個背架比主人還高。 | The pack is taller than its owner. // 每樣東西都用繩子綁著，繩子也用繩子綁著。 | Everything is tied down with rope. So is the rope. // 最底層有個格子寫著「不賣」，裡面是一顆石頭。 | The bottom shelf says NOT FOR SALE. It holds one pebble.'
+
+# 以物易物的地毯  Swap rug
+swap_rug:
+  foot: 1.2 0.9
+  kinds: stall
+  pieces:
+    - "$cloth 0 0.03 0 | 2.2 0.04 1.5 | 0 4 0"
+    - "$trim 0 0.035 0 | 1.9 0.045 1.2 | 0 4 0"
+    - "$cloth 0 0.04 0 | 1.6 0.045 0.9 | 0 4 0"
+    - "item:clock -0.65 0.08 0.3 | 0.38 0.38 0.38 | 90 0 0"
+    - "item:goat_horn -0.25 0.08 0.32 | 0.38 0.38 0.38 | 90 0 37"
+    - "item:music_disc_cat 0.2 0.08 0.3 | 0.38 0.38 0.38 | 90 0 74"
+    - "item:fishing_rod 0.65 0.08 0.2 | 0.38 0.38 0.38 | 90 0 111"
+    - "item:nautilus_shell -0.1 0.08 -0.1 | 0.38 0.38 0.38 | 90 0 148"
+    - "item:leather_boots 0.4 0.08 -0.2 | 0.38 0.38 0.38 | 90 0 185"
+    - "potted_poppy -0.62 0.3 -0.25 | 0.5 0.5 0.5"
+    - "$plank 0.95 0.16 -0.45 | 0.4 0.3 0.3 | 0 -20 0"
+    - "candle[candles=2,lit=true] 0.95 0.55 -0.45 | 0.5 0.5 0.5 | 0 0 0 | glow"
+  # 可以右鍵的地方：x y z 寬 高  Places to right-click: x y z width height
+  spots:
+    - at: 0 0 0 1.8 0.5
+      do:
+        - 'say 一隻左腳的靴子。右腳的在別人那裡，他們還在談。 | One left boot. Someone else has the right one. Talks continue. // 每樣東西旁邊都有一張紙條，寫著上一個主人是誰。 | Each thing has a note naming its last owner. // 地毯本身也可以換，但要先把上面的東西換完。 | The rug is up for trade too, once everything on it is gone.'

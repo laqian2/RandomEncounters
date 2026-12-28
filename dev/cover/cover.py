@@ -9,7 +9,7 @@ C=dict(R.C); C.update(calcite='dfe0dc',gray_concrete='36393d',white_concrete='cf
 def rot(x,y,z): return R.rot(x,y,z)
 def mat4(M3,t):
     M=np.eye(4); M[:3,:3]=M3; M[:3,3]=t; return M
-MODELS=yaml.safe_load(open(''+BASE+'/RandomEvents/src/main/resources/models.yml'))
+MODELS={k: v for f in sorted(__import__('glob').glob(BASE+'/RandomEvents/src/main/resources/models/*.yml')) for k, v in yaml.safe_load(open(f)).items()}
 cube=np.array([[x,y,z] for x in(-.5,.5) for y in(-.5,.5) for z in(-.5,.5)])
 FACES=((0,1,3,2),(4,5,7,6),(0,1,5,4),(2,3,7,6),(0,2,6,4),(1,3,7,5))
 F=[]  # (quad, colour, glow, casts)
@@ -43,7 +43,7 @@ def model(name,at,yaw=0,scale=1,t=0,pitch=0,roll=0,pick=None,pose=None,seed=0):
         solid(P,b,'glow' in kv)
 def ov(M,q,col,glow):
     a,z=np.array(q[:3]),np.array(q[3:]); P=np.array([a+(z-a)*np.array([x,y,k]) for x in(0,1) for y in(0,1) for k in(0,1)]); solid(P@M[:3,:3].T+M[:3,3],col,glow)
-PARTS=yaml.safe_load(open(''+BASE+'/RandomEncounters/src/main/resources/parts.yml'))
+PARTS={k: v for f in sorted(__import__('glob').glob(BASE+'/RandomEncounters/src/main/resources/parts/*.yml')) for k, v in yaml.safe_load(open(f)).items()}
 def part(name,at,yaw=0,var=None,scale=1):
     W=mat4(rot(0,yaw,0)*scale,np.array(at,float))
     for l in PARTS[name]['pieces']:

@@ -12,7 +12,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.logging.Logger;
 
-/** 積木庫：把 parts.yml 讀成資料。寫錯的那一件會略過並提示，不影響其他的。 */
+/** 積木庫：把 parts 資料夾讀成資料。寫錯的那一件會略過並提示，不影響其他的。 */
 final class Parts {
     /** 一塊方塊或物品。at 是中心，flag 是 glow、spin、mill、sway、door、soup 或空的。take 是東西被拿走後就不見的那幾塊。 */
     record Piece(String block, boolean item, Vector3f at, Vector3f size, Quaternionf turn, String flag, boolean take) {
@@ -31,12 +31,13 @@ final class Parts {
 
     final Map<String, Part> all = new HashMap<>();
 
-    void load(ConfigurationSection y, Logger log) {
-        for (String id : y.getKeys(false)) {
+    void load(Map<String, me.qian2.shared.Packs.Entry> files, Logger log) {
+        for (me.qian2.shared.Packs.Entry f : files.values()) {
+            String id = f.id();
             try {
-                all.put(id, part(id, y.getConfigurationSection(id)));
+                all.put(id, part(id, f.s()));
             } catch (RuntimeException e) {
-                log.warning("parts.yml 的 " + id + " 看不懂，先略過｜skipped, not valid: " + e.getMessage());
+                log.warning(f.file() + " 的 " + id + " 看不懂，先略過｜skipped, not valid: " + e.getMessage());
             }
         }
     }

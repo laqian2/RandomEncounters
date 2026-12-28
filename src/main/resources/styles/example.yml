@@ -1,0 +1,19 @@
+# 自訂的材料範例  Custom style example
+# ==========================================
+# 布料和木頭跟著生態域變。每一種從清單隨機挑一個，整個場景用同一套，後面的會蓋過前面的
+# Cloth and wood change with the biome. One of each list is picked per encounter, and later entries win
+# biomes 留空就是到處都用  Leave biomes empty for everywhere
+# 一個檔案可以寫一種或很多種，檔名隨便取，也可以自己開子資料夾。最外層的名字就是代號
+# A file can hold one or many. Name files as you like, use subfolders if it helps. The outermost name is the id
+# 改壞了：把整個 styles 資料夾刪掉再打 /encounter reload，內建的會全部回來
+# Broke something? Delete the whole styles folder and type /encounter reload to get the built-in ones back
+#
+# 新增：複製下面這段到新的檔案，改代號，把 enabled 改成 true，再打 /encounter reload
+# To add one: copy the block below into a new file, change the id, set enabled to true, then /encounter reload
+# 不要某一種：整段刪掉，或寫 enabled: false  To drop one: delete its block, or write enabled: false
+
+my_style:
+  enabled: false
+  biomes: [cherry_grove]
+  cloth: [pink_wool, white_wool]
+  plank: [cherry_planks]

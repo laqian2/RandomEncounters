@@ -5,7 +5,7 @@
 # hint 走近時寫在名字後面，告訴人家可以幹嘛｜shown after the name when you walk up, to say what it does
 # biomes 哪些生態域才有；near: water 水邊、near: tree 樹旁；on 腳下要是哪些方塊｜biomes, near: water or tree, and on limit where it appears
 # lines 的 done 是敲完說的話，寫在快捷欄上面｜done is said above the hotbar when it is finished
-# 敲幾下、掉什麼寫在 parts.yml 的 do：'chip 幾下 獎品 聲音'，獎品在 loot.yml｜How many hits and what drops is 'chip hits loot sound' in parts.yml, with the loot in loot.yml
+# 敲幾下、掉什麼寫在 parts 的 do：'chip 幾下 獎品 聲音'，獎品在 loot｜How many hits and what drops is 'chip hits loot sound' in parts, with the loot in loot
 
 name: "路邊的小東西 | Little things by the road"
 small: true

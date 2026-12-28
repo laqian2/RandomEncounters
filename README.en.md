@@ -112,8 +112,9 @@ For admins (permission `encounter.admin`, OP by default):
 | `shops/` | What stalls sell and charge. Add your own |
 | `market.yml` | What stall keepers are short of |
 | `rumors.yml` | What people gossip about |
-| `loot.yml` | Rewards, soups, offerings, diaries |
-| `parts.yml` | What every prop looks like |
+| `loot/` | Rewards |
+| `loot.yml` | Soups, offerings, needs, diaries |
+| `parts/` | What every prop looks like |
 | `advanced.yml` | Distances, cloth colours, messages |
 
 The ones people change most:

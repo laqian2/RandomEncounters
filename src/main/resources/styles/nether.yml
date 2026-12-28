@@ -1,0 +1,23 @@
+# 地獄的  In the Nether
+# 寫法和範例看 example.yml  How to write one: see example.yml
+
+nether:
+  biomes: [nether_wastes, crimson_forest, warped_forest, soul_sand_valley, basalt_deltas]
+  cloth: [red_terracotta, brown_terracotta, gray_terracotta, black_terracotta]
+  trim: [light_gray_terracotta, white_terracotta, orange_terracotta]
+  post: [stripped_crimson_stem, basalt]
+  plank: [crimson_planks]
+  dark: [polished_blackstone, dark_oak_planks]
+  log: [crimson_stem]
+  leaf: [nether_wart_block]
+  stone: [blackstone, polished_blackstone]
+  stone2: [blackstone, basalt, netherrack]
+  soil: [soul_soil]
+
+warped:
+  biomes: [warped_forest, soul_sand_valley]
+  cloth: [cyan_terracotta, light_gray_terracotta, gray_terracotta, blue_terracotta]
+  post: [stripped_warped_stem, basalt]
+  plank: [warped_planks]
+  log: [warped_stem]
+  leaf: [warped_wart_block]

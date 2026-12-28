@@ -66,7 +66,7 @@ final class Library {
 
     void load(YamlConfiguration advanced) {
         File dir = plugin.getDataFolder();
-        parts.load(YamlConfiguration.loadConfiguration(new File(dir, "parts.yml")), plugin.getLogger());
+        parts.load(plugin.packs.read("parts", EncountersPlugin.PARTS, null), plugin.getLogger());
         materials(advanced.getStringList("ground"), ground);
         materials(advanced.getStringList("ice-ground"), iceGround);
         materials(advanced.getStringList("wild-blocks"), wild);
@@ -78,7 +78,9 @@ final class Library {
         materials(advanced.getStringList("end-ground"), endGround);
         materials(advanced.getStringList("end-wild-blocks"), endWild);
         endWild.addAll(endGround);
-        each(advanced, "styles", (id, c) -> {
+        for (me.qian2.shared.Packs.Entry e : plugin.packs.read("styles", EncountersPlugin.STYLES, null).values()) {
+            String id = e.id();
+            ConfigurationSection c = e.s();
             Map<String, List<String>> b = new HashMap<>();
             for (String k : c.getKeys(false)) if (!k.equals("biomes")) {
                 List<String> good = new ArrayList<>();
@@ -86,27 +88,29 @@ final class Library {
                     try {
                         Bukkit.createBlockData("minecraft:" + s);
                         good.add(s);
-                    } catch (IllegalArgumentException e) {
-                        warn("advanced.yml styles." + id + "." + k, s);
+                    } catch (IllegalArgumentException x) {
+                        warn(e.file() + " " + id + "." + k, s);
                     }
                 }
                 if (!good.isEmpty()) b.put(k, good);
             }
             styles.add(new Style(patterns(c.getStringList("biomes")), b));
-        });
+        }
         YamlConfiguration l = YamlConfiguration.loadConfiguration(new File(dir, "loot.yml"));
-        each(l, "loot", (id, c) -> {
+        for (me.qian2.shared.Packs.Entry f : plugin.packs.read("loot", EncountersPlugin.LOOT, null).values()) {
+            String id = f.id();
+            ConfigurationSection c = f.s();
             int[] n = range(c.getString("rolls", "1"));
             List<Drop> drops = new ArrayList<>();
             for (String s : c.getStringList("items")) {
                 try {
                     drops.add(drop(s));
                 } catch (RuntimeException e) {
-                    warn("loot.yml " + id, s);
+                    warn(f.file() + " " + id, s);
                 }
             }
             loot.put(id, new Table(n[0], n[1], drops));
-        });
+        }
         each(l, "soups", (id, c) -> soups.put(id, taste(id, c)));
         each(l, "offerings", (id, c) -> offerings.put(id, taste(id, c)));
         each(l, "needs", (id, c) -> needs.put(id, taste(id, c)));
@@ -289,9 +293,9 @@ final class Library {
                 // 整個分類：新的積木貼上分類就會自動出現
                 for (Parts.Part p : parts.all.values()) if (p.kinds().contains(n.substring(1))) out.add(p.id());
                 java.util.Collections.sort(out);
-                if (out.isEmpty()) warn("parts.yml", "沒有分類 " + n + "｜no kind called " + n);
+                if (out.isEmpty()) warn("parts", "沒有分類 " + n + "｜no kind called " + n);
             } else if (parts.all.containsKey(n)) out.add(n);
-            else warn("parts.yml", "沒有 " + n + "｜no part called " + n);
+            else warn("parts", "沒有 " + n + "｜no part called " + n);
         }
         return out;
     }

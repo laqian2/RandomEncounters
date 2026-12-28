@@ -63,7 +63,7 @@ honey:
 
 ## 多加一件擺設
 
-在 `parts.yml` 加一段，貼上分類，自由組合就會自動用到它：
+在 `parts/` 新增一個檔案，貼上分類，自由組合就會自動用到它：
 
 ```yaml
 my_chair:
@@ -143,7 +143,7 @@ stories:
 | `npcs` | 裡面的人和動物，見下面 | 無 |
 | `see` | 走近時看到的字 | 無 |
 | `lines` | 特別時候說的話，見下面 | 無 |
-| `gift` | 完成後的獎品，`loot.yml` 裡的名字 | 無 |
+| `gift` | 完成後的獎品，`loot/` 裡的名字 | 無 |
 | `hear` | 遠遠就聽得到的聲音 | 無 |
 | `absurd`、`danger` | `true` 算離譜的、有危險（和平難度不出現） | 否 |
 | `when` | `day`、`night` | 都可以 |
@@ -189,7 +189,7 @@ stories:
 
 沒有人，敲一下或右鍵就掉東西。主世界在 `encounters/small.yml`，地獄 `small_nether.yml`，終界 `small_end.yml`。多加一種要三步：
 
-`parts.yml` 加造型，`do` 的第一行寫 `chip 敲幾下 獎品 聲音`：
+`parts/` 裡加造型，`do` 的第一行寫 `chip 敲幾下 獎品 聲音`：
 
 ```yaml
 my_gnome:
@@ -201,12 +201,12 @@ my_gnome:
     - {at: "0 0 0 0.8 0.7", do: ["chip 2 my_gnome block.stone.break"]}
 ```
 
-`loot.yml` 加掉什麼，每敲一下抽一次：
+`loot/` 裡加掉什麼，每敲一下抽一次：
 
 ```yaml
-  my_gnome:
-    rolls: 1
-    items: [1 brick *5, 1 red_dye *3]
+my_gnome:
+  rolls: 1
+  items: [1 brick *5, 1 red_dye *3]
 ```
 
 `encounters/small.yml` 的 `stories` 加在哪裡出現：
@@ -228,7 +228,7 @@ my_gnome:
 
 ## 可以右鍵的地方
 
-`parts.yml` 的 `spots` 裡，`do` 可以寫：
+`parts/` 的 `spots` 裡，`do` 可以寫：
 
 ```yaml
   spots:
@@ -240,7 +240,7 @@ my_gnome:
 | 寫法 | 做什麼 |
 | --- | --- |
 | `say 文字` | 說一句，用 `//` 隔開就隨機挑 |
-| `loot 名字` | 給 `loot.yml` 的獎品 |
+| `loot 名字` | 給 `loot/` 裡的獎品 |
 | `dig 名字` | 挖三下才給，拿刷子比較快 |
 | `chip 幾下 名字 聲音` | 要寫在第一行。每敲一下掉一次獎品在地上，左鍵右鍵都行，1～12 下 |
 | `spill 名字` | 獎品掉在地上，不直接進背包 |
@@ -269,13 +269,26 @@ my_gnome:
 
 寫了 `once: true` 的只能拿一次。拿完想整件消失就在 `do` 加 `remove`；只想讓裡面的東西不見，就在 `pieces` 那幾行最後寫 `take`，例如 `"item:cod 0 1 0 | 0.5 0.5 0.5 | 0 0 0 | take"`。
 
+## 布料和木頭跟著生態域變
+
+`styles/` 決定擺設裡 `$cloth`、`$plank` 這些換成什麼方塊。後面的蓋過前面的，自己的最後算：
+
+```yaml
+my_style:
+  biomes: [cherry_grove]
+  cloth: [pink_wool, white_wool]
+  plank: [cherry_planks]
+```
+
+`biomes` 留空就是到處都用。可以寫的有 `cloth` `trim` `post` `plank` `dark` `log` `leaf` `stone` `stone2` `soil`，每一種從清單隨機挑一個。
+
 ## 獎品、湯、供品、書
 
-都在 `loot.yml`：
+獎品在 `loot/` 資料夾，其他在 `loot.yml`：
 
 | 哪一段 | 怎麼寫 |
 | --- | --- |
-| `loot` | `rolls` 抽幾次，`items` 每行 `數量 物品 *多常見`，例如 `2-4 bread *8` |
+| `loot/` 資料夾，一種一段 | `rolls` 抽幾次，`items` 每行 `數量 物品 *多常見`，例如 `2-4 bread *8` |
 | `soups` | `items` 哪些食材、`effects` 效果和秒數、`color` 湯的顏色（方塊）、`say` 喝了說什麼 |
 | `offerings` | 神龕想要的：`items`、`effects`、`say` |
 | `needs` | 有人缺的：`name`、`items` |
@@ -301,7 +314,6 @@ my_gnome:
 | `leave` | 走多遠、過多久收掉 |
 | `small` | 小東西的：出現在幾格外、隔多遠、離建築多遠、走過的路幾分鐘後又算新的、放多久 |
 | `ground` 開頭和 `-ground`、`wild-blocks` 結尾的 | 可以擺的地面、不算有人蓋的方塊 |
-| `styles` | 每種生態域的布料和木頭 |
 | `rumors.farthest` | 八卦最遠講到幾格外 |
 | `messages` | 全部文字 |
 

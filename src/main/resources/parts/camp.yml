@@ -1,0 +1,888 @@
+# 營地裡的東西  Things around a camp
+# 寫法和範例看 example.yml  How to write one: see example.yml
+
+# 晾衣繩  Clothesline
+laundry:
+  foot: 1.4 0.4
+  kinds: small
+  pieces:
+    - "$post[axis=z] -1.326 0.875 0 | 0.08 0.08 1.751 | -88.298 -90 0"
+    - "$post[axis=x] -1.352 1.68 0 | 0.05 0.05 0.4 | 0 90 0"
+    - "$post[axis=z] 1.326 0.875 0 | 0.08 0.08 1.751 | -88.298 90 0"
+    - "$post[axis=x] 1.352 1.68 0 | 0.05 0.05 0.4 | 0 90 0"
+    - "white_wool -0.665 1.585 0 | 0.025 0.025 1.336 | 5.583 90 0"
+    - "white_wool 0.665 1.585 0 | 0.025 0.025 1.336 | -5.583 90 0"
+    - "$cloth -0.75 1.24 0.02 | 0.5 0.68 0.03 | 6 0 0"
+    - "$trim -0.05 1.18 0 | 0.62 0.66 0.03 | -8 0 0"
+    - "light_gray_wool 0.62 1.32 0.02 | 0.16 0.5 0.03 | 5 0 0"
+    - "light_gray_wool 0.86 1.3 0 | 0.16 0.5 0.03 | -9 0 0"
+  # 可以右鍵的地方：x y z 寬 高  Places to right-click: x y z width height
+  spots:
+    - at: 0 0.8 0 1.6 0.9
+      do:
+        - 'say 兩隻襪子，花色不一樣。 | Two socks. They do not match. // 還濕濕的，主人應該沒走遠。 | Still damp. The owner cannot be far. // 標籤上寫著：不可漂白，不可丟進岩漿。 | The label says: do not bleach, do not throw in lava.'
+
+# 地圖桌  Map table
+map_table:
+  foot: 0.8 0.6
+  kinds: work
+  pieces:
+    - "$plank 0 0.72 0 | 1.4 0.08 0.9"
+    - "$post[axis=z] -0.609 0.35 -0.357 | 0.08 0.08 0.703 | -84.514 59.621 0"
+    - "$post[axis=z] -0.609 0.35 0.357 | 0.08 0.08 0.703 | -84.514 120.379 0"
+    - "$post[axis=z] 0.609 0.35 -0.357 | 0.08 0.08 0.703 | -84.514 -59.621 0"
+    - "$post[axis=z] 0.609 0.35 0.357 | 0.08 0.08 0.703 | -84.514 -120.379 0"
+    - "item:filled_map -0.12 0.77 0.02 | 0.8 0.8 0.8 | 90 0 12"
+    - "item:compass 0.45 0.78 0.2 | 0.34 0.34 0.34 | 90 0 -20"
+    - "candle[candles=2,lit=true] 0.45 1.01 -0.22 | 0.5 0.5 0.5 | 0 0 0 | glow"
+    - "item:feather -0.55 0.78 -0.25 | 0.35 0.35 0.35 | 90 0 30"
+  # 可以右鍵的地方：x y z 寬 高  Places to right-click: x y z width height
+  spots:
+    - at: 0 0 0 1.4 1.1
+      do:
+        - 'say 地圖上圈了一個地方，旁邊寫「絕對不要再來」。 | A spot is circled: "never coming back here". // 整張地圖拿反了。 | The map is upside down. // 上面畫滿了貓。 | It is covered in drawings of cats.'
+
+# 柴堆  Woodpile
+woodpile:
+  foot: 0.9 0.5
+  kinds: work
+  pieces:
+    - "$log[axis=z] -0.55 0.17 -0.02 | 0.33 0.33 0.95"
+    - "$log[axis=z] -0.18 0.17 0 | 0.33 0.33 0.89 | 0 0 10"
+    - "$log[axis=z] 0.19 0.17 0.02 | 0.33 0.33 0.83 | 0 0 20"
+    - "$log[axis=z] 0.56 0.17 -0.02 | 0.33 0.33 0.95"
+    - "$log[axis=z] -0.37 0.49 0 | 0.33 0.33 0.89 | 0 0 10"
+    - "$log[axis=z] 0 0.49 0.02 | 0.33 0.33 0.83 | 0 0 20"
+    - "$log[axis=z] 0.37 0.49 -0.02 | 0.33 0.33 0.95"
+    - "$log[axis=z] -0.18 0.81 0.02 | 0.33 0.33 0.83 | 0 0 20"
+    - "$log[axis=z] 0.19 0.81 -0.02 | 0.33 0.33 0.95"
+    - "item:iron_axe 0 1.12 0.15 | 0.65 0.65 0.65 | 0 0 150"
+  # 可以右鍵的地方：x y z 寬 高  Places to right-click: x y z width height
+  spots:
+    - at: 0 0 0 1.3 1.1
+      once: true
+      do:
+        - 'loot wood'
+        - 'remove'
+
+# 補給箱  Supplies
+supplies:
+  foot: 0.7 0.6
+  kinds: stash
+  pieces:
+    - "barrel[facing=up] -0.25 0.35 -0.1 | 0.68 0.7 0.68 | 0 12 0"
+    - "barrel[facing=south] 0.42 0.24 0.18 | 0.48 0.48 0.48 | 0 -20 0"
+    - "item:bread -0.25 0.73 -0.1 | 0.42 0.42 0.42 | 90 0 30"
+    - "$cloth 0.42 0.51 0.18 | 0.5 0.05 0.3 | 0 -20 0"
+  # 可以右鍵的地方：x y z 寬 高  Places to right-click: x y z width height
+  spots:
+    - at: 0 0 0 1.3 0.9
+      once: true
+      do:
+        - 'loot camp'
+        - 'say 你拿了一點，留了張紙條說謝謝。 | You take a little and leave a thank-you note.'
+        - 'remove'
+
+# 背包  Backpack
+backpack:
+  foot: 0.4 0.4
+  kinds: stash nsmall esmall
+  pieces:
+    - "$cloth 0 0.3 0 | 0.5 0.6 0.32 | -10 0 0"
+    - "$trim 0 0.24 0.2 | 0.34 0.26 0.12 | -10 0 0"
+    - "brown_terracotta 0 0.57 -0.02 | 0.54 0.14 0.38 | -10 0 0"
+    - "white_wool 0 0.72 -0.05 | 0.62 0.18 0.18 | -10 0 0"
+  # 可以右鍵的地方：x y z 寬 高  Places to right-click: x y z width height
+  spots:
+    - at: 0 0 0 0.7 0.9
+      once: true
+      do:
+        - 'loot camp'
+        - 'remove'
+
+# 日記  Diary
+diary:
+  foot: 0.4 0.4
+  kinds: small
+  pieces:
+    - "$log[axis=y] 0 0.22 0 | 0.55 0.44 0.55 | 0 20 0"
+    - "item:writable_book 0 0.47 0 | 0.42 0.42 0.42 | 90 0 25"
+    - "candle[candles=1,lit=true] 0.17 0.62 -0.15 | 0.36 0.36 0.36 | 0 0 0 | glow"
+  # 可以右鍵的地方：x y z 寬 高  Places to right-click: x y z width height
+  spots:
+    - at: 0 0 0 0.8 0.8
+      once: true
+      do:
+        - 'book diary'
+        - 'remove'
+
+# 掛燈的樹枝  Lantern on a branch
+lamp_post:
+  foot: 0.4 0.4
+  kinds: small
+  pieces:
+    - "$post[axis=z] 0.025 0.95 0 | 0.1 0.1 1.901 | -88.493 90 0"
+    - "$post[axis=z] 0.3 1.925 0 | 0.07 0.07 0.522 | -16.699 90 0"
+    - "lantern[hanging=true] 0.48 1.66 0 | 0.6 0.6 0.6 | 0 0 0 | glow"
+    - "cobblestone 0 0.08 0 | 0.36 0.18 0.34 | 0 25 0"
+
+# 樹墩餐桌  Stump table
+stool_table:
+  foot: 0.8 0.6
+  kinds: seat
+  pieces:
+    - "$log[axis=y] 0 0.28 0 | 0.7 0.56 0.7 | 0 15 0"
+    - "$log[axis=y] -0.75 0.17 0.2 | 0.36 0.34 0.36"
+    - "$log[axis=y] 0.72 0.17 0.25 | 0.36 0.34 0.36 | 0 30 0"
+    - "item:mushroom_stew -0.12 0.72 0.1 | 0.36 0.36 0.36 | 0 20 0"
+    - "item:bread 0.16 0.58 -0.1 | 0.34 0.34 0.34 | 90 0 40"
+
+# 地墊  Rug
+rug:
+  foot: 1 0.8
+  kinds: seat
+  pieces:
+    - "$cloth 0 0.02 0 | 1.8 0.04 1.2"
+    - "$trim 0 0.035 0 | 1.4 0.03 0.85"
+    - "$cloth 0 0.045 0 | 0.9 0.03 0.4"
+    - "item:book 0.3 0.075 0.1 | 0.35 0.35 0.35 | 90 0 35"
+
+# 有布篷的貨車  Covered wagon
+wagon_cover:
+  foot: 2.1 1.2
+  kinds: cart
+  pieces:
+    - "$plank -0.95 0.74 0 | 0.95 0.12 1.5"
+    - "$plank 0 0.74 0 | 0.95 0.12 1.5"
+    - "$plank 0.95 0.74 0 | 0.95 0.12 1.5"
+    - "$dark 0 0.98 -0.74 | 2.85 0.36 0.07"
+    - "$dark 0 0.98 0.74 | 2.85 0.36 0.07"
+    - "$dark -1.4 0.94 0 | 0.07 0.3 1.45"
+    - "$dark 1.4 0.94 0 | 0.07 0.3 1.45"
+    - "$post[axis=z] -0.95 0.42 0 | 0.1 0.1 1.75"
+    - "$dark -0.95 0.42 -0.86 | 0.558 0.558 0.09"
+    - "$dark -0.95 0.42 -0.856 | 0.558 0.558 0.09 | 0 0 45"
+    - "$post[axis=z] -0.95 0.42 -0.85 | 0.16 0.16 0.16"
+    - "$dark -0.95 0.42 0.86 | 0.558 0.558 0.09 | 0 0 0 | spin"
+    - "$dark -0.95 0.42 0.864 | 0.558 0.558 0.09 | 0 0 45 | spin"
+    - "$post[axis=z] -0.95 0.42 0.87 | 0.16 0.16 0.16 | 0 0 0 | spin"
+    - "$post[axis=z] 0.95 0.42 0 | 0.1 0.1 1.75"
+    - "$dark 0.95 0.42 -0.86 | 0.558 0.558 0.09"
+    - "$dark 0.95 0.42 -0.856 | 0.558 0.558 0.09 | 0 0 45"
+    - "$post[axis=z] 0.95 0.42 -0.85 | 0.16 0.16 0.16"
+    - "$dark 0.95 0.42 0.86 | 0.558 0.558 0.09"
+    - "$dark 0.95 0.42 0.864 | 0.558 0.558 0.09 | 0 0 45"
+    - "$post[axis=z] 0.95 0.42 0.87 | 0.16 0.16 0.16"
+    - "$post[axis=z] 2 0.55 0.21 | 0.09 0.09 1.218 | 4.711 98.531 0"
+    - "$post[axis=z] 2 0.55 -0.21 | 0.09 0.09 1.218 | 4.711 81.469 0"
+    - "$cloth -0.95 1.42 -0.71 | 0.95 0.05 0.603 | -84.289 0 0"
+    - "$cloth -0.95 1.92 -0.51 | 0.95 0.05 0.525 | -49.635 0 0"
+    - "$cloth -0.95 2.12 0 | 0.95 0.05 0.68"
+    - "$cloth -0.95 1.92 0.51 | 0.95 0.05 0.525 | 49.635 0 0"
+    - "$cloth -0.95 1.42 0.71 | 0.95 0.05 0.603 | 84.289 0 0"
+    - "$trim 0 1.42 -0.71 | 0.95 0.05 0.603 | -84.289 0 0"
+    - "$trim 0 1.92 -0.51 | 0.95 0.05 0.525 | -49.635 0 0"
+    - "$trim 0 2.12 0 | 0.95 0.05 0.68"
+    - "$trim 0 1.92 0.51 | 0.95 0.05 0.525 | 49.635 0 0"
+    - "$trim 0 1.42 0.71 | 0.95 0.05 0.603 | 84.289 0 0"
+    - "$cloth 0.95 1.42 -0.71 | 0.95 0.05 0.603 | -84.289 0 0"
+    - "$cloth 0.95 1.92 -0.51 | 0.95 0.05 0.525 | -49.635 0 0"
+    - "$cloth 0.95 2.12 0 | 0.95 0.05 0.68"
+    - "$cloth 0.95 1.92 0.51 | 0.95 0.05 0.525 | 49.635 0 0"
+    - "$cloth 0.95 1.42 0.71 | 0.95 0.05 0.603 | 84.289 0 0"
+
+# 乾草車  Hay cart
+wagon_hay:
+  foot: 2.1 1.2
+  kinds: cart
+  pieces:
+    - "$plank -0.95 0.74 0 | 0.95 0.12 1.5"
+    - "$plank 0 0.74 0 | 0.95 0.12 1.5"
+    - "$plank 0.95 0.74 0 | 0.95 0.12 1.5"
+    - "$dark 0 0.98 -0.74 | 2.85 0.36 0.07"
+    - "$dark 0 0.98 0.74 | 2.85 0.36 0.07"
+    - "$dark -1.4 0.94 0 | 0.07 0.3 1.45"
+    - "$dark 1.4 0.94 0 | 0.07 0.3 1.45"
+    - "$post[axis=z] -0.95 0.42 0 | 0.1 0.1 1.75"
+    - "$dark -0.95 0.42 -0.86 | 0.558 0.558 0.09"
+    - "$dark -0.95 0.42 -0.856 | 0.558 0.558 0.09 | 0 0 45"
+    - "$post[axis=z] -0.95 0.42 -0.85 | 0.16 0.16 0.16"
+    - "$dark -0.95 0.42 0.86 | 0.558 0.558 0.09"
+    - "$dark -0.95 0.42 0.864 | 0.558 0.558 0.09 | 0 0 45"
+    - "$post[axis=z] -0.95 0.42 0.87 | 0.16 0.16 0.16"
+    - "$post[axis=z] 0.95 0.42 0 | 0.1 0.1 1.75"
+    - "$dark 0.95 0.42 -0.86 | 0.558 0.558 0.09"
+    - "$dark 0.95 0.42 -0.856 | 0.558 0.558 0.09 | 0 0 45"
+    - "$post[axis=z] 0.95 0.42 -0.85 | 0.16 0.16 0.16"
+    - "$dark 0.95 0.42 0.86 | 0.558 0.558 0.09 | 0 0 0 | spin"
+    - "$dark 0.95 0.42 0.864 | 0.558 0.558 0.09 | 0 0 45 | spin"
+    - "$post[axis=z] 0.95 0.42 0.87 | 0.16 0.16 0.16 | 0 0 0 | spin"
+    - "$post[axis=z] 2 0.55 0.21 | 0.09 0.09 1.218 | 4.711 98.531 0"
+    - "$post[axis=z] 2 0.55 -0.21 | 0.09 0.09 1.218 | 4.711 81.469 0"
+    - "hay_block -0.8 1.15 0.2 | 0.85 0.65 0.8 | 0 5 0"
+    - "hay_block 0.1 1.2 -0.2 | 0.85 0.65 0.8 | 0 -8 0"
+    - "hay_block 0.85 1.1 0.15 | 0.85 0.65 0.8 | 0 12 0"
+    - "hay_block -0.3 1.7 0 | 0.85 0.65 0.8 | 0 20 0"
+
+# 酒桶車  Barrel cart
+wagon_barrel:
+  foot: 2.1 1.2
+  kinds: cart
+  pieces:
+    - "$plank -0.95 0.74 0 | 0.95 0.12 1.5"
+    - "$plank 0 0.74 0 | 0.95 0.12 1.5"
+    - "$plank 0.95 0.74 0 | 0.95 0.12 1.5"
+    - "$dark 0 0.98 -0.74 | 2.85 0.36 0.07"
+    - "$dark 0 0.98 0.74 | 2.85 0.36 0.07"
+    - "$dark -1.4 0.94 0 | 0.07 0.3 1.45"
+    - "$dark 1.4 0.94 0 | 0.07 0.3 1.45"
+    - "$post[axis=z] -0.95 0.42 0 | 0.1 0.1 1.75"
+    - "$dark -0.95 0.42 -0.86 | 0.558 0.558 0.09"
+    - "$dark -0.95 0.42 -0.856 | 0.558 0.558 0.09 | 0 0 45"
+    - "$post[axis=z] -0.95 0.42 -0.85 | 0.16 0.16 0.16"
+    - "$dark -0.95 0.42 0.86 | 0.558 0.558 0.09 | 0 0 0 | spin"
+    - "$dark -0.95 0.42 0.864 | 0.558 0.558 0.09 | 0 0 45 | spin"
+    - "$post[axis=z] -0.95 0.42 0.87 | 0.16 0.16 0.16 | 0 0 0 | spin"
+    - "$post[axis=z] 0.95 0.42 0 | 0.1 0.1 1.75"
+    - "$dark 0.95 0.42 -0.86 | 0.558 0.558 0.09"
+    - "$dark 0.95 0.42 -0.856 | 0.558 0.558 0.09 | 0 0 45"
+    - "$post[axis=z] 0.95 0.42 -0.85 | 0.16 0.16 0.16"
+    - "$post[axis=z] 2 0.55 0.21 | 0.09 0.09 1.218 | 4.711 98.531 0"
+    - "$post[axis=z] 2 0.55 -0.21 | 0.09 0.09 1.218 | 4.711 81.469 0"
+    - "barrel[facing=south] -0.95 1.14 0 | 0.7 0.7 1.1"
+    - "barrel[facing=south] -0.15 1.14 0 | 0.7 0.7 1.1"
+    - "barrel[facing=south] 0.65 1.14 0 | 0.7 0.7 1.1"
+    - "barrel[facing=south] -0.55 1.76 0 | 0.7 0.66 1.05"
+    - "barrel[facing=south] 0.25 1.76 0 | 0.7 0.66 1.05"
+    - "white_wool -0.15 1.5 0.4 | 0.04 0.04 2.3 | 0 90 0"
+
+# 彩繪篷車  Painted caravan
+wagon_vardo:
+  foot: 2.1 1.2
+  kinds: cart
+  pieces:
+    - "$plank -0.95 0.74 0 | 0.95 0.12 1.5"
+    - "$plank 0 0.74 0 | 0.95 0.12 1.5"
+    - "$plank 0.95 0.74 0 | 0.95 0.12 1.5"
+    - "$dark 0 0.98 -0.74 | 2.85 0.36 0.07"
+    - "$dark 0 0.98 0.74 | 2.85 0.36 0.07"
+    - "$dark -1.4 0.94 0 | 0.07 0.3 1.45"
+    - "$dark 1.4 0.94 0 | 0.07 0.3 1.45"
+    - "$post[axis=z] -0.95 0.42 0 | 0.1 0.1 1.75"
+    - "$dark -0.95 0.42 -0.86 | 0.558 0.558 0.09"
+    - "$dark -0.95 0.42 -0.856 | 0.558 0.558 0.09 | 0 0 45"
+    - "$post[axis=z] -0.95 0.42 -0.85 | 0.16 0.16 0.16"
+    - "$post[axis=z] 0.95 0.42 0 | 0.1 0.1 1.75"
+    - "$dark 0.95 0.42 -0.86 | 0.558 0.558 0.09"
+    - "$dark 0.95 0.42 -0.856 | 0.558 0.558 0.09 | 0 0 45"
+    - "$post[axis=z] 0.95 0.42 -0.85 | 0.16 0.16 0.16"
+    - "$dark 0.95 0.42 0.86 | 0.558 0.558 0.09 | 0 0 0 | spin"
+    - "$dark 0.95 0.42 0.864 | 0.558 0.558 0.09 | 0 0 45 | spin"
+    - "$post[axis=z] 0.95 0.42 0.87 | 0.16 0.16 0.16 | 0 0 0 | spin"
+    - "$post[axis=z] 2 0.55 0.21 | 0.09 0.09 1.218 | 4.711 98.531 0"
+    - "$post[axis=z] 2 0.55 -0.21 | 0.09 0.09 1.218 | 4.711 81.469 0"
+    - "$cloth -0.05 1.5 0 | 2.5 0.95 1.35"
+    - "$trim -0.05 1.18 0 | 2.54 0.12 1.39"
+    - "$trim -0.05 1.92 0 | 2.54 0.1 1.39"
+    - "$dark -0.05 2.18 -0.46 | 2.9 0.07 1.003 | 23.499 180 0"
+    - "$dark -0.05 2.18 0.46 | 2.9 0.07 1.003 | 23.499 0 0"
+    - "$plank -0.05 2.12 0 | 2.5 0.3 0.7"
+    - "shroomlight -0.3 1.58 -0.68 | 0.42 0.36 0.05 | 0 0 0 | glow"
+    - "$dark -0.3 1.58 -0.7 | 0.05 0.38 0.05"
+    - "shroomlight -0.3 1.58 0.68 | 0.42 0.36 0.05 | 0 0 0 | glow"
+    - "$dark -0.3 1.58 0.7 | 0.05 0.38 0.05"
+    - "$dark 1.21 1.5 0 | 0.05 0.85 0.55"
+    - "lantern[hanging=true] 1.4 1.78 0.45 | 0.4 0.4 0.4 | 0 0 0 | glow"
+
+# 雪橇  Sled
+sled:
+  foot: 1.9 0.9
+  kinds: cart
+  pieces:
+    - "$dark -0.1 0.09 -0.5 | 2.6 0.09 0.1"
+    - "$dark 1.4 0.295 -0.5 | 0.09 0.09 0.573 | -45.707 90 0"
+    - "$post[axis=y] -0.9 0.25 -0.5 | 0.07 0.3 0.07"
+    - "$post[axis=y] 0 0.25 -0.5 | 0.07 0.3 0.07"
+    - "$post[axis=y] 0.9 0.25 -0.5 | 0.07 0.3 0.07"
+    - "$dark -0.1 0.09 0.5 | 2.6 0.09 0.1"
+    - "$dark 1.4 0.295 0.5 | 0.09 0.09 0.573 | -45.707 90 0"
+    - "$post[axis=y] -0.9 0.25 0.5 | 0.07 0.3 0.07"
+    - "$post[axis=y] 0 0.25 0.5 | 0.07 0.3 0.07"
+    - "$post[axis=y] 0.9 0.25 0.5 | 0.07 0.3 0.07"
+    - "$plank -0.05 0.42 -0.4 | 2.4 0.07 0.34"
+    - "$plank -0.05 0.42 0 | 2.4 0.07 0.34"
+    - "$plank -0.05 0.42 0.4 | 2.4 0.07 0.34"
+    - "barrel[facing=up] -0.75 0.76 0 | 0.62 0.62 0.62"
+    - "$cloth 0.15 0.62 0 | 0.9 0.34 0.8 | 0 6 0"
+    - "$trim 0.15 0.81 0 | 0.12 0.05 0.84 | 0 6 0"
+    - "snow_block -0.75 1.1 0 | 0.66 0.08 0.66"
+    - "$post[axis=y] -1.3 0.85 0.42 | 0.07 0.9 0.07"
+    - "$post[axis=y] -1.3 0.85 -0.42 | 0.07 0.9 0.07"
+    - "$post[axis=z] -1.3 1.28 0 | 0.08 0.08 1"
+
+# 一疊書  Books
+cargo_books:
+  foot: 0.4 0.4
+  kinds: small
+  pieces:
+    - "bookshelf 0 0.2 0 | 0.5 0.4 0.4 | 0 35 0"
+    - "red_terracotta 0.05 0.44 0 | 0.34 0.08 0.26 | 0 60 0"
+    - "green_terracotta 0.02 0.52 0 | 0.3 0.07 0.24 | 0 20 0"
+  # 可以右鍵的地方：x y z 寬 高  Places to right-click: x y z width height
+  spots:
+    - at: 0 0 0 0.9 0.8
+      do:
+        - 'cargo'
+
+# 花盆  Flower pots
+cargo_pots:
+  foot: 0.4 0.4
+  kinds: small nsmall
+  pieces:
+    - "potted_oxeye_daisy -0.1 0.45 0 | 0.9 0.9 0.9 | 0 10 0"
+    - "potted_fern 0.28 0.12 0.2 | 0.7 0.7 0.7 | 0 0 80"
+  # 可以右鍵的地方：x y z 寬 高  Places to right-click: x y z width height
+  spots:
+    - at: 0 0 0 0.9 0.8
+      do:
+        - 'cargo'
+
+# 香料架  Herb rack
+spice_rack:
+  foot: 0.7 0.4
+  kinds: work
+  pieces:
+    - "$post[axis=z] -0.6 0.75 0 | 0.07 0.07 1.5 | -90 0 0"
+    - "$post[axis=z] 0.6 0.75 0 | 0.07 0.07 1.5 | -90 0 0"
+    - "$post[axis=z] 0 1.42 0 | 0.06 0.06 1.4 | 0 90 0"
+    - "item:beetroot -0.42 1.18 0 | 0.42 0.42 0.42 | 0 0 180"
+    - "item:dried_kelp -0.14 1.18 0 | 0.42 0.42 0.42"
+    - "item:carrot 0.14 1.18 0 | 0.42 0.42 0.42 | 0 0 135"
+    - "item:wheat 0.42 1.18 0 | 0.42 0.42 0.42 | 0 0 180"
+  # 可以右鍵的地方：x y z 寬 高  Places to right-click: x y z width height
+  spots:
+    - at: 0 0.7 0 1 0.8
+      once: true
+      do:
+        - 'loot herbs'
+        - 'remove'
+
+# 一箱菜  Vegetable crate
+veg_crate:
+  foot: 0.6 0.5
+  kinds: work
+  pieces:
+    - "composter 0 0.3 0 | 0.8 0.6 0.7 | 0 10 0"
+    - "item:carrot -0.18 0.6 0.05 | 0.38 0.38 0.38 | 60 30 0"
+    - "item:potato 0.1 0.6 -0.1 | 0.38 0.38 0.38 | 60 0 0"
+    - "item:beetroot 0.2 0.6 0.12 | 0.38 0.38 0.38 | 60 -40 0"
+    - "item:carrot -0.05 0.6 -0.15 | 0.38 0.38 0.38 | 60 80 0"
+  # 可以右鍵的地方：x y z 寬 高  Places to right-click: x y z width height
+  spots:
+    - at: 0 0 0 0.9 0.8
+      once: true
+      do:
+        - 'loot herbs'
+        - 'remove'
+
+# 供花  Flower offerings
+flower_ring:
+  foot: 1.1 0.6
+  kinds: small
+  pieces:
+    - "potted_poppy -0.8 0.4 0 | 0.8 0.8 0.8"
+    - "potted_oxeye_daisy -0.3 0.4 0.25 | 0.8 0.8 0.8 | 0 20 0"
+    - "potted_blue_orchid 0.3 0.4 0.2 | 0.8 0.8 0.8 | 0 40 0"
+    - "potted_cornflower 0.8 0.4 -0.05 | 0.8 0.8 0.8 | 0 60 0"
+
+# 香爐  Incense bowl
+incense:
+  foot: 0.4 0.4
+  kinds: small nsmall
+  smoke: 0 0.6 0
+  pieces:
+    - "polished_andesite 0 0.14 0 | 0.4 0.28 0.4"
+    - "sand 0 0.29 0 | 0.32 0.03 0.32"
+    - "red_terracotta -0.07 0.44 -0.001 | 0.02 0.3 0.02 | -4.2 0 0"
+    - "red_terracotta 0 0.44 0 | 0.02 0.3 0.02"
+    - "red_terracotta 0.07 0.44 0.001 | 0.02 0.3 0.02 | 4.2 0 0"
+
+# 洋傘  Parasol
+parasol:
+  foot: 0.9 0.9
+  kinds: small esmall
+  pieces:
+    - "$post[axis=z] 0.06 1.15 0 | 0.07 0.07 2.303 | -87.013 90 0"
+    - "$trim 0.66 2.15 0 | 0.58 0.04 0.943 | 21.125 90 0"
+    - "$cloth 0.502 2.15 0.382 | 0.58 0.04 0.943 | 21.125 45 0"
+    - "$trim 0.12 2.15 0.54 | 0.58 0.04 0.943 | 21.125 0 0"
+    - "$cloth -0.262 2.15 0.382 | 0.58 0.04 0.943 | 21.125 -45 0"
+    - "$trim -0.42 2.15 0 | 0.58 0.04 0.943 | 21.125 -90 0"
+    - "$cloth -0.262 2.15 -0.382 | 0.58 0.04 0.943 | 21.125 -135 0"
+    - "$trim 0.12 2.15 -0.54 | 0.58 0.04 0.943 | 21.125 -180 0"
+    - "$cloth 0.502 2.15 -0.382 | 0.58 0.04 0.943 | 21.125 135 0"
+    - "$plank 0.12 2.38 0 | 0.12 0.12 0.12"
+
+# 靠著圓木的吉他  Guitar on a log
+guitar:
+  foot: 0.5 0.4
+  kinds: small
+  pieces:
+    - "$log[axis=x] 0 0.2 -0.15 | 1.1 0.4 0.4"
+    - "orange_terracotta 0 0.3 0.17 | 0.36 0.32 0.1 | -18 0 0"
+    - "orange_terracotta 0 0.55 0.1 | 0.28 0.24 0.1 | -18 0 0"
+    - "$dark 0 0.86 0 | 0.07 0.5 0.05 | -18 0 0"
+    - "black_concrete 0 0.4 0.2 | 0.11 0.11 0.03 | -18 0 0"
+  # 可以右鍵的地方：x y z 寬 高  Places to right-click: x y z width height
+  spots:
+    - at: 0 0 0 1 1
+      do:
+        - 'sound block.note_block.guitar'
+        - 'say 走音了。大家都看著你。 | Out of tune. Everyone is looking at you. // 你彈了一小段，有根骨頭跟著打拍子。 | You strum a little. A bone taps along.'
+
+# 骨頭保齡球  Bone bowling
+bones_game:
+  foot: 0.6 0.5
+  kinds: small nsmall
+  pieces:
+    - "bone_block[axis=y] 0 0.16 0.25 | 0.1 0.32 0.1"
+    - "bone_block[axis=y] -0.18 0.16 0 | 0.1 0.32 0.1"
+    - "bone_block[axis=y] 0.18 0.16 0 | 0.1 0.32 0.1"
+    - "bone_block[axis=y] -0.36 0.16 -0.25 | 0.1 0.32 0.1"
+    - "bone_block[axis=y] 0 0.16 -0.25 | 0.1 0.32 0.1"
+    - "bone_block[axis=y] 0.36 0.16 -0.25 | 0.1 0.32 0.1"
+    - "polished_blackstone 0.1 0.13 0.62 | 0.25 0.25 0.25 | 20 45 0"
+
+# 信箱  Mailbox
+mailbox:
+  foot: 0.3 0.3
+  kinds: small
+  pieces:
+    - "$post[axis=y] 0 0.45 0 | 0.1 0.9 0.1"
+    - "$cloth 0 1.02 0 | 0.3 0.26 0.46"
+    - "$cloth 0 1.14 0 | 0.22 0.1 0.46"
+    - "red_terracotta 0.17 1.16 -0.08 | 0.03 0.22 0.06 | 0 0 0 | take"
+    - "item:paper 0 1.03 0.24 | 0.24 0.24 0.24 | 20 0 0 | take"
+  # 可以右鍵的地方：x y z 寬 高  Places to right-click: x y z width height
+  spots:
+    - at: 0 0.6 0 0.6 0.8
+      once: true
+      do:
+        - 'book letter'
+
+# 一小段柵欄  A bit of fence
+fence_bit:
+  foot: 0.9 0.2
+  kinds: small
+  pieces:
+    - "$trim -0.75 0.38 0 | 0.12 0.76 0.06"
+    - "$trim -0.25 0.38 0 | 0.12 0.76 0.06"
+    - "$trim 0.25 0.38 0 | 0.12 0.76 0.06"
+    - "$trim 0.75 0.38 0 | 0.12 0.76 0.06"
+    - "$trim 0 0.25 -0.03 | 1.8 0.08 0.04"
+    - "$trim 0 0.55 -0.03 | 1.8 0.08 0.04"
+
+# 花園地精  Garden gnome
+garden_gnome:
+  foot: 0.3 0.3
+  kinds: small
+  pieces:
+    - "blue_terracotta 0 0.16 0 | 0.26 0.32 0.22"
+    - "white_terracotta 0 0.4 0 | 0.2 0.18 0.18"
+    - "white_wool 0 0.32 0.1 | 0.18 0.2 0.06"
+    - "red_terracotta 0 0.53 0 | 0.24 0.1 0.22"
+    - "red_terracotta 0 0.63 -0.02 | 0.15 0.13 0.14"
+    - "red_terracotta 0 0.74 -0.04 | 0.07 0.12 0.07"
+  # 可以右鍵的地方：x y z 寬 高  Places to right-click: x y z width height
+  spots:
+    - at: 0 0 0 0.5 0.9
+      do:
+        - 'say 你確定它剛剛面向另一邊。 | You are sure it was facing the other way. // 它眨眼了嗎？ | Did it just blink?'
+
+# 長椅  Bench
+bench:
+  foot: 0.8 0.4
+  kinds: seat
+  pieces:
+    - "$log[axis=z] -0.6 0.17 0 | 0.18 0.34 0.4"
+    - "$log[axis=z] 0.6 0.17 0 | 0.18 0.34 0.4"
+    - "$plank 0 0.38 0 | 1.6 0.08 0.42"
+    - "$post[axis=z] -0.62 0.665 -0.26 | 0.08 0.08 0.582 | -78.111 180 0"
+    - "$post[axis=z] 0.62 0.665 -0.26 | 0.08 0.08 0.582 | -78.111 180 0"
+    - "$plank 0 0.78 -0.29 | 1.6 0.24 0.05 | -12 0 0"
+  # 可以右鍵的地方：x y z 寬 高  Places to right-click: x y z width height
+  spots:
+    - at: 0 0 0 1.5 0.9
+      do:
+        - 'rest'
+
+# 小旗杆  Little flagpole
+sky_flag:
+  foot: 0.4 0.4
+  kinds: small
+  pieces:
+    - "$post[axis=z] 0 1.3 0 | 0.07 0.07 2.6 | -90 0 0"
+    - "$cloth 0.36 2.35 0 | 0.7 0.4 0.03 | 0 8 0"
+    - "$trim 0.36 2.35 0 | 0.7 0.13 0.035 | 0 8 0"
+    - "andesite 0 0.08 0 | 0.4 0.18 0.4 | 0 30 0"
+
+# 拴馬樁和飼料槽  Hitching rail and trough
+hitching:
+  foot: 1.4 0.7
+  kinds: work
+  pieces:
+    - "$post[axis=y] -1.2 0.55 -0.4 | 0.13 1.1 0.13"
+    - "$post[axis=y] 0 0.55 -0.4 | 0.13 1.1 0.13"
+    - "$post[axis=y] 1.2 0.55 -0.4 | 0.13 1.1 0.13"
+    - "$post[axis=x] 0 1 -0.4 | 2.7 0.1 0.1"
+    - "$dark 0 0.2 0.25 | 1.9 0.1 0.6"
+    - "$plank 0 0.36 -0.04 | 1.9 0.36 0.07"
+    - "$plank 0 0.36 0.54 | 1.9 0.36 0.07"
+    - "$plank -0.95 0.36 0.25 | 0.07 0.36 0.6"
+    - "$plank 0.95 0.36 0.25 | 0.07 0.36 0.6"
+    - "hay_block -0.4 0.38 0.25 | 0.95 0.26 0.48"
+    - "cyan_concrete 0.52 0.4 0.25 | 0.8 0.1 0.5"
+    - "$dark 0.06 0.36 0.25 | 0.06 0.34 0.55"
+    - "item:lead 0.7 0.8 -0.32 | 0.5 0.5 0.5"
+  # 可以右鍵的地方：x y z 寬 高  Places to right-click: x y z width height
+  spots:
+    - at: 0 0 0.2 1.8 1
+      do:
+        - 'feed'
+
+# 鐵匠的砧  Travelling smithy
+anvil_bench:
+  foot: 0.8 0.7
+  kinds: work
+  smoke: 0.55 1.2 -0.15
+  pieces:
+    - "$log[axis=y] -0.25 0.24 0 | 0.6 0.48 0.6 | 0 15 0"
+    - "anvil[facing=north] -0.25 0.74 0 | 0.55 0.55 0.55 | 0 15 0"
+    - "stone_bricks 0.55 0.3 -0.15 | 0.6 0.6 0.6"
+    - "campfire[lit=true] 0.55 0.82 -0.15 | 0.5 0.45 0.5 | 0 0 0 | glow"
+    - "item:iron_pickaxe 0.55 0.32 0.22 | 0.5 0.5 0.5 | -10 0 20"
+    - "item:iron_ingot -0.6 0.04 0.45 | 0.35 0.35 0.35 | 90 0 0"
+  # 可以右鍵的地方：x y z 寬 高  Places to right-click: x y z width height
+  spots:
+    - at: -0.1 0 0 1.4 1.2
+      do:
+        - 'mend'
+
+# 礦車和一小段軌道  Mine cart on a bit of rail
+mine_cart:
+  foot: 1 0.8
+  kinds: work cart
+  pieces:
+    - "$dark -0.8 0.05 0 | 0.16 0.08 1"
+    - "$dark -0.27 0.05 0 | 0.16 0.08 1"
+    - "$dark 0.27 0.05 0 | 0.16 0.08 1"
+    - "$dark 0.8 0.05 0 | 0.16 0.08 1"
+    - "iron_block 0 0.12 -0.32 | 2 0.06 0.06"
+    - "iron_block 0 0.12 0.32 | 2 0.06 0.06"
+    - "polished_andesite 0 0.35 0 | 1 0.1 0.7"
+    - "polished_andesite 0 0.58 -0.35 | 1.1 0.5 0.07"
+    - "$dark -0.35 0.22 -0.35 | 0.2 0.2 0.06"
+    - "$dark 0.35 0.22 -0.35 | 0.2 0.2 0.06"
+    - "polished_andesite 0 0.58 0.35 | 1.1 0.5 0.07"
+    - "$dark -0.35 0.22 0.35 | 0.2 0.2 0.06"
+    - "$dark 0.35 0.22 0.35 | 0.2 0.2 0.06"
+    - "polished_andesite -0.52 0.58 0 | 0.07 0.5 0.7"
+    - "polished_andesite 0.52 0.58 0 | 0.07 0.5 0.7"
+    - "coal_ore -0.25 0.72 0.1 | 0.34 0.32 0.34 | 10 20 8 | take"
+    - "iron_ore 0.2 0.72 -0.1 | 0.34 0.32 0.34 | 10 50 8 | take"
+    - "coal_ore 0.05 0.72 0.15 | 0.34 0.32 0.34 | 10 70 8 | take"
+    - "copper_ore 0.3 0.72 0.12 | 0.34 0.32 0.34 | 10 10 8 | take"
+  # 可以右鍵的地方：x y z 寬 高  Places to right-click: x y z width height
+  spots:
+    - at: 0 0 0 1.2 1
+      once: true
+      do:
+        - 'loot miner'
+
+# 坐墊和矮桌  Cushions and a low table
+cushions:
+  foot: 0.9 0.7
+  kinds: seat
+  pieces:
+    - "$plank 0 0.26 0 | 0.8 0.07 0.55"
+    - "$dark -0.32 0.12 0 | 0.08 0.24 0.45"
+    - "$dark 0.32 0.12 0 | 0.08 0.24 0.45"
+    - "$cloth -0.68 0.07 0.1 | 0.42 0.13 0.42 | 0 -17 0"
+    - "$trim 0.68 0.07 -0.05 | 0.42 0.13 0.42 | 0 17 0"
+    - "$cloth 0.05 0.07 0.55 | 0.42 0.13 0.42 | 0 1.25 0"
+    - "white_terracotta -0.15 0.35 0.05 | 0.11 0.11 0.11"
+    - "brown_terracotta 0.12 0.38 -0.05 | 0.2 0.17 0.2 | 0 20 0"
+
+# 星盤桌  Star chart table
+star_table:
+  foot: 0.7 0.7
+  kinds: work
+  pieces:
+    - "$log[axis=y] 0 0.35 0 | 0.3 0.7 0.3"
+    - "polished_andesite 0 0.73 0 | 1.1 0.08 0.456"
+    - "polished_andesite 0 0.73 0 | 1.1 0.078 0.456 | 0 45 0"
+    - "polished_andesite 0 0.73 0 | 1.1 0.076 0.456 | 0 90 0"
+    - "polished_andesite 0 0.73 0 | 1.1 0.074 0.456 | 0 135 0"
+    - "blue_terracotta 0 0.775 0 | 0.9 0.03 0.373"
+    - "blue_terracotta 0 0.775 0 | 0.9 0.028 0.373 | 0 45 0"
+    - "blue_terracotta 0 0.775 0 | 0.9 0.026 0.373 | 0 90 0"
+    - "blue_terracotta 0 0.775 0 | 0.9 0.024 0.373 | 0 135 0"
+    - "gold_block 0.054 0.8 0 | 0.05 0.02 0.05"
+    - "gold_block -0.106 0.8 0.097 | 0.05 0.02 0.05 | 0 30 0"
+    - "gold_block 0.02 0.8 -0.233 | 0.05 0.02 0.05 | 0 60 0"
+    - "gold_block 0.197 0.8 0.257 | 0.05 0.02 0.05 | 0 90 0"
+    - "gold_block -0.053 0.8 -0.009 | 0.05 0.02 0.05 | 0 120 0"
+    - "gold_block 0.122 0.8 -0.077 | 0.05 0.02 0.05 | 0 150 0"
+    - "gold_block -0.061 0.8 0.226 | 0.05 0.02 0.05 | 0 180 0"
+    - "gold_block -0.05 1.075 0 | 0.1 0.1 0.907 | -37.333 56.31 0"
+  # 可以右鍵的地方：x y z 寬 高  Places to right-click: x y z width height
+  spots:
+    - at: 0 0 0 1 1.3
+      do:
+        - 'gossip'
+
+# 攤在地上的牌  Cards on a rug
+card_rug:
+  foot: 0.9 0.7
+  kinds: work
+  pieces:
+    - "$cloth 0 0.02 0 | 1.6 0.04 1.1"
+    - "white_wool -0.5 0.05 0.05 | 0.24 0.02 0.36 | 0 -12 0"
+    - "red_terracotta -0.5 0.062 0.05 | 0.12 0.012 0.16 | 0 33 0"
+    - "white_wool -0.17 0.05 -0.05 | 0.24 0.02 0.36 | 0 -4 0"
+    - "gold_block -0.17 0.062 -0.05 | 0.12 0.012 0.16 | 0 41 0"
+    - "white_wool 0.17 0.05 0.05 | 0.24 0.02 0.36 | 0 4 0"
+    - "blue_terracotta 0.17 0.062 0.05 | 0.12 0.012 0.16 | 0 49 0"
+    - "white_wool 0.5 0.05 -0.05 | 0.24 0.02 0.36 | 0 12 0"
+    - "green_terracotta 0.5 0.062 -0.05 | 0.12 0.012 0.16 | 0 57 0"
+    - "candle[candles=2,lit=true] 0.65 0.29 -0.4 | 0.5 0.5 0.5 | 0 0 0 | glow"
+  # 可以右鍵的地方：x y z 寬 高  Places to right-click: x y z width height
+  spots:
+    - at: 0 0 0 1.4 0.4
+      do:
+        - 'gossip'
+
+# 風鈴架  Wind chimes
+wind_chimes:
+  foot: 0.9 0.4
+  kinds: small esmall
+  sound: block.amethyst_block.chime
+  hang: 1.97
+  pieces:
+    - "$post[axis=y] -0.8 1 0 | 0.1 2 0.1"
+    - "$post[axis=y] 0.8 1 0 | 0.1 2 0.1"
+    - "$post[axis=x] 0 2.02 0 | 1.9 0.1 0.14"
+    - "$dark 0 2.1 0 | 2.1 0.06 0.3"
+    - "white_wool -0.55 1.86 0 | 0.02 0.02 0.22 | 90 0 0 | sway"
+    - "gold_block -0.55 1.5 0 | 0.08 0.5 0.08 | 0 0 0 | sway"
+    - "$cloth -0.55 1.09 0 | 0.13 0.2 0.02 | 6 0 0 | sway"
+    - "white_wool -0.28 1.86 0 | 0.02 0.02 0.22 | 90 0 0 | sway"
+    - "amethyst_block -0.28 1.4 0 | 0.08 0.7 0.08 | 0 0 0 | sway"
+    - "$cloth -0.28 0.89 0 | 0.13 0.2 0.02 | 3 0 0 | sway"
+    - "white_wool 0 1.86 0 | 0.02 0.02 0.22 | 90 0 0 | sway"
+    - "copper_block 0 1.3 0 | 0.08 0.9 0.08 | 0 0 0 | sway"
+    - "$cloth 0 0.69 0 | 0.13 0.2 0.02 | 0 0 0 | sway"
+    - "white_wool 0.28 1.86 0 | 0.02 0.02 0.22 | 90 0 0 | sway"
+    - "amethyst_block 0.28 1.425 0 | 0.08 0.65 0.08 | 0 0 0 | sway"
+    - "$cloth 0.28 0.94 0 | 0.13 0.2 0.02 | -3 0 0 | sway"
+    - "white_wool 0.55 1.86 0 | 0.02 0.02 0.22 | 90 0 0 | sway"
+    - "gold_block 0.55 1.525 0 | 0.08 0.45 0.08 | 0 0 0 | sway"
+    - "$cloth 0.55 1.14 0 | 0.13 0.2 0.02 | -6 0 0 | sway"
+  # 可以右鍵的地方：x y z 寬 高  Places to right-click: x y z width height
+  spots:
+    - at: 0 0.8 0 1.5 1.2
+      do:
+        - 'chime'
+
+# 風向雞  Weathercock
+weather_vane:
+  foot: 0.6 0.6
+  kinds: small
+  axle: 0 1.9 0
+  watch: true
+  pieces:
+    - "cobblestone 0 0.12 0 | 0.6 0.24 0.6 | 0 20 0"
+    - "$post[axis=y] 0 1 0 | 0.09 1.7 0.09"
+    - "iron_block 0 1.7 0 | 0.9 0.04 0.04"
+    - "iron_block 0 1.7 0 | 0.04 0.04 0.9"
+    - "gold_block 0 2 0 | 0.07 0.24 0.4"
+    - "gold_block 0 2.2 0.2 | 0.065 0.24 0.13"
+    - "red_terracotta 0 2.36 0.2 | 0.05 0.1 0.13"
+    - "gold_block 0 2.17 0.31 | 0.05 0.05 0.1"
+    - "gold_block 0 2.13 -0.24 | 0.06 0.3 0.14 | -25 0 0"
+    - "gold_block 0 1.82 0 | 0.05 0.16 0.05"
+  # 可以右鍵的地方：x y z 寬 高  Places to right-click: x y z width height
+  spots:
+    - at: 0 0 0 0.8 2.3
+      do:
+        - 'sky change'
+
+# 雨量筒和筆記  Rain gauge and notes
+rain_gauge:
+  foot: 0.6 0.5
+  kinds: work
+  pieces:
+    - "$plank 0 0.62 0 | 0.9 0.07 0.6"
+    - "$post[axis=y] -0.36 0.3 0 | 0.08 0.6 0.45"
+    - "$post[axis=y] 0.36 0.3 0 | 0.08 0.6 0.45"
+    - "glass -0.22 0.88 0 | 0.18 0.44 0.18"
+    - "cyan_concrete -0.22 0.75 0 | 0.13 0.17 0.13"
+    - "item:writable_book 0.2 0.67 0.05 | 0.4 0.4 0.4 | 90 0 15"
+    - "item:clock 0.32 0.8 -0.18 | 0.26 0.26 0.26"
+  # 可以右鍵的地方：x y z 寬 高  Places to right-click: x y z width height
+  spots:
+    - at: 0 0 0 1 1.1
+      do:
+        - 'sky rain'
+
+# 沙袋  Sandbags
+sandbags:
+  foot: 0.6 0.5
+  kinds: small nsmall
+  pieces:
+    - "sandstone -0.3 0.13 0 | 0.46 0.25 0.32 | 0 10 4"
+    - "sandstone 0.15 0.13 0.12 | 0.46 0.25 0.32 | 0 -15 4"
+    - "sand 0.42 0.12 -0.2 | 0.46 0.25 0.32 | 0 40 4"
+    - "sandstone -0.05 0.36 0.03 | 0.46 0.25 0.32 | 0 25 4"
+
+# 稻草人  Scarecrow
+scarecrow:
+  foot: 0.5 0.5
+  kinds: scare
+  watch: true
+  pieces:
+    - "$post[axis=y] 0 0.75 0 | 0.12 1.5 0.12"
+    - "$post[axis=x] 0 1.32 0 | 1.7 0.1 0.1"
+    - "$cloth 0 1.12 0 | 0.52 0.72 0.3"
+    - "$trim 0 0.98 0.155 | 0.2 0.18 0.01 | 0 0 12"
+    - "$cloth -0.5 1.3 0 | 0.52 0.22 0.22 | 0 0 6"
+    - "hay_block -0.82 1.27 0 | 0.18 0.14 0.14 | 0 0 -20"
+    - "$cloth 0.5 1.3 0 | 0.52 0.22 0.22 | 0 0 -6"
+    - "hay_block 0.82 1.27 0 | 0.18 0.14 0.14 | 0 0 20"
+    - "hay_block 0 0.7 0 | 0.44 0.2 0.24"
+    - "hay_block 0 1.75 0 | 0.44 0.42 0.44"
+    - "black_concrete -0.1 1.8 0.225 | 0.07 0.08 0.01 | 0 0 45"
+    - "black_concrete 0.1 1.8 0.225 | 0.07 0.08 0.01 | 0 0 45"
+    - "black_concrete 0 1.65 0.225 | 0.22 0.04 0.01"
+    - "hay_block 0 1.98 0 | 0.72 0.05 0.72"
+    - "hay_block 0 2.1 0 | 0.38 0.22 0.38"
+  # 可以右鍵的地方：x y z 寬 高  Places to right-click: x y z width height
+  spots:
+    - at: 0 0 0 0.8 2.1
+      do:
+        - 'say 稻草。只是稻草。……對吧？ | Straw. Just straw. ...Right? // 你伸手碰它，它的手是暖的。 | You touch it. Its hand is warm. // 它的笑容好像跟剛才不一樣。 | Its smile looks different from before.'
+
+# 南瓜頭稻草人  Pumpkin-headed scarecrow
+scarecrow_pumpkin:
+  foot: 0.5 0.5
+  kinds: scare
+  watch: true
+  pieces:
+    - "$post[axis=y] 0 0.75 0 | 0.12 1.5 0.12"
+    - "$post[axis=x] 0 1.32 0 | 1.7 0.1 0.1"
+    - "$cloth 0 1.12 0 | 0.52 0.72 0.3"
+    - "$trim 0 0.98 0.155 | 0.2 0.18 0.01 | 0 0 12"
+    - "$cloth -0.5 1.3 0 | 0.52 0.22 0.22 | 0 0 6"
+    - "hay_block -0.82 1.27 0 | 0.18 0.14 0.14 | 0 0 -20"
+    - "$cloth 0.5 1.3 0 | 0.52 0.22 0.22 | 0 0 -6"
+    - "hay_block 0.82 1.27 0 | 0.18 0.14 0.14 | 0 0 20"
+    - "hay_block 0 0.7 0 | 0.44 0.2 0.24"
+    - "carved_pumpkin[facing=south] 0 1.75 0 | 0.44 0.42 0.44"
+  # 可以右鍵的地方：x y z 寬 高  Places to right-click: x y z width height
+  spots:
+    - at: 0 0 0 0.8 2.1
+      do:
+        - 'say 稻草。只是稻草。……對吧？ | Straw. Just straw. ...Right? // 你伸手碰它，它的手是暖的。 | You touch it. Its hand is warm. // 它的笑容好像跟剛才不一樣。 | Its smile looks different from before.'
+
+# 野麥田  Wild wheat
+crops_wheat:
+  foot: 1.2 0.8
+  kinds: field
+  pieces:
+    - "coarse_dirt 0 0.03 -0.5 | 2.3 0.07 0.34"
+    - "coarse_dirt 0 0.03 0 | 2.3 0.07 0.34"
+    - "coarse_dirt 0 0.03 0.5 | 2.3 0.07 0.34"
+    - "wheat[age=7] -0.85 0.36 -0.5 | 0.6 0.62 0.6 | 0 15 0 | take"
+    - "wheat[age=7] -0.28 0.36 -0.5 | 0.6 0.62 0.6 | 0 12 0 | take"
+    - "wheat[age=7] 0.29 0.36 -0.5 | 0.6 0.62 0.6 | 0 9 0 | take"
+    - "wheat[age=7] 0.86 0.36 -0.5 | 0.6 0.62 0.6 | 0 6 0 | take"
+    - "wheat[age=7] -0.85 0.36 0 | 0.6 0.62 0.6 | 0 0 0 | take"
+    - "wheat[age=7] -0.28 0.36 0 | 0.6 0.62 0.6 | 0 37 0 | take"
+    - "wheat[age=7] 0.29 0.36 0 | 0.6 0.62 0.6 | 0 34 0 | take"
+    - "wheat[age=7] 0.86 0.36 0 | 0.6 0.62 0.6 | 0 31 0 | take"
+    - "wheat[age=7] -0.85 0.36 0.5 | 0.6 0.62 0.6 | 0 25 0 | take"
+    - "wheat[age=7] -0.28 0.36 0.5 | 0.6 0.62 0.6 | 0 22 0 | take"
+    - "wheat[age=7] 0.29 0.36 0.5 | 0.6 0.62 0.6 | 0 19 0 | take"
+    - "wheat[age=7] 0.86 0.36 0.5 | 0.6 0.62 0.6 | 0 16 0 | take"
+  # 可以右鍵的地方：x y z 寬 高  Places to right-click: x y z width height
+  spots:
+    - at: 0 0 0 1.8 0.6
+      once: true
+      do:
+        - 'loot field'
+
+# 胡蘿蔔田  Carrot patch
+crops_carrot:
+  foot: 1.2 0.8
+  kinds: field
+  pieces:
+    - "coarse_dirt 0 0.03 -0.5 | 2.3 0.07 0.34"
+    - "coarse_dirt 0 0.03 0 | 2.3 0.07 0.34"
+    - "coarse_dirt 0 0.03 0.5 | 2.3 0.07 0.34"
+    - "carrots[age=7] -0.85 0.36 -0.5 | 0.6 0.62 0.6 | 0 15 0 | take"
+    - "carrots[age=7] -0.28 0.36 -0.5 | 0.6 0.62 0.6 | 0 12 0 | take"
+    - "carrots[age=7] 0.29 0.36 -0.5 | 0.6 0.62 0.6 | 0 9 0 | take"
+    - "carrots[age=7] 0.86 0.36 -0.5 | 0.6 0.62 0.6 | 0 6 0 | take"
+    - "carrots[age=7] -0.85 0.36 0 | 0.6 0.62 0.6 | 0 0 0 | take"
+    - "carrots[age=7] -0.28 0.36 0 | 0.6 0.62 0.6 | 0 37 0 | take"
+    - "carrots[age=7] 0.29 0.36 0 | 0.6 0.62 0.6 | 0 34 0 | take"
+    - "carrots[age=7] 0.86 0.36 0 | 0.6 0.62 0.6 | 0 31 0 | take"
+    - "carrots[age=7] -0.85 0.36 0.5 | 0.6 0.62 0.6 | 0 25 0 | take"
+    - "carrots[age=7] -0.28 0.36 0.5 | 0.6 0.62 0.6 | 0 22 0 | take"
+    - "carrots[age=7] 0.29 0.36 0.5 | 0.6 0.62 0.6 | 0 19 0 | take"
+    - "carrots[age=7] 0.86 0.36 0.5 | 0.6 0.62 0.6 | 0 16 0 | take"
+  # 可以右鍵的地方：x y z 寬 高  Places to right-click: x y z width height
+  spots:
+    - at: 0 0 0 1.8 0.6
+      once: true
+      do:
+        - 'loot field'
+
+# 南瓜田  Pumpkin patch
+crops_pumpkin:
+  foot: 1.2 0.8
+  kinds: field
+  pieces:
+    - "coarse_dirt 0 0.03 -0.5 | 2.3 0.07 0.34"
+    - "coarse_dirt 0 0.03 0 | 2.3 0.07 0.34"
+    - "coarse_dirt 0 0.03 0.5 | 2.3 0.07 0.34"
+    - "pumpkin -0.85 0.2 -0.5 | 0.36 0.32 0.36 | 0 15 0 | take"
+    - "pumpkin 0.29 0.2 -0.5 | 0.36 0.32 0.36 | 0 9 0 | take"
+    - "pumpkin 0.86 0.2 -0.5 | 0.36 0.32 0.36 | 0 6 0 | take"
+    - "pumpkin -0.28 0.2 0 | 0.36 0.32 0.36 | 0 37 0 | take"
+    - "pumpkin 0.29 0.2 0 | 0.36 0.32 0.36 | 0 34 0 | take"
+    - "pumpkin -0.85 0.2 0.5 | 0.36 0.32 0.36 | 0 25 0 | take"
+    - "pumpkin -0.28 0.2 0.5 | 0.36 0.32 0.36 | 0 22 0 | take"
+    - "pumpkin 0.86 0.2 0.5 | 0.36 0.32 0.36 | 0 16 0 | take"
+  # 可以右鍵的地方：x y z 寬 高  Places to right-click: x y z width height
+  spots:
+    - at: 0 0 0 1.8 0.6
+      once: true
+      do:
+        - 'loot field'
+
+# 乾草堆  Haystack
+hay_stack:
+  foot: 0.8 0.8
+  kinds: seat
+  pieces:
+    - "hay_block 0 0.3 0 | 1.4 0.5 1.4"
+    - "hay_block 0 0.75 0 | 1.15 0.5 1.15 | 0 25 0"
+    - "hay_block 0 1.12 0 | 0.8 0.5 0.8 | 0 50 0"
+    - "hay_block 0 1.4 0 | 0.45 0.5 0.45 | 0 10 0"
+    - "item:iron_hoe 0.65 0.6 0.45 | 1 1 1 | 0 40 10"
+  # 可以右鍵的地方：x y z 寬 高  Places to right-click: x y z width height
+  spots:
+    - at: 0 0 0 1.4 1.5
+      do:
+        - 'say 你在裡面找到一根針。你把它放了回去。 | You find a needle. You put it back.'
